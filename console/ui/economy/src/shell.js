@@ -64,11 +64,29 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
-  var m = /^#\/(economy|publication)\/([^/?]+)(.*)$/.exec(hash || '');
-  if (m && m[1] === 'economy' && SHOP_LEGACY[m[2]]) return '#/economy/shop/' + SHOP_LEGACY[m[2]] + m[3];
-  if (!m || !HUB_OF[m[2]] || SECTIONS[m[1]].indexOf(m[2]) === -1) return null;
-  var base = routeBase(m[2]);
-  return base === m[2] ? null : '#/' + m[1] + '/' + base + m[3];
+  var m = /^#\/(economy|publication|moderation|support|system)\/([^/?]+)(?:\/([^?]*))?(\?.*)?$/.exec(hash || '');
+  if (!m) return null;
+  var sec = m[1];
+  var head = m[2];
+  var rest = m[3] || '';
+  var q = m[4] || '';
+  if (HUBS[head] && HUBS[head].section === sec) return null;
+  if (SECTIONS[sec].indexOf(head) !== -1 && !HUB_OF[head]) return null;
+  if (sec === 'economy' && SHOP_LEGACY[head]) return '#/economy/shop/' + SHOP_LEGACY[head] + (rest ? '/' + rest : '') + q;
+  var page = null;
+  var id = rest;
+  var old = LEGACY_HUBS[head];
+  if (old && old.section === sec) {
+    var tab = null;
+    old.tabs.forEach(function (x) { if (x[1] && (rest === x[1] || rest.indexOf(x[1] + '/') === 0) && (!tab || x[1].length > tab[1].length)) tab = x; });
+    page = tab ? tab[0] : old.tabs[0][0];
+    id = tab ? rest.slice(tab[1].length + 1) : rest;
+  } else if (SECTION_ORDER.some(function (s) { return SECTIONS[s].indexOf(head) !== -1; })) {
+    page = head;
+  }
+  if (!page) return null;
+  var to = hashFor(page, id ? decodeURIComponent(id) : null) + q;
+  return to === hash ? null : to;
 }
 
 function trapApp() {
@@ -101,7 +119,7 @@ function parseRoute(hash) {
   var page;
   if (section === PS_ROUTE) page = psSection(m[2]) ? m[2] : null;
   else {
-    page = m[2] || SECTIONS[section][0];
+    page = m[2] || NAV[section][0] || SECTIONS[section][0];
     var hub = HUBS[page] && HUBS[page].section === section ? HUBS[page] : null;
     if (hub) {
       page = hub.tabs[0][0];
@@ -129,7 +147,7 @@ function keyOf(r) {
 }
 
 function navEntryVisible(p) {
-  return HUBS[p] ? hubTabs(p).length > 0 : pageAllowed(p);
+  return AREA_BY[p] ? areaVisible(AREA_BY[p]) && hubTabs(p).length > 0 : pageAllowed(p);
 }
 
 function navLayout(section) {
@@ -137,7 +155,7 @@ function navLayout(section) {
   (NAV[section] || []).forEach(function (entry) {
     if (typeof entry === 'string') { if (navEntryVisible(entry)) out.push({ page: entry }); return; }
     var items = entry.items.filter(navEntryVisible);
-    if (items.length) out.push({ group: entry.id, label: t('navg.' + entry.id), items: items });
+    if (items.length) out.push({ group: entry.id, label: entry.id, items: items });
   });
   return out;
 }
@@ -174,7 +192,8 @@ function navTarget(p, active) {
   if (!HUBS[p]) return { page: p, on: p === active };
   var tabs = hubTabs(p);
   if (tabs.indexOf(active) !== -1) return { page: active, on: true };
-  return { page: tabs.indexOf(hubLast[p]) !== -1 ? hubLast[p] : tabs[0], on: false };
+  var last = hubLast[p];
+  return { page: tabs.indexOf(last) !== -1 ? last : tabs[0], on: false };
 }
 
 function navIcon(p, cls) {
@@ -182,7 +201,7 @@ function navIcon(p, cls) {
 }
 
 function navLabel(p) {
-  return t('nav.' + p);
+  return AREA_BY[p] ? areaLabel(AREA_BY[p]) : t('nav.' + p);
 }
 
 function navLink(p, collapsed, active, group, groupLabel) {
@@ -190,7 +209,7 @@ function navLink(p, collapsed, active, group, groupLabel) {
   var a = h('a', { href: hashFor(target.page, null, target.on ? null : lastQuery[target.page]), class: (target.on ? NAV_ACTIVE + ' ' : '') + NAV_LINK, 'aria-current': target.on ? 'page' : null, title: collapsed ? navLabel(p) : null, 'data-economy-page': p, 'data-economy-group': group || null, 'data-economy-group-label': groupLabel || null });
   a.appendChild(collapsed ? h('div', { class: 'x-tooltip flex' }, navIcon(p, 'h-4 w-4')) : navIcon(p, 'h-4 w-4'));
   a.appendChild(h('div', { class: 'font-medium relative truncate' + (collapsed ? '' : ' flex-1') }, h('span', { text: collapsed ? ' ' : navLabel(p) })));
-  var badge = navBadge(p, collapsed);
+  var badge = AREA_BY[p] ? areaNavBadge(AREA_BY[p], collapsed) : navBadge(p, collapsed);
   if (badge) a.appendChild(badge);
   return h('li', {}, a);
 }
@@ -293,28 +312,22 @@ function unmount() {
   rendered = null;
 }
 
-function hubStrip(page) {
-  var hub = HUB_OF[page];
-  if (hub === 'shop') return shopStrip(page);
-  var tabs = hubTabs(hub);
-  if (tabs.length < 2) return null;
-  var nav = h('nav', { class: 'eco-tabs', 'aria-label': navLabel(hub), 'data-economy-tabs': hub });
-  tabs.forEach(function (tab) {
-    var on = tab === page;
-    nav.appendChild(h('a', { href: hashFor(tab, null, on ? null : lastQuery[tab]), class: 'eco-tab', 'aria-current': on ? 'page' : null, 'data-economy-tab': tab },
-      icon(tab, 'h-4 w-4'), h('span', { text: tabLabel(tab) })));
-  });
-  return { label: navLabel(hub), el: nav };
+function areaNavBadge(area, collapsed) {
+  var n = areaBadge(area);
+  if (!n) return null;
+  var label = t('hub.badge', { n: fmtNum(n) });
+  if (collapsed) return h('span', { class: 'eco-nav-dot', 'aria-label': label });
+  return h('span', { class: 'eco-nav-badge tabular-nums', 'aria-label': label, text: fmtNum(n) });
 }
 
 function mountPage(root, route, ctl) {
   var ps2 = psSection(route.page);
   var ctx = { id: route.id, query: route.query };
   if (ps2) { ctl.list = ps2.render(root, route, ctx) || null; return; }
-  var off = moduleOfPage(route.page);
-  if (off && !moduleOn(off)) { moduleOffPage(root, off); return; }
-  if (shopPanelPage(route.page)) { shopMountPanel(root, route, ctl, ctx); return; }
-  frameHub = HUB_OF[route.page] && (!route.id || RESOURCES[route.page]) ? hubStrip(route.page) : null;
+  var off = moduleOffFor(route.page);
+  if (off) { moduleOffPage(root, off); return; }
+  if (areaPanelPage(route.page)) { hubMountPanel(root, route, ctl, ctx); return; }
+  frameHub = entryOf(route.page) && (!route.id || RESOURCES[route.page]) ? hubStrip(route.page) : null;
   try { mountRoute(root, route, ctl, ctx); } finally { frameHub = null; }
 }
 
@@ -373,6 +386,7 @@ function render(root, route) {
 }
 
 function sync() {
+  areaDrain();
   dockTheme();
   applyBrand();
   maybeClaimSetup();
@@ -407,12 +421,12 @@ function sync() {
     navOpenedFor = route.page;
     var grp = navGroupOf(route.section, route.page);
     if (grp && !navGroupOpen(route.section, grp)) setNavGroupOpen(route.section, grp, true);
-    if (HUB_OF[route.page]) hubLast[HUB_OF[route.page]] = HUB_OF[route.page] === 'shop' ? shopListOf(route.page) : route.page;
-    if (HUB_OF[route.page] === 'shop' && shopIsList(route.page)) shopLast[shopTabOf(route.page).id] = route.page;
+    areaRemember(entryOf(route.page));
   }
   psRemember(hash || '#/');
   syncSidebar(route, false);
   dockPsButton();
+  foreignChrome(!route && !!token());
   if (!route) { if (rendered || document.getElementById(ROOT_ID)) unmount(); return; }
   var root = document.getElementById(ROOT_ID);
   var main = document.querySelector('#main > main');
@@ -528,6 +542,11 @@ function fireRoute(to, from) {
 }
 
 function pageBadge(p) {
+  if (AREA_BY[p]) return areaBadge(AREA_BY[p]);
+  return pageOnlyBadge(p);
+}
+
+function pageOnlyBadge(p) {
   return p === 'comments' ? pendingComments || 0 : p === 'reports' ? pendingReports || 0 : p === 'player-reports' ? pendingPlayerReports || 0 : p === 'updates' ? updatesBadge() : supportBadge(p);
 }
 
@@ -547,10 +566,16 @@ function consoleSections() {
 
 function consoleTabs() {
   var out = [];
-  Object.keys(HUBS).forEach(function (hub) {
-    var tabs = hubTabs(hub);
-    if (!tabs.length) return;
-    out.push({ id: hub, href: '#/' + HUBS[hub].section + '/' + hub, label: navLabel(hub), tabs: tabs.map(function (tab) { return { id: tab, href: hashFor(tab), label: hub === 'shop' ? shopSearchLabel(tab) : tabLabel(tab), first: tab === HUBS[hub].tabs[0][0] }; }) });
+  AREAS.forEach(function (area) {
+    if (!areaVisible(area)) return;
+    var tabs = [];
+    areaVisibleTabs(area).forEach(function (tab) {
+      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+        if (!tabs.some(function (x) { return x.id === e.id; })) tabs.push({ id: e.id, href: entryHref(e), label: entrySearchLabel(e), first: !tabs.length });
+      });
+    });
+    var target = areaTarget(area);
+    out.push({ id: area.id, href: target ? entryHref(target).split('?')[0] : '', label: areaLabel(area), mode: area.mode, tabs: tabs });
   });
   return out;
 }
@@ -562,6 +587,9 @@ window.NakamaConsole = {
   t: function (key, vars) { return t(key, vars); },
   sections: consoleSections,
   pageTabs: consoleTabs,
+  areaModel: areaModel,
+  areaAt: function (hash) { return areaAt(hash === undefined ? location.hash : hash); },
+  areaSearch: function () { return token() ? areaSearch() : []; },
   searchItems: function () { return token() && typeof stealthSearchItems === 'function' ? stealthSearchItems() : []; },
   navGroups: {
     isOpen: function (section, group) { return navGroupOpen(section, group); },

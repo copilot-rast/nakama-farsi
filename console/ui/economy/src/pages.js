@@ -1,9 +1,9 @@
 var SECTIONS = {
-  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
-  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories', 'remote-config'],
+  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
+  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer']
+  system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
@@ -16,33 +16,139 @@ var SHOP_TABS = [
   { id: 'items', lists: [['items', 'items']] },
   { id: 'avatar', lists: [['avatar-categories', 'avatar'], ['avatar-items', 'avatar/items'], ['avatar-types', 'avatar/types']], tools: [['avatar-settings', 'avatar/settings']] },
   { id: 'gifts', lists: [['gifts', 'gifts'], ['friend-gifts', 'gifts/friends']], tools: [['friend-gift-rules', 'gifts/friends/rules', 'friend-gifts'], ['friend-gift-report', 'gifts/friends/report', 'friend-gifts'], ['friend-gift-settings', 'gifts/friends/settings', 'friend-gifts']] },
-  { id: 'payments', lists: [['payments', 'payments']], tools: [['payment-methods', null], ['payment-settings', 'payments/settings']] }
+  { id: 'payments', lists: [['payments', 'payments'], ['#/payments']], tools: [['payment-methods', null, 'payments'], ['payment-settings', 'payments/settings', 'payments']] }
 ];
 var SHOP_LEGACY = { products: 'products', offers: 'offers', 'tag-discounts': 'discounts', items: 'items', avatar: 'avatar', gifts: 'gifts', 'friend-gifts': 'gifts/friends', payments: 'payments' };
-var HUBS = {
-  shop: { section: 'economy', tabs: [] },
+var LEGACY_HUBS = {
   metas: { section: 'economy', tabs: [['metas', ''], ['meta-rules', 'rules'], ['meta-relations', 'relations'], ['level-tables', 'levels']] },
   tasks: { section: 'economy', tabs: [['tasks', ''], ['task-groups', 'groups']] },
   prizes: { section: 'economy', tabs: [['prizes', ''], ['prize-groups', 'groups']] },
+  bots: { section: 'economy', tabs: [['bots', ''], ['stealth-bots', 'stealth']] },
+  events: { section: 'economy', tabs: [['event-types', ''], ['event-rules', 'prizes'], ['event-log', 'report']] },
   'chat-quota': { section: 'moderation', tabs: [['chat-quota', ''], ['chat-quota-settings', 'settings'], ['chat-quota-report', 'report']] },
   stickers: { section: 'moderation', tabs: [['sticker-packs', ''], ['sticker-settings', 'settings'], ['comm-settings', 'match-chat'], ['comm-channels', 'channels']] },
-  events: { section: 'economy', tabs: [['event-types', ''], ['event-rules', 'prizes'], ['event-log', 'report']] },
   news: { section: 'publication', tabs: [['news', ''], ['news-review', 'review'], ['news-sources', 'sources'], ['news-ingest', 'log'], ['news-reactions', 'reactions'], ['news-settings', 'settings']] },
   banners: { section: 'publication', tabs: [['banners', ''], ['banner-lists', 'placements']] },
   notifications: { section: 'publication', tabs: [['notifications', ''], ['notify-categories', 'categories']] },
   content: { section: 'system', tabs: [['content-packs', ''], ['content-settings', 'settings']] },
   insights: { section: 'system', tabs: [['insights-overview', ''], ['insights-sessions', 'sessions'], ['heatmaps', 'heatmaps'], ['insights-settings', 'settings']] }
 };
-var NAV = {
-  economy: ['overview', 'shop', { id: 'progress', items: ['currencies', 'metas', 'tasks', 'achievements', 'streaks'] }, { id: 'play', items: ['prizes', 'games', 'chance-games'] }, { id: 'growth', items: ['events', 'referrals'] }],
-  publication: [{ id: 'content', items: ['faqs', 'news', 'comments'] }, { id: 'ads', items: ['banners', 'sponsors'] }, { id: 'messages', items: ['notifications', 'auto-rules'] }, 'remote-config'],
-  moderation: [{ id: 'people', items: ['players', 'restrictions', 'activity'] }, { id: 'chat', items: ['reports', 'player-reports', 'chat-words', 'chat-quota', 'stickers', 'voice-rooms'] }],
-  support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'content', 'insights', 'sdk', 'sample-data', 'config-transfer']
-};
-SHOP_TABS.forEach(function (tab) { tab.lists.concat(tab.tools || []).forEach(function (x) { if (x[1]) HUBS.shop.tabs.push([x[0], x[1]]); }); });
+var AREA_MODES = [
+  { id: 'game', icon: 'home', order: ['#/', 'people', '#/groups', '#/matches', 'storage'] },
+  { id: 'economy', icon: 'coins' },
+  { id: 'compete', icon: 'trophy' },
+  { id: 'publication', icon: 'megaphone' },
+  { id: 'community', icon: 'chats' },
+  { id: 'analytics', icon: 'chart' },
+  { id: 'system', icon: 'server' }
+];
+var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'economy', insights: 'analytics' };
+var AREA_DEFS = [
+  { id: 'people', mode: 'game', section: 'moderation', icon: 'user', tabs: [
+    { id: 'accounts', icon: 'user', lists: [['#/players']] },
+    { id: 'manage', lists: [['players', 'manage']] },
+    { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
+    { id: 'activity', lists: [['activity', 'activity']] }] },
+  { id: 'storage', mode: 'game', icon: 'database', tabs: [
+    { id: 'objects', icon: 'database', lists: [['#/storage']] },
+    { id: 'indexes', icon: 'list', lists: [['#/storage-indexes']] }] },
+  { id: 'overview', mode: 'economy', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', lists: [['overview', '']] }] },
+  { id: 'shop', mode: 'economy', section: 'economy', icon: 'shopping', tabs: SHOP_TABS },
+  { id: 'progress', mode: 'economy', section: 'economy', icon: 'chart', tabs: [
+    { id: 'currencies', lists: [['currencies', 'currencies']] },
+    { id: 'metas', lists: [['metas', 'metas'], ['meta-rules', 'metas/rules'], ['meta-relations', 'metas/relations'], ['level-tables', 'metas/levels']] },
+    { id: 'tasks', lists: [['tasks', 'tasks'], ['task-groups', 'tasks/groups']] },
+    { id: 'achievements', lists: [['achievements', 'achievements']] },
+    { id: 'streaks', lists: [['streaks', 'streaks']] }] },
+  { id: 'rewards', mode: 'economy', section: 'economy', icon: 'gift', tabs: [
+    { id: 'prizes', lists: [['prizes', 'prizes']] },
+    { id: 'groups', lists: [['prize-groups', 'groups']] }] },
+  { id: 'play', mode: 'economy', section: 'economy', icon: 'puzzle', tabs: [
+    { id: 'games', lists: [['games', 'games']] },
+    { id: 'matches', lists: [['game-matches', 'matches']] },
+    { id: 'bots', lists: [['bots', 'bots'], ['stealth-bots', 'bots/stealth']] },
+    { id: 'chance', lists: [['chance-games', 'chance']] }] },
+  { id: 'growth', mode: 'economy', section: 'economy', icon: 'zap', tabs: [
+    { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
+    { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
+  { id: 'kinds', mode: 'economy', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
+    { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
+    { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
+  { id: 'trophies', mode: 'compete', icon: 'trophy', tabs: [
+    { id: 'leagues', icon: 'ladder', lists: [['#/trophies/leagues']] },
+    { id: 'players', icon: 'trophy', lists: [['#/trophies/players']] },
+    { id: 'seasons', icon: 'calendar', lists: [['#/trophies/seasons']] }], tools: [['#/trophies/settings']] },
+  { id: 'clans', mode: 'compete', icon: 'group', tabs: [
+    { id: 'list', icon: 'group', lists: [['#/clans/list']] },
+    { id: 'levels', icon: 'layers', lists: [['#/clans/levels']] },
+    { id: 'wars', icon: 'shield', lists: [['#/clans/wars']] },
+    { id: 'rounds', icon: 'repeat', lists: [['#/clans/rounds']] },
+    { id: 'gallery', icon: 'image', lists: [['#/clans/gallery']] },
+    { id: 'uploads', icon: 'inbox', lists: [['#/clans/uploads']] }], tools: [['#/clans/settings']] },
+  { id: 'boards', mode: 'compete', icon: 'ladder', tabs: [
+    { id: 'boards', icon: 'ladder', lists: [['#/leaderboardx/boards'], ['#/leaderboards']] },
+    { id: 'standings', icon: 'chart', lists: [['#/leaderboardx/standings']] },
+    { id: 'winners', icon: 'medal', lists: [['#/leaderboardx/winners']] }], tools: [['#/leaderboardx/report'], ['#/leaderboardx/settings']] },
+  { id: 'campaign', mode: 'compete', icon: 'flag', tabs: [
+    { id: 'chapters', icon: 'layers', lists: [['#/campaign/chapters']] },
+    { id: 'stages', icon: 'flag', lists: [['#/campaign/stages']] },
+    { id: 'freeride', icon: 'gamepad', lists: [['#/campaign/freeride']] }], tools: [['#/campaign/report'], ['#/campaign/settings']] },
+  { id: 'quiz', mode: 'compete', icon: 'help', tabs: [
+    { id: 'packs', icon: 'package', lists: [['#/quiz/packs']] },
+    { id: 'questions', icon: 'help', lists: [['#/quiz/questions']] },
+    { id: 'missions', icon: 'checklist', lists: [['#/quiz/missions']] },
+    { id: 'duels', icon: 'users', lists: [['#/quiz/duels'], ['#/quiz/duel-categories']] },
+    { id: 'reports', icon: 'flag', lists: [['#/quiz/reports'], ['#/quiz/results'], ['#/quiz/stats']] }], tools: [['#/quiz/import'], ['#/quiz/settings']] },
+  { id: 'content', mode: 'publication', section: 'publication', icon: 'newspaper', tabs: [
+    { id: 'news', lists: [['news', 'news'], ['news-review', 'news/review'], ['news-sources', 'news/sources']], tools: [['news-ingest', 'news/log'], ['news-reactions', 'news/reactions'], ['news-settings', 'news/settings']] },
+    { id: 'faqs', lists: [['faqs', 'faqs']] },
+    { id: 'comments', lists: [['comments', 'comments']] }] },
+  { id: 'ads', mode: 'publication', section: 'publication', icon: 'flagBanner', tabs: [
+    { id: 'banners', lists: [['banners', 'banners']], tools: [['banner-lists', 'banners/placements']] },
+    { id: 'sponsors', lists: [['sponsors', 'sponsors']] }] },
+  { id: 'messages', mode: 'publication', section: 'publication', icon: 'send', tabs: [
+    { id: 'notifications', lists: [['notifications', 'notifications'], ['#/notifications']] },
+    { id: 'auto', lists: [['auto-rules', 'auto']] },
+    { id: 'categories', lists: [['notify-categories', 'categories']] }] },
+  { id: 'flags', mode: 'community', section: 'moderation', icon: 'flag', tabs: [
+    { id: 'reports', lists: [['reports', 'reports']] },
+    { id: 'players', lists: [['player-reports', 'reports/players']] }], tools: [['report-titles', null], ['report-rules', null]] },
+  { id: 'chat', mode: 'community', section: 'moderation', icon: 'message', tabs: [
+    { id: 'words', lists: [['chat-words', 'words']] },
+    { id: 'quota', lists: [['chat-quota', 'quota']], tools: [['chat-quota-report', 'quota/report'], ['chat-quota-settings', 'quota/settings']] },
+    { id: 'stickers', lists: [['sticker-packs', 'stickers'], ['comm-settings', 'stickers/quick'], ['comm-channels', 'stickers/match']], tools: [['sticker-settings', 'stickers/settings']] },
+    { id: 'voice', lists: [['voice-rooms', 'voice']], tools: [['voice', null]] },
+    { id: 'messages', icon: 'message', lists: [['#/chat']] }] },
+  { id: 'desk', mode: 'community', section: 'support', icon: 'headset', tabs: [
+    { id: 'tickets', lists: [['tickets', 'tickets']] },
+    { id: 'live', lists: [['live-chat', 'live']] }], tools: [['support-departments', null], ['support-canned', null], ['support-settings', null]] },
+  { id: 'analytics', mode: 'analytics', section: 'system', icon: 'chart', tabs: [
+    { id: 'overview', icon: 'chart', lists: [['#/insights/overview'], ['insights-overview', 'server']] },
+    { id: 'active', icon: 'users', lists: [['#/insights/active']] },
+    { id: 'retention', icon: 'repeat', lists: [['#/insights/retention']] },
+    { id: 'funnels', icon: 'filter', lists: [['#/insights/funnels']] },
+    { id: 'explore', icon: 'search', lists: [['#/insights/explore']] },
+    { id: 'sessions', icon: 'activity', lists: [['#/insights/sessions'], ['insights-sessions', 'sessions']] },
+    { id: 'heatmaps', lists: [['heatmaps', 'heatmaps']] }], tools: [['#/insights/catalog'], ['#/insights/storage'], ['#/insights/imports'], ['#/insights/context'], ['insights-settings', 'settings'], ['#/insights/settings']] },
+  { id: 'updates', mode: 'system', section: 'system', icon: 'gitMerge', tabs: [{ id: 'updates', lists: [['updates', '']], tools: [['updates-source', null]] }] },
+  { id: 'tools', mode: 'system', section: 'system', icon: 'sliders', tabs: [
+    { id: 'rules', lists: [['server-rules', 'rules']] },
+    { id: 'samples', lists: [['sample-data', 'samples']] },
+    { id: 'transfer', lists: [['config-transfer', 'transfer']] },
+    { id: 'config', lists: [['remote-config', 'config']] }] },
+  { id: 'data', mode: 'system', section: 'system', icon: 'cloudDown', tabs: [
+    { id: 'entries', icon: 'database', lists: [['#/assets/entries']] },
+    { id: 'packs', icon: 'cloudDown', lists: [['#/assets/packs'], ['content-packs', 'content']], tools: [['content-settings', 'content/settings', 'content-packs']] }], tools: [['#/assets/settings']] },
+  { id: 'sdk', mode: 'system', section: 'system', icon: 'code', tabs: [{ id: 'sdk', lists: [['sdk', '']] }] },
+  { id: 'dev', mode: 'system', icon: 'terminal', tabs: [
+    { id: 'explorer', icon: 'terminal', lists: [['#/api-explorer']] },
+    { id: 'runtime', icon: 'cpu', lists: [['#/runtime']] },
+    { id: 'devkit', icon: 'code', lists: [['#/devkit/errors'], ['#/devkit/api-keys'], ['#/devkit/rpc-schema']] }] }
+];
+var HUBS = {};
 var HUB_OF = {};
-Object.keys(HUBS).forEach(function (hub) { HUBS[hub].tabs.forEach(function (tab) { HUB_OF[tab[0]] = hub; }); });
+var NAV = { economy: [], publication: [], moderation: [], support: [], system: [] };
 var hubLast = {};
 var CUSTOM_PAGES = {};
 var LIMIT = 20;
@@ -265,7 +371,7 @@ function skeletonField(height) {
 var panelState = null;
 
 function closePanel() {
-  closeShopPanel();
+  closeHubPanel();
   if (panelState) {
     panelState.el.remove();
     document.removeEventListener('keydown', panelState.esc, true);
@@ -848,16 +954,18 @@ var OVERVIEW_GROUPS = [
     { page: 'achievements', active: 'activeAchievements' },
     { page: 'streaks', active: 'activeStreaks' }
   ] },
-  { id: 'sales', items: [
+  { id: 'shop', items: [
     { page: 'products', active: 'activeProducts' },
     { page: 'offers', active: 'activeOffers' },
     { page: 'items', active: 'activeItems' },
     { page: 'gifts', active: 'activeGifts' },
     { page: 'friend-gifts', more: 'friendGiftsPending', moreKey: 'ov.sub.waiting' }
   ] },
-  { id: 'play', items: [
+  { id: 'rewards', items: [
     { page: 'prizes' },
-    { page: 'prize-groups' },
+    { page: 'prize-groups' }
+  ] },
+  { id: 'play', items: [
     { page: 'games', active: 'activeGames' },
     { page: 'chance-games', active: 'activeChanceGames', more: 'chancePlaysToday', moreKey: 'ov.sub.playsToday' }
   ] },
@@ -868,7 +976,7 @@ var OVERVIEW_GROUPS = [
   ] }
 ];
 var OVERVIEW_SHARED = ['categories', 'tags'];
-var OVERVIEW_TINT = { progress: 'violet', sales: 'info', play: 'warn', growth: 'teal' };
+var OVERVIEW_TINT = { progress: 'violet', shop: 'info', rewards: 'warn', play: 'warn', growth: 'teal' };
 var PAY_STATUS_ORDER = ['success', 'pending', 'failed', 'expired'];
 
 function ovAllowed(page) {
@@ -1090,7 +1198,7 @@ function overviewPage(container) {
       items.forEach(function (it) { tiles.appendChild(ovTile(it, c, OVERVIEW_TINT[g.id])); });
       catalog.appendChild(h('div', { class: 'eco-ov-group', 'data-ov-group': g.id },
         h('div', { class: 'eco-ov-group-head' },
-          h('h3', { class: 'eco-ov-h3', text: t('navg.' + g.id) }),
+          h('h3', { class: 'eco-ov-h3', text: AREA_BY[g.id] ? areaLabel(AREA_BY[g.id]) : g.id }),
           h('span', { class: 'eco-ov-muted tabular-nums', text: t('ov.group.total', { n: localDigits(fmtNum(total)) }) })),
         tiles));
     });

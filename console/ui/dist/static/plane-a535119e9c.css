@@ -3007,12 +3007,12 @@ html.pl :is(#main, [data-economy]) .eco-tbx .eco-tbf:has(> input:not([type="chec
   color: var(--accent-ink);
 }
 
-html.pl .eco-shop-sub {
+html.pl .eco-hub-sub {
   margin-top: 14px;
 }
 
-html.pl .eco-shop-tool,
-html.pl .eco-shop-back {
+html.pl .eco-hub-tool,
+html.pl .eco-hub-back {
   min-height: 28px;
   padding-inline: 10px;
   border-radius: var(--r-control);
@@ -3022,33 +3022,33 @@ html.pl .eco-shop-back {
   transition: background-color var(--d1) var(--ease), color var(--d1) var(--ease);
 }
 
-html.pl .eco-shop-tool:hover,
-html.pl .eco-shop-back:hover,
-html.pl .eco-shop-tool[aria-current="page"] {
+html.pl .eco-hub-tool:hover,
+html.pl .eco-hub-back:hover,
+html.pl .eco-hub-tool[aria-current="page"] {
   background: var(--hover);
   color: var(--ink-1);
 }
 
-html.pl .eco-shop-tool[aria-current="page"] {
+html.pl .eco-hub-tool[aria-current="page"] {
   background: var(--active);
 }
 
-html.pl .eco-shop-tool svg,
-html.pl .eco-shop-back svg {
+html.pl .eco-hub-tool svg,
+html.pl .eco-hub-back svg {
   color: var(--ink-3);
 }
 
-html.pl .eco-shop-sep {
+html.pl .eco-hub-sep {
   background: var(--line-1);
 }
 
-html.pl .eco-shop-seg {
+html.pl .eco-hub-seg {
   padding: 2px;
   gap: 1px;
   border-radius: 8px;
 }
 
-html.pl .eco-shop-seg .eco-seg-btn {
+html.pl .eco-hub-seg .eco-seg-btn {
   min-height: 28px;
   padding-inline: 12px;
   font-size: var(--fs-sm);
@@ -3225,6 +3225,41 @@ html.pl .eco-mod-off-fine {
   }
   html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr:has(td.eco-td-act) td:first-child {
     padding-inline-end: 48px;
+  }
+}
+
+html.pl .eco-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+}
+
+html.pl .eco-hub-native {
+  padding-top: 16px;
+}
+
+html.pl .eco-hub-native .eco-tabs {
+  margin-top: 0;
+}
+
+html.pl .ps-group {
+  padding: 14px 10px 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+html.pl .ps-group:first-child {
+  padding-top: 4px;
+}
+
+@media (max-width: 767px) {
+  html.pl .ps-group {
+    display: none;
   }
 }
 @media (max-width: 767px) {

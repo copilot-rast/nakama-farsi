@@ -9,142 +9,30 @@ PH_ICONS['payment-methods'] = '<path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0
 PH_ICONS['modules'] = '<path d="M176,56H80a72,72,0,0,0,0,144h96a72,72,0,0,0,0-144Zm0,128H80A56,56,0,0,1,80,72h96a56,56,0,0,1,0,112Zm0-96a40,40,0,1,0,40,40A40,40,0,0,0,176,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,176,152Z"/>';
 PH_ICONS['shop-discounts'] = '<path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/>';
 var SHOP_ICON = { products: 'products', offers: 'offers', discounts: 'shop-discounts', items: 'items', avatar: 'avatar-categories', gifts: 'gifts', payments: 'payments' };
-var shopLast = {};
-var shopPanel = null;
+var hubPanel = null;
 
-function shopTabOf(page) {
-  for (var i = 0; i < SHOP_TABS.length; i++) {
-    var tab = SHOP_TABS[i];
-    if (tab.lists.concat(tab.tools || []).some(function (x) { return x[0] === page; })) return tab;
-  }
-  return null;
+function closeHubPanel() {
+  if (!hubPanel) return;
+  hubPanel.el.remove();
+  document.removeEventListener('keydown', hubPanel.esc, true);
+  hubPanel = null;
 }
 
-function shopOk(page) {
-  if (psSection(page)) return psAllowed().some(function (s) { return s.id === page; });
-  return pageAllowed(page);
-}
-
-function shopLists(tab) {
-  return tab.lists.map(function (x) { return x[0]; }).filter(shopOk);
-}
-
-function shopTools(tab, list) {
-  return (tab.tools || []).filter(function (x) { return (!x[2] || x[2] === list) && shopOk(x[0]); }).map(function (x) { return x[0]; });
-}
-
-function shopTabTarget(tab) {
-  var lists = shopLists(tab);
-  var last = shopLast[tab.id];
-  return lists.indexOf(last) !== -1 ? last : lists[0];
-}
-
-function shopIsList(page) {
-  var tab = shopTabOf(page);
-  return !!tab && tab.lists.some(function (x) { return x[0] === page; });
-}
-
-function shopPanelPage(page) {
-  return HUB_OF[page] === 'shop' && !shopIsList(page) && /-settings$/.test(page);
-}
-
-function shopListOf(page) {
-  var tab = shopTabOf(page);
-  if (!tab) return null;
-  if (shopIsList(page)) return page;
-  var tool = (tab.tools || []).filter(function (x) { return x[0] === page; })[0];
-  if (tool && tool[2]) return tool[2];
-  return shopTabTarget(tab);
-}
-
-function shopSearchLabel(page) {
-  return has('pal.' + page) ? t('pal.' + page) : shopIsList(page) && shopTabOf(page).lists.length === 1 ? t('shop.tab.' + shopTabOf(page).id) : t('nav.' + page);
-}
-
-function shopStrip(page) {
-  var cur = shopTabOf(page);
-  var el = h('div', { class: 'eco-shop', 'data-shop': cur ? cur.id : '' });
-  var nav = h('nav', { class: 'eco-tabs', 'aria-label': t('nav.shop'), 'data-economy-tabs': 'shop' });
-  SHOP_TABS.forEach(function (tab) {
-    var target = shopTabTarget(tab);
-    if (!target) return;
-    var on = tab === cur;
-    nav.appendChild(h('a', { href: hashFor(target, null, on ? null : lastQuery[target]), class: 'eco-tab', 'aria-current': on ? 'page' : null, 'data-economy-tab': tab.id, 'data-shop-tab': tab.id },
-      icon(SHOP_ICON[tab.id], 'h-4 w-4'), h('span', { text: t('shop.tab.' + tab.id) })));
-  });
-  el.appendChild(nav);
-  if (cur) {
-    var sub = shopSubrow(cur, page);
-    if (sub) el.appendChild(sub);
-  }
-  return { label: t('nav.shop'), el: el };
-}
-
-function shopSubrow(tab, page) {
-  var list = shopListOf(page);
-  var lists = shopLists(tab);
-  var tools = shopTools(tab, list);
-  var start = null;
-  if (!shopIsList(page) && !shopPanelPage(page)) {
-    start = h('a', { href: hashFor(list, null, lastQuery[list]), class: 'eco-shop-back', 'data-shop-back': list }, icon('back', 'h-4 w-4 eco-shop-back-ic'), h('span', { text: t('shop.back', { name: shopListLabel(tab, list) }) }));
-  } else if (lists.length > 1) {
-    start = h('div', { class: 'eco-seg eco-shop-seg inline-flex items-center gap-0.5 rounded-md p-0.5', role: 'tablist', 'aria-label': t('shop.tab.' + tab.id) });
-    lists.forEach(function (p) {
-      var on = p === list;
-      start.appendChild(h('a', { href: hashFor(p, null, on ? null : lastQuery[p]), role: 'tab', 'aria-selected': on ? 'true' : 'false', class: 'eco-seg-btn inline-flex items-center gap-1.5 rounded font-medium px-3 py-1.5 text-sm' + (on ? ' eco-seg-on' : ''), 'data-shop-list': p },
-        h('span', { text: shopListLabel(tab, p) })));
-    });
-  }
-  if (!start && !tools.length) return null;
-  var box = h('div', { class: 'eco-shop-tools' });
-  var normal = tools.filter(function (p) { return !/-settings$/.test(p); });
-  var settings = tools.filter(function (p) { return /-settings$/.test(p); });
-  normal.forEach(function (p) { box.appendChild(shopToolLink(p, page)); });
-  if (settings.length && normal.length) box.appendChild(h('span', { class: 'eco-shop-sep', 'aria-hidden': 'true' }));
-  settings.forEach(function (p) { box.appendChild(shopToolLink(p, page)); });
-  return h('div', { class: 'eco-shop-sub', 'data-shop-sub': tab.id }, start || h('span', {}), tools.length ? box : null);
-}
-
-function shopListLabel(tab, p) {
-  return has('shop.list.' + p) ? t('shop.list.' + p) : t('shop.tab.' + tab.id);
-}
-
-function shopToolLink(p, page) {
-  var on = p === page;
-  var href = psSection(p) ? hashFor(p) : hashFor(p, null, on ? null : lastQuery[p]);
-  var a = h('a', { href: href, class: 'eco-shop-tool', 'aria-current': on ? 'page' : null, 'data-shop-tool': p }, icon(shopToolIcon(p), 'h-4 w-4'), h('span', { text: t('shop.tool.' + p) }));
-  if (psSection(p)) a.addEventListener('click', psEnter);
-  return a;
-}
-
-function shopToolIcon(p) {
-  if (/-settings$/.test(p)) return 'shop-settings';
-  if (/-preview$/.test(p)) return 'shop-preview';
-  if (/-report$/.test(p)) return 'shop-report';
-  if (/-rules$/.test(p)) return 'shop-rules';
-  return 'payment-methods';
-}
-
-function closeShopPanel() {
-  if (!shopPanel) return;
-  shopPanel.el.remove();
-  document.removeEventListener('keydown', shopPanel.esc, true);
-  shopPanel = null;
-}
-
-function shopMountPanel(root, route, ctl, ctx) {
-  var list = shopListOf(route.page);
-  var listRoute = { section: route.section, page: list, id: null, query: lastQuery[list] || {} };
+function hubMountPanel(root, route, ctl, ctx) {
+  var e = entryOf(route.page);
+  var list = entryListOf(e);
+  var listRoute = { section: sectionOf(list.page), page: list.page, id: null, query: lastQuery[list.page] || {} };
   frameHub = hubStrip(route.page);
   try { mountRoute(root, listRoute, ctl, { id: null, query: listRoute.query }); } finally { frameHub = null; }
-  closeShopPanel();
-  var back = function () { go(list, null, lastQuery[list] || {}); };
-  var body = h('div', { 'data-shop-panel': route.page });
-  var el = sidePanel(t('shop.panel.' + route.page), body, null, back);
-  el.setAttribute('data-shop-settings', route.page);
-  var esc = function (e) { if (e.key === 'Escape' && shopPanel && shopPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden])')) { e.preventDefault(); back(); } };
+  closeHubPanel();
+  var back = function () { go(list.page, null, lastQuery[list.page] || {}); };
+  var body = h('div', { 'data-hub-panel': route.page });
+  var label = has('hub.panel.' + route.page) ? t('hub.panel.' + route.page) : toolLabel(e) + ' · ' + areaLabel(e.area);
+  var el = sidePanel(label, body, null, back);
+  el.setAttribute('data-hub-settings', route.page);
+  var esc = function (ev) { if (ev.key === 'Escape' && hubPanel && hubPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden])')) { ev.preventDefault(); back(); } };
   document.addEventListener('keydown', esc, true);
-  shopPanel = { el: el, esc: esc };
+  hubPanel = { el: el, esc: esc };
   document.body.appendChild(el);
   framePanel = true;
   try { CUSTOM_PAGES[route.page](body, route, ctl, ctx); } finally { framePanel = false; }

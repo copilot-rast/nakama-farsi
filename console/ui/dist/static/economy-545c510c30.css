@@ -1179,14 +1179,14 @@ a.eco-ov-kpi:focus-visible,.eco-ov-tile:focus-visible,.eco-ov-legend-row:focus-v
 .eco-cx-foot{margin-top:auto}
 .eco-cx-warn{color:rgb(var(--warning-color-700))}
 .dark .eco-cx-warn{color:rgb(var(--warning-color-400))}
-.eco-shop-sub{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.875rem}
-.eco-shop-tools{display:flex;align-items:center;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
-.eco-shop-tool,.eco-shop-back{display:inline-flex;align-items:center;gap:.375rem;min-height:28px;padding:0 .625rem;border-radius:.375rem;font-size:.75rem;font-weight:600;white-space:nowrap;color:rgb(var(--secondary-color-700))}
-.eco-shop-tool:hover,.eco-shop-back:hover{background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-900))}
-.eco-shop-tool[aria-current="page"]{background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-900))}
-.eco-shop-tool svg,.eco-shop-back svg{color:rgb(var(--secondary-color-500))}
-.eco-shop-sep{width:1px;height:18px;margin:0 6px;background:rgb(var(--secondary-color-200))}
-.eco-shop-seg .eco-seg-btn{min-height:28px}
+.eco-hub-sub{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:.875rem}
+.eco-hub-tools{display:flex;align-items:center;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.eco-hub-tool,.eco-hub-back{display:inline-flex;align-items:center;gap:.375rem;min-height:28px;padding:0 .625rem;border-radius:.375rem;font-size:.75rem;font-weight:600;white-space:nowrap;color:rgb(var(--secondary-color-700))}
+.eco-hub-tool:hover,.eco-hub-back:hover{background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-900))}
+.eco-hub-tool[aria-current="page"]{background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-900))}
+.eco-hub-tool svg,.eco-hub-back svg{color:rgb(var(--secondary-color-500))}
+.eco-hub-sep{width:1px;height:18px;margin:0 6px;background:rgb(var(--secondary-color-200))}
+.eco-hub-seg .eco-seg-btn{min-height:28px}
 .eco-rowmenu{position:relative;display:inline-flex}
 .eco-rowmenu-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:.375rem;color:rgb(var(--secondary-color-500))}
 .eco-rowmenu-btn:hover,.eco-rowmenu--open .eco-rowmenu-btn{background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-900))}
@@ -1246,4 +1246,14 @@ html[dir="rtl"] .eco-switch[aria-checked="true"]::after{transform:translateX(-16
 .eco-mod-off-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .eco-mod-off-fine{display:flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;color:rgb(var(--secondary-color-500))}
 .eco-mod-off-fine svg{width:14px;height:14px}
-@media (max-width:767px){.eco-shop-sub>.eco-seg{width:100%}.eco-shop-sub>.eco-seg .eco-seg-btn{flex:1;justify-content:center;min-height:34px}.eco-shop-tools{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.eco-mod-bar .eco-mod-search,.eco-mod-bar .eco-seg{width:100%}.eco-mod-bar .eco-seg .eco-seg-btn{flex:1;justify-content:center}.eco-mod-row{align-items:flex-start}.eco-mod-row .eco-switch{margin-top:6px}.eco-mod-off{padding:48px 8px 56px}.eco-mod-off-page{margin:0 .5rem 1rem}}
+@media (max-width:767px){.eco-hub-sub>.eco-seg{width:100%}.eco-hub-sub>.eco-seg .eco-seg-btn{flex:1;justify-content:center;min-height:34px}.eco-hub-tools{width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap}.eco-mod-bar .eco-mod-search,.eco-mod-bar .eco-seg{width:100%}.eco-mod-bar .eco-seg .eco-seg-btn{flex:1;justify-content:center}.eco-mod-row{align-items:flex-start}.eco-mod-row .eco-switch{margin-top:6px}.eco-mod-off{padding:48px 8px 56px}.eco-mod-off-page{margin:0 .5rem 1rem}}
+.eco-tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.125rem;height:1.125rem;padding:0 .3125rem;border-radius:999px;background:rgb(var(--primary-color-700));color:#fff;font-size:.6875rem;font-weight:600;line-height:1}
+.eco-tab-ic{display:inline-flex}
+.eco-tab-ic svg{width:1rem;height:1rem}
+.eco-hub-foreign{margin:0 0 1rem}
+.eco-hub-foreign .eco-tabs{margin-top:0}
+.eco-hub-native{width:100%;max-width:1600px;margin:0 auto;padding:1rem 1rem 0}
+@media (min-width:768px){.eco-hub-native{padding:1rem 1.5rem 0}}
+.ps-group{padding:.75rem .75rem .25rem;font-size:.6875rem;font-weight:600;color:rgb(var(--secondary-color-500))}
+.ps-group:first-child{padding-top:.25rem}
+@media (max-width:767px){.ps-group{display:none}}

@@ -102,39 +102,244 @@ var MESSAGES = {
     'pal.tag-discounts': "تخفیف برچسب‌دارها",
     'pal.payments': "پرداخت‌ها",
     'nav.shop': "فروشگاه",
+    'ps.group.general': "عمومی",
+    'ps.group.account': "حساب و ورود",
+    'ps.group.catalog': "دسته و تگ",
+    'ps.group.messaging': "ارسال پیام",
+    'ps.group.payment': "پرداخت",
+    'ps.group.pages': "تنظیمات صفحه‌ها",
+    'pal.chat-quota-report': "آمار سهمیهٔ پیام",
+    'pal.chat-quota-settings': "تنظیمات سهمیهٔ پیام",
+    'pal.sticker-settings': "تنظیمات استیکر",
+    'pal.insights-settings': "تنظیمات نشست‌ها",
+    'pal.insights-overview': "نمای کلی نشست‌ها",
+    'pal.insights-sessions': "فهرست نشست‌ها",
+    'pal.x-players': "حساب بازیکنان",
+    'pal.content-settings': "تنظیمات محتوای دانلودی",
+    'mode.game': "بازی",
+    'mode.economy': "اقتصاد",
+    'mode.compete': "رقابت",
+    'mode.publication': "انتشار",
+    'mode.community': "گفتگو و پشتیبانی",
+    'mode.analytics': "آنالیتیکس",
+    'mode.system': "سامانه و توسعه",
+    'hub.badge': "{n} مورد تازه",
+    'nav.people.area': "بازیکنان",
+    'nav.storage.area': "ذخیره‌سازی",
+    'nav.progress.area': "پیشرفت",
+    'nav.rewards.area': "جایزه‌ها",
+    'nav.play.area': "بازی‌ها",
+    'nav.growth.area': "رشد",
+    'nav.kinds.area': "دارایی‌های بازی",
+    'nav.cups.area': "تورنمنت‌ها",
+    'nav.trophies.area': "جام و لیگ",
+    'nav.clans.area': "کلن‌ها",
+    'nav.boards.area': "جدول امتیاز",
+    'nav.campaign.area': "مرحله‌ها",
+    'nav.quiz.area': "آزمون‌ها",
+    'nav.content.area': "محتوا",
+    'nav.ads.area': "تبلیغات",
+    'nav.messages.area': "پیام به بازیکن",
+    'nav.flags.area': "گزارش‌ها",
+    'nav.chat.area': "گفتگو",
+    'nav.desk.area': "پشتیبانی",
+    'nav.analytics.area': "آنالیتیکس",
+    'nav.tools.area': "ابزار سرور",
+    'nav.data.area': "داده و محتوای بازی",
+    'nav.dev.area': "توسعه",
+    'hub.tab.people.accounts': "حساب‌ها",
+    'hub.tab.people.manage': "مدیریت",
+    'hub.tab.people.restrictions': "تعلیق و سکوت",
+    'hub.tab.people.activity': "فعالیت",
+    'hub.tab.storage.objects': "داده‌ها",
+    'hub.tab.storage.indexes': "نمایه‌ها",
+    'hub.tab.progress.currencies': "ارزها",
+    'hub.tab.progress.metas': "متاها",
+    'hub.tab.progress.tasks': "تسک‌ها",
+    'hub.tab.progress.achievements': "دستاوردها",
+    'hub.tab.progress.streaks': "روزهای پیاپی",
+    'hub.tab.rewards.prizes': "جایزه‌ها",
+    'hub.tab.rewards.groups': "گروه‌های جایزه",
+    'hub.tab.play.games': "بازی‌ها",
+    'hub.tab.play.matches': "مسابقه‌ها",
+    'hub.tab.play.bots': "ربات‌ها",
+    'hub.tab.play.chance': "بازی شانس",
+    'hub.tab.growth.events': "رویدادها",
+    'hub.tab.growth.referrals': "کدهای معرف",
+    'hub.tab.kinds.all': "نوع‌ها",
+    'hub.tab.cups.list': "فهرست",
+    'hub.tab.cups.templates': "تکراری‌ها",
+    'hub.tab.trophies.leagues': "لیگ‌ها",
+    'hub.tab.trophies.players': "جام بازیکنان",
+    'hub.tab.trophies.seasons': "فصل‌ها",
+    'hub.tab.clans.list': "فهرست",
+    'hub.tab.clans.levels': "سطح‌ها",
+    'hub.tab.clans.wars': "جنگ‌ها",
+    'hub.tab.clans.rounds': "دورها",
+    'hub.tab.clans.gallery': "گالری",
+    'hub.tab.clans.uploads': "تصویرهای ارسالی",
+    'hub.tab.boards.boards': "جدول‌ها",
+    'hub.tab.boards.standings': "رتبه‌های زنده",
+    'hub.tab.boards.winners': "برنده‌ها",
+    'hub.tab.campaign.chapters': "فصل‌ها",
+    'hub.tab.campaign.stages': "مرحله‌ها",
+    'hub.tab.campaign.freeride': "گشت آزاد",
+    'hub.tab.quiz.packs': "پک‌ها",
+    'hub.tab.quiz.questions': "سؤال‌ها",
+    'hub.tab.quiz.missions': "مأموریت‌ها",
+    'hub.tab.quiz.duels': "دوئل‌ها",
+    'hub.tab.quiz.reports': "گزارش‌ها",
+    'hub.tab.content.news': "اخبار",
+    'hub.tab.content.faqs': "سؤال‌های متداول",
+    'hub.tab.content.comments': "کامنت‌ها",
+    'hub.tab.ads.banners': "بنرها",
+    'hub.tab.ads.sponsors': "اسپانسرها",
+    'hub.tab.messages.notifications': "اعلان‌ها",
+    'hub.tab.messages.auto': "اعلان‌های خودکار",
+    'hub.tab.messages.categories': "دسته‌ها",
+    'hub.tab.flags.reports': "گزارش پیام‌ها",
+    'hub.tab.flags.players': "گزارش بازیکن‌ها",
+    'hub.tab.chat.words': "فیلتر کلمات",
+    'hub.tab.chat.quota': "سهمیهٔ پیام خصوصی",
+    'hub.tab.chat.stickers': "استیکرها",
+    'hub.tab.chat.voice': "اتاق‌های ویس",
+    'hub.tab.chat.messages': "پیام‌ها",
+    'hub.tab.desk.tickets': "تیکت‌ها",
+    'hub.tab.desk.live': "گفتگوی زنده",
+    'hub.tab.analytics.overview': "نمای کلی",
+    'hub.tab.analytics.active': "کاربران فعال",
+    'hub.tab.analytics.retention': "ماندگاری",
+    'hub.tab.analytics.funnels': "قیف‌ها",
+    'hub.tab.analytics.explore': "کاوش رویدادها",
+    'hub.tab.analytics.sessions': "جلسه‌ها",
+    'hub.tab.analytics.heatmaps': "هیت‌مپ",
+    'hub.tab.tools.rules': "قانون‌های سرور",
+    'hub.tab.tools.samples': "داده‌های نمونه",
+    'hub.tab.tools.transfer': "انتقال تنظیمات",
+    'hub.tab.tools.config': "پیکربندی بازی",
+    'hub.tab.data.entries': "داده‌های بازی",
+    'hub.tab.data.packs': "بسته‌ها",
+    'hub.tab.dev.explorer': "کاوشگر API",
+    'hub.tab.dev.runtime': "ماژول‌ها",
+    'hub.tab.dev.devkit': "ابزار توسعه",
+    'hub.list.metas': "متاها",
+    'hub.list.meta-rules': "قانون‌ها",
+    'hub.list.meta-relations': "رابطه‌ها",
+    'hub.list.level-tables': "جدول سطح‌ها",
+    'hub.list.tasks': "تسک‌ها",
+    'hub.list.task-groups': "گروه‌ها",
+    'hub.list.bots': "ربات‌ها",
+    'hub.list.stealth-bots': "بات پنهان",
+    'hub.list.event-types': "رویدادها",
+    'hub.list.event-rules': "جایزه‌ها",
+    'hub.list.news': "خبرها",
+    'hub.list.news-review': "صف بررسی",
+    'hub.list.news-sources': "منبع‌ها",
+    'hub.list.notifications': "ارسال‌شده‌ها",
+    'hub.list.x-notifications': "صندوق بازیکن‌ها",
+    'hub.list.sticker-packs': "بسته‌ها",
+    'hub.list.comm-settings': "پیام سریع",
+    'hub.list.comm-channels': "گفتگوی مسابقه",
+    'hub.list.payments': "پرداخت‌ها",
+    'hub.list.x-payments': "خرید درون‌برنامه",
+    'hub.list.x-leaderboardx-boards': "جدول‌ها",
+    'hub.list.x-leaderboards': "جدول‌های پایه",
+    'hub.list.x-quiz-duels': "دوئل‌ها",
+    'hub.list.x-quiz-duel-categories': "دسته‌ها",
+    'hub.list.x-quiz-reports': "بازیکنان",
+    'hub.list.x-quiz-results': "نتیجه",
+    'hub.list.x-quiz-stats': "آمار",
+    'hub.list.x-insights-overview': "رویدادها",
+    'hub.list.insights-overview': "نشست‌ها",
+    'hub.list.x-insights-sessions': "بازیکن‌ها",
+    'hub.list.insights-sessions': "فهرست نشست‌ها",
+    'hub.list.x-assets-packs': "بسته‌های داده",
+    'hub.list.content-packs': "محتوای دانلودی",
+    'hub.list.x-devkit-errors': "پیام‌های خطا",
+    'hub.list.x-devkit-api-keys': "کلیدهای API",
+    'hub.list.x-devkit-rpc-schema': "نقشهٔ RPCها",
+    'hub.tool.event-log': "گزارش رویدادها",
+    'hub.tool.events': "تنظیمات",
+    'hub.tool.referral-rules': "قوانین معرف",
+    'hub.tool.x-itemkinds-routes': "مسیریاب یونیتی",
+    'hub.tool.x-itemkinds-runs': "گزارش مسیریابی",
+    'hub.tool.x-itemkinds-settings': "تنظیمات",
+    'hub.tool.x-cups-settings': "تنظیمات",
+    'hub.tool.x-trophies-settings': "تنظیمات",
+    'hub.tool.x-clans-settings': "تنظیمات",
+    'hub.tool.x-leaderboardx-report': "گزارش",
+    'hub.tool.x-leaderboardx-settings': "تنظیمات",
+    'hub.tool.x-campaign-report': "گزارش",
+    'hub.tool.x-campaign-settings': "تنظیمات",
+    'hub.tool.x-quiz-import': "ورود و خروج",
+    'hub.tool.x-quiz-settings': "تنظیمات",
+    'hub.tool.news-ingest': "گزارش دریافت",
+    'hub.tool.news-reactions': "واکنش‌ها",
+    'hub.tool.news-settings': "تنظیمات",
+    'hub.tool.banner-lists': "جایگاه‌های بنر",
+    'hub.tool.report-titles': "عنوان‌های گزارش",
+    'hub.tool.report-rules': "قوانین گزارش",
+    'hub.tool.chat-quota-report': "آمار",
+    'hub.tool.chat-quota-settings': "تنظیمات",
+    'hub.tool.sticker-settings': "تنظیمات",
+    'hub.tool.voice': "سرور ویس",
+    'hub.tool.support-departments': "بخش‌ها",
+    'hub.tool.support-canned': "پاسخ‌های آماده",
+    'hub.tool.support-settings': "تنظیمات",
+    'hub.tool.x-insights-catalog': "فهرست رویدادها",
+    'hub.tool.x-insights-storage': "محل ذخیره",
+    'hub.tool.x-insights-imports': "ورود داده",
+    'hub.tool.x-insights-context': "تگ‌های سرور",
+    'hub.tool.insights-settings': "تنظیمات نشست‌ها",
+    'hub.tool.x-insights-settings': "تنظیمات",
+    'hub.tool.updates-source': "ریپوی بالایی",
+    'hub.tool.x-assets-settings': "تنظیمات",
+    'hub.tool.content-settings': "تنظیمات محتوا",
+    'hub.panel.chat-quota-settings': "تنظیمات سهمیهٔ پیام",
+    'hub.panel.sticker-settings': "تنظیمات استیکر",
+    'hub.panel.news-settings': "تنظیمات اخبار",
+    'hub.panel.insights-settings': "تنظیمات نشست‌ها",
+    'hub.panel.content-settings': "تنظیمات محتوای دانلودی",
+    'pal.events': "تنظیمات رویدادها",
+    'pal.support-settings': "تنظیمات پشتیبانی",
+    'pal.updates-source': "ریپوی بالایی",
+    'pal.x-notifications': "صندوق اعلان بازیکن‌ها",
+    'pal.x-payments': "خرید درون‌برنامه",
+    'pal.x-leaderboards': "جدول‌های پایه",
+    'pal.x-chat': "پیام‌های گفتگو",
     'tab.modules': "ماژول‌ها",
     'desc.modules': "بخش‌هایی که این بازی ندارد را خاموش کنید تا کنسول ساده‌تر شود.",
-    'shop.tab.products': "محصولات",
-    'shop.tab.offers': "پیشنهادها",
-    'shop.tab.discounts': "تخفیف‌ها",
-    'shop.tab.items': "آیتم‌ها",
-    'shop.tab.avatar': "آواتار",
-    'shop.tab.gifts': "هدیه‌ها",
-    'shop.tab.payments': "پرداخت",
-    'shop.list.offers': "روزانه",
-    'shop.list.entry-offers': "پیشنهاد ورود",
-    'shop.list.avatar-categories': "دسته‌ها",
-    'shop.list.avatar-items': "آیتم‌ها",
-    'shop.list.avatar-types': "نوع‌ها",
-    'shop.list.gifts': "کدهای هدیه",
-    'shop.list.friend-gifts': "هدیه به دوست",
-    'shop.tool.offer-preview': "پیش‌نمایش بازیکن",
-    'shop.tool.offer-report': "گزارش",
-    'shop.tool.offer-settings': "تنظیمات",
-    'shop.tool.tag-discount-preview': "پیش‌نمایش بازیکن",
-    'shop.tool.tag-discount-settings': "تنظیمات",
-    'shop.tool.avatar-settings': "تنظیمات",
-    'shop.tool.friend-gift-rules': "قانون‌ها",
-    'shop.tool.friend-gift-report': "گزارش",
-    'shop.tool.friend-gift-settings': "تنظیمات",
-    'shop.tool.payment-methods': "درگاه‌ها",
-    'shop.tool.payment-settings': "تنظیمات",
-    'shop.panel.offer-settings': "تنظیمات پیشنهادها",
-    'shop.panel.tag-discount-settings': "تنظیمات تخفیف‌ها",
-    'shop.panel.avatar-settings': "تنظیمات آواتار",
-    'shop.panel.friend-gift-settings': "تنظیمات هدیه به دوست",
-    'shop.panel.payment-settings': "تنظیمات پرداخت",
-    'shop.back': "بازگشت به {name}",
+    'hub.tab.shop.products': "محصولات",
+    'hub.tab.shop.offers': "پیشنهادها",
+    'hub.tab.shop.discounts': "تخفیف‌ها",
+    'hub.tab.shop.items': "آیتم‌ها",
+    'hub.tab.shop.avatar': "آواتار",
+    'hub.tab.shop.gifts': "هدیه‌ها",
+    'hub.tab.shop.payments': "پرداخت",
+    'hub.list.offers': "روزانه",
+    'hub.list.entry-offers': "پیشنهاد ورود",
+    'hub.list.avatar-categories': "دسته‌ها",
+    'hub.list.avatar-items': "آیتم‌ها",
+    'hub.list.avatar-types': "نوع‌ها",
+    'hub.list.gifts': "کدهای هدیه",
+    'hub.list.friend-gifts': "هدیه به دوست",
+    'hub.tool.offer-preview': "پیش‌نمایش بازیکن",
+    'hub.tool.offer-report': "گزارش",
+    'hub.tool.offer-settings': "تنظیمات",
+    'hub.tool.tag-discount-preview': "پیش‌نمایش بازیکن",
+    'hub.tool.tag-discount-settings': "تنظیمات",
+    'hub.tool.avatar-settings': "تنظیمات",
+    'hub.tool.friend-gift-rules': "قانون‌ها",
+    'hub.tool.friend-gift-report': "گزارش",
+    'hub.tool.friend-gift-settings': "تنظیمات",
+    'hub.tool.payment-methods': "درگاه‌ها",
+    'hub.tool.payment-settings': "تنظیمات",
+    'hub.panel.offer-settings': "تنظیمات پیشنهادها",
+    'hub.panel.tag-discount-settings': "تنظیمات تخفیف‌ها",
+    'hub.panel.avatar-settings': "تنظیمات آواتار",
+    'hub.panel.friend-gift-settings': "تنظیمات هدیه به دوست",
+    'hub.panel.payment-settings': "تنظیمات پرداخت",
+    'hub.back': "بازگشت به {name}",
     'pal.offers': "پیشنهادهای روزانه",
     'pal.entry-offers': "پیشنهاد ورود",
     'pal.offer-preview': "پیش‌نمایش پیشنهادها",
@@ -265,7 +470,7 @@ var MESSAGES = {
     'nav.currencies': 'ارزها',
     'nav.metas': 'متاها',
     'nav.prizes': 'جایزه‌ها',
-    'nav.products': 'فروشگاه',
+    'nav.products': 'محصولات',
     'nav.gifts': 'هدیه‌ها',
     'nav.payments': 'پرداخت‌ها',
     'tab.payment-methods': 'درگاه‌های پرداخت',
@@ -4941,15 +5146,6 @@ var MESSAGES = {
     'code.TOO_MANY_CHECKS': "چند بار پشت هم بررسی کردی. چند دقیقهٔ دیگر دوباره امتحان کن.",
     'nav.events': 'رویدادها',
     'tab.event-log': 'گزارش',
-    'navg.progress': 'ارز و پیشرفت',
-    'navg.sales': 'فروش',
-    'navg.play': 'جایزه و بازی',
-    'navg.growth': 'رویداد و رشد',
-    'navg.content': 'محتوا',
-    'navg.ads': 'بنر و اسپانسر',
-    'navg.messages': 'پیام به بازیکن',
-    'navg.people': 'بازیکنان',
-    'navg.chat': 'گزارش و گفتگو',
     'nav.meta-relations': "رابطهٔ متاها",
     'desc.meta-relations': "وقتی متایی به عددی برسد، متاهای دیگر تغییر کنند یا بازیکن جایزه بگیرد.",
     'new.meta-relations': "رابطهٔ تازه",
@@ -6810,39 +7006,244 @@ var MESSAGES = {
     'pal.tag-discounts': "Tag discounts",
     'pal.payments': "Payments",
     'nav.shop': "Shop",
+    'ps.group.general': "General",
+    'ps.group.account': "Accounts and sign-in",
+    'ps.group.catalog': "Categories and tags",
+    'ps.group.messaging': "Messaging",
+    'ps.group.payment': "Payments",
+    'ps.group.pages': "Page settings",
+    'pal.chat-quota-report': "DM quota stats",
+    'pal.chat-quota-settings': "DM quota settings",
+    'pal.sticker-settings': "Sticker settings",
+    'pal.insights-settings': "Session settings",
+    'pal.insights-overview': "Session overview",
+    'pal.insights-sessions': "Session list",
+    'pal.x-players': "Player accounts",
+    'pal.content-settings': "Content settings",
+    'mode.game': "Game",
+    'mode.economy': "Economy",
+    'mode.compete': "Competition",
+    'mode.publication': "Publishing",
+    'mode.community': "Chat & support",
+    'mode.analytics': "Analytics",
+    'mode.system': "System & dev",
+    'hub.badge': "{n} new",
+    'nav.people.area': "Players",
+    'nav.storage.area': "Storage",
+    'nav.progress.area': "Progress",
+    'nav.rewards.area': "Prizes",
+    'nav.play.area': "Games",
+    'nav.growth.area': "Growth",
+    'nav.kinds.area': "Game assets",
+    'nav.cups.area': "Tournaments",
+    'nav.trophies.area': "Trophies",
+    'nav.clans.area': "Clans",
+    'nav.boards.area': "Leaderboards",
+    'nav.campaign.area': "Stages",
+    'nav.quiz.area': "Quizzes",
+    'nav.content.area': "Content",
+    'nav.ads.area': "Ads",
+    'nav.messages.area': "Player messages",
+    'nav.flags.area': "Reports",
+    'nav.chat.area': "Chat",
+    'nav.desk.area': "Support",
+    'nav.analytics.area': "Analytics",
+    'nav.tools.area': "Server tools",
+    'nav.data.area': "Game data",
+    'nav.dev.area': "Developer",
+    'hub.tab.people.accounts': "Accounts",
+    'hub.tab.people.manage': "Manage",
+    'hub.tab.people.restrictions': "Bans and mutes",
+    'hub.tab.people.activity': "Activity",
+    'hub.tab.storage.objects': "Objects",
+    'hub.tab.storage.indexes': "Indexes",
+    'hub.tab.progress.currencies': "Currencies",
+    'hub.tab.progress.metas': "Metas",
+    'hub.tab.progress.tasks': "Tasks",
+    'hub.tab.progress.achievements': "Achievements",
+    'hub.tab.progress.streaks': "Streaks",
+    'hub.tab.rewards.prizes': "Prizes",
+    'hub.tab.rewards.groups': "Prize groups",
+    'hub.tab.play.games': "Games",
+    'hub.tab.play.matches': "Matches",
+    'hub.tab.play.bots': "Bots",
+    'hub.tab.play.chance': "Chance games",
+    'hub.tab.growth.events': "Events",
+    'hub.tab.growth.referrals': "Referral codes",
+    'hub.tab.kinds.all': "Kinds",
+    'hub.tab.cups.list': "List",
+    'hub.tab.cups.templates': "Recurring",
+    'hub.tab.trophies.leagues': "Leagues",
+    'hub.tab.trophies.players': "Player trophies",
+    'hub.tab.trophies.seasons': "Seasons",
+    'hub.tab.clans.list': "List",
+    'hub.tab.clans.levels': "Levels",
+    'hub.tab.clans.wars': "Wars",
+    'hub.tab.clans.rounds': "Rounds",
+    'hub.tab.clans.gallery': "Gallery",
+    'hub.tab.clans.uploads': "Uploads",
+    'hub.tab.boards.boards': "Boards",
+    'hub.tab.boards.standings': "Live ranks",
+    'hub.tab.boards.winners': "Winners",
+    'hub.tab.campaign.chapters': "Chapters",
+    'hub.tab.campaign.stages': "Stages",
+    'hub.tab.campaign.freeride': "Free ride",
+    'hub.tab.quiz.packs': "Packs",
+    'hub.tab.quiz.questions': "Questions",
+    'hub.tab.quiz.missions': "Missions",
+    'hub.tab.quiz.duels': "Duels",
+    'hub.tab.quiz.reports': "Reports",
+    'hub.tab.content.news': "News",
+    'hub.tab.content.faqs': "FAQs",
+    'hub.tab.content.comments': "Comments",
+    'hub.tab.ads.banners': "Banners",
+    'hub.tab.ads.sponsors': "Sponsors",
+    'hub.tab.messages.notifications': "Notifications",
+    'hub.tab.messages.auto': "Auto messages",
+    'hub.tab.messages.categories': "Categories",
+    'hub.tab.flags.reports': "Message reports",
+    'hub.tab.flags.players': "Player reports",
+    'hub.tab.chat.words': "Word filter",
+    'hub.tab.chat.quota': "DM quota",
+    'hub.tab.chat.stickers': "Stickers",
+    'hub.tab.chat.voice': "Voice rooms",
+    'hub.tab.chat.messages': "Messages",
+    'hub.tab.desk.tickets': "Tickets",
+    'hub.tab.desk.live': "Live chat",
+    'hub.tab.analytics.overview': "Overview",
+    'hub.tab.analytics.active': "Active users",
+    'hub.tab.analytics.retention': "Retention",
+    'hub.tab.analytics.funnels': "Funnels",
+    'hub.tab.analytics.explore': "Explore",
+    'hub.tab.analytics.sessions': "Sessions",
+    'hub.tab.analytics.heatmaps': "Heatmaps",
+    'hub.tab.tools.rules': "Server rules",
+    'hub.tab.tools.samples': "Sample data",
+    'hub.tab.tools.transfer': "Settings transfer",
+    'hub.tab.tools.config': "Game config",
+    'hub.tab.data.entries': "Game data",
+    'hub.tab.data.packs': "Packs",
+    'hub.tab.dev.explorer': "API explorer",
+    'hub.tab.dev.runtime': "Modules",
+    'hub.tab.dev.devkit': "Dev kit",
+    'hub.list.metas': "Metas",
+    'hub.list.meta-rules': "Rules",
+    'hub.list.meta-relations': "Relations",
+    'hub.list.level-tables': "Level tables",
+    'hub.list.tasks': "Tasks",
+    'hub.list.task-groups': "Groups",
+    'hub.list.bots': "Bots",
+    'hub.list.stealth-bots': "Stealth bots",
+    'hub.list.event-types': "Events",
+    'hub.list.event-rules': "Prizes",
+    'hub.list.news': "News",
+    'hub.list.news-review': "Review queue",
+    'hub.list.news-sources': "Sources",
+    'hub.list.notifications': "Sent",
+    'hub.list.x-notifications': "Player inbox",
+    'hub.list.sticker-packs': "Packs",
+    'hub.list.comm-settings': "Quick messages",
+    'hub.list.comm-channels': "Match chat",
+    'hub.list.payments': "Payments",
+    'hub.list.x-payments': "In-app purchases",
+    'hub.list.x-leaderboardx-boards': "Boards",
+    'hub.list.x-leaderboards': "Core boards",
+    'hub.list.x-quiz-duels': "Duels",
+    'hub.list.x-quiz-duel-categories': "Categories",
+    'hub.list.x-quiz-reports': "Players",
+    'hub.list.x-quiz-results': "Results",
+    'hub.list.x-quiz-stats': "Stats",
+    'hub.list.x-insights-overview': "Events",
+    'hub.list.insights-overview': "Sessions",
+    'hub.list.x-insights-sessions': "Players",
+    'hub.list.insights-sessions': "Session list",
+    'hub.list.x-assets-packs': "Data packs",
+    'hub.list.content-packs': "Downloadable content",
+    'hub.list.x-devkit-errors': "Error messages",
+    'hub.list.x-devkit-api-keys': "API keys",
+    'hub.list.x-devkit-rpc-schema': "RPC map",
+    'hub.tool.event-log': "Event report",
+    'hub.tool.events': "Settings",
+    'hub.tool.referral-rules': "Referral rules",
+    'hub.tool.x-itemkinds-routes': "Unity router",
+    'hub.tool.x-itemkinds-runs': "Router report",
+    'hub.tool.x-itemkinds-settings': "Settings",
+    'hub.tool.x-cups-settings': "Settings",
+    'hub.tool.x-trophies-settings': "Settings",
+    'hub.tool.x-clans-settings': "Settings",
+    'hub.tool.x-leaderboardx-report': "Report",
+    'hub.tool.x-leaderboardx-settings': "Settings",
+    'hub.tool.x-campaign-report': "Report",
+    'hub.tool.x-campaign-settings': "Settings",
+    'hub.tool.x-quiz-import': "Import and export",
+    'hub.tool.x-quiz-settings': "Settings",
+    'hub.tool.news-ingest': "Fetch log",
+    'hub.tool.news-reactions': "Reactions",
+    'hub.tool.news-settings': "Settings",
+    'hub.tool.banner-lists': "Placements",
+    'hub.tool.report-titles': "Report titles",
+    'hub.tool.report-rules': "Report rules",
+    'hub.tool.chat-quota-report': "Stats",
+    'hub.tool.chat-quota-settings': "Settings",
+    'hub.tool.sticker-settings': "Settings",
+    'hub.tool.voice': "Voice server",
+    'hub.tool.support-departments': "Departments",
+    'hub.tool.support-canned': "Saved replies",
+    'hub.tool.support-settings': "Settings",
+    'hub.tool.x-insights-catalog': "Event list",
+    'hub.tool.x-insights-storage': "Storage",
+    'hub.tool.x-insights-imports': "Import",
+    'hub.tool.x-insights-context': "Server tags",
+    'hub.tool.insights-settings': "Session settings",
+    'hub.tool.x-insights-settings': "Settings",
+    'hub.tool.updates-source': "Upstream repo",
+    'hub.tool.x-assets-settings': "Settings",
+    'hub.tool.content-settings': "Content settings",
+    'hub.panel.chat-quota-settings': "DM quota settings",
+    'hub.panel.sticker-settings': "Sticker settings",
+    'hub.panel.news-settings': "News settings",
+    'hub.panel.insights-settings': "Session settings",
+    'hub.panel.content-settings': "Content settings",
+    'pal.events': "Event settings",
+    'pal.support-settings': "Support settings",
+    'pal.updates-source': "Upstream repo",
+    'pal.x-notifications': "Player inbox",
+    'pal.x-payments': "In-app purchases",
+    'pal.x-leaderboards': "Core leaderboards",
+    'pal.x-chat': "Chat messages",
     'tab.modules': "Modules",
     'desc.modules': "Switch off the parts this game does not use to keep the console simple.",
-    'shop.tab.products': "Products",
-    'shop.tab.offers': "Offers",
-    'shop.tab.discounts': "Discounts",
-    'shop.tab.items': "Items",
-    'shop.tab.avatar': "Avatar",
-    'shop.tab.gifts': "Gifts",
-    'shop.tab.payments': "Payments",
-    'shop.list.offers': "Daily",
-    'shop.list.entry-offers': "Entry offers",
-    'shop.list.avatar-categories': "Categories",
-    'shop.list.avatar-items': "Items",
-    'shop.list.avatar-types': "Types",
-    'shop.list.gifts': "Gift codes",
-    'shop.list.friend-gifts': "Friend gifts",
-    'shop.tool.offer-preview': "Player preview",
-    'shop.tool.offer-report': "Report",
-    'shop.tool.offer-settings': "Settings",
-    'shop.tool.tag-discount-preview': "Player preview",
-    'shop.tool.tag-discount-settings': "Settings",
-    'shop.tool.avatar-settings': "Settings",
-    'shop.tool.friend-gift-rules': "Rules",
-    'shop.tool.friend-gift-report': "Report",
-    'shop.tool.friend-gift-settings': "Settings",
-    'shop.tool.payment-methods': "Gateways",
-    'shop.tool.payment-settings': "Settings",
-    'shop.panel.offer-settings': "Offer settings",
-    'shop.panel.tag-discount-settings': "Discount settings",
-    'shop.panel.avatar-settings': "Avatar settings",
-    'shop.panel.friend-gift-settings': "Friend gift settings",
-    'shop.panel.payment-settings': "Payment settings",
-    'shop.back': "Back to {name}",
+    'hub.tab.shop.products': "Products",
+    'hub.tab.shop.offers': "Offers",
+    'hub.tab.shop.discounts': "Discounts",
+    'hub.tab.shop.items': "Items",
+    'hub.tab.shop.avatar': "Avatar",
+    'hub.tab.shop.gifts': "Gifts",
+    'hub.tab.shop.payments': "Payments",
+    'hub.list.offers': "Daily",
+    'hub.list.entry-offers': "Entry offers",
+    'hub.list.avatar-categories': "Categories",
+    'hub.list.avatar-items': "Items",
+    'hub.list.avatar-types': "Types",
+    'hub.list.gifts': "Gift codes",
+    'hub.list.friend-gifts': "Friend gifts",
+    'hub.tool.offer-preview': "Player preview",
+    'hub.tool.offer-report': "Report",
+    'hub.tool.offer-settings': "Settings",
+    'hub.tool.tag-discount-preview': "Player preview",
+    'hub.tool.tag-discount-settings': "Settings",
+    'hub.tool.avatar-settings': "Settings",
+    'hub.tool.friend-gift-rules': "Rules",
+    'hub.tool.friend-gift-report': "Report",
+    'hub.tool.friend-gift-settings': "Settings",
+    'hub.tool.payment-methods': "Gateways",
+    'hub.tool.payment-settings': "Settings",
+    'hub.panel.offer-settings': "Offer settings",
+    'hub.panel.tag-discount-settings': "Discount settings",
+    'hub.panel.avatar-settings': "Avatar settings",
+    'hub.panel.friend-gift-settings': "Friend gift settings",
+    'hub.panel.payment-settings': "Payment settings",
+    'hub.back': "Back to {name}",
     'pal.offers': "Daily offers",
     'pal.entry-offers': "Entry offers",
     'pal.offer-preview': "Offer preview",
@@ -6973,7 +7374,7 @@ var MESSAGES = {
     'nav.currencies': 'Currencies',
     'nav.metas': 'Metas',
     'nav.prizes': 'Prizes',
-    'nav.products': 'Shop',
+    'nav.products': 'Products',
     'nav.gifts': 'Gifts',
     'nav.payments': 'Payments',
     'tab.payment-methods': 'Payment gateways',
@@ -11649,15 +12050,6 @@ var MESSAGES = {
     'code.TOO_MANY_CHECKS': "Too many checks in a row. Try again in a few minutes.",
     'nav.events': 'Events',
     'tab.event-log': 'Report',
-    'navg.progress': 'Currency & progress',
-    'navg.sales': 'Sales',
-    'navg.play': 'Prizes & games',
-    'navg.growth': 'Events & growth',
-    'navg.content': 'Content',
-    'navg.ads': 'Banners & sponsors',
-    'navg.messages': 'Player messages',
-    'navg.people': 'Players',
-    'navg.chat': 'Reports & chat',
     'nav.meta-relations': "Meta relations",
     'desc.meta-relations': "When a meta reaches a number, change other metas or give the player a prize.",
     'new.meta-relations': "New relation",
@@ -16216,11 +16608,11 @@ var RESOURCES = {
 };
 
 var SECTIONS = {
-  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
-  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories', 'remote-config'],
+  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
+  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer']
+  system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
@@ -16233,33 +16625,139 @@ var SHOP_TABS = [
   { id: 'items', lists: [['items', 'items']] },
   { id: 'avatar', lists: [['avatar-categories', 'avatar'], ['avatar-items', 'avatar/items'], ['avatar-types', 'avatar/types']], tools: [['avatar-settings', 'avatar/settings']] },
   { id: 'gifts', lists: [['gifts', 'gifts'], ['friend-gifts', 'gifts/friends']], tools: [['friend-gift-rules', 'gifts/friends/rules', 'friend-gifts'], ['friend-gift-report', 'gifts/friends/report', 'friend-gifts'], ['friend-gift-settings', 'gifts/friends/settings', 'friend-gifts']] },
-  { id: 'payments', lists: [['payments', 'payments']], tools: [['payment-methods', null], ['payment-settings', 'payments/settings']] }
+  { id: 'payments', lists: [['payments', 'payments'], ['#/payments']], tools: [['payment-methods', null, 'payments'], ['payment-settings', 'payments/settings', 'payments']] }
 ];
 var SHOP_LEGACY = { products: 'products', offers: 'offers', 'tag-discounts': 'discounts', items: 'items', avatar: 'avatar', gifts: 'gifts', 'friend-gifts': 'gifts/friends', payments: 'payments' };
-var HUBS = {
-  shop: { section: 'economy', tabs: [] },
+var LEGACY_HUBS = {
   metas: { section: 'economy', tabs: [['metas', ''], ['meta-rules', 'rules'], ['meta-relations', 'relations'], ['level-tables', 'levels']] },
   tasks: { section: 'economy', tabs: [['tasks', ''], ['task-groups', 'groups']] },
   prizes: { section: 'economy', tabs: [['prizes', ''], ['prize-groups', 'groups']] },
+  bots: { section: 'economy', tabs: [['bots', ''], ['stealth-bots', 'stealth']] },
+  events: { section: 'economy', tabs: [['event-types', ''], ['event-rules', 'prizes'], ['event-log', 'report']] },
   'chat-quota': { section: 'moderation', tabs: [['chat-quota', ''], ['chat-quota-settings', 'settings'], ['chat-quota-report', 'report']] },
   stickers: { section: 'moderation', tabs: [['sticker-packs', ''], ['sticker-settings', 'settings'], ['comm-settings', 'match-chat'], ['comm-channels', 'channels']] },
-  events: { section: 'economy', tabs: [['event-types', ''], ['event-rules', 'prizes'], ['event-log', 'report']] },
   news: { section: 'publication', tabs: [['news', ''], ['news-review', 'review'], ['news-sources', 'sources'], ['news-ingest', 'log'], ['news-reactions', 'reactions'], ['news-settings', 'settings']] },
   banners: { section: 'publication', tabs: [['banners', ''], ['banner-lists', 'placements']] },
   notifications: { section: 'publication', tabs: [['notifications', ''], ['notify-categories', 'categories']] },
   content: { section: 'system', tabs: [['content-packs', ''], ['content-settings', 'settings']] },
   insights: { section: 'system', tabs: [['insights-overview', ''], ['insights-sessions', 'sessions'], ['heatmaps', 'heatmaps'], ['insights-settings', 'settings']] }
 };
-var NAV = {
-  economy: ['overview', 'shop', { id: 'progress', items: ['currencies', 'metas', 'tasks', 'achievements', 'streaks'] }, { id: 'play', items: ['prizes', 'games', 'chance-games'] }, { id: 'growth', items: ['events', 'referrals'] }],
-  publication: [{ id: 'content', items: ['faqs', 'news', 'comments'] }, { id: 'ads', items: ['banners', 'sponsors'] }, { id: 'messages', items: ['notifications', 'auto-rules'] }, 'remote-config'],
-  moderation: [{ id: 'people', items: ['players', 'restrictions', 'activity'] }, { id: 'chat', items: ['reports', 'player-reports', 'chat-words', 'chat-quota', 'stickers', 'voice-rooms'] }],
-  support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'content', 'insights', 'sdk', 'sample-data', 'config-transfer']
-};
-SHOP_TABS.forEach(function (tab) { tab.lists.concat(tab.tools || []).forEach(function (x) { if (x[1]) HUBS.shop.tabs.push([x[0], x[1]]); }); });
+var AREA_MODES = [
+  { id: 'game', icon: 'home', order: ['#/', 'people', '#/groups', '#/matches', 'storage'] },
+  { id: 'economy', icon: 'coins' },
+  { id: 'compete', icon: 'trophy' },
+  { id: 'publication', icon: 'megaphone' },
+  { id: 'community', icon: 'chats' },
+  { id: 'analytics', icon: 'chart' },
+  { id: 'system', icon: 'server' }
+];
+var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'economy', insights: 'analytics' };
+var AREA_DEFS = [
+  { id: 'people', mode: 'game', section: 'moderation', icon: 'user', tabs: [
+    { id: 'accounts', icon: 'user', lists: [['#/players']] },
+    { id: 'manage', lists: [['players', 'manage']] },
+    { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
+    { id: 'activity', lists: [['activity', 'activity']] }] },
+  { id: 'storage', mode: 'game', icon: 'database', tabs: [
+    { id: 'objects', icon: 'database', lists: [['#/storage']] },
+    { id: 'indexes', icon: 'list', lists: [['#/storage-indexes']] }] },
+  { id: 'overview', mode: 'economy', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', lists: [['overview', '']] }] },
+  { id: 'shop', mode: 'economy', section: 'economy', icon: 'shopping', tabs: SHOP_TABS },
+  { id: 'progress', mode: 'economy', section: 'economy', icon: 'chart', tabs: [
+    { id: 'currencies', lists: [['currencies', 'currencies']] },
+    { id: 'metas', lists: [['metas', 'metas'], ['meta-rules', 'metas/rules'], ['meta-relations', 'metas/relations'], ['level-tables', 'metas/levels']] },
+    { id: 'tasks', lists: [['tasks', 'tasks'], ['task-groups', 'tasks/groups']] },
+    { id: 'achievements', lists: [['achievements', 'achievements']] },
+    { id: 'streaks', lists: [['streaks', 'streaks']] }] },
+  { id: 'rewards', mode: 'economy', section: 'economy', icon: 'gift', tabs: [
+    { id: 'prizes', lists: [['prizes', 'prizes']] },
+    { id: 'groups', lists: [['prize-groups', 'groups']] }] },
+  { id: 'play', mode: 'economy', section: 'economy', icon: 'puzzle', tabs: [
+    { id: 'games', lists: [['games', 'games']] },
+    { id: 'matches', lists: [['game-matches', 'matches']] },
+    { id: 'bots', lists: [['bots', 'bots'], ['stealth-bots', 'bots/stealth']] },
+    { id: 'chance', lists: [['chance-games', 'chance']] }] },
+  { id: 'growth', mode: 'economy', section: 'economy', icon: 'zap', tabs: [
+    { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
+    { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
+  { id: 'kinds', mode: 'economy', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
+    { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
+    { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
+  { id: 'trophies', mode: 'compete', icon: 'trophy', tabs: [
+    { id: 'leagues', icon: 'ladder', lists: [['#/trophies/leagues']] },
+    { id: 'players', icon: 'trophy', lists: [['#/trophies/players']] },
+    { id: 'seasons', icon: 'calendar', lists: [['#/trophies/seasons']] }], tools: [['#/trophies/settings']] },
+  { id: 'clans', mode: 'compete', icon: 'group', tabs: [
+    { id: 'list', icon: 'group', lists: [['#/clans/list']] },
+    { id: 'levels', icon: 'layers', lists: [['#/clans/levels']] },
+    { id: 'wars', icon: 'shield', lists: [['#/clans/wars']] },
+    { id: 'rounds', icon: 'repeat', lists: [['#/clans/rounds']] },
+    { id: 'gallery', icon: 'image', lists: [['#/clans/gallery']] },
+    { id: 'uploads', icon: 'inbox', lists: [['#/clans/uploads']] }], tools: [['#/clans/settings']] },
+  { id: 'boards', mode: 'compete', icon: 'ladder', tabs: [
+    { id: 'boards', icon: 'ladder', lists: [['#/leaderboardx/boards'], ['#/leaderboards']] },
+    { id: 'standings', icon: 'chart', lists: [['#/leaderboardx/standings']] },
+    { id: 'winners', icon: 'medal', lists: [['#/leaderboardx/winners']] }], tools: [['#/leaderboardx/report'], ['#/leaderboardx/settings']] },
+  { id: 'campaign', mode: 'compete', icon: 'flag', tabs: [
+    { id: 'chapters', icon: 'layers', lists: [['#/campaign/chapters']] },
+    { id: 'stages', icon: 'flag', lists: [['#/campaign/stages']] },
+    { id: 'freeride', icon: 'gamepad', lists: [['#/campaign/freeride']] }], tools: [['#/campaign/report'], ['#/campaign/settings']] },
+  { id: 'quiz', mode: 'compete', icon: 'help', tabs: [
+    { id: 'packs', icon: 'package', lists: [['#/quiz/packs']] },
+    { id: 'questions', icon: 'help', lists: [['#/quiz/questions']] },
+    { id: 'missions', icon: 'checklist', lists: [['#/quiz/missions']] },
+    { id: 'duels', icon: 'users', lists: [['#/quiz/duels'], ['#/quiz/duel-categories']] },
+    { id: 'reports', icon: 'flag', lists: [['#/quiz/reports'], ['#/quiz/results'], ['#/quiz/stats']] }], tools: [['#/quiz/import'], ['#/quiz/settings']] },
+  { id: 'content', mode: 'publication', section: 'publication', icon: 'newspaper', tabs: [
+    { id: 'news', lists: [['news', 'news'], ['news-review', 'news/review'], ['news-sources', 'news/sources']], tools: [['news-ingest', 'news/log'], ['news-reactions', 'news/reactions'], ['news-settings', 'news/settings']] },
+    { id: 'faqs', lists: [['faqs', 'faqs']] },
+    { id: 'comments', lists: [['comments', 'comments']] }] },
+  { id: 'ads', mode: 'publication', section: 'publication', icon: 'flagBanner', tabs: [
+    { id: 'banners', lists: [['banners', 'banners']], tools: [['banner-lists', 'banners/placements']] },
+    { id: 'sponsors', lists: [['sponsors', 'sponsors']] }] },
+  { id: 'messages', mode: 'publication', section: 'publication', icon: 'send', tabs: [
+    { id: 'notifications', lists: [['notifications', 'notifications'], ['#/notifications']] },
+    { id: 'auto', lists: [['auto-rules', 'auto']] },
+    { id: 'categories', lists: [['notify-categories', 'categories']] }] },
+  { id: 'flags', mode: 'community', section: 'moderation', icon: 'flag', tabs: [
+    { id: 'reports', lists: [['reports', 'reports']] },
+    { id: 'players', lists: [['player-reports', 'reports/players']] }], tools: [['report-titles', null], ['report-rules', null]] },
+  { id: 'chat', mode: 'community', section: 'moderation', icon: 'message', tabs: [
+    { id: 'words', lists: [['chat-words', 'words']] },
+    { id: 'quota', lists: [['chat-quota', 'quota']], tools: [['chat-quota-report', 'quota/report'], ['chat-quota-settings', 'quota/settings']] },
+    { id: 'stickers', lists: [['sticker-packs', 'stickers'], ['comm-settings', 'stickers/quick'], ['comm-channels', 'stickers/match']], tools: [['sticker-settings', 'stickers/settings']] },
+    { id: 'voice', lists: [['voice-rooms', 'voice']], tools: [['voice', null]] },
+    { id: 'messages', icon: 'message', lists: [['#/chat']] }] },
+  { id: 'desk', mode: 'community', section: 'support', icon: 'headset', tabs: [
+    { id: 'tickets', lists: [['tickets', 'tickets']] },
+    { id: 'live', lists: [['live-chat', 'live']] }], tools: [['support-departments', null], ['support-canned', null], ['support-settings', null]] },
+  { id: 'analytics', mode: 'analytics', section: 'system', icon: 'chart', tabs: [
+    { id: 'overview', icon: 'chart', lists: [['#/insights/overview'], ['insights-overview', 'server']] },
+    { id: 'active', icon: 'users', lists: [['#/insights/active']] },
+    { id: 'retention', icon: 'repeat', lists: [['#/insights/retention']] },
+    { id: 'funnels', icon: 'filter', lists: [['#/insights/funnels']] },
+    { id: 'explore', icon: 'search', lists: [['#/insights/explore']] },
+    { id: 'sessions', icon: 'activity', lists: [['#/insights/sessions'], ['insights-sessions', 'sessions']] },
+    { id: 'heatmaps', lists: [['heatmaps', 'heatmaps']] }], tools: [['#/insights/catalog'], ['#/insights/storage'], ['#/insights/imports'], ['#/insights/context'], ['insights-settings', 'settings'], ['#/insights/settings']] },
+  { id: 'updates', mode: 'system', section: 'system', icon: 'gitMerge', tabs: [{ id: 'updates', lists: [['updates', '']], tools: [['updates-source', null]] }] },
+  { id: 'tools', mode: 'system', section: 'system', icon: 'sliders', tabs: [
+    { id: 'rules', lists: [['server-rules', 'rules']] },
+    { id: 'samples', lists: [['sample-data', 'samples']] },
+    { id: 'transfer', lists: [['config-transfer', 'transfer']] },
+    { id: 'config', lists: [['remote-config', 'config']] }] },
+  { id: 'data', mode: 'system', section: 'system', icon: 'cloudDown', tabs: [
+    { id: 'entries', icon: 'database', lists: [['#/assets/entries']] },
+    { id: 'packs', icon: 'cloudDown', lists: [['#/assets/packs'], ['content-packs', 'content']], tools: [['content-settings', 'content/settings', 'content-packs']] }], tools: [['#/assets/settings']] },
+  { id: 'sdk', mode: 'system', section: 'system', icon: 'code', tabs: [{ id: 'sdk', lists: [['sdk', '']] }] },
+  { id: 'dev', mode: 'system', icon: 'terminal', tabs: [
+    { id: 'explorer', icon: 'terminal', lists: [['#/api-explorer']] },
+    { id: 'runtime', icon: 'cpu', lists: [['#/runtime']] },
+    { id: 'devkit', icon: 'code', lists: [['#/devkit/errors'], ['#/devkit/api-keys'], ['#/devkit/rpc-schema']] }] }
+];
+var HUBS = {};
 var HUB_OF = {};
-Object.keys(HUBS).forEach(function (hub) { HUBS[hub].tabs.forEach(function (tab) { HUB_OF[tab[0]] = hub; }); });
+var NAV = { economy: [], publication: [], moderation: [], support: [], system: [] };
 var hubLast = {};
 var CUSTOM_PAGES = {};
 var LIMIT = 20;
@@ -16482,7 +16980,7 @@ function skeletonField(height) {
 var panelState = null;
 
 function closePanel() {
-  closeShopPanel();
+  closeHubPanel();
   if (panelState) {
     panelState.el.remove();
     document.removeEventListener('keydown', panelState.esc, true);
@@ -17065,16 +17563,18 @@ var OVERVIEW_GROUPS = [
     { page: 'achievements', active: 'activeAchievements' },
     { page: 'streaks', active: 'activeStreaks' }
   ] },
-  { id: 'sales', items: [
+  { id: 'shop', items: [
     { page: 'products', active: 'activeProducts' },
     { page: 'offers', active: 'activeOffers' },
     { page: 'items', active: 'activeItems' },
     { page: 'gifts', active: 'activeGifts' },
     { page: 'friend-gifts', more: 'friendGiftsPending', moreKey: 'ov.sub.waiting' }
   ] },
-  { id: 'play', items: [
+  { id: 'rewards', items: [
     { page: 'prizes' },
-    { page: 'prize-groups' },
+    { page: 'prize-groups' }
+  ] },
+  { id: 'play', items: [
     { page: 'games', active: 'activeGames' },
     { page: 'chance-games', active: 'activeChanceGames', more: 'chancePlaysToday', moreKey: 'ov.sub.playsToday' }
   ] },
@@ -17085,7 +17585,7 @@ var OVERVIEW_GROUPS = [
   ] }
 ];
 var OVERVIEW_SHARED = ['categories', 'tags'];
-var OVERVIEW_TINT = { progress: 'violet', sales: 'info', play: 'warn', growth: 'teal' };
+var OVERVIEW_TINT = { progress: 'violet', shop: 'info', rewards: 'warn', play: 'warn', growth: 'teal' };
 var PAY_STATUS_ORDER = ['success', 'pending', 'failed', 'expired'];
 
 function ovAllowed(page) {
@@ -17307,7 +17807,7 @@ function overviewPage(container) {
       items.forEach(function (it) { tiles.appendChild(ovTile(it, c, OVERVIEW_TINT[g.id])); });
       catalog.appendChild(h('div', { class: 'eco-ov-group', 'data-ov-group': g.id },
         h('div', { class: 'eco-ov-group-head' },
-          h('h3', { class: 'eco-ov-h3', text: t('navg.' + g.id) }),
+          h('h3', { class: 'eco-ov-h3', text: AREA_BY[g.id] ? areaLabel(AREA_BY[g.id]) : g.id }),
           h('span', { class: 'eco-ov-muted tabular-nums', text: t('ov.group.total', { n: localDigits(fmtNum(total)) }) })),
         tiles));
     });
@@ -28149,9 +28649,6 @@ RESOURCES.games = {
 PH_ICONS.bots = '<path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/>';
 PH_ICONS['game-matches'] = '<path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/>';
 
-SECTIONS.economy.push('game-matches', 'bots');
-NAV.economy.forEach(function (g) { if (g && g.id === 'play') g.items.splice(g.items.indexOf('games') + 1, 0, 'game-matches', 'bots'); });
-
 var BOT_SEL = selection({ name: 'bots', idOf: function (it) { return it.userId; } });
 BOT_SEL.reload = null;
 var GM_STATUSES = ['open', 'started', 'finished', 'cancelled'];
@@ -28889,11 +29386,6 @@ function roomPlayTo(p) {
 })();
 
 PH_ICONS['stealth-bots'] = '<path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/>';
-
-SECTIONS.economy.push('stealth-bots');
-HUBS.bots = { section: 'economy', tabs: [['bots', ''], ['stealth-bots', 'stealth']] };
-HUB_OF.bots = 'bots';
-HUB_OF['stealth-bots'] = 'bots';
 
 function stealthFields() {
   var range = function (a, b, la, lb, hint, min, max, when) {
@@ -34182,6 +34674,9 @@ var MODULE_LIST = [
   { id: 'quiz', group: 'compete', icon: 'help', routes: ['quiz'], api: 'NakamaQuiz' },
   { id: 'campaign', group: 'compete', icon: 'flag', routes: ['campaign'], api: 'NakamaCampaign' },
   { id: 'chance', group: 'compete', icon: 'dice', pages: ['chance-games'] },
+  { id: 'game-matches', group: 'compete', icon: 'gamepad', pages: ['game-matches'] },
+  { id: 'bots', group: 'compete', icon: 'cpu', pages: ['bots', 'stealth-bots'] },
+  { id: 'stealth-bots', group: 'compete', icon: 'eyeoff', pages: ['stealth-bots'] },
   { id: 'offers', group: 'sales', icon: 'tag', pages: ['offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings'] },
   { id: 'tag-discounts', group: 'sales', icon: 'seal', pages: ['tag-discounts', 'tag-discount-preview', 'tag-discount-settings'] },
   { id: 'avatar', group: 'sales', icon: 'user', pages: ['avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings'] },
@@ -34246,8 +34741,12 @@ function moduleOfRoute(hash) {
 }
 
 function pageModuleOn(page) {
-  var id = moduleOfPage(page);
-  return !id || moduleOn(id);
+  return !moduleOffFor(page);
+}
+
+function moduleOffFor(page) {
+  for (var i = 0; i < MODULE_LIST.length; i++) if ((MODULE_LIST[i].pages || []).indexOf(page) !== -1 && !moduleOn(MODULE_LIST[i].id)) return MODULE_LIST[i].id;
+  return null;
 }
 
 function modulesKey() {
@@ -34315,12 +34814,14 @@ function modulePageCount(m) {
 }
 
 function moduleWhere(m) {
-  if (m.routes && !(m.pages || []).length) return t('mod.where.menu', { name: t('mod.name.' + m.id) });
-  var page = m.pages[0];
-  if (HUB_OF[page] === 'shop') return t('nav.shop') + ' › ' + t('shop.tab.' + shopTabOf(page).id);
-  var sec = sectionOf(page);
-  var grp = navGroupOf(sec, page);
-  return t(SECTION_LABEL[sec]) + (grp ? ' › ' + t('navg.' + grp) : '');
+  var e = null;
+  (m.pages || []).some(function (p) { e = entryOf(p); return !!e; });
+  if (!e) AREAS.some(function (a) { e = areaEntries(a).filter(function (x) { return x.foreign && x.mod === m.id; })[0] || null; return !!e; });
+  if (!e) return t('mod.where.menu', { name: t('mod.name.' + m.id) });
+  var mode = AREA_MODES.filter(function (x) { return x.id === e.area.mode; })[0];
+  var tab = entryTab(e);
+  var many = areaTabsOf(e.area).length > 1;
+  return (mode ? modeLabel(mode) + ' › ' : '') + areaLabel(e.area) + (tab && many ? ' › ' + tabLabelOf(tab) : '');
 }
 
 function moduleIcon(name, cls) {
@@ -34480,142 +34981,30 @@ PH_ICONS['payment-methods'] = '<path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0
 PH_ICONS['modules'] = '<path d="M176,56H80a72,72,0,0,0,0,144h96a72,72,0,0,0,0-144Zm0,128H80A56,56,0,0,1,80,72h96a56,56,0,0,1,0,112Zm0-96a40,40,0,1,0,40,40A40,40,0,0,0,176,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,176,152Z"/>';
 PH_ICONS['shop-discounts'] = '<path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/>';
 var SHOP_ICON = { products: 'products', offers: 'offers', discounts: 'shop-discounts', items: 'items', avatar: 'avatar-categories', gifts: 'gifts', payments: 'payments' };
-var shopLast = {};
-var shopPanel = null;
+var hubPanel = null;
 
-function shopTabOf(page) {
-  for (var i = 0; i < SHOP_TABS.length; i++) {
-    var tab = SHOP_TABS[i];
-    if (tab.lists.concat(tab.tools || []).some(function (x) { return x[0] === page; })) return tab;
-  }
-  return null;
+function closeHubPanel() {
+  if (!hubPanel) return;
+  hubPanel.el.remove();
+  document.removeEventListener('keydown', hubPanel.esc, true);
+  hubPanel = null;
 }
 
-function shopOk(page) {
-  if (psSection(page)) return psAllowed().some(function (s) { return s.id === page; });
-  return pageAllowed(page);
-}
-
-function shopLists(tab) {
-  return tab.lists.map(function (x) { return x[0]; }).filter(shopOk);
-}
-
-function shopTools(tab, list) {
-  return (tab.tools || []).filter(function (x) { return (!x[2] || x[2] === list) && shopOk(x[0]); }).map(function (x) { return x[0]; });
-}
-
-function shopTabTarget(tab) {
-  var lists = shopLists(tab);
-  var last = shopLast[tab.id];
-  return lists.indexOf(last) !== -1 ? last : lists[0];
-}
-
-function shopIsList(page) {
-  var tab = shopTabOf(page);
-  return !!tab && tab.lists.some(function (x) { return x[0] === page; });
-}
-
-function shopPanelPage(page) {
-  return HUB_OF[page] === 'shop' && !shopIsList(page) && /-settings$/.test(page);
-}
-
-function shopListOf(page) {
-  var tab = shopTabOf(page);
-  if (!tab) return null;
-  if (shopIsList(page)) return page;
-  var tool = (tab.tools || []).filter(function (x) { return x[0] === page; })[0];
-  if (tool && tool[2]) return tool[2];
-  return shopTabTarget(tab);
-}
-
-function shopSearchLabel(page) {
-  return has('pal.' + page) ? t('pal.' + page) : shopIsList(page) && shopTabOf(page).lists.length === 1 ? t('shop.tab.' + shopTabOf(page).id) : t('nav.' + page);
-}
-
-function shopStrip(page) {
-  var cur = shopTabOf(page);
-  var el = h('div', { class: 'eco-shop', 'data-shop': cur ? cur.id : '' });
-  var nav = h('nav', { class: 'eco-tabs', 'aria-label': t('nav.shop'), 'data-economy-tabs': 'shop' });
-  SHOP_TABS.forEach(function (tab) {
-    var target = shopTabTarget(tab);
-    if (!target) return;
-    var on = tab === cur;
-    nav.appendChild(h('a', { href: hashFor(target, null, on ? null : lastQuery[target]), class: 'eco-tab', 'aria-current': on ? 'page' : null, 'data-economy-tab': tab.id, 'data-shop-tab': tab.id },
-      icon(SHOP_ICON[tab.id], 'h-4 w-4'), h('span', { text: t('shop.tab.' + tab.id) })));
-  });
-  el.appendChild(nav);
-  if (cur) {
-    var sub = shopSubrow(cur, page);
-    if (sub) el.appendChild(sub);
-  }
-  return { label: t('nav.shop'), el: el };
-}
-
-function shopSubrow(tab, page) {
-  var list = shopListOf(page);
-  var lists = shopLists(tab);
-  var tools = shopTools(tab, list);
-  var start = null;
-  if (!shopIsList(page) && !shopPanelPage(page)) {
-    start = h('a', { href: hashFor(list, null, lastQuery[list]), class: 'eco-shop-back', 'data-shop-back': list }, icon('back', 'h-4 w-4 eco-shop-back-ic'), h('span', { text: t('shop.back', { name: shopListLabel(tab, list) }) }));
-  } else if (lists.length > 1) {
-    start = h('div', { class: 'eco-seg eco-shop-seg inline-flex items-center gap-0.5 rounded-md p-0.5', role: 'tablist', 'aria-label': t('shop.tab.' + tab.id) });
-    lists.forEach(function (p) {
-      var on = p === list;
-      start.appendChild(h('a', { href: hashFor(p, null, on ? null : lastQuery[p]), role: 'tab', 'aria-selected': on ? 'true' : 'false', class: 'eco-seg-btn inline-flex items-center gap-1.5 rounded font-medium px-3 py-1.5 text-sm' + (on ? ' eco-seg-on' : ''), 'data-shop-list': p },
-        h('span', { text: shopListLabel(tab, p) })));
-    });
-  }
-  if (!start && !tools.length) return null;
-  var box = h('div', { class: 'eco-shop-tools' });
-  var normal = tools.filter(function (p) { return !/-settings$/.test(p); });
-  var settings = tools.filter(function (p) { return /-settings$/.test(p); });
-  normal.forEach(function (p) { box.appendChild(shopToolLink(p, page)); });
-  if (settings.length && normal.length) box.appendChild(h('span', { class: 'eco-shop-sep', 'aria-hidden': 'true' }));
-  settings.forEach(function (p) { box.appendChild(shopToolLink(p, page)); });
-  return h('div', { class: 'eco-shop-sub', 'data-shop-sub': tab.id }, start || h('span', {}), tools.length ? box : null);
-}
-
-function shopListLabel(tab, p) {
-  return has('shop.list.' + p) ? t('shop.list.' + p) : t('shop.tab.' + tab.id);
-}
-
-function shopToolLink(p, page) {
-  var on = p === page;
-  var href = psSection(p) ? hashFor(p) : hashFor(p, null, on ? null : lastQuery[p]);
-  var a = h('a', { href: href, class: 'eco-shop-tool', 'aria-current': on ? 'page' : null, 'data-shop-tool': p }, icon(shopToolIcon(p), 'h-4 w-4'), h('span', { text: t('shop.tool.' + p) }));
-  if (psSection(p)) a.addEventListener('click', psEnter);
-  return a;
-}
-
-function shopToolIcon(p) {
-  if (/-settings$/.test(p)) return 'shop-settings';
-  if (/-preview$/.test(p)) return 'shop-preview';
-  if (/-report$/.test(p)) return 'shop-report';
-  if (/-rules$/.test(p)) return 'shop-rules';
-  return 'payment-methods';
-}
-
-function closeShopPanel() {
-  if (!shopPanel) return;
-  shopPanel.el.remove();
-  document.removeEventListener('keydown', shopPanel.esc, true);
-  shopPanel = null;
-}
-
-function shopMountPanel(root, route, ctl, ctx) {
-  var list = shopListOf(route.page);
-  var listRoute = { section: route.section, page: list, id: null, query: lastQuery[list] || {} };
+function hubMountPanel(root, route, ctl, ctx) {
+  var e = entryOf(route.page);
+  var list = entryListOf(e);
+  var listRoute = { section: sectionOf(list.page), page: list.page, id: null, query: lastQuery[list.page] || {} };
   frameHub = hubStrip(route.page);
   try { mountRoute(root, listRoute, ctl, { id: null, query: listRoute.query }); } finally { frameHub = null; }
-  closeShopPanel();
-  var back = function () { go(list, null, lastQuery[list] || {}); };
-  var body = h('div', { 'data-shop-panel': route.page });
-  var el = sidePanel(t('shop.panel.' + route.page), body, null, back);
-  el.setAttribute('data-shop-settings', route.page);
-  var esc = function (e) { if (e.key === 'Escape' && shopPanel && shopPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden])')) { e.preventDefault(); back(); } };
+  closeHubPanel();
+  var back = function () { go(list.page, null, lastQuery[list.page] || {}); };
+  var body = h('div', { 'data-hub-panel': route.page });
+  var label = has('hub.panel.' + route.page) ? t('hub.panel.' + route.page) : toolLabel(e) + ' · ' + areaLabel(e.area);
+  var el = sidePanel(label, body, null, back);
+  el.setAttribute('data-hub-settings', route.page);
+  var esc = function (ev) { if (ev.key === 'Escape' && hubPanel && hubPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden])')) { ev.preventDefault(); back(); } };
   document.addEventListener('keydown', esc, true);
-  shopPanel = { el: el, esc: esc };
+  hubPanel = { el: el, esc: esc };
   document.body.appendChild(el);
   framePanel = true;
   try { CUSTOM_PAGES[route.page](body, route, ctl, ctx); } finally { framePanel = false; }
@@ -34757,6 +35146,31 @@ var PS_SECTIONS = [
   { id: 'voice', label: 'tab.voice', icon: 'voice', acl: 'SETTINGS', render: function (box) { voicePage(box); } },
   { id: 'updates-source', label: 'tab.updates-source', icon: 'updates-source', acl: 'SETTINGS', render: function (box) { updatesSourcePage(box); } }
 ];
+var PS_GROUPS = [
+  ['general', ['brand', 'setup', 'modules', 'languages', 'datetime', 'countries']],
+  ['account', ['accounts', 'friends', 'otp', 'app-versions']],
+  ['catalog', ['categories', 'tags']],
+  ['messaging', ['sms', 'email', 'push']],
+  ['payment', ['payment-methods']],
+  ['pages', ['events', 'referral-rules', 'report-titles', 'report-rules', 'support-departments', 'support-canned', 'support-settings', 'voice', 'updates-source']]
+];
+PS_SECTIONS.sort(function (a, b) { return psOrder(a.id) - psOrder(b.id); });
+
+function psOrder(id) {
+  var n = 0;
+  for (var i = 0; i < PS_GROUPS.length; i++) {
+    var at = PS_GROUPS[i][1].indexOf(id);
+    if (at !== -1) return n + at;
+    n += PS_GROUPS[i][1].length;
+  }
+  return n;
+}
+
+function psGroupOf(id) {
+  for (var i = 0; i < PS_GROUPS.length; i++) if (PS_GROUPS[i][1].indexOf(id) !== -1) return PS_GROUPS[i][0];
+  return 'pages';
+}
+
 var PS_LEGACY = {
   'settings/brand': 'brand',
   'settings/setup': 'setup',
@@ -34943,10 +35357,11 @@ function psPaintList(allowed, page) {
   ps.list.setAttribute('aria-label', t('ps.sections'));
   ps.list.setAttribute('aria-orientation', window.matchMedia && window.matchMedia('(max-width: 767px)').matches ? 'horizontal' : 'vertical');
   var focused = ps.list.contains(document.activeElement);
-  var have = Array.prototype.map.call(ps.list.children, function (a) { return a.getAttribute('data-ps-section'); }).join(',');
+  var have = Array.prototype.map.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) { return a.getAttribute('data-ps-section'); }).join(',');
   if (have && have === allowed.map(function (s) { return s.id; }).join(',')) {
     var cur = null;
-    Array.prototype.forEach.call(ps.list.children, function (a) {
+    Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-group]'), function (g) { g.textContent = t('ps.group.' + g.getAttribute('data-ps-group')); });
+    Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) {
       var id = a.getAttribute('data-ps-section');
       var on = id === page;
       a.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -34960,7 +35375,13 @@ function psPaintList(allowed, page) {
   }
   clear(ps.list);
   var current = null;
+  var lastGroup = null;
   allowed.forEach(function (s) {
+    var grp = psGroupOf(s.id);
+    if (grp !== lastGroup) {
+      lastGroup = grp;
+      ps.list.appendChild(h('div', { class: 'ps-group', role: 'presentation', 'data-ps-group': grp, text: t('ps.group.' + grp) }));
+    }
     var on = s.id === page;
     var a = h('a', { href: hashFor(s.id), role: 'tab', id: 'ps-tab-' + s.id, class: 'ps-item', 'aria-selected': on ? 'true' : 'false', 'aria-controls': 'project-settings-body', tabindex: on ? '0' : '-1', 'data-ps-section': s.id },
       icon(s.icon, 'h-4 w-4'), h('span', { class: 'truncate', text: t(s.label) }));
@@ -35063,6 +35484,500 @@ document.addEventListener('keydown', function (e) {
   if (e.key && e.key.length > 1 && !/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) document.documentElement.setAttribute('data-eco-kbd', '');
 }, true);
 document.addEventListener('pointerdown', function () { document.documentElement.removeAttribute('data-eco-kbd'); }, true);
+
+PH_ICONS['shop-tool'] = '<path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>';
+var AREAS = [];
+var AREA_BY = {};
+var AREA_KEY = {};
+var areaSeen = 0;
+var areaFx = { key: '', links: null };
+
+function areaEntry(x, tab, area, tool) {
+  var key = x[0];
+  var e = { key: key, slug: x[1] === undefined ? null : x[1], list: x[2] || null, tool: !!tool, tab: tab, area: area, label: x[3] || null };
+  if (key.indexOf('#/') === 0) {
+    e.foreign = true;
+    e.href = key;
+    e.id = 'x-' + key.slice(2).replace(/[^a-z0-9]+/gi, '-').replace(/-+$/, '');
+    e.mod = moduleOfRoute(key);
+  } else if (psSection(key)) {
+    e.ps = true;
+    e.id = key;
+  } else {
+    e.page = key;
+    e.id = key;
+  }
+  return e;
+}
+
+function areaRegister(def) {
+  var prev = AREA_BY[def.id];
+  if (def.extend && prev) {
+    (def.tabs || []).forEach(function (tab) { prev.def.tabs.splice(tab.at === undefined ? prev.def.tabs.length : tab.at, 0, tab); });
+    (def.tools || []).forEach(function (x) { (prev.def.tools = prev.def.tools || []).push(x); });
+    def = prev.def;
+  } else if (def.extend) {
+    return;
+  }
+  var area = { id: def.id, def: def, mode: def.mode, section: def.section || null, icon: def.icon || 'page', mod: def.mod || null, group: def.group || null, label: def.label || null, tabs: [], tools: [] };
+  (def.tabs || []).forEach(function (td) {
+    var tab = { id: td.id, area: area, icon: td.icon || null, label: td.label || null, lists: [], tools: [] };
+    tab.lists = (td.lists || []).map(function (x) { return areaEntry(x, tab, area, false); });
+    tab.tools = (td.tools || []).map(function (x) { return areaEntry(x, tab, area, true); });
+    area.tabs.push(tab);
+  });
+  area.tools = (def.tools || []).map(function (x) { return areaEntry(x, null, area, true); });
+  if (prev) AREAS.splice(AREAS.indexOf(prev), 1, area);
+  else if (def.before && AREA_BY[def.before]) AREAS.splice(AREAS.indexOf(AREA_BY[def.before]), 0, area);
+  else AREAS.push(area);
+  AREA_BY[area.id] = area;
+  areaIndex();
+}
+
+function areaIndex() {
+  AREA_KEY = {};
+  HUBS = {};
+  HUB_OF = {};
+  Object.keys(NAV).forEach(function (s) { NAV[s] = []; });
+  AREAS.forEach(function (area) {
+    var hub = area.section ? { section: area.section, tabs: [] } : null;
+    areaEntries(area).forEach(function (e) {
+      if (!AREA_KEY[e.key] || (AREA_KEY[e.key].tool && !e.tool)) AREA_KEY[e.key] = e;
+      if (hub && e.page && e.slug !== null && SECTIONS[area.section] && SECTIONS[area.section].indexOf(e.page) !== -1 && !HUB_OF[e.page]) {
+        hub.tabs.push([e.page, e.slug]);
+        HUB_OF[e.page] = area.id;
+      }
+    });
+    if (hub && hub.tabs.length) {
+      HUBS[area.id] = hub;
+      if (NAV[area.section]) NAV[area.section].push(area.id);
+    }
+  });
+}
+
+function areaEntries(area) {
+  var out = [];
+  area.tabs.forEach(function (tab) { out = out.concat(tab.lists, tab.tools); });
+  return out.concat(area.tools);
+}
+
+function areaDrain() {
+  var q = window.NakamaAreas;
+  if (!q || !q.length || q.length === areaSeen) return;
+  for (var i = areaSeen; i < q.length; i++) {
+    var d = q[i];
+    if (!d) continue;
+    if (d.mode && d.modeDef && !AREA_MODES.some(function (m) { return m.id === d.mode; })) {
+      var after = d.modeDef.after ? AREA_MODES.map(function (m) { return m.id; }).indexOf(d.modeDef.after) : -1;
+      AREA_MODES.splice(after === -1 ? AREA_MODES.length : after + 1, 0, { id: d.mode, icon: d.modeDef.icon || 'page', label: d.modeDef.label || null });
+    }
+    if (d.groupMode) Object.keys(d.groupMode).forEach(function (g) { AREA_GROUP_MODE[g] = d.groupMode[g]; });
+    if (d.id) areaRegister(d);
+  }
+  areaSeen = q.length;
+}
+
+AREA_DEFS.forEach(areaRegister);
+
+function textFor(v) {
+  if (!v) return '';
+  if (typeof v === 'string') return has(v) ? t(v) : v;
+  return v[lang()] || v.en || v.fa || '';
+}
+
+function areaDrawer() {
+  var drawer = document.querySelector('.x-drawer');
+  var key = drawer ? drawer.querySelectorAll('a[href]').length + '|' + (drawer.textContent || '').length : '';
+  if (areaFx.links && areaFx.key === key) return areaFx.links;
+  var links = {};
+  if (drawer) Array.prototype.forEach.call(drawer.querySelectorAll('a[href^="#/"]'), function (a) {
+    if (a.closest('[data-economy-nav],[data-ps-nav]')) return;
+    var path = a.getAttribute('href').split('?')[0];
+    var badgeEl = a.querySelector('.eco-nav-badge, .eco-nav-dot, [class*="-nav-badge"], [class*="badge"]');
+    var n = 0;
+    if (badgeEl) n = parseInt(String(badgeEl.textContent || '').replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[^0-9]/g, ''), 10) || 1;
+    var span = a.querySelector('span');
+    var text = (span && span.textContent.trim()) || a.textContent.trim();
+    if (badgeEl && badgeEl.textContent) text = text.replace(badgeEl.textContent, '').trim();
+    links[path] = { href: a.getAttribute('href'), badge: n, text: text, group: (a.closest('[data-plane-group],[data-ik-group]') || { getAttribute: function () { return null; } }).getAttribute('data-plane-group') };
+  });
+  areaFx = { key: key, links: links };
+  return links;
+}
+
+function areaGroupLinks(group) {
+  var links = areaDrawer();
+  return Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+}
+
+function entryOk(e) {
+  if (e.foreign) {
+    if (e.mod && !moduleOn(e.mod)) return false;
+    if (e.area.mod && !moduleOn(e.area.mod)) return false;
+    return !!areaDrawer()[e.href.split('?')[0]];
+  }
+  if (e.ps) return psAllowed().some(function (s) { return s.id === e.key; });
+  return pageAllowed(e.page);
+}
+
+function areaTabsOf(area) {
+  if (area.group) {
+    var known = {};
+    areaEntries(area).forEach(function (e) { known[e.key] = true; });
+    var dyn = areaGroupLinks(area.group).filter(function (l) { return !known[l.href.split('?')[0]]; });
+    var sig = dyn.map(function (l) { return l.href + '=' + l.text; }).join('|');
+    if (area.dynSig !== sig) {
+      area.dynSig = sig;
+      var tabs = area.def.tabs.slice();
+      var many = dyn.length > 6;
+      if (many) tabs.push({ id: 'all', lists: dyn.map(function (l) { return [l.href.split('?')[0], null, null, l.text]; }) });
+      else dyn.forEach(function (l, i) { tabs.push({ id: 'k' + i, label: l.text, lists: [[l.href.split('?')[0], null, null, l.text]] }); });
+      area.dyn = [];
+      tabs.forEach(function (td) {
+        var tab = { id: td.id, area: area, icon: td.icon || 'package', label: td.label || null, lists: [], tools: [] };
+        tab.lists = (td.lists || []).map(function (x) { var e = areaEntry(x, tab, area, false); AREA_KEY[e.key] = e; return e; });
+        tab.tools = (td.tools || []).map(function (x) { var e = areaEntry(x, tab, area, true); AREA_KEY[e.key] = AREA_KEY[e.key] || e; return e; });
+        area.dyn.push(tab);
+      });
+    }
+    return area.dyn;
+  }
+  return area.tabs;
+}
+
+function tabLists(tab) {
+  return tab.lists.filter(entryOk);
+}
+
+function tabTools(area, tab, list) {
+  return tab.tools.concat(area.tools).filter(function (e) { return (!e.list || e.list === list) && entryOk(e); });
+}
+
+function areaVisibleTabs(area) {
+  if (area.mod && !moduleOn(area.mod)) return [];
+  return areaTabsOf(area).filter(function (tab) { return tabLists(tab).length > 0; });
+}
+
+function areaVisible(area) {
+  return areaVisibleTabs(area).length > 0;
+}
+
+var areaLastList = {};
+
+function tabTarget(tab) {
+  var lists = tabLists(tab);
+  var last = areaLastList[tab.area ? tab.area.id + '/' + tab.id : tab.id];
+  return lists.filter(function (e) { return e.key === last; })[0] || lists[0] || null;
+}
+
+function areaTarget(area) {
+  var tabs = areaVisibleTabs(area);
+  if (!tabs.length) return null;
+  var last = hubLast[area.id];
+  var hit = last ? AREA_KEY[last] : null;
+  if (hit && hit.area === area && entryOk(hit) && !hit.tool) return hit;
+  return tabTarget(tabs[0]);
+}
+
+function entryHref(e, query) {
+  if (e.foreign) return e.href;
+  if (e.ps) return hashFor(e.key);
+  return hashFor(e.page, null, query || null);
+}
+
+function entryOf(key) {
+  areaDrain();
+  return AREA_KEY[key] || null;
+}
+
+function entryIsList(e) {
+  return !!e && !e.tool;
+}
+
+function entryIsSettings(e) {
+  if (e.ps) return false;
+  return e.foreign ? /\/settings$/.test(e.href) : /-settings$/.test(e.page);
+}
+
+function entryListOf(e) {
+  if (!e) return null;
+  if (!e.tool) return e;
+  var tab = entryTab(e);
+  if (!tab) return null;
+  if (e.list) return AREA_KEY[e.list] || tabTarget(tab);
+  return tabTarget(tab);
+}
+
+function entryTab(e) {
+  if (!e) return null;
+  if (e.tab) return e.tab;
+  var cur = areaFx.tab;
+  if (cur && cur.area === e.area) return cur;
+  return areaVisibleTabs(e.area)[0] || null;
+}
+
+function areaPanelPage(page) {
+  var e = entryOf(page);
+  if (!e || e.foreign || e.ps || !e.tool || !entryIsSettings(e)) return false;
+  var list = entryListOf(e);
+  return !!list && !!list.page && !list.foreign;
+}
+
+function areaLabel(area) {
+  if (area.label) return textFor(area.label);
+  return has('nav.' + area.id + '.area') ? t('nav.' + area.id + '.area') : t('nav.' + area.id);
+}
+
+function tabLabelOf(tab) {
+  if (tab.label) return textFor(tab.label);
+  if (has('hub.tab.' + tab.area.id + '.' + tab.id)) return t('hub.tab.' + tab.area.id + '.' + tab.id);
+  return entryLabel(tab.lists[0]);
+}
+
+function entryLabel(e) {
+  if (!e) return '';
+  if (e.label) return textFor(e.label);
+  if (has('hub.list.' + e.area.id + '.' + e.id)) return t('hub.list.' + e.area.id + '.' + e.id);
+  if (has('hub.list.' + e.id)) return t('hub.list.' + e.id);
+  if (e.foreign) { var l = areaDrawer()[e.href.split('?')[0]]; return l ? l.text : e.href; }
+  if (e.ps) return t(psSection(e.key).label);
+  return has('tab.' + e.page) ? t('tab.' + e.page) : t('nav.' + e.page);
+}
+
+function toolLabel(e) {
+  if (e.label) return textFor(e.label);
+  if (has('hub.tool.' + e.area.id + '.' + e.id)) return t('hub.tool.' + e.area.id + '.' + e.id);
+  if (has('hub.tool.' + e.id)) return t('hub.tool.' + e.id);
+  return entryLabel(e);
+}
+
+function entrySearchLabel(e) {
+  if (e.label) return textFor(e.label);
+  if (has('pal.' + e.id)) return t('pal.' + e.id);
+  if (e.foreign) { var l = areaDrawer()[e.href.split('?')[0]]; if (l && l.text) return l.text; }
+  if (e.page) return t('nav.' + e.page);
+  return e.tool ? toolLabel(e) : entryLabel(e);
+}
+
+function entryBadge(e) {
+  if (e.foreign) { var l = areaDrawer()[e.href.split('?')[0]]; return l ? l.badge : 0; }
+  return e.page ? pageOnlyBadge(e.page) || 0 : 0;
+}
+
+function tabBadge(tab) {
+  return tabLists(tab).reduce(function (n, e) { return n + entryBadge(e); }, 0);
+}
+
+function areaBadge(area) {
+  return areaVisibleTabs(area).reduce(function (n, tab) { return n + tabBadge(tab); }, 0);
+}
+
+function toolIcon(e) {
+  var k = e.key;
+  if (entryIsSettings(e) || e.ps && /settings|source|voice/.test(k)) return 'shop-settings';
+  if (/preview/.test(k)) return 'shop-preview';
+  if (/report|log|runs|stats|ingest/.test(k)) return 'shop-report';
+  if (/rules|titles/.test(k)) return 'shop-rules';
+  if (k === 'payment-methods') return 'payment-methods';
+  return 'shop-tool';
+}
+
+function hubStrip(key, foreign) {
+  var e = entryOf(key);
+  if (!e) return null;
+  var area = e.area;
+  var tabs = areaVisibleTabs(area);
+  var cur = entryTab(e);
+  areaFx.tab = cur;
+  var el = h('div', { class: 'eco-hub', 'data-hub': area.id, 'data-hub-key': e.id });
+  if (tabs.length > 1) {
+    var nav = h('nav', { class: 'eco-tabs', 'aria-label': areaLabel(area), 'data-economy-tabs': area.id });
+    tabs.forEach(function (tab) {
+      var target = tabTarget(tab);
+      if (!target) return;
+      var on = tab === cur;
+      var badge = tabBadge(tab);
+      nav.appendChild(h('a', { href: entryHref(target, on ? null : lastQuery[target.key]), class: 'eco-tab', 'aria-current': on ? 'page' : null, 'data-economy-tab': tab.id, 'data-hub-tab': tab.id },
+        tabIcon(area, tab, target), h('span', { text: tabLabelOf(tab) }), badge ? h('span', { class: 'eco-tab-badge tabular-nums', text: fmtNum(badge) }) : null));
+    });
+    el.appendChild(nav);
+  }
+  var sub = cur ? hubSubrow(area, cur, e) : null;
+  if (sub) el.appendChild(sub);
+  if (!el.firstChild) return null;
+  return { label: areaLabel(area), el: el };
+}
+
+function tabIcon(area, tab, target) {
+  if (area.id === 'shop' && SHOP_ICON[tab.id]) return icon(SHOP_ICON[tab.id], 'h-4 w-4');
+  if (target.page && !tab.icon) return icon(target.page, 'h-4 w-4');
+  var P = window.NakamaPlane;
+  var box = h('span', { class: 'eco-tab-ic', 'aria-hidden': 'true' });
+  if (P && P.icon) box.innerHTML = P.icon(tab.icon || (P.iconFor ? P.iconFor(target.href) : 'page'), 'h-4 w-4');
+  return box;
+}
+
+function hubSubrow(area, tab, e) {
+  var list = entryListOf(e);
+  var lists = tabLists(tab);
+  var tools = tabTools(area, tab, list ? list.key : null);
+  var start = null;
+  if (e.tool && !areaPanelPage(e.key) && list) {
+    start = h('a', { href: entryHref(list, lastQuery[list.key]), class: 'eco-hub-back', 'data-hub-back': list.id }, icon('back', 'h-4 w-4 eco-hub-back-ic'), h('span', { text: t('hub.back', { name: lists.length > 1 ? entryLabel(list) : tabLabelOf(tab) }) }));
+  } else if (lists.length > 1) {
+    start = h('div', { class: 'eco-seg eco-hub-seg inline-flex items-center gap-0.5 rounded-md p-0.5', role: 'tablist', 'aria-label': tabLabelOf(tab) });
+    lists.forEach(function (x) {
+      var on = list && x.key === list.key;
+      var badge = entryBadge(x);
+      start.appendChild(h('a', { href: entryHref(x, on ? null : lastQuery[x.key]), role: 'tab', 'aria-selected': on ? 'true' : 'false', class: 'eco-seg-btn inline-flex items-center gap-1.5 rounded font-medium px-3 py-1.5 text-sm' + (on ? ' eco-seg-on' : ''), 'data-hub-list': x.id },
+        h('span', { text: entryLabel(x) }), badge ? h('span', { class: 'eco-tab-badge tabular-nums', text: fmtNum(badge) }) : null));
+    });
+  }
+  if (!start && !tools.length) return null;
+  var box = h('div', { class: 'eco-hub-tools' });
+  var normal = tools.filter(function (x) { return !entryIsSettings(x) && !(x.ps && /settings|source/.test(x.key)); });
+  var settings = tools.filter(function (x) { return normal.indexOf(x) === -1; });
+  normal.forEach(function (x) { box.appendChild(hubToolLink(x, e)); });
+  if (settings.length && normal.length) box.appendChild(h('span', { class: 'eco-hub-sep', 'aria-hidden': 'true' }));
+  settings.forEach(function (x) { box.appendChild(hubToolLink(x, e)); });
+  return h('div', { class: 'eco-hub-sub', 'data-hub-sub': tab.id }, start || h('span', {}), tools.length ? box : null);
+}
+
+function hubToolLink(x, e) {
+  var on = x.key === e.key;
+  var a = h('a', { href: entryHref(x, on ? null : lastQuery[x.key]), class: 'eco-hub-tool', 'aria-current': on ? 'page' : null, 'data-hub-tool': x.id }, icon(toolIcon(x), 'h-4 w-4'), h('span', { text: toolLabel(x) }));
+  if (x.ps) a.addEventListener('click', psEnter);
+  return a;
+}
+
+function areaRemember(e) {
+  if (!e) return;
+  hubLast[e.area.id] = e.tool ? (entryListOf(e) || e).key : e.key;
+  var list = entryListOf(e);
+  var tab = entryTab(e);
+  if (list && tab) areaLastList[e.area.id + '/' + tab.id] = list.key;
+}
+
+function foreignHit(hash) {
+  areaDrain();
+  var path = (hash || '').split('?')[0];
+  if (!/^#\//.test(path) || path === '#/') return null;
+  var best = null;
+  AREAS.forEach(function (area) {
+    areaTabsOf(area);
+  });
+  Object.keys(AREA_KEY).forEach(function (k) {
+    var e = AREA_KEY[k];
+    if (!e.foreign) return;
+    var base = e.href.split('?')[0];
+    var deep = base.split('/').length > 2;
+    if (path === base || (deep && path.indexOf(base + '/') === 0)) {
+      if (!best || base.length > best.href.split('?')[0].length) best = e;
+    }
+  });
+  return best && entryOk(best) ? best : null;
+}
+
+function foreignHost() {
+  var roots = document.querySelectorAll('#main > [id$="-root"]:not(#economy-root)');
+  for (var i = 0; i < roots.length; i++) if (roots[i].offsetParent !== null || roots[i].getClientRects().length) return { el: roots[i], bundle: true };
+  var mains = document.querySelectorAll('#main > main');
+  for (var j = 0; j < mains.length; j++) if (mains[j].style.display !== 'none') return { el: mains[j], bundle: false };
+  return null;
+}
+
+function foreignChrome(on) {
+  var old = document.querySelectorAll('[data-hub-foreign]');
+  var e = on ? foreignHit(location.hash) : null;
+  var host = e ? foreignHost() : null;
+  if (!e || !host) {
+    Array.prototype.forEach.call(old, function (x) { x.remove(); });
+    return;
+  }
+  areaRemember(e);
+  var tabs = areaVisibleTabs(e.area);
+  var strip = hubStrip(e.key, true);
+  if (!strip) { Array.prototype.forEach.call(old, function (x) { x.remove(); }); return; }
+  var key = lang() + '|' + e.key + '|' + strip.el.outerHTML.length + '|' + tabs.length + '|' + areaBadge(e.area);
+  var h1 = host.bundle ? host.el.querySelector('h1') : null;
+  var head = h1 && h1.parentElement && h1.parentElement.parentElement && host.el.contains(h1.parentElement.parentElement) ? h1.parentElement.parentElement : null;
+  var cur = old.length === 1 ? old[0] : null;
+  var placed = cur && cur.getAttribute('data-key') === key && (head ? cur.previousElementSibling === head : host.bundle ? cur.parentElement === host.el || (host.el.firstElementChild && cur.parentElement === host.el.firstElementChild) : cur.nextElementSibling === host.el);
+  if (h1 && h1.textContent !== strip.label) { h1.setAttribute('data-hub-title', h1.textContent); h1.textContent = strip.label; }
+  if (placed) return;
+  Array.prototype.forEach.call(old, function (x) { x.remove(); });
+  var box = h('div', { class: 'eco-hub-foreign' + (host.bundle ? '' : ' eco-hub-native'), 'data-hub-foreign': e.area.id, 'data-key': key, 'data-l10n-skip': '', 'data-economy': 'hub' }, strip.el);
+  box.setAttribute('dir', document.documentElement.getAttribute('dir') || 'ltr');
+  if (head) head.after(box);
+  else if (host.bundle) (host.el.firstElementChild || host.el).prepend(box);
+  else host.el.before(box);
+}
+
+function areaAt(hash) {
+  var r = parseRoute(hash);
+  var e = null;
+  if (r && r.section !== PS_ROUTE) e = entryOf(r.page);
+  else if (!r) e = foreignHit(hash);
+  if (!e) return null;
+  var tab = entryTab(e);
+  var list = entryListOf(e);
+  return {
+    mode: e.area.mode,
+    area: { id: e.area.id, label: areaLabel(e.area), href: (function () { var x = areaTarget(e.area); return x ? entryHref(x) : ''; })() },
+    tab: tab ? { id: tab.id, label: tabLabelOf(tab), href: (function () { var x = tabTarget(tab); return x ? entryHref(x) : ''; })(), multi: areaVisibleTabs(e.area).length > 1 } : null,
+    entry: { id: e.id, label: e.tool ? toolLabel(e) : entryLabel(e), tool: e.tool, multi: tab ? tabLists(tab).length > 1 : false, list: list && list !== e ? entryLabel(list) : '' }
+  };
+}
+
+function modeLabel(m) {
+  if (m.label) return textFor(m.label);
+  return t('mode.' + m.id);
+}
+
+function areaPaths(area) {
+  var out = [];
+  if (area.section && HUBS[area.id]) out.push('#/' + area.section + '/' + area.id);
+  areaEntries(area).concat(area.dyn ? [].concat.apply([], area.dyn.map(function (tb) { return tb.lists.concat(tb.tools); })) : []).forEach(function (e) {
+    var p = e.foreign ? e.href.split('?')[0] : e.page ? hashFor(e.page).split('?')[0] : null;
+    if (p && out.indexOf(p) === -1) out.push(p);
+  });
+  if (area.group) areaGroupLinks(area.group).forEach(function (l) { var p = l.href.split('?')[0]; if (out.indexOf(p) === -1) out.push(p); });
+  return out;
+}
+
+function areaModel() {
+  areaDrain();
+  if (!token()) return null;
+  var areas = [];
+  AREAS.forEach(function (area) {
+    var paths = areaPaths(area);
+    if (!areaVisible(area)) { areas.push({ id: area.id, mode: area.mode, hidden: true, match: paths }); return; }
+    var target = areaTarget(area);
+    areas.push({ id: area.id, mode: area.mode, label: areaLabel(area), icon: area.icon, href: target ? entryHref(target, lastQuery[target.key]) : '', match: paths, badge: areaBadge(area) });
+  });
+  return { modes: AREA_MODES.map(function (m) { return { id: m.id, label: modeLabel(m), icon: m.icon, order: m.order || null }; }), areas: areas, groupMode: AREA_GROUP_MODE };
+}
+
+function areaSearch() {
+  areaDrain();
+  var out = [];
+  AREAS.forEach(function (area) {
+    if (!areaVisible(area)) return;
+    var mode = AREA_MODES.filter(function (m) { return m.id === area.mode; })[0];
+    var group = (mode ? modeLabel(mode) + ' · ' : '') + areaLabel(area);
+    var seen = {};
+    areaVisibleTabs(area).forEach(function (tab) {
+      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+        if (seen[e.key]) return;
+        seen[e.key] = true;
+        var label = entrySearchLabel(e);
+        if (!e.tool && tab.lists.length === 1 && areaVisibleTabs(area).length === 1 && label === areaLabel(area)) return;
+        out.push({ label: label, href: entryHref(e), group: group, tab: true, ps: !!e.ps, icon: e.page ? null : 'page' });
+      });
+    });
+  });
+  return out;
+}
 
 var NATIVE_PURPLE = /^(#6b59ee|rgb\(107, ?89, ?238\))$/i;
 var CHART_AXIS = '20px';
@@ -35531,11 +36446,29 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
-  var m = /^#\/(economy|publication)\/([^/?]+)(.*)$/.exec(hash || '');
-  if (m && m[1] === 'economy' && SHOP_LEGACY[m[2]]) return '#/economy/shop/' + SHOP_LEGACY[m[2]] + m[3];
-  if (!m || !HUB_OF[m[2]] || SECTIONS[m[1]].indexOf(m[2]) === -1) return null;
-  var base = routeBase(m[2]);
-  return base === m[2] ? null : '#/' + m[1] + '/' + base + m[3];
+  var m = /^#\/(economy|publication|moderation|support|system)\/([^/?]+)(?:\/([^?]*))?(\?.*)?$/.exec(hash || '');
+  if (!m) return null;
+  var sec = m[1];
+  var head = m[2];
+  var rest = m[3] || '';
+  var q = m[4] || '';
+  if (HUBS[head] && HUBS[head].section === sec) return null;
+  if (SECTIONS[sec].indexOf(head) !== -1 && !HUB_OF[head]) return null;
+  if (sec === 'economy' && SHOP_LEGACY[head]) return '#/economy/shop/' + SHOP_LEGACY[head] + (rest ? '/' + rest : '') + q;
+  var page = null;
+  var id = rest;
+  var old = LEGACY_HUBS[head];
+  if (old && old.section === sec) {
+    var tab = null;
+    old.tabs.forEach(function (x) { if (x[1] && (rest === x[1] || rest.indexOf(x[1] + '/') === 0) && (!tab || x[1].length > tab[1].length)) tab = x; });
+    page = tab ? tab[0] : old.tabs[0][0];
+    id = tab ? rest.slice(tab[1].length + 1) : rest;
+  } else if (SECTION_ORDER.some(function (s) { return SECTIONS[s].indexOf(head) !== -1; })) {
+    page = head;
+  }
+  if (!page) return null;
+  var to = hashFor(page, id ? decodeURIComponent(id) : null) + q;
+  return to === hash ? null : to;
 }
 
 function trapApp() {
@@ -35568,7 +36501,7 @@ function parseRoute(hash) {
   var page;
   if (section === PS_ROUTE) page = psSection(m[2]) ? m[2] : null;
   else {
-    page = m[2] || SECTIONS[section][0];
+    page = m[2] || NAV[section][0] || SECTIONS[section][0];
     var hub = HUBS[page] && HUBS[page].section === section ? HUBS[page] : null;
     if (hub) {
       page = hub.tabs[0][0];
@@ -35596,7 +36529,7 @@ function keyOf(r) {
 }
 
 function navEntryVisible(p) {
-  return HUBS[p] ? hubTabs(p).length > 0 : pageAllowed(p);
+  return AREA_BY[p] ? areaVisible(AREA_BY[p]) && hubTabs(p).length > 0 : pageAllowed(p);
 }
 
 function navLayout(section) {
@@ -35604,7 +36537,7 @@ function navLayout(section) {
   (NAV[section] || []).forEach(function (entry) {
     if (typeof entry === 'string') { if (navEntryVisible(entry)) out.push({ page: entry }); return; }
     var items = entry.items.filter(navEntryVisible);
-    if (items.length) out.push({ group: entry.id, label: t('navg.' + entry.id), items: items });
+    if (items.length) out.push({ group: entry.id, label: entry.id, items: items });
   });
   return out;
 }
@@ -35641,7 +36574,8 @@ function navTarget(p, active) {
   if (!HUBS[p]) return { page: p, on: p === active };
   var tabs = hubTabs(p);
   if (tabs.indexOf(active) !== -1) return { page: active, on: true };
-  return { page: tabs.indexOf(hubLast[p]) !== -1 ? hubLast[p] : tabs[0], on: false };
+  var last = hubLast[p];
+  return { page: tabs.indexOf(last) !== -1 ? last : tabs[0], on: false };
 }
 
 function navIcon(p, cls) {
@@ -35649,7 +36583,7 @@ function navIcon(p, cls) {
 }
 
 function navLabel(p) {
-  return t('nav.' + p);
+  return AREA_BY[p] ? areaLabel(AREA_BY[p]) : t('nav.' + p);
 }
 
 function navLink(p, collapsed, active, group, groupLabel) {
@@ -35657,7 +36591,7 @@ function navLink(p, collapsed, active, group, groupLabel) {
   var a = h('a', { href: hashFor(target.page, null, target.on ? null : lastQuery[target.page]), class: (target.on ? NAV_ACTIVE + ' ' : '') + NAV_LINK, 'aria-current': target.on ? 'page' : null, title: collapsed ? navLabel(p) : null, 'data-economy-page': p, 'data-economy-group': group || null, 'data-economy-group-label': groupLabel || null });
   a.appendChild(collapsed ? h('div', { class: 'x-tooltip flex' }, navIcon(p, 'h-4 w-4')) : navIcon(p, 'h-4 w-4'));
   a.appendChild(h('div', { class: 'font-medium relative truncate' + (collapsed ? '' : ' flex-1') }, h('span', { text: collapsed ? ' ' : navLabel(p) })));
-  var badge = navBadge(p, collapsed);
+  var badge = AREA_BY[p] ? areaNavBadge(AREA_BY[p], collapsed) : navBadge(p, collapsed);
   if (badge) a.appendChild(badge);
   return h('li', {}, a);
 }
@@ -35760,28 +36694,22 @@ function unmount() {
   rendered = null;
 }
 
-function hubStrip(page) {
-  var hub = HUB_OF[page];
-  if (hub === 'shop') return shopStrip(page);
-  var tabs = hubTabs(hub);
-  if (tabs.length < 2) return null;
-  var nav = h('nav', { class: 'eco-tabs', 'aria-label': navLabel(hub), 'data-economy-tabs': hub });
-  tabs.forEach(function (tab) {
-    var on = tab === page;
-    nav.appendChild(h('a', { href: hashFor(tab, null, on ? null : lastQuery[tab]), class: 'eco-tab', 'aria-current': on ? 'page' : null, 'data-economy-tab': tab },
-      icon(tab, 'h-4 w-4'), h('span', { text: tabLabel(tab) })));
-  });
-  return { label: navLabel(hub), el: nav };
+function areaNavBadge(area, collapsed) {
+  var n = areaBadge(area);
+  if (!n) return null;
+  var label = t('hub.badge', { n: fmtNum(n) });
+  if (collapsed) return h('span', { class: 'eco-nav-dot', 'aria-label': label });
+  return h('span', { class: 'eco-nav-badge tabular-nums', 'aria-label': label, text: fmtNum(n) });
 }
 
 function mountPage(root, route, ctl) {
   var ps2 = psSection(route.page);
   var ctx = { id: route.id, query: route.query };
   if (ps2) { ctl.list = ps2.render(root, route, ctx) || null; return; }
-  var off = moduleOfPage(route.page);
-  if (off && !moduleOn(off)) { moduleOffPage(root, off); return; }
-  if (shopPanelPage(route.page)) { shopMountPanel(root, route, ctl, ctx); return; }
-  frameHub = HUB_OF[route.page] && (!route.id || RESOURCES[route.page]) ? hubStrip(route.page) : null;
+  var off = moduleOffFor(route.page);
+  if (off) { moduleOffPage(root, off); return; }
+  if (areaPanelPage(route.page)) { hubMountPanel(root, route, ctl, ctx); return; }
+  frameHub = entryOf(route.page) && (!route.id || RESOURCES[route.page]) ? hubStrip(route.page) : null;
   try { mountRoute(root, route, ctl, ctx); } finally { frameHub = null; }
 }
 
@@ -35840,6 +36768,7 @@ function render(root, route) {
 }
 
 function sync() {
+  areaDrain();
   dockTheme();
   applyBrand();
   maybeClaimSetup();
@@ -35874,12 +36803,12 @@ function sync() {
     navOpenedFor = route.page;
     var grp = navGroupOf(route.section, route.page);
     if (grp && !navGroupOpen(route.section, grp)) setNavGroupOpen(route.section, grp, true);
-    if (HUB_OF[route.page]) hubLast[HUB_OF[route.page]] = HUB_OF[route.page] === 'shop' ? shopListOf(route.page) : route.page;
-    if (HUB_OF[route.page] === 'shop' && shopIsList(route.page)) shopLast[shopTabOf(route.page).id] = route.page;
+    areaRemember(entryOf(route.page));
   }
   psRemember(hash || '#/');
   syncSidebar(route, false);
   dockPsButton();
+  foreignChrome(!route && !!token());
   if (!route) { if (rendered || document.getElementById(ROOT_ID)) unmount(); return; }
   var root = document.getElementById(ROOT_ID);
   var main = document.querySelector('#main > main');
@@ -35995,6 +36924,11 @@ function fireRoute(to, from) {
 }
 
 function pageBadge(p) {
+  if (AREA_BY[p]) return areaBadge(AREA_BY[p]);
+  return pageOnlyBadge(p);
+}
+
+function pageOnlyBadge(p) {
   return p === 'comments' ? pendingComments || 0 : p === 'reports' ? pendingReports || 0 : p === 'player-reports' ? pendingPlayerReports || 0 : p === 'updates' ? updatesBadge() : supportBadge(p);
 }
 
@@ -36014,10 +36948,16 @@ function consoleSections() {
 
 function consoleTabs() {
   var out = [];
-  Object.keys(HUBS).forEach(function (hub) {
-    var tabs = hubTabs(hub);
-    if (!tabs.length) return;
-    out.push({ id: hub, href: '#/' + HUBS[hub].section + '/' + hub, label: navLabel(hub), tabs: tabs.map(function (tab) { return { id: tab, href: hashFor(tab), label: hub === 'shop' ? shopSearchLabel(tab) : tabLabel(tab), first: tab === HUBS[hub].tabs[0][0] }; }) });
+  AREAS.forEach(function (area) {
+    if (!areaVisible(area)) return;
+    var tabs = [];
+    areaVisibleTabs(area).forEach(function (tab) {
+      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+        if (!tabs.some(function (x) { return x.id === e.id; })) tabs.push({ id: e.id, href: entryHref(e), label: entrySearchLabel(e), first: !tabs.length });
+      });
+    });
+    var target = areaTarget(area);
+    out.push({ id: area.id, href: target ? entryHref(target).split('?')[0] : '', label: areaLabel(area), mode: area.mode, tabs: tabs });
   });
   return out;
 }
@@ -36029,6 +36969,9 @@ window.NakamaConsole = {
   t: function (key, vars) { return t(key, vars); },
   sections: consoleSections,
   pageTabs: consoleTabs,
+  areaModel: areaModel,
+  areaAt: function (hash) { return areaAt(hash === undefined ? location.hash : hash); },
+  areaSearch: function () { return token() ? areaSearch() : []; },
   searchItems: function () { return token() && typeof stealthSearchItems === 'function' ? stealthSearchItems() : []; },
   navGroups: {
     isOpen: function (section, group) { return navGroupOpen(section, group); },

@@ -26,6 +26,31 @@ var PS_SECTIONS = [
   { id: 'voice', label: 'tab.voice', icon: 'voice', acl: 'SETTINGS', render: function (box) { voicePage(box); } },
   { id: 'updates-source', label: 'tab.updates-source', icon: 'updates-source', acl: 'SETTINGS', render: function (box) { updatesSourcePage(box); } }
 ];
+var PS_GROUPS = [
+  ['general', ['brand', 'setup', 'modules', 'languages', 'datetime', 'countries']],
+  ['account', ['accounts', 'friends', 'otp', 'app-versions']],
+  ['catalog', ['categories', 'tags']],
+  ['messaging', ['sms', 'email', 'push']],
+  ['payment', ['payment-methods']],
+  ['pages', ['events', 'referral-rules', 'report-titles', 'report-rules', 'support-departments', 'support-canned', 'support-settings', 'voice', 'updates-source']]
+];
+PS_SECTIONS.sort(function (a, b) { return psOrder(a.id) - psOrder(b.id); });
+
+function psOrder(id) {
+  var n = 0;
+  for (var i = 0; i < PS_GROUPS.length; i++) {
+    var at = PS_GROUPS[i][1].indexOf(id);
+    if (at !== -1) return n + at;
+    n += PS_GROUPS[i][1].length;
+  }
+  return n;
+}
+
+function psGroupOf(id) {
+  for (var i = 0; i < PS_GROUPS.length; i++) if (PS_GROUPS[i][1].indexOf(id) !== -1) return PS_GROUPS[i][0];
+  return 'pages';
+}
+
 var PS_LEGACY = {
   'settings/brand': 'brand',
   'settings/setup': 'setup',
@@ -212,10 +237,11 @@ function psPaintList(allowed, page) {
   ps.list.setAttribute('aria-label', t('ps.sections'));
   ps.list.setAttribute('aria-orientation', window.matchMedia && window.matchMedia('(max-width: 767px)').matches ? 'horizontal' : 'vertical');
   var focused = ps.list.contains(document.activeElement);
-  var have = Array.prototype.map.call(ps.list.children, function (a) { return a.getAttribute('data-ps-section'); }).join(',');
+  var have = Array.prototype.map.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) { return a.getAttribute('data-ps-section'); }).join(',');
   if (have && have === allowed.map(function (s) { return s.id; }).join(',')) {
     var cur = null;
-    Array.prototype.forEach.call(ps.list.children, function (a) {
+    Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-group]'), function (g) { g.textContent = t('ps.group.' + g.getAttribute('data-ps-group')); });
+    Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) {
       var id = a.getAttribute('data-ps-section');
       var on = id === page;
       a.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -229,7 +255,13 @@ function psPaintList(allowed, page) {
   }
   clear(ps.list);
   var current = null;
+  var lastGroup = null;
   allowed.forEach(function (s) {
+    var grp = psGroupOf(s.id);
+    if (grp !== lastGroup) {
+      lastGroup = grp;
+      ps.list.appendChild(h('div', { class: 'ps-group', role: 'presentation', 'data-ps-group': grp, text: t('ps.group.' + grp) }));
+    }
     var on = s.id === page;
     var a = h('a', { href: hashFor(s.id), role: 'tab', id: 'ps-tab-' + s.id, class: 'ps-item', 'aria-selected': on ? 'true' : 'false', 'aria-controls': 'project-settings-body', tabindex: on ? '0' : '-1', 'data-ps-section': s.id },
       icon(s.icon, 'h-4 w-4'), h('span', { class: 'truncate', text: t(s.label) }));

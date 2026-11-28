@@ -40,6 +40,7 @@ var PL_MESSAGES = {
     'nav.purchases': 'خریدها',
     'nav.chat': 'گفتگو',
     'settings.project': 'تنظیمات پروژه',
+    'settings.console': 'تنظیمات کنسول',
     'top.search': 'جست‌وجو',
     'top.searchPages': 'جست‌وجوی صفحه‌ها',
     'top.noResults': 'صفحه‌ای پیدا نشد',
@@ -98,6 +99,7 @@ var PL_MESSAGES = {
     'nav.purchases': 'Purchases',
     'nav.chat': 'Chat',
     'settings.project': 'Project settings',
+    'settings.console': 'Console settings',
     'top.search': 'Search',
     'top.searchPages': 'Search pages',
     'top.noResults': 'No page found',
@@ -506,7 +508,6 @@ window.NakamaPlane = { icon: plIcon, iconD: plIconD };
 function paintSky() {}
 
 var DIRECT = ['/', '/players', '/groups', '/storage', '/storage-indexes', '/matches', '/leaderboards', '/notifications', '/payments', '/chat'];
-var SETTINGS_PAGES = [['users', 'settings.users', 'users'], ['general', 'settings.general', 'toggle'], ['config', 'settings.config', 'fileCode'], ['data-management', 'settings.data', 'database'], ['audit-log', 'settings.audit', 'list']];
 var NATIVE_LABEL = { '/payments': 'nav.purchases', '/chat': 'nav.chat' };
 var HREF_ICON = { '': 'dashboard', players: 'user', groups: 'users', storage: 'database', 'storage-indexes': 'list', matches: 'gamepad', leaderboards: 'trophy', notifications: 'bell', payments: 'card', chat: 'message', apiexplorer: 'terminal', 'api-explorer': 'terminal', modules: 'cpu', runtime: 'cpu', overview: 'dashboard', shop: 'shopping', currencies: 'coins', metas: 'chart', prizes: 'gift', products: 'shopping', offers: 'tag', 'entry-offers': 'clock', 'offer-preview': 'eye', 'offer-report': 'chart', 'offer-settings': 'sliders', 'tag-discounts': 'tag', 'tag-discount-preview': 'eye', 'tag-discount-settings': 'sliders', 'friend-gifts': 'handHeart', 'friend-gift-rules': 'shield', 'friend-gift-settings': 'sliders', 'friend-gift-report': 'chart', gifts: 'ticket', 'event-types': 'zap', 'event-rules': 'trophy', 'meta-rules': 'sliders', 'meta-relations': 'share', 'level-tables': 'ladder', streaks: 'flame', tasks: 'checklist', 'task-groups': 'layers', items: 'backpack', achievements: 'medal', 'chance-games': 'dice', 'prize-groups': 'package', events: 'zap', games: 'puzzle', updates: 'gitMerge', 'event-log': 'list', referrals: 'share', faqs: 'help', news: 'newspaper', banners: 'flagBanner', 'banner-lists': 'slideshow', sponsors: 'handshake', 'auto-rules': 'zap', 'notify-categories': 'tag', comments: 'message', 'remote-config': 'sliders', reports: 'flag', 'player-reports': 'user', restrictions: 'micoff', 'chat-words': 'type', 'chat-quota': 'message', 'chat-quota-settings': 'sliders', 'chat-quota-report': 'chart', activity: 'activity', tickets: 'ticket', 'live-chat': 'headset', users: 'users', general: 'toggle', config: 'fileCode', 'data-management': 'database', 'audit-log': 'list', 'project-settings': 'settings', content: 'cloudDown', 'content-packs': 'cloudDown', 'content-settings': 'sliders', insights: 'chart', 'insights-overview': 'chart', 'insights-sessions': 'activity', heatmaps: 'flame', 'insights-settings': 'sliders' };
 
@@ -585,12 +586,9 @@ function railModel() {
     if (info.external && !helpLinks.some(function (h) { return h.href === info.href; })) helpLinks.push(info);
   });
   if (devLinks.length) model.groups.push({ id: 'developer', label: pst('group.developer'), icon: 'code', links: devLinks });
+  applyAreas(model);
   var settingsLinks = [];
-  if (consoleSettings) {
-    SETTINGS_PAGES.forEach(function (sp) {
-      settingsLinks.push({ href: '#/settings/' + sp[0], label: pst(sp[1]), icon: sp[2], badge: 0 });
-    });
-  }
+  if (consoleSettings) settingsLinks.push({ href: '#/settings/users', label: pst('settings.console'), icon: 'sliders', badge: 0, match: ['#/settings'] });
   var psApi = nc() && nc().projectSettings;
   var psEntry = document.querySelector('[data-ps-nav] a[href]');
   if (psApi && psApi.allowed()) settingsLinks.push({ href: psApi.href(), label: pst('settings.project'), icon: 'settings', badge: 0, ps: true });
@@ -602,6 +600,58 @@ function railModel() {
   return model;
 }
 
+function applyAreas(model) {
+  var api = nc();
+  var am = api && api.areaModel ? api.areaModel() : null;
+  if (!am) return model;
+  var claims = [];
+  am.areas.forEach(function (a) { (a.match || []).forEach(function (p) { claims.push({ path: p, area: a }); }); });
+  function owner(href) {
+    if (!/^#\//.test(href || '')) return null;
+    var p = href.split('?')[0];
+    var best = null;
+    claims.forEach(function (c) {
+      if (p === c.path || p.indexOf(c.path + '/') === 0) { if (!best || c.path.length > best.path.length) best = c; }
+    });
+    return best ? best.area : null;
+  }
+  var rest = { game: [] };
+  var used = {};
+  function keep(mode, l) { (rest[mode] = rest[mode] || []).push(l); }
+  model.direct.forEach(function (l) { if (!owner(l.href)) keep('game', l); });
+  var extra = [];
+  model.groups.forEach(function (g) {
+    var mode = am.groupMode[g.id] || null;
+    var left = g.links.filter(function (l) { return !owner(l.href); });
+    if (!left.length) return;
+    if (mode) left.forEach(function (l) { keep(mode, l); });
+    else extra.push({ id: g.id, label: g.label, icon: g.icon, links: left });
+  });
+  var areaLinks = {};
+  am.areas.forEach(function (a) {
+    if (a.hidden || !a.href) return;
+    areaLinks[a.id] = { href: a.href, label: a.label, icon: a.icon, badge: a.badge || 0, match: a.match, area: a.id, group: '', groupLabel: '' };
+  });
+  var modes = [];
+  am.modes.forEach(function (m) {
+    var links = [];
+    (m.order || []).forEach(function (o) {
+      if (areaLinks[o]) { if (!used[o]) { links.push(areaLinks[o]); used[o] = true; } return; }
+      var hit = (rest[m.id] || []).filter(function (l) { return routePath(l.href) === routePath(o); })[0];
+      if (hit) { links.push(hit); hit.__used = true; }
+    });
+    am.areas.forEach(function (a) { if (a.mode === m.id && areaLinks[a.id] && !used[a.id]) { links.push(areaLinks[a.id]); used[a.id] = true; } });
+    (rest[m.id] || []).forEach(function (l) { if (!l.__used) links.push(l); });
+    if (links.length) modes.push({ id: m.id, label: m.label, icon: m.icon, links: links });
+  });
+  var game = modes.filter(function (m) { return m.id === 'game'; })[0];
+  model.direct = game ? game.links : [];
+  model.gameLabel = game ? game.label : null;
+  model.groups = modes.filter(function (m) { return m.id !== 'game'; }).concat(extra);
+  model.areas = true;
+  return model;
+}
+
 function groupActive(g, hash) {
   return g.links.some(function (l) { return linkActive(l, hash); });
 }
@@ -609,6 +659,7 @@ function groupActive(g, hash) {
 function linkActive(l, hash) {
   if (l.ps) return /^#\/project-settings(\/|$)/.test(hash || currentHash());
   if (/^#\/project-settings/.test(hash || currentHash())) return false;
+  if (l.match) return l.match.some(function (p) { return hrefActive(p, hash); });
   return hrefActive(l.href, hash);
 }
 
@@ -627,16 +678,14 @@ function allPages() {
   if (!m) return [];
   var out = [];
   m.direct.forEach(function (l) { out.push({ label: l.label, href: l.href, icon: l.icon, group: '' }); });
-  var hubs = nc() && nc().pageTabs ? nc().pageTabs() : [];
   m.groups.forEach(function (g) {
     g.links.forEach(function (l) {
       out.push({ label: l.label, href: l.href, icon: l.icon, group: l.groupLabel ? g.label + ' · ' + l.groupLabel : g.label });
-      var hub = hubOf(hubs, l.href);
-      if (hub) hub.tabs.forEach(function (tab) {
-        if (tab.first && tab.label === hub.label) return;
-        out.push({ label: tab.label, href: tab.href, icon: HREF_ICON[tab.id] || l.icon, group: g.label + ' · ' + hub.label, tab: true });
-      });
     });
+  });
+  if (nc() && typeof nc().areaSearch === 'function') nc().areaSearch().forEach(function (it) {
+    if (out.some(function (o) { return o.href === it.href && o.label === it.label; })) return;
+    out.push({ label: it.label, href: it.href, icon: it.icon || iconFor(it.href), group: it.group, tab: true, ps: it.ps });
   });
   if (m.settings) m.settings.links.forEach(function (l) { out.push({ label: l.label, href: l.href, icon: l.icon, group: m.settings.label, ps: l.ps }); });
   if (nc() && typeof nc().searchItems === 'function') nc().searchItems().forEach(function (it) { if (it && it.label && it.href) out.push({ label: it.label, href: it.href, icon: it.icon, group: it.group || '' }); });
@@ -647,27 +696,6 @@ function allPages() {
     out.push({ label: pst('palette.calendar', { name: D.t('cal.' + id) }), href: '#' + location.hash.slice(1), icon: 'calendar', group: pst('palette.group.settings'), action: function () { if (id !== D.calendarPref()) D.setCalendarPref(id); } });
   });
   return out;
-}
-
-function hubOf(hubs, href) {
-  var base = (href || '').split('?')[0];
-  return hubs.filter(function (hb) { return base === hb.href || base.indexOf(hb.href + '/') === 0; })[0] || null;
-}
-
-function tabInfo(hash) {
-  var api = nc();
-  if (!api || !api.pageTabs) return null;
-  var path = (hash || currentHash()).split('?')[0];
-  var best = null;
-  api.pageTabs().forEach(function (hb) {
-    if (path !== hb.href && path.indexOf(hb.href + '/') !== 0) return;
-    hb.tabs.forEach(function (tab) {
-      if (path === tab.href || path.indexOf(tab.href + '/') === 0) {
-        if (!best || tab.href.length > best.tab.href.length) best = { hub: hb, tab: tab };
-      }
-    });
-  });
-  return best;
 }
 
 function pageInfo(hash) {
@@ -695,7 +723,7 @@ var rail = { el: null, side: null, key: '', model: null, tip: null, mode: null, 
 function modesOf(model) {
   var out = [];
   if (model.direct.length) {
-    if (!model.game) model.game = { id: 'game', label: pst('group.game'), icon: 'home', links: model.direct };
+    if (!model.game) model.game = { id: 'game', label: model.gameLabel || pst('group.game'), icon: 'home', links: model.direct };
     out.push(model.game);
   }
   model.groups.forEach(function (g) { out.push(g); });
@@ -1009,12 +1037,17 @@ function crumbsFor(bar) {
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];
   if (info && info.group && info.group.id !== 'settings') out.push({ label: info.group.label, href: null });
-  if (nat.length >= 2) return out.concat(nat);
-  var tab = info ? tabInfo() : null;
-  if (tab && !(tab.tab.first && tab.tab.label === tab.hub.label)) {
-    out.push({ label: tab.hub.label, href: tab.hub.tabs[0].href });
-    out.push({ label: tab.tab.label, href: null });
-  } else if (info) out.push({ label: info.link.label, href: null });
+  var at = nc() && nc().areaAt ? nc().areaAt() : null;
+  if (nat.length >= 2 && !(at && at.tab && at.tab.multi)) return out.concat(nat);
+  if (at && info) {
+    out.push({ label: at.area.label, href: at.area.href });
+    if (at.tab && at.tab.multi && at.tab.label !== at.area.label) out.push({ label: at.tab.label, href: at.tab.href });
+    if (at.entry && (at.entry.tool || at.entry.multi) && at.entry.label !== (at.tab && at.tab.label)) out.push({ label: at.entry.label, href: null });
+    out = out.filter(function (c, i) { return !i || c.label !== out[i - 1].label; });
+    out[out.length - 1].href = null;
+    return out;
+  }
+  if (info) out.push({ label: info.link.label, href: null });
   else if (nat.length) out = out.concat(nat);
   if (!out.length) {
     var mods = nc() && nc().modules;
@@ -1050,7 +1083,7 @@ function segIndicator(seg) {
 }
 
 function paintTabs(box, info) {
-  var g = info && info.group && (info.group.id === 'economy' || info.group.id === 'publication' || info.group.id === 'moderation' || info.group.id === 'support') ? info.group : null;
+  var g = info && info.group && !info.link.area && (info.group.id === 'economy' || info.group.id === 'publication' || info.group.id === 'moderation' || info.group.id === 'support') ? info.group : null;
   if (g) {
     var sib = g.links.filter(function (l) { return (l.group || '') === (info.link.group || ''); });
     g = sib.length > 1 ? { id: g.id, label: info.link.groupLabel || g.label, links: sib } : null;
@@ -1547,7 +1580,7 @@ function markPage() {
   var cards = box.querySelectorAll(CARD_SEL + ', .bg-white.shadow.rounded-md');
   var tables = box.querySelectorAll('table');
   var tabs = box.querySelector('.x-tab-group');
-  var list = !!box.querySelector('.eco-shop') || !tabs && tables.length >= 1 && cards.length === tables.length && cards.length <= 2 && !box.querySelector('[_echarts_instance_]');
+  var list = !!box.querySelector('.eco-hub') || !tabs && tables.length >= 1 && cards.length === tables.length && cards.length <= 2 && !box.querySelector('[_echarts_instance_]');
   if (list !== box.hasAttribute('data-pl-list')) box.toggleAttribute('data-pl-list', list);
 }
 

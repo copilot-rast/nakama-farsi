@@ -23,12 +23,17 @@ function crumbsFor(bar) {
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];
   if (info && info.group && info.group.id !== 'settings') out.push({ label: info.group.label, href: null });
-  if (nat.length >= 2) return out.concat(nat);
-  var tab = info ? tabInfo() : null;
-  if (tab && !(tab.tab.first && tab.tab.label === tab.hub.label)) {
-    out.push({ label: tab.hub.label, href: tab.hub.tabs[0].href });
-    out.push({ label: tab.tab.label, href: null });
-  } else if (info) out.push({ label: info.link.label, href: null });
+  var at = nc() && nc().areaAt ? nc().areaAt() : null;
+  if (nat.length >= 2 && !(at && at.tab && at.tab.multi)) return out.concat(nat);
+  if (at && info) {
+    out.push({ label: at.area.label, href: at.area.href });
+    if (at.tab && at.tab.multi && at.tab.label !== at.area.label) out.push({ label: at.tab.label, href: at.tab.href });
+    if (at.entry && (at.entry.tool || at.entry.multi) && at.entry.label !== (at.tab && at.tab.label)) out.push({ label: at.entry.label, href: null });
+    out = out.filter(function (c, i) { return !i || c.label !== out[i - 1].label; });
+    out[out.length - 1].href = null;
+    return out;
+  }
+  if (info) out.push({ label: info.link.label, href: null });
   else if (nat.length) out = out.concat(nat);
   if (!out.length) {
     var mods = nc() && nc().modules;
@@ -64,7 +69,7 @@ function segIndicator(seg) {
 }
 
 function paintTabs(box, info) {
-  var g = info && info.group && (info.group.id === 'economy' || info.group.id === 'publication' || info.group.id === 'moderation' || info.group.id === 'support') ? info.group : null;
+  var g = info && info.group && !info.link.area && (info.group.id === 'economy' || info.group.id === 'publication' || info.group.id === 'moderation' || info.group.id === 'support') ? info.group : null;
   if (g) {
     var sib = g.links.filter(function (l) { return (l.group || '') === (info.link.group || ''); });
     g = sib.length > 1 ? { id: g.id, label: info.link.groupLabel || g.label, links: sib } : null;

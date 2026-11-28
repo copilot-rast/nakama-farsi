@@ -7,6 +7,9 @@ var MODULE_LIST = [
   { id: 'quiz', group: 'compete', icon: 'help', routes: ['quiz'], api: 'NakamaQuiz' },
   { id: 'campaign', group: 'compete', icon: 'flag', routes: ['campaign'], api: 'NakamaCampaign' },
   { id: 'chance', group: 'compete', icon: 'dice', pages: ['chance-games'] },
+  { id: 'game-matches', group: 'compete', icon: 'gamepad', pages: ['game-matches'] },
+  { id: 'bots', group: 'compete', icon: 'cpu', pages: ['bots', 'stealth-bots'] },
+  { id: 'stealth-bots', group: 'compete', icon: 'eyeoff', pages: ['stealth-bots'] },
   { id: 'offers', group: 'sales', icon: 'tag', pages: ['offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings'] },
   { id: 'tag-discounts', group: 'sales', icon: 'seal', pages: ['tag-discounts', 'tag-discount-preview', 'tag-discount-settings'] },
   { id: 'avatar', group: 'sales', icon: 'user', pages: ['avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings'] },
@@ -71,8 +74,12 @@ function moduleOfRoute(hash) {
 }
 
 function pageModuleOn(page) {
-  var id = moduleOfPage(page);
-  return !id || moduleOn(id);
+  return !moduleOffFor(page);
+}
+
+function moduleOffFor(page) {
+  for (var i = 0; i < MODULE_LIST.length; i++) if ((MODULE_LIST[i].pages || []).indexOf(page) !== -1 && !moduleOn(MODULE_LIST[i].id)) return MODULE_LIST[i].id;
+  return null;
 }
 
 function modulesKey() {
@@ -140,12 +147,14 @@ function modulePageCount(m) {
 }
 
 function moduleWhere(m) {
-  if (m.routes && !(m.pages || []).length) return t('mod.where.menu', { name: t('mod.name.' + m.id) });
-  var page = m.pages[0];
-  if (HUB_OF[page] === 'shop') return t('nav.shop') + ' › ' + t('shop.tab.' + shopTabOf(page).id);
-  var sec = sectionOf(page);
-  var grp = navGroupOf(sec, page);
-  return t(SECTION_LABEL[sec]) + (grp ? ' › ' + t('navg.' + grp) : '');
+  var e = null;
+  (m.pages || []).some(function (p) { e = entryOf(p); return !!e; });
+  if (!e) AREAS.some(function (a) { e = areaEntries(a).filter(function (x) { return x.foreign && x.mod === m.id; })[0] || null; return !!e; });
+  if (!e) return t('mod.where.menu', { name: t('mod.name.' + m.id) });
+  var mode = AREA_MODES.filter(function (x) { return x.id === e.area.mode; })[0];
+  var tab = entryTab(e);
+  var many = areaTabsOf(e.area).length > 1;
+  return (mode ? modeLabel(mode) + ' › ' : '') + areaLabel(e.area) + (tab && many ? ' › ' + tabLabelOf(tab) : '');
 }
 
 function moduleIcon(name, cls) {
