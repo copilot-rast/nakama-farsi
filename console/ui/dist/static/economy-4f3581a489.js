@@ -35709,7 +35709,7 @@ function loginFields() {
       ] },
       { name: 'codes.ipHourly', type: 'number', label: 'f.lg.ipHourly', hint: 'f.lg.ipHourly.hint', required: true, min: 1, max: 10000 },
       { type: 'heading', label: 'lg.templates' },
-      { type: 'static', label: 'lg.placeholders', render: function () { return h('span', { class: 'text-sm', dir: 'ltr', text: '{code}  {minutes}  {app}  {email}' }); } },
+      { name: 'placeholders', type: 'static', readonly: true, label: 'lg.placeholders', render: function () { return h('span', { class: 'text-sm', dir: 'ltr', text: '{code}  {minutes}  {app}  {email}' }); } },
       tr('templates.resetSubject', { label: 'f.lg.resetSubject', required: true, max: 200 }),
       tr('templates.resetBody', { label: 'f.lg.resetBody', hint: 'f.lg.body.hint', multiline: true, rows: 5, required: true, max: 4000 }),
       tr('templates.verifySubject', { label: 'f.lg.verifySubject', required: true, max: 200 }),
