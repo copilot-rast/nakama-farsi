@@ -1629,6 +1629,84 @@
       "inventoryx"
     ]
   },
+  "EMAIL_ALREADY_VERIFIED": {
+    "status": 409,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_CODE_EXPIRED": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_CODE_INVALID": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_CODE_NOT_FOUND": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_CODE_TOO_MANY_ATTEMPTS": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_INVALID": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_IN_USE": {
+    "status": 409,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_NOT_SET": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_NOT_VERIFIED": {
+    "status": 403,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_RATE_LIMITED": {
+    "status": 429,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_TOO_SOON": {
+    "status": 429,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_UNAVAILABLE": {
+    "status": 503,
+    "modules": [
+      "base"
+    ]
+  },
+  "EMAIL_VERIFY_DISABLED": {
+    "status": 403,
+    "modules": [
+      "base"
+    ]
+  },
   "END_IN_PAST": {
     "status": 400,
     "modules": [
@@ -1799,6 +1877,42 @@
     "status": 409,
     "modules": [
       "economy"
+    ]
+  },
+  "GOOGLE_AUDIENCE_MISMATCH": {
+    "status": 401,
+    "modules": [
+      "base"
+    ]
+  },
+  "GOOGLE_CLIENT_ID_DUPLICATE": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "GOOGLE_CLIENT_ID_INVALID": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "GOOGLE_NOT_CONFIGURED": {
+    "status": 412,
+    "modules": [
+      "base"
+    ]
+  },
+  "GOOGLE_TOKEN_INVALID": {
+    "status": 401,
+    "modules": [
+      "base"
+    ]
+  },
+  "GOOGLE_UNAVAILABLE": {
+    "status": 503,
+    "modules": [
+      "base"
     ]
   },
   "GROUP_NOT_FOUND": {
@@ -3079,6 +3193,19 @@
       "base"
     ]
   },
+  "LOGIN_METHODS_EMPTY": {
+    "status": 400,
+    "modules": [
+      "base"
+    ]
+  },
+  "LOGIN_METHOD_DISABLED": {
+    "status": 403,
+    "modules": [
+      "base",
+      "publication"
+    ]
+  },
   "MATCH_CANCELLED": {
     "status": 409,
     "modules": [
@@ -3567,7 +3694,14 @@
   "PASSWORD_RESET_DISABLED": {
     "status": 403,
     "modules": [
-      "account"
+      "account",
+      "base"
+    ]
+  },
+  "PASSWORD_RESET_FAILED": {
+    "status": 409,
+    "modules": [
+      "base"
     ]
   },
   "PAYMENT_ALREADY_SETTLED": {
@@ -4442,6 +4576,12 @@
       "base"
     ]
   },
+  "SERVER_KEY_INVALID": {
+    "status": 401,
+    "modules": [
+      "base"
+    ]
+  },
   "SERVICE_NOT_FOUND": {
     "status": 404,
     "modules": [
@@ -5057,6 +5197,12 @@
     "status": 400,
     "modules": [
       "economy"
+    ]
+  },
+  "TEMPLATE_NEEDS_CODE": {
+    "status": 400,
+    "modules": [
+      "base"
     ]
   },
   "TEXT_REQUIRED": {

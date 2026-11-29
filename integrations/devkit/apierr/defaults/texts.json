@@ -1171,6 +1171,58 @@
     "en": "The economy module is not available.",
     "fa": "ماژول اقتصاد در دسترس نیست."
   },
+  "EMAIL_ALREADY_VERIFIED": {
+    "en": "This email is already confirmed.",
+    "fa": "این ایمیل قبلاً تأیید شده است."
+  },
+  "EMAIL_CODE_EXPIRED": {
+    "en": "The code has expired. Ask for a new one.",
+    "fa": "کد منقضی شده. کد تازه بخواهید."
+  },
+  "EMAIL_CODE_INVALID": {
+    "en": "The code is wrong.",
+    "fa": "کد درست نیست."
+  },
+  "EMAIL_CODE_NOT_FOUND": {
+    "en": "No active code. Ask for a new one.",
+    "fa": "کد فعالی نیست. کد تازه بخواهید."
+  },
+  "EMAIL_CODE_TOO_MANY_ATTEMPTS": {
+    "en": "Too many wrong codes. Ask for a new one.",
+    "fa": "کد اشتباه زیاد وارد شد. کد تازه بخواهید."
+  },
+  "EMAIL_INVALID": {
+    "en": "Enter a valid email address.",
+    "fa": "یک ایمیل درست وارد کنید."
+  },
+  "EMAIL_IN_USE": {
+    "en": "This email already has an account. Sign in with your password, then link Google.",
+    "fa": "این ایمیل حساب دارد. اول با رمز وارد شوید، بعد گوگل را وصل کنید."
+  },
+  "EMAIL_NOT_SET": {
+    "en": "This account has no email.",
+    "fa": "این حساب ایمیل ندارد."
+  },
+  "EMAIL_NOT_VERIFIED": {
+    "en": "Confirm your email first.",
+    "fa": "اول ایمیل خود را تأیید کنید."
+  },
+  "EMAIL_RATE_LIMITED": {
+    "en": "Too many code requests. Try again later.",
+    "fa": "درخواست کد زیاد شده. بعداً امتحان کنید."
+  },
+  "EMAIL_TOO_SOON": {
+    "en": "Wait a little before asking for a new code.",
+    "fa": "کمی صبر کنید و بعد کد تازه بخواهید."
+  },
+  "EMAIL_UNAVAILABLE": {
+    "en": "Email cannot be sent right now.",
+    "fa": "الان امکان فرستادن ایمیل نیست."
+  },
+  "EMAIL_VERIFY_DISABLED": {
+    "en": "Email confirmation is turned off.",
+    "fa": "تأیید ایمیل خاموش است."
+  },
   "END_IN_PAST": {
     "en": "The end time has already passed.",
     "fa": "زمان پایان گذشته است."
@@ -1290,6 +1342,30 @@
   "GIFT_NOT_STARTED": {
     "en": "This gift code is not active yet.",
     "fa": "این کد هدیه هنوز فعال نشده است."
+  },
+  "GOOGLE_AUDIENCE_MISMATCH": {
+    "en": "This Google sign-in was made for another app.",
+    "fa": "این ورود گوگل برای برنامهٔ دیگری ساخته شده است."
+  },
+  "GOOGLE_CLIENT_ID_DUPLICATE": {
+    "en": "This client ID is already in the list.",
+    "fa": "این شناسه در فهرست هست."
+  },
+  "GOOGLE_CLIENT_ID_INVALID": {
+    "en": "This client ID is not valid.",
+    "fa": "این شناسهٔ کلاینت درست نیست."
+  },
+  "GOOGLE_NOT_CONFIGURED": {
+    "en": "Google sign-in is not set up yet.",
+    "fa": "ورود با گوگل هنوز راه‌اندازی نشده است."
+  },
+  "GOOGLE_TOKEN_INVALID": {
+    "en": "The Google sign-in could not be checked. Try again.",
+    "fa": "ورود با گوگل تأیید نشد. دوباره امتحان کنید."
+  },
+  "GOOGLE_UNAVAILABLE": {
+    "en": "Google cannot be reached right now. Try again soon.",
+    "fa": "الان به گوگل دسترسی نداریم. کمی بعد امتحان کنید."
   },
   "GROUP_NOT_FOUND": {
     "en": "Group not found.",
@@ -2099,6 +2175,14 @@
     "en": "No device state report for this player.",
     "fa": "گزارشی از وضعیت دستگاه این بازیکن نیست."
   },
+  "LOGIN_METHODS_EMPTY": {
+    "en": "Keep at least one login method on.",
+    "fa": "دست‌کم یک روش ورود را روشن بگذارید."
+  },
+  "LOGIN_METHOD_DISABLED": {
+    "en": "This sign-in method is turned off.",
+    "fa": "این روش ورود خاموش است."
+  },
   "MATCH_CANCELLED": {
     "en": "The match was cancelled.",
     "fa": "مسابقه لغو شد."
@@ -2426,6 +2510,10 @@
   "PASSWORD_RESET_DISABLED": {
     "en": "Password reset by SMS is turned off.",
     "fa": "بازیابی رمز عبور با پیامک خاموش است."
+  },
+  "PASSWORD_RESET_FAILED": {
+    "en": "The password could not be changed. Ask for a new code.",
+    "fa": "رمز عوض نشد. کد تازه بخواهید."
   },
   "PASSWORD_TOO_LONG": {
     "en": "The password can be at most {max} characters.",
@@ -3007,6 +3095,10 @@
     "en": "You cannot send messages in this match.",
     "fa": "در این مسابقه نمی‌توانی پیام بفرستی."
   },
+  "SERVER_KEY_INVALID": {
+    "en": "The server key is wrong.",
+    "fa": "کلید سرور درست نیست."
+  },
   "SERVICE_NOT_FOUND": {
     "en": "Service not found.",
     "fa": "سرویس پیدا نشد."
@@ -3414,6 +3506,10 @@
   "TASK_REQUIRED": {
     "en": "A task is required.",
     "fa": "تسک لازم است."
+  },
+  "TEMPLATE_NEEDS_CODE": {
+    "en": "The text must contain {code}.",
+    "fa": "متن باید {code} داشته باشد."
   },
   "TEXT_REQUIRED": {
     "en": "Please write the text.",
