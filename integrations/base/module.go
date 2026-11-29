@@ -6,8 +6,10 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
+	"github.com/heroiclabs/nakama/v3/internal/googleid"
 	"github.com/heroiclabs/nakama/v3/internal/objectstore"
 
 	"github.com/heroiclabs/nakama-common/runtime"
@@ -26,6 +28,8 @@ type service struct {
 	voiceHTTP  *http.Client
 	config     runtime.Config
 	env        map[string]string
+	google     *googleid.Verifier
+	googleOnce sync.Once
 }
 
 func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.NakamaModule, initializer runtime.Initializer) error {
@@ -66,7 +70,16 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	if err := svc.registerConfigTransfer(initializer); err != nil {
 		return err
 	}
+	if err := svc.registerLoginHTTP(initializer); err != nil {
+		return err
+	}
+	if err := svc.registerLoginGates(initializer); err != nil {
+		return err
+	}
 	if err := svc.registerRuleHooks(initializer); err != nil {
+		return err
+	}
+	if err := svc.registerLoginAfterHooks(initializer); err != nil {
 		return err
 	}
 	if err := svc.registerModerationHooks(initializer); err != nil {
@@ -92,6 +105,7 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	go svc.chatQuotaLoop(ctx)
 	go svc.accountDeleteLoop(ctx)
 	go svc.commLoop(ctx)
+	go svc.emailCodeSweepLoop(ctx)
 	logger.Info("Base module registered")
 	return nil
 }

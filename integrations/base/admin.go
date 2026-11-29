@@ -33,6 +33,8 @@ func (s *service) registerConsoleHTTP(initializer runtime.Initializer) error {
 		{consolePrefix + "/setup", http.MethodGet, s.setupGet},
 		{consolePrefix + "/setup", http.MethodPut, s.setupPut},
 		{consolePrefix + "/setup/claim", http.MethodPost, s.setupClaim},
+		{consolePrefix + "/login-settings", http.MethodGet, s.loginSettingsGet},
+		{consolePrefix + "/login-settings", http.MethodPut, s.loginSettingsPut},
 		{consolePrefix + "/account-rules", http.MethodGet, s.rulesGet},
 		{consolePrefix + "/account-rules", http.MethodPut, s.rulesPut},
 		{consolePrefix + "/username-settings", http.MethodGet, s.usernameSettingsGet},

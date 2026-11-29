@@ -70,7 +70,7 @@ func defaultServerRules() serverRules {
 
 var serverRulesStore = settingsrow.New("base_server_rules", defaultServerRules)
 
-var maintenanceAlwaysOpen = map[string]bool{"base_app_version": true, "base_server_status": true, "base_languages": true, "base_set_language": true, "base_brand": true}
+var maintenanceAlwaysOpen = map[string]bool{"base_app_version": true, "base_server_status": true, "base_languages": true, "base_set_language": true, "base_brand": true, "base_login_methods": true}
 
 var maintenanceMessages = localized.Text{"fa": "بازی در حال به‌روزرسانی است. کمی بعد دوباره امتحان کن.", "en": "The game is under maintenance. Please try again soon.", "ar": "اللعبة قيد الصيانة. حاول مرة أخرى بعد قليل."}
 

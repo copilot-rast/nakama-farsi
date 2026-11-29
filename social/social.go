@@ -35,6 +35,7 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/heroiclabs/nakama/v3/internal/googleid"
 	"go.uber.org/zap"
 	"golang.org/x/oauth2"
 )
@@ -42,6 +43,8 @@ import (
 // Client is responsible for making calls to different providers
 type Client struct {
 	logger *zap.Logger
+
+	googleCertsURL string
 
 	client *http.Client
 
@@ -239,6 +242,7 @@ func NewClient(logger *zap.Logger, timeout time.Duration, googleCnf *oauth2.Conf
 
 		config:          googleCnf,
 		googleClientIDs: clientIDs,
+		googleCertsURL:  googleid.CertsURL(),
 	}
 }
 
@@ -371,7 +375,11 @@ func (c *Client) CheckGoogleToken(ctx context.Context, idToken string) (GooglePr
 		c.googleMutex.Lock()
 		if c.googleCertsRefreshAt < time.Now().UTC().Unix() {
 			certs := make(map[string]string, 3)
-			err := c.request(ctx, "google cert", "https://www.googleapis.com/oauth2/v1/certs", nil, &certs)
+			certsURL := c.googleCertsURL
+			if certsURL == "" {
+				certsURL = googleid.DefaultCertsURL
+			}
+			err := c.request(ctx, "google cert", certsURL, nil, &certs)
 			if err != nil {
 				c.googleMutex.Unlock()
 				return nil, err
