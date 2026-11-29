@@ -85,6 +85,7 @@ function areaDrain() {
       AREA_MODES.splice(after === -1 ? AREA_MODES.length : after + 1, 0, { id: d.mode, icon: d.modeDef.icon || 'page', label: d.modeDef.label || null });
     }
     if (d.groupMode) Object.keys(d.groupMode).forEach(function (g) { AREA_GROUP_MODE[g] = d.groupMode[g]; });
+    if (d.psLinks) d.psLinks.forEach(function (l) { PS_LINKS.push(l); });
     if (d.id) areaRegister(d);
   }
   areaSeen = q.length;
@@ -231,7 +232,7 @@ function entryTab(e) {
 
 function areaPanelPage(page) {
   var e = entryOf(page);
-  if (!e || e.foreign || e.ps || !e.tool || !entryIsSettings(e)) return false;
+  if (!e || e.foreign || e.ps || !e.tool || !entryIsSettings(e) || e.area.def.fullSettings) return false;
   var list = entryListOf(e);
   return !!list && !!list.page && !list.foreign;
 }
@@ -416,7 +417,6 @@ function foreignChrome(on) {
   var head = h1 && h1.parentElement && h1.parentElement.parentElement && host.el.contains(h1.parentElement.parentElement) ? h1.parentElement.parentElement : null;
   var cur = old.length === 1 ? old[0] : null;
   var placed = cur && cur.getAttribute('data-key') === key && (head ? cur.previousElementSibling === head : host.bundle ? cur.parentElement === host.el || (host.el.firstElementChild && cur.parentElement === host.el.firstElementChild) : cur.nextElementSibling === host.el);
-  if (h1 && h1.textContent !== strip.label) { h1.setAttribute('data-hub-title', h1.textContent); h1.textContent = strip.label; }
   if (placed) return;
   Array.prototype.forEach.call(old, function (x) { x.remove(); });
   var box = h('div', { class: 'eco-hub-foreign' + (host.bundle ? '' : ' eco-hub-native'), 'data-hub-foreign': e.area.id, 'data-key': key, 'data-l10n-skip': '', 'data-economy': 'hub' }, strip.el);
@@ -462,6 +462,7 @@ function areaModel() {
   areaDrain();
   if (!token()) return null;
   var areas = [];
+  if (PS_LINKS.length) areas.push({ id: 'ps-links', mode: 'settings', hidden: true, match: PS_LINKS.map(function (l) { return l.href.split('?')[0]; }) });
   AREAS.forEach(function (area) {
     var paths = areaPaths(area);
     if (!areaVisible(area)) { areas.push({ id: area.id, mode: area.mode, hidden: true, match: paths }); return; }
@@ -474,13 +475,14 @@ function areaModel() {
 function areaSearch() {
   areaDrain();
   var out = [];
+  PS_LINKS.filter(psLinkOk).forEach(function (l) { out.push({ label: textFor(l.label), href: l.href, group: t('ps.title') + ' · ' + t('ps.group.' + l.group), tab: true, icon: 'settings' }); });
   AREAS.forEach(function (area) {
     if (!areaVisible(area)) return;
     var mode = AREA_MODES.filter(function (m) { return m.id === area.mode; })[0];
     var group = (mode ? modeLabel(mode) + ' · ' : '') + areaLabel(area);
     var seen = {};
     areaVisibleTabs(area).forEach(function (tab) {
-      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+      tabLists(tab).concat(tabAllTools(area, tab)).forEach(function (e) {
         if (seen[e.key]) return;
         seen[e.key] = true;
         var label = entrySearchLabel(e);
@@ -490,4 +492,31 @@ function areaSearch() {
     });
   });
   return out;
+}
+
+function hubBadgeSet(a, n) {
+  var b = a.querySelector('.eco-tab-badge');
+  if (!n) { if (b) b.remove(); return; }
+  var txt = fmtNum(n);
+  if (!b) a.appendChild(h('span', { class: 'eco-tab-badge tabular-nums', text: txt }));
+  else if (b.textContent !== txt) b.textContent = txt;
+}
+
+function hubPaintBadges() {
+  Array.prototype.forEach.call(document.querySelectorAll('.eco-hub[data-hub]'), function (box) {
+    var area = AREA_BY[box.getAttribute('data-hub')];
+    if (!area) return;
+    areaVisibleTabs(area).forEach(function (tab) {
+      var a = box.querySelector('a[data-hub-tab="' + tab.id + '"]');
+      if (a) hubBadgeSet(a, tabBadge(tab));
+      tab.lists.forEach(function (e) {
+        var l = box.querySelector('a[data-hub-list="' + e.id + '"]');
+        if (l) hubBadgeSet(l, entryBadge(e));
+      });
+    });
+  });
+}
+
+function tabAllTools(area, tab) {
+  return tab.tools.concat(area.tools).filter(entryOk);
 }

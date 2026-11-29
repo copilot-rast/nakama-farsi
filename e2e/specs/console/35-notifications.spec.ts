@@ -56,11 +56,11 @@ test.afterAll(async () => {
 
 test.describe('notifications: console', () => {
   test('categories: seeded list, a new category off by default, the always-on rule; push settings with the log service and a masked FCM key', async ({ page }) => {
-    await open(page, '#/publication/notify-categories');
+    await open(page, '#/publication/messages/categories');
     const system = rows(page).filter({ hasText: 'پیام‌های مهم' });
     await expect(system).toHaveCount(1);
     await expect(system).toContainText('همیشه روشن');
-    await go(page, '#/publication/notify-categories/new');
+    await go(page, '#/publication/messages/categories/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(catKey);
@@ -97,7 +97,7 @@ test.describe('notifications: console', () => {
   });
 
   test('push campaign: channel, category, player filter, live count, sandbox delivery, opened and the dead token', async ({ page }) => {
-    await open(page, '#/publication/notifications/new?tagId=' + tagId);
+    await open(page, '#/publication/messages/notifications/new?tagId=' + tagId);
     const r = root(page);
     await r.locator('button[role="radio"][data-value="push_in_app"]').click();
     await expect(r).toContainText('پیام روی دستگاه‌های ثبت‌شدهٔ بازیکن می‌رود');
@@ -114,7 +114,7 @@ test.describe('notifications: console', () => {
     await expect(r.locator('[data-recipient-count]')).toHaveAttribute('data-recipient-count', '2');
     await expect(r.locator('[data-nt-with-push]')).toHaveAttribute('data-nt-with-push', '1');
     await r.locator('[data-nt-send]').click();
-    await expect(page).toHaveURL(/#\/publication\/notifications\/[0-9a-f-]{36}$/);
+    await expect(page).toHaveURL(/#\/publication\/messages\/notifications\/[0-9a-f-]{36}$/);
     const id = page.url().split('/').pop() as string;
     await expect(r.locator('[data-nt-status]')).toHaveAttribute('data-nt-status', 'done', { timeout: 30_000 });
     await expect(r.locator('[data-nt-kind="campaign"]')).toBeVisible();
@@ -140,7 +140,7 @@ test.describe('notifications: console', () => {
   });
 
   test('scheduled campaign in the project zone, cancel, and the test send', async ({ page }) => {
-    await open(page, '#/publication/notifications/new');
+    await open(page, '#/publication/messages/notifications/new');
     const r = root(page);
     await r.locator('button[role="radio"][data-value="push"]').click();
     await fillTranslated(field(r, /^عنوان$/), '', { fa: 'فردا ' + k });
@@ -162,7 +162,7 @@ test.describe('notifications: console', () => {
     await r.locator('[data-zone-input]').fill(day + 'T09:30');
     await r.locator('[data-nt-send]').click();
     await page.locator('[role="alertdialog"] button', { hasText: 'زمان‌بندی کن' }).click();
-    await expect(page).toHaveURL(/#\/publication\/notifications\/[0-9a-f-]{36}$/);
+    await expect(page).toHaveURL(/#\/publication\/messages\/notifications\/[0-9a-f-]{36}$/);
     const id = page.url().split('/').pop() as string;
     await expect(r.locator('[data-nt-status]')).toHaveAttribute('data-nt-status', 'scheduled');
     const n = await pub.get('/notifications/' + id);
@@ -174,16 +174,16 @@ test.describe('notifications: console', () => {
     await expect(toasts(page).last()).toContainText('ارسال لغو شد');
     const again = await consoleApi('POST', '/v2/console/publication/notifications/' + id + '/cancel');
     expect(again.status).toBe(409);
-    await go(page, '#/publication/notifications?kind=campaign&status=cancelled');
+    await go(page, '#/publication/messages/notifications?kind=campaign&status=cancelled');
     await expect(rows(page).filter({ hasText: 'فردا ' + k })).toHaveCount(1);
   });
 
   test('automatic rule: editor with the live sentence, one message per event, the repeat gap, opt-out, stats and the test send', async ({ page }) => {
     const type = await eco.post('/event-types', { key: evKey, name: { fa: 'رویداد پوش ' + k }, clientAllowed: true, isActive: true, rateLimit: 30 });
     made.types.push(type.id);
-    await open(page, '#/publication/auto-rules');
+    await open(page, '#/publication/messages/auto');
     await expect(rows(page).filter({ hasText: 'star_auto_badge' })).toHaveCount(1);
-    await go(page, '#/publication/auto-rules/new');
+    await go(page, '#/publication/messages/auto/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(ruleKey);
@@ -207,7 +207,7 @@ test.describe('notifications: console', () => {
     expect(sql(`SELECT string_agg(status || ':' || reason, ',' ORDER BY status, reason) FROM publication_auto_fire WHERE rule_id='${rule.id}'`)).toBe('sent:,skipped:cooldown,skipped:opted_out');
     await expect.poll(async () => (await rpc(A, 'publication_inbox', { lang: 'fa' })).data.items.some((x: any) => x.title === A.username + ' امتیاز گرفت' && x.body === 'امتیاز تو 7 شد'), { timeout: 30_000 }).toBe(true);
 
-    await go(page, '#/publication/auto-rules/' + rule.id);
+    await go(page, '#/publication/messages/auto/' + rule.id);
     await settlePanel(page);
     const st = panel(page).locator('[data-ar-stats]');
     await expect(st.locator('[data-ar-sent]')).toContainText('۱');
@@ -227,23 +227,23 @@ test.describe('notifications: console', () => {
   });
 
   test('sidebar, page search, English and 390px in dark mode without sideways scroll', async ({ page, spawn }) => {
-    await open(page, '#/publication/auto-rules');
-    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/auto-rules"] svg')).toHaveCount(1);
-    await go(page, '#/publication/notifications');
-    await expect(root(page).locator('[data-economy-tabs="notifications"] a[data-economy-tab="notify-categories"]')).toContainText('دسته‌های اعلان');
+    await open(page, '#/publication/messages/auto');
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/messages"] svg')).toHaveCount(1);
+    await go(page, '#/publication/messages/notifications');
+    await expect(root(page).locator('[data-economy-tabs="messages"] a[data-hub-tab="categories"]')).toContainText('دسته‌ها');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('اعلان‌های خودکار');
     await expect(page.locator('.pl-pal-row').first()).toContainText('اعلان‌های خودکار');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/publication\/auto-rules/);
+    await expect(page).toHaveURL(/#\/publication\/messages\/auto/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/publication/auto-rules?q=star_auto_wheel');
+    await go(page, '#/publication/messages/auto?q=star_auto_wheel');
     await expect(rows(page).first().locator('[data-ar-when]')).toContainText('When the free turn of "star_wheel_daily" is ready');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
 
     const m = await spawn({ signedIn: true, mode: 'dark', mobile: true });
-    for (const hash of ['#/publication/auto-rules', '#/publication/notify-categories', '#/publication/notifications/new']) {
+    for (const hash of ['#/publication/messages/auto', '#/publication/messages/categories', '#/publication/messages/notifications/new']) {
       await open(m, hash);
       await expect(m.locator('html')).toHaveClass(/dark/);
       await noHorizontalScroll(m);

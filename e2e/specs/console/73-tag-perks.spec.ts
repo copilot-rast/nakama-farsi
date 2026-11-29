@@ -54,8 +54,8 @@ test.afterAll(async () => {
 test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
   test('the shop has the tag discounts tab with its tools, and Ctrl K finds it', async ({ page }) => {
     await open(page, '#/economy/tag-discounts');
-    await expect(root(page).locator('[data-shop-tab="discounts"]')).toHaveText('تخفیف‌ها');
-    await expect(root(page).locator('[data-shop-sub="discounts"] [data-shop-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'تنظیمات']);
+    await expect(root(page).locator('[data-hub-tab="discounts"]')).toHaveText('تخفیف‌ها');
+    await expect(root(page).locator('[data-hub-sub="discounts"] [data-hub-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'تنظیمات']);
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input:visible').fill('تخفیف برچسب');
     await expect(page.locator('.pl-pal-row').first()).toContainText('تخفیف برچسب‌دارها');
@@ -64,7 +64,7 @@ test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
   });
 
   test('a prize gives a player tag for 30 days', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(k + '_vip30');
@@ -124,7 +124,7 @@ test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
   test('a chest has its kind, daily and total limits and hidden odds', async ({ page }) => {
     const prize = await eco.post('/prizes', { key: k + '_c5', name: { fa: '۵ سکه' }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'add', value: 5 }] });
     made.prizes.push(prize.id);
-    await open(page, '#/economy/chance-games/new');
+    await open(page, '#/economy/play/chance/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(k + '_chest');
@@ -148,7 +148,7 @@ test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
 
   test('the new pages fit a phone screen and read in English', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['#/economy/tag-discounts', '#/economy/tag-discounts/new', '#/economy/tag-discounts/preview', '#/economy/tag-discounts/settings', '#/economy/chance-games/new']) {
+    for (const hash of ['#/economy/tag-discounts', '#/economy/tag-discounts/new', '#/economy/tag-discounts/preview', '#/economy/tag-discounts/settings', '#/economy/play/chance/new']) {
       await open(page, hash);
       await settle(page);
       await test.step(hash, () => noHorizontalScroll(page));
@@ -156,8 +156,8 @@ test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, '#/economy/tag-discounts');
     await page.locator('.pl-tb-end .pl-seg-lang [data-locale="en"]').click();
-    await expect(root(page).locator('[data-shop-tab="discounts"]')).toHaveText('Discounts');
-    await expect(root(page).locator('[data-shop-sub="discounts"] [data-shop-tool]')).toHaveText(['Player preview', 'Settings']);
+    await expect(root(page).locator('[data-hub-tab="discounts"]')).toHaveText('Discounts');
+    await expect(root(page).locator('[data-hub-sub="discounts"] [data-hub-tool]')).toHaveText(['Player preview', 'Settings']);
     await page.locator('.pl-tb-end .pl-seg-lang [data-locale="fa-IR"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });

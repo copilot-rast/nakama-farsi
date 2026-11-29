@@ -57,7 +57,7 @@ test.afterAll(async () => {
 
 test.describe('chance games: chest slots, price ladder, pity and reveal', () => {
   test('console: a chest with an independent coin slot and a wheel with a ladder, a jackpot row, pity and reveal', async ({ page }) => {
-    await open(page, '#/economy/chance-games/new');
+    await open(page, '#/economy/play/chance/new');
     await settlePanel(page);
     let p = panel(page);
     await field(p, 'کلید').locator('input').fill(chestKey);
@@ -78,7 +78,7 @@ test.describe('chance games: chest slots, price ladder, pity and reveal', () => 
     await search(page, chestKey);
     await expect(rows(page).first().locator('[data-ch-rows]')).toHaveText('۱ خانهٔ مستقل');
 
-    await go(page, '#/economy/chance-games/new');
+    await go(page, '#/economy/play/chance/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill(wheelKey);

@@ -55,10 +55,10 @@ test.afterAll(async () => {
 
 test.describe('achievements: console', () => {
   test('editor: event condition with a live sentence, tiers with prizes and order check, list row and locked key', async ({ page }) => {
-    await open(page, '#/economy/achievements');
+    await open(page, '#/economy/progress/achievements');
     await expect(root(page)).toContainText('نشان‌هایی که بازیکن');
     await expect(rows(page).filter({ hasText: 'ستاره‌چین پرکار' })).toHaveCount(1);
-    await go(page, '#/economy/achievements/new');
+    await go(page, '#/economy/progress/achievements/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('دستاورد جدید');
@@ -104,7 +104,7 @@ test.describe('achievements: console', () => {
     await expect(panel(page).locator('[data-rows="tiers"] [data-row]')).toHaveCount(2);
     await page.keyboard.press('Escape');
 
-    await go(page, '#/economy/achievements/new');
+    await go(page, '#/economy/progress/achievements/new');
     await settlePanel(page);
     const q = panel(page);
     await field(q, 'کلید').locator('input').fill(key + '_task');
@@ -127,7 +127,7 @@ test.describe('achievements: console', () => {
   });
 
   test('prize editor gives an achievement, and that prize unlocks it for a player', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_badge');
@@ -195,17 +195,17 @@ test.describe('achievements: console', () => {
     await page.locator('.pl-pal-input').fill('دستاوردها');
     await expect(page.locator('.pl-pal-row').first()).toContainText('دستاوردها');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/achievements/);
+    await expect(page).toHaveURL(/#\/economy\/progress\/achievements/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/economy/achievements?q=' + key);
+    await go(page, '#/economy/progress/achievements?q=' + key);
     const en = rows(page).filter({ hasText: 'Runner ' + k });
     await expect(en).toHaveCount(1);
     await expect(en).toContainText('Epic');
     await expect(en).toContainText('25 points');
     await expect(en.locator('[data-ach-sentence]')).toContainText('“Round finished” 2 times');
     await page.setViewportSize({ width: 390, height: 844 });
-    await go(page, '#/economy/achievements');
+    await go(page, '#/economy/progress/achievements');
     await noHorizontalScroll(page);
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
   });

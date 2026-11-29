@@ -82,8 +82,8 @@ test.describe('project settings window', () => {
 
     await page.locator('.pl-side').waitFor();
     await page.locator('.pl-rail .pl-mode[data-pl-mode="publication"]').click();
-    await page.locator('.pl-side a.pl-nav[href^="#/publication/news"]').click();
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
+    await page.locator('.pl-side a.pl-nav[href^="#/publication/content"]').click();
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
     await page.locator('.pl-rail .pl-mode[data-pl-mode="settings"]').click();
     await page.locator('.pl-side [data-ps-entry="rail"]').click();
     await expect(psWindow(page)).toBeVisible();
@@ -91,8 +91,8 @@ test.describe('project settings window', () => {
     await expect(page).toHaveURL(/#\/project-settings\/sms$/);
     await psWindow(page).locator('[data-ps-close]').click();
     await expect(psWindow(page)).toHaveCount(0);
-    await expect(page).toHaveURL(/#\/publication\/news$/);
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
+    await expect(page).toHaveURL(/#\/publication\/content\/news$/);
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
     await expect(page.locator('html')).not.toHaveAttribute('data-ps-open', '');
   });
 
@@ -111,7 +111,7 @@ test.describe('project settings window', () => {
   });
 
   test('deep link survives a reload; section switches replace history so back closes the window', async ({ page }) => {
-    await open(page, '#/economy/currencies');
+    await open(page, '#/economy/progress/currencies');
     await page.locator('[data-ps-entry="topbar"]').click();
     await expect(psWindow(page)).toBeVisible();
     await tab(page, 'tags').click();
@@ -123,9 +123,9 @@ test.describe('project settings window', () => {
     await settle(page);
     await expect(root(page).locator('[data-channel="sms"]')).toBeVisible();
     await page.goBack();
-    await expect(page).toHaveURL(/#\/economy\/currencies$/);
+    await expect(page).toHaveURL(/#\/economy\/progress\/currencies$/);
     await expect(psWindow(page)).toHaveCount(0);
-    await expect(root(page).locator('h1')).toHaveText('ارزها');
+    await expect(root(page).locator('h1')).toHaveText('پیشرفت');
 
     await open(page, '#/project-settings/categories?keyType=prize');
     await expect(root(page).locator('.eco-filters select').first()).toHaveValue('prize');
@@ -187,7 +187,7 @@ test.describe('project settings window', () => {
       await p.locator('[data-ps-entry="topbar"]').click();
       await expect(psWindow(p)).toBeVisible();
       const ids = await psWindow(p).locator('.ps-list [role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-ps-section')));
-      expect(ids).toEqual(['categories', 'tags', 'events', 'referral-rules', 'payment-methods']);
+      expect(ids).toEqual(['categories', 'tags', 'payment-methods', 'events', 'referral-rules']);
       await settle(p);
       await expect(root(p).locator('table.eco-table').first()).toBeVisible();
       await p.goto(CONSOLE_URL + '/#/project-settings/sms');
@@ -213,7 +213,7 @@ test.describe('project settings window', () => {
   });
 
   test('the edit drawer and its shade sit above the top bar and sticky table heads', async ({ page }) => {
-    await open(page, '#/economy/prizes');
+    await open(page, '#/economy/rewards/prizes');
     await settle(page);
     await page.locator('#economy-root tbody tr.x-table-row').first().click();
     await settlePanel(page);
@@ -270,7 +270,7 @@ test.describe('quick-create next to category and tag pickers', () => {
   });
 
   test('prize, FAQ and news forms create with their own key type; a saved prize keeps the new category', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const prizeCat = await quickCreate(page, /^دسته‌بندی$/, 'categories', k + ' جایزه سریع');
     expect(prizeCat.keyType).toBe('prize');
@@ -279,14 +279,14 @@ test.describe('quick-create next to category and tag pickers', () => {
     await page.keyboard.press('Escape');
     await expect(panel(page)).toHaveCount(0);
 
-    await open(page, '#/publication/faqs/new');
+    await open(page, '#/publication/content/faqs/new');
     await settlePanel(page);
     const faqCat = await quickCreate(page, /^دسته‌بندی$/, 'categories', k + ' پرسش سریع');
     expect(faqCat.keyType).toBe('faq');
     await expect(field(panel(page), /^دسته‌بندی$/).locator('button[aria-haspopup="listbox"]')).toContainText(k + ' پرسش سریع');
     await page.keyboard.press('Escape');
 
-    await open(page, '#/publication/news/new');
+    await open(page, '#/publication/content/news/new');
     await settlePanel(page);
     const newsCat = await quickCreate(page, /^دسته‌بندی$/, 'categories', k + ' خبر سریع');
     expect(newsCat.keyType).toBe('news');

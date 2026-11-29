@@ -53,15 +53,16 @@ test.afterAll(async () => {
 
 test.describe('news: console', () => {
   test('the news hub has articles, review, sources, log, reactions and settings tabs', async ({ page }) => {
-    await open(page, '#/publication/news');
-    await expect(root(page).locator('[data-economy-tabs="news"] [data-economy-tab]')).toHaveText(['خبرها', 'صف بررسی', 'منبع‌ها', 'گزارش دریافت', 'واکنش‌ها', 'تنظیمات']);
-    await open(page, '#/publication/news/reactions');
+    await open(page, '#/publication/content/news');
+    await expect(root(page).locator('[data-hub-sub="news"] [data-hub-list]')).toHaveText(['خبرها', 'صف بررسی', 'منبع‌ها']);
+    await expect(root(page).locator('[data-hub-sub="news"] [data-hub-tool]')).toHaveText(['گزارش دریافت', 'واکنش‌ها', 'تنظیمات']);
+    await open(page, '#/publication/content/news/reactions');
     for (const key of ['like', 'love', 'haha', 'wow', 'sad']) await expect(rows(page).filter({ hasText: key })).toHaveCount(1);
   });
 
   test('rich editor: format, table, task list and SEO preview; the HTML is saved, reloads and reaches the game', async ({ page }) => {
     const title = 'خبر غنی e2e ' + k.slice(-4);
-    await open(page, '#/publication/news/new');
+    await open(page, '#/publication/content/news/new');
     await settlePanel(page);
     const p = panel(page);
     await fillTranslated(p, 'title', { fa: title });
@@ -108,7 +109,7 @@ test.describe('news: console', () => {
     expect(html).not.toContain('class=');
     expect(made1.keywords).toEqual(['یلدا', 'انار']);
     expect(made1.slug).toBe(title.replace(/ /g, '-').toLowerCase());
-    await open(page, '#/publication/news/' + made1.id);
+    await open(page, '#/publication/content/news/' + made1.id);
     await settlePanel(page);
     const ed2 = panel(page).locator('[data-translated="body"] [role="tabpanel"][data-lang="fa"] .eco-rt-body');
     await expect(ed2.locator('table td, table th').first()).toBeVisible();
@@ -127,10 +128,10 @@ test.describe('news: console', () => {
       const r = await pub.post('/news', { title: { fa: 'در صف e2e ' + n + ' ' + k.slice(-4) }, bodyFormat: 'html', body: { fa: '<p>x</p>' }, status: 'pending_review' });
       ids.push(r.id);
     }
-    await open(page, '#/publication/news?status=pending_review&q=' + encodeURIComponent(k.slice(-4)));
+    await open(page, '#/publication/content/news?status=pending_review&q=' + encodeURIComponent(k.slice(-4)));
     await expect(rows(page)).toHaveCount(3);
     await expect(rows(page).first().locator('[data-news-status="pending_review"]')).toHaveText('در انتظار بررسی');
-    await open(page, '#/publication/news/review');
+    await open(page, '#/publication/content/news/review');
     const bar = root(page).locator('[data-review-bar]');
     await root(page).locator(`[data-review-pick="${ids[0]}"]`).check();
     await root(page).locator(`[data-review-pick="${ids[1]}"]`).check();
@@ -147,7 +148,7 @@ test.describe('news: console', () => {
   });
 
   test('a webhook source: token and HMAC auth, dedupe, review vs auto-publish, test payload, log and notify once', async ({ page }) => {
-    await open(page, '#/publication/news/sources/new');
+    await open(page, '#/publication/content/news/sources/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(srcKey);
@@ -160,7 +161,7 @@ test.describe('news: console', () => {
     const src = list.items[0];
     made.sources.push(src.id);
     expect(src.publishMode).toBe('review');
-    await open(page, '#/publication/news/sources/' + src.id);
+    await open(page, '#/publication/content/news/sources/' + src.id);
     await settlePanel(page);
     await panel(page).locator('[data-src-reveal]').click();
     const secret = (await panel(page).locator('[data-src-secret-value]').textContent())!.trim();
@@ -204,7 +205,7 @@ test.describe('news: console', () => {
     expect(sql(`SELECT status FROM publication_news WHERE id=${q(id2)}`)).toBe('published');
     await expect.poll(() => sql(`SELECT count(*) FROM publication_notification WHERE news_id=${q(id2)}`), { timeout: 20_000 }).toBe('1');
 
-    await open(page, '#/publication/news/log?sourceId=' + src.id);
+    await open(page, '#/publication/content/news/log?sourceId=' + src.id);
     await expect(rows(page).first()).toBeVisible();
     await expect(rows(page).locator('[data-ingest-status="rejected"]').first()).toBeVisible();
     await rows(page).filter({ has: page.locator('[data-ingest-status="created"]') }).last().click();
@@ -233,7 +234,7 @@ test.describe('news: console', () => {
     expect(conflict.data.error).toBe('SLUG_EXISTS');
     const hidden = await pub.post('/news', { title: { fa: 'پنهان e2e ' + k.slice(-4) }, bodyFormat: 'html', body: { fa: '<p>x</p>' }, noindex: true });
     expect((await fetch(API_URL + '/v2/publication/public/sitemap.xml')).status).toBe(404);
-    await open(page, '#/publication/news/settings');
+    await open(page, '#/publication/content/news/settings');
     const form = page.locator('[data-settings-form="news"]');
     await form.locator('label.x-toggle', { hasText: 'صفحه‌های عمومی اخبار' }).click();
     await form.locator('[data-settings-save]').click();
@@ -255,7 +256,7 @@ test.describe('news: console', () => {
 
   test.describe('in English', () => {
     test('English editor is LTR; 390px without sideways scroll on the news hub pages', async ({ page }) => {
-      await open(page, '#/publication/news');
+      await open(page, '#/publication/content/news');
       await page.locator('.pl-seg-lang [data-locale="en"]').click();
       await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
       await root(page).getByRole('button', { name: 'New article' }).first().click();
@@ -265,15 +266,15 @@ test.describe('news: console', () => {
       await expect(panel(page).locator('[data-rt="bold"]').first()).toHaveAttribute('title', 'Bold');
       await page.setViewportSize({ width: 390, height: 844 });
       for (const tab of ['', '/review', '/sources', '/log', '/reactions', '/settings']) {
-        await open(page, '#/publication/news' + tab);
+        await open(page, '#/publication/content/news' + tab);
         await settle(page);
         await noHorizontalScroll(page);
       }
       await expect(root(page).locator('[data-review-bar]')).toHaveCount(0);
-      await open(page, '#/publication/news/review');
+      await open(page, '#/publication/content/news/review');
       await expect(root(page).locator('[data-review-bar]')).toContainText('Approve');
       await page.setViewportSize({ width: 1280, height: 800 });
-      await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
+      await page.locator('.pl-seg-lang [data-locale="fa-IR"]:visible').first().click();
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     });
   });

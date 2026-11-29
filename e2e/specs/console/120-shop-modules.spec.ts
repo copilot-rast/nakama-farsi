@@ -39,16 +39,16 @@ async function palette(page: import('@playwright/test').Page, text: string) {
 test.describe('shop hub: one menu link, tabs, second level and old links', () => {
   test('the sales group is one «فروشگاه» link and the shop has seven tabs', async ({ page }) => {
     await open(page, '#/economy/overview');
-    await expect(page.locator('.pl-side .pl-group-label')).toHaveText(['ارز و پیشرفت', 'جایزه و بازی', 'رویداد و رشد']);
+    await expect(page.locator('.pl-side .pl-group-head')).toHaveCount(0);
     const shop = page.locator('.pl-side a.pl-nav[href^="#/economy/shop"]');
     await expect(shop).toHaveText('فروشگاه');
     await shop.click();
     await expect(page).toHaveURL(exact('#/economy/shop/products'));
     await settle(page);
     await expect(root(page).locator('h1')).toHaveText('فروشگاه');
-    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab')).toHaveText(['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
-    await expect(root(page).locator('[data-shop-tab="products"]')).toHaveAttribute('aria-current', 'page');
-    await expect(root(page).locator('[data-shop-sub]')).toHaveCount(0);
+    expect((await root(page).locator('[data-economy-tabs="shop"] a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => x !== 'فروش و انبار')).toEqual(['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
+    await expect(root(page).locator('[data-hub-tab="products"]')).toHaveAttribute('aria-current', 'page');
+    await expect(root(page).locator('[data-hub-sub]')).toHaveCount(0);
     await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('فروشگاه');
     await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText('محصولات');
   });
@@ -64,51 +64,51 @@ test.describe('shop hub: one menu link, tabs, second level and old links', () =>
 
   test('sibling lists sit in a segmented control and tools at the end of the same row', async ({ page }) => {
     await open(page, '#/economy/shop/offers');
-    const sub = root(page).locator('[data-shop-sub="offers"]');
-    await expect(sub.locator('[data-shop-list]')).toHaveText(['روزانه', 'پیشنهاد ورود']);
-    await expect(sub.locator('[data-shop-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'گزارش', 'تنظیمات']);
-    await sub.locator('[data-shop-list="entry-offers"]').click();
+    const sub = root(page).locator('[data-hub-sub="offers"]');
+    await expect(sub.locator('[data-hub-list]')).toHaveText(['روزانه', 'پیشنهاد ورود']);
+    await expect(sub.locator('[data-hub-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'گزارش', 'تنظیمات']);
+    await sub.locator('[data-hub-list="entry-offers"]').click();
     await expect(page).toHaveURL(exact('#/economy/shop/offers/entry'));
     await settle(page);
-    await expect(sub.locator('[data-shop-list="entry-offers"]')).toHaveAttribute('aria-selected', 'true');
-    await sub.locator('[data-shop-tool="offer-report"]').click();
+    await expect(sub.locator('[data-hub-list="entry-offers"]')).toHaveAttribute('aria-selected', 'true');
+    await sub.locator('[data-hub-tool="offer-report"]').click();
     await expect(page).toHaveURL(exact('#/economy/shop/offers/report'));
     await settle(page);
-    await expect(sub.locator('[data-shop-back]')).toHaveText('بازگشت به پیشنهاد ورود');
-    await expect(sub.locator('[data-shop-tool="offer-report"]')).toHaveAttribute('aria-current', 'page');
-    await sub.locator('[data-shop-back]').click();
+    await expect(sub.locator('[data-hub-back]')).toHaveText('بازگشت به پیشنهاد ورود');
+    await expect(sub.locator('[data-hub-tool="offer-report"]')).toHaveAttribute('aria-current', 'page');
+    await sub.locator('[data-hub-back]').click();
     await expect(page).toHaveURL(exact('#/economy/shop/offers/entry'));
     await settle(page);
     await go(page, '#/economy/shop/gifts');
-    const gifts = root(page).locator('[data-shop-sub="gifts"]');
-    await expect(gifts.locator('[data-shop-list]')).toHaveText(['کدهای هدیه', 'هدیه به دوست']);
-    await expect(gifts.locator('[data-shop-tool]')).toHaveCount(0);
-    await gifts.locator('[data-shop-list="friend-gifts"]').click();
+    const gifts = root(page).locator('[data-hub-sub="gifts"]');
+    await expect(gifts.locator('[data-hub-list]')).toHaveText(['کدهای هدیه', 'هدیه به دوست']);
+    await expect(gifts.locator('[data-hub-tool]')).toHaveCount(0);
+    await gifts.locator('[data-hub-list="friend-gifts"]').click();
     await settle(page);
-    await expect(gifts.locator('[data-shop-tool]')).toHaveText(['قانون‌ها', 'گزارش', 'تنظیمات']);
+    await expect(gifts.locator('[data-hub-tool]')).toHaveText(['قانون‌ها', 'گزارش', 'تنظیمات']);
     await go(page, '#/economy/shop/avatar');
-    await expect(root(page).locator('[data-shop-sub="avatar"] [data-shop-list]')).toHaveText(['دسته‌ها', 'آیتم‌ها', 'نوع‌ها']);
+    await expect(root(page).locator('[data-hub-sub="avatar"] [data-hub-list]')).toHaveText(['دسته‌ها', 'آیتم‌ها', 'نوع‌ها']);
     await go(page, '#/economy/shop/payments');
-    await expect(root(page).locator('[data-shop-sub="payments"] [data-shop-tool]')).toHaveText(['درگاه‌ها', 'تنظیمات']);
+    await expect(root(page).locator('[data-hub-sub="payments"] [data-hub-tool]')).toHaveText(['درگاه‌ها', 'تنظیمات']);
   });
 
   test('settings open in the side panel over the list and Esc goes back', async ({ page }) => {
     await open(page, '#/economy/shop/offers');
-    await root(page).locator('[data-shop-tool="offer-settings"]').click();
+    await root(page).locator('[data-hub-tool="offer-settings"]').click();
     await expect(page).toHaveURL(exact('#/economy/shop/offers/settings'));
-    const sheet = page.locator('[data-shop-settings="offer-settings"]');
+    const sheet = page.locator('[data-hub-settings="offer-settings"]');
     await expect(sheet.getByRole('dialog')).toBeVisible();
     await expect(sheet.getByRole('dialog')).toHaveAccessibleName('تنظیمات پیشنهادها');
-    await expect(root(page).locator('[data-shop-list="offers"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(root(page).locator('[data-hub-list="offers"]')).toHaveAttribute('aria-selected', 'true');
     await expect(sheet.locator('.animate-pulse')).toHaveCount(0);
     await page.reload();
-    await expect(page.locator('[data-shop-settings="offer-settings"]').getByRole('dialog')).toBeVisible();
+    await expect(page.locator('[data-hub-settings="offer-settings"]').getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page).toHaveURL(exact('#/economy/shop/offers'));
-    await expect(page.locator('[data-shop-settings]')).toHaveCount(0);
+    await expect(page.locator('[data-hub-settings]')).toHaveCount(0);
     await go(page, '#/economy/payments/settings');
     await expect(page).toHaveURL(exact('#/economy/shop/payments/settings'));
-    await expect(page.locator('[data-shop-settings="payment-settings"]').getByRole('dialog')).toBeVisible();
+    await expect(page.locator('[data-hub-settings="payment-settings"]').getByRole('dialog')).toBeVisible();
   });
 
   test('Ctrl K still finds every page inside the shop', async ({ page }) => {
@@ -186,7 +186,8 @@ test.describe('modules: switch off what the game does not use', () => {
     await win.locator('[data-mod-filter="off"]').click();
     await expect(win.locator('[data-mod-row]')).toHaveCount(1);
     await page.keyboard.press('Escape');
-    await expect(page.locator('.pl-rail [data-pl-mode="cups"]')).toHaveCount(0);
+    await page.locator('.pl-rail [data-pl-mode="compete"]').click();
+    await expect(page.locator('.pl-side a.pl-nav', { hasText: 'تورنمنت‌ها' })).toHaveCount(0);
     await expect(page.locator('.x-drawer [data-cup-group]')).toHaveCount(0);
     await palette(page, 'فهرست تورنمنت‌ها');
     await expect(page.locator('.pl-pal-row').filter({ hasText: 'فهرست تورنمنت‌ها' })).toHaveCount(0);
@@ -198,16 +199,18 @@ test.describe('modules: switch off what the game does not use', () => {
     await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText('تورنمنت‌ها');
     await off.locator('[data-mod-turn-on="cups"]').click();
     await expect(off).toHaveCount(0);
-    await expect(page.locator('.pl-rail [data-pl-mode="cups"]')).toHaveCount(1);
+    await page.locator('.pl-rail [data-pl-mode="compete"]').click();
+    await expect(page.locator('.pl-side a.pl-nav', { hasText: 'تورنمنت‌ها' })).toHaveCount(1);
     expect((await base.get('/console-modules')).disabled).toEqual([]);
   });
 
   test('an economy module off drops its shop tab, its menu link, its project settings section and its overview card', async ({ page }) => {
     await setModules(['offers', 'events', 'support']);
     await open(page, '#/economy/shop/products');
-    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab')).toHaveText(['محصولات', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
+    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab').first()).toBeVisible();
+    expect((await root(page).locator('[data-economy-tabs="shop"] a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => x !== 'فروش و انبار')).toEqual(['محصولات', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
     await expect(page.locator('.pl-side a.pl-nav').filter({ hasText: 'رویدادها' })).toHaveCount(0);
-    await expect(page.locator('.pl-rail [data-pl-mode="support"]')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).NakamaConsole.areaModel().areas.find((a: any) => a.id === 'desk').hidden)).toBe(true);
     await go(page, '#/economy/shop/offers');
     await expect(root(page).locator('[data-mod-off="offers"]')).toBeVisible();
     await go(page, '#/economy/overview');

@@ -96,14 +96,3 @@ function loginSettingsPage(container) {
   frame.content.appendChild(page.el);
   page.load();
 }
-
-(function () {
-  if (psSection('login')) return;
-  PS_SECTIONS.push({ id: 'login', label: 'tab.login', icon: 'lock', acl: 'SETTINGS', render: function (box) { loginSettingsPage(box); } });
-  for (var i = 0; i < PS_GROUPS.length; i++) {
-    if (PS_GROUPS[i][0] !== 'account') continue;
-    var ids = PS_GROUPS[i][1];
-    if (ids.indexOf('login') === -1) ids.splice(ids.indexOf('accounts') + 1, 0, 'login');
-  }
-  PS_SECTIONS.sort(function (a, b) { return psOrder(a.id) - psOrder(b.id); });
-})();

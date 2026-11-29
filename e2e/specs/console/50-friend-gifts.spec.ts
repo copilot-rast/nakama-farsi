@@ -73,10 +73,10 @@ test.afterAll(async () => {
 test.describe('friend gifts: hub, settings and rules', () => {
   test('the shop gifts tab has friend gifts with its rules, report and settings', async ({ page }) => {
     await open(page, '#/economy/friend-gifts');
-    const sub = root(page).locator('[data-shop-sub="gifts"]');
-    await expect(sub.locator('[data-shop-list]')).toHaveText(['کدهای هدیه', 'هدیه به دوست']);
-    await expect(sub.locator('[data-shop-list="friend-gifts"]')).toHaveAttribute('aria-selected', 'true');
-    await expect(sub.locator('[data-shop-tool]')).toHaveText(['قانون‌ها', 'گزارش', 'تنظیمات']);
+    const sub = root(page).locator('[data-hub-sub="gifts"]');
+    await expect(sub.locator('[data-hub-list]')).toHaveText(['کدهای هدیه', 'هدیه به دوست']);
+    await expect(sub.locator('[data-hub-list="friend-gifts"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(sub.locator('[data-hub-tool]')).toHaveText(['قانون‌ها', 'گزارش', 'تنظیمات']);
   });
 
   test('settings save delivery, expiry, limits and currencies, and refuse a bad value', async ({ page }) => {

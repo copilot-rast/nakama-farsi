@@ -38,7 +38,7 @@ test.describe('economy overview', () => {
     await expect(r.locator('[data-ov-kpi="revenue"] .eco-ov-spark')).toHaveCount(1);
     await expect(r.locator('[data-ov-kpi="revenue"] [data-ov-delta]')).toHaveCount(1);
     await expect(r.locator('[data-ov-events]')).toContainText('رویدادهای ۲۴ ساعت اخیر');
-    await expect(r.locator('[data-ov-group] h3')).toHaveText(['ارز و پیشرفت', 'فروش', 'جایزه و بازی', 'رویداد و رشد']);
+    await expect(r.locator('[data-ov-group] h3')).toHaveText(['پیشرفت', 'فروشگاه', 'جایزه‌ها', 'بازی‌ها', 'رشد']);
     for (const p of ['offers', 'friend-gifts', 'meta-relations', 'items', 'achievements', 'chance-games', 'referrals']) {
       await expect(r.locator(`[data-ov-tile="${p}"]`)).toHaveCount(1);
     }
@@ -54,7 +54,7 @@ test.describe('economy overview', () => {
     }));
     expect(holes.every((n) => n === 0)).toBe(true);
 
-    for (const [tile, url] of [['offers', /#\/economy\/shop\/offers$/], ['event-rules', /#\/economy\/events\/prizes$/], ['tags', /#\/project-settings\/tags$/]] as const) {
+    for (const [tile, url] of [['offers', /#\/economy\/shop\/offers$/], ['event-rules', /#\/economy\/growth\/events\/prizes$/], ['tags', /#\/project-settings\/tags$/]] as const) {
       await r.locator(`[data-ov-tile="${tile}"]`).click();
       await expect(page).toHaveURL(url);
       await page.goBack();
@@ -107,7 +107,7 @@ test.describe('economy overview', () => {
     await open(page, '#/economy/overview');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(root(page).locator('[data-ov-group="sales"] h3')).toHaveText('Sales');
+    await expect(root(page).locator('[data-ov-group="shop"] h3')).toHaveText('Shop');
     await expect(root(page).locator('[data-ov-kpi="revenue"]')).toContainText('Revenue, last 30 days');
     await page.setViewportSize({ width: 390, height: 844 });
     await noHorizontalScroll(page);

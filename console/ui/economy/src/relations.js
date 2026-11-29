@@ -149,11 +149,16 @@ function studioHash(id) {
   return hashFor('metas', null, q);
 }
 
+function metaListHash() {
+  var r = parseRoute(location.hash);
+  return !!r && r.page === 'metas' && !r.id;
+}
+
 function closeMetaStudio() {
   if (!STUDIO) return;
   STUDIO = null;
   if (panelState && panelState.key.indexOf('studio/') === 0) closePanel();
-  if (/^#\/economy\/metas(\?|$)/.test(location.hash)) replaceHash(studioHash(null));
+  if (metaListHash()) replaceHash(studioHash(null));
 }
 
 function openMetaStudio(id) {
@@ -172,7 +177,7 @@ function openMetaStudio(id) {
   panelState = { el: el, key: 'studio/' + id, esc: esc };
   STUDIO = { id: id, el: el, body: body, footer: footer, meta: null, editing: null };
   document.body.appendChild(el);
-  if (/^#\/economy\/metas(\?|$)/.test(location.hash)) replaceHash(studioHash(id));
+  if (metaListHash()) replaceHash(studioHash(id));
   studioOverview();
 }
 

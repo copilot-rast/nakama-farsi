@@ -30,8 +30,8 @@ test.describe('downloadable content: upload from the console, catalog for the ga
   });
 
   test('a build uploaded from the page becomes the active pack with public URLs', async ({ page }) => {
-    await open(page, '#/system/content');
-    await expect(root(page).locator('h1')).toHaveText('محتوای دانلودی');
+    await open(page, '#/system/data/content');
+    await expect(root(page).locator('h1')).toHaveText('داده و محتوای بازی');
     await root(page).locator('[data-ct-new]').click();
     const form = panel(page).locator('[data-ct-upload]');
     await expect(form).toBeVisible();
@@ -79,7 +79,7 @@ test.describe('downloadable content: upload from the console, catalog for the ga
   });
 
   test('the preview, deactivate and delete from the page', async ({ page }) => {
-    await open(page, '#/system/content');
+    await open(page, '#/system/data/content');
     await root(page).locator('[data-ct-preview="version"]').fill('۹۰۰.۳');
     await root(page).locator('[data-ct-preview="go"]').click();
     await expect(root(page).locator('[data-ct-preview-result]')).toContainText(VERSION);
@@ -96,7 +96,7 @@ test.describe('downloadable content: upload from the console, catalog for the ga
   });
 
   test('settings save a policy, Ctrl K finds the page', async ({ page }) => {
-    await open(page, '#/system/content/settings');
+    await open(page, '#/system/data/content/settings');
     const form = page.locator('[data-settings-form="content"]');
     await expect(form).toBeVisible();
     await form.getByText('نسخهٔ برنامه لازم باشد').click();
@@ -108,8 +108,8 @@ test.describe('downloadable content: upload from the console, catalog for the ga
     await page.locator('.pl-pal-input').fill('محتوای دانلودی');
     await expect(page.locator('.pl-pal-row').first().locator('.pl-pal-label')).toHaveText('محتوای دانلودی');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/system\/content(\/settings)?$/);
-    await expect(root(page).locator('h1')).toHaveText('محتوای دانلودی');
+    await expect(page).toHaveURL(/#\/system\/data\/content(\/settings)?$/);
+    await expect(root(page).locator('h1')).toHaveText('داده و محتوای بازی');
   });
 
   test('an interrupted large upload resumes from the server list and the server joins the file', async ({ page }) => {
@@ -132,7 +132,7 @@ test.describe('downloadable content: upload from the console, catalog for the ga
     const states: string[] = [];
     page.on('request', (r) => { if (r.method() === 'PUT' && r.url().includes('/blobs/')) sent.push(r.url().split('/').pop() || ''); });
     page.on('response', async (r) => { if (r.request().method() === 'PUT' && r.url().includes('/blobs/')) states.push((await r.json().catch(() => ({}))).state); });
-    await open(page, '#/system/content');
+    await open(page, '#/system/data/content');
     await root(page).locator('[data-ct-row="Android:' + version + '"]').click();
     await expect(panel(page).locator('[data-ct-file-state="uploading"]')).toHaveCount(1);
     await expect(panel(page).locator('[data-ct-file-state="stored"]')).toHaveCount(1);
@@ -158,13 +158,13 @@ test.describe('downloadable content: upload from the console, catalog for the ga
 
   test('English, dark, 390px', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
-    await open(m, '#/system/content');
-    await expect(root(m).locator('h1')).toHaveText('Downloadable content');
+    await open(m, '#/system/data/content');
+    await expect(root(m).locator('h1')).toHaveText('Game data');
     await expect(root(m).locator('[data-ct-live]')).toContainText('Live platforms');
     await noHorizontalScroll(m);
-    await open(m, '#/system/content/settings');
-    await expect(root(m).locator('[data-settings-form="content"]')).toContainText('Part size (KB)');
-    await expect(root(m).locator('[data-settings-form="content"]')).toContainText('Parts sent at once');
+    await open(m, '#/system/data/content/settings');
+    await expect(m.locator('[data-settings-form="content"]')).toContainText('Part size (KB)');
+    await expect(m.locator('[data-settings-form="content"]')).toContainText('Parts sent at once');
     await noHorizontalScroll(m);
   });
 });

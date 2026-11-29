@@ -7,6 +7,7 @@ var PS_SECTIONS = [
   { id: 'datetime', label: 'tab.datetime', icon: 'history', acl: 'SETTINGS', render: function (box) { dateSettingsPage(box); } },
   { id: 'countries', label: 'tab.countries', icon: 'flag', acl: 'SETTINGS', render: function (box, route, ctx) { return countriesPage(box, route.query, ctx); } },
   { id: 'accounts', label: 'tab.accounts', icon: 'users', acl: 'SETTINGS', render: function (box) { accountRulesPage(box); } },
+  { id: 'login', label: 'tab.login', icon: 'lock', acl: 'SETTINGS', render: function (box) { loginSettingsPage(box); } },
   { id: 'friends', label: 'tab.friends', icon: 'users', acl: 'SETTINGS', render: function (box, route, ctx) { return friendRulesPage(box, route.query, ctx); } },
   { id: 'otp', label: 'tab.otp', icon: 'phone', acl: 'NOTIFICATION', render: function (box, route, ctx) { return otpPage(box, route.query, ctx); } },
   { id: 'app-versions', label: 'tab.app-versions', icon: 'versions', acl: 'SETTINGS', render: function (box, route, ctx) { return appVersionsPage(box, route.query, ctx); } },
@@ -28,7 +29,7 @@ var PS_SECTIONS = [
 ];
 var PS_GROUPS = [
   ['general', ['brand', 'setup', 'modules', 'languages', 'datetime', 'countries']],
-  ['account', ['accounts', 'friends', 'otp', 'app-versions']],
+  ['account', ['accounts', 'login', 'friends', 'otp', 'app-versions']],
   ['catalog', ['categories', 'tags']],
   ['messaging', ['sms', 'email', 'push']],
   ['payment', ['payment-methods']],
@@ -46,11 +47,34 @@ function psOrder(id) {
   return n;
 }
 
+function psGroupLast(allowed, s) {
+  var i = allowed.indexOf(s);
+  return i === allowed.length - 1 || psGroupOf(allowed[i + 1].id) !== psGroupOf(s.id);
+}
+
+function psLinksFor(group) {
+  return PS_LINKS.filter(function (l) { return l.group === group && psLinkOk(l); });
+}
+
+function psLinkOk(l) {
+  return !!areaDrawer()[l.href.split('?')[0]];
+}
+
+function psLinksKey() {
+  return PS_LINKS.filter(psLinkOk).map(function (l) { return l.href; }).join(',');
+}
+
+function psLinkItem(l) {
+  var a = h('a', { href: l.href, class: 'ps-item ps-link', 'data-ps-link': l.href }, icon('shop-tool', 'h-4 w-4'), h('span', { class: 'truncate', text: textFor(l.label) }));
+  return a;
+}
+
 function psGroupOf(id) {
   for (var i = 0; i < PS_GROUPS.length; i++) if (PS_GROUPS[i][1].indexOf(id) !== -1) return PS_GROUPS[i][0];
   return 'pages';
 }
 
+var PS_LINKS = [];
 var PS_LEGACY = {
   'settings/brand': 'brand',
   'settings/setup': 'setup',
@@ -230,7 +254,7 @@ function psHide() {
 }
 
 function psPaintList(allowed, page) {
-  var key = lang() + '|' + page + '|' + allowed.map(function (s) { return s.id; }).join(',');
+  var key = lang() + '|' + page + '|' + allowed.map(function (s) { return s.id; }).join(',') + '|' + psLinksKey();
   if (ps.listKey === key) return;
   ps.listKey = key;
   ps.title.textContent = t('ps.title');
@@ -238,7 +262,7 @@ function psPaintList(allowed, page) {
   ps.list.setAttribute('aria-orientation', window.matchMedia && window.matchMedia('(max-width: 767px)').matches ? 'horizontal' : 'vertical');
   var focused = ps.list.contains(document.activeElement);
   var have = Array.prototype.map.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) { return a.getAttribute('data-ps-section'); }).join(',');
-  if (have && have === allowed.map(function (s) { return s.id; }).join(',')) {
+  if (have && have === allowed.map(function (s) { return s.id; }).join(',') && ps.list.getAttribute('data-links') === psLinksKey()) {
     var cur = null;
     Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-group]'), function (g) { g.textContent = t('ps.group.' + g.getAttribute('data-ps-group')); });
     Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) {
@@ -254,6 +278,7 @@ function psPaintList(allowed, page) {
     return;
   }
   clear(ps.list);
+  ps.list.setAttribute('data-links', psLinksKey());
   var current = null;
   var lastGroup = null;
   allowed.forEach(function (s) {
@@ -272,6 +297,7 @@ function psPaintList(allowed, page) {
     });
     if (on) current = a;
     ps.list.appendChild(a);
+    if (psGroupLast(allowed, s)) psLinksFor(grp).forEach(function (l) { ps.list.appendChild(psLinkItem(l)); });
   });
   if (current) {
     if (focused) current.focus({ preventScroll: true });

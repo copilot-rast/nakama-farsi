@@ -63,7 +63,7 @@ test.describe('legacy options in the console', () => {
 
   test('a chest opened by a prize and a daily wheel with free turn first, day start and level gate', async ({ page }) => {
     const coinId = (await byKey('currencies', 'coin')).id;
-    await open(page, '#/economy/chance-games/new');
+    await open(page, '#/economy/play/chance/new');
     await settlePanel(page);
     let p = panel(page);
     await field(p, 'کلید').locator('input').fill(chestKey);
@@ -82,7 +82,7 @@ test.describe('legacy options in the console', () => {
     const chest = await byKey('chance-games', chestKey);
     expect(chest).toMatchObject({ prizeType: 'slots', rerollCap: 10000, freeReset: 'daily', intervalTime: null });
 
-    await go(page, '#/economy/prizes/new');
+    await go(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_road');
@@ -101,7 +101,7 @@ test.describe('legacy options in the console', () => {
     expect(after - before).toBeGreaterThanOrEqual(120);
     expect(after - before).toBeLessThanOrEqual(180);
 
-    await go(page, '#/economy/prizes/new');
+    await go(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_rand');
@@ -116,7 +116,7 @@ test.describe('legacy options in the console', () => {
     expect((await byKey('prizes', 'e2e_' + k + '_rand')).items).toEqual([{ type: 'currency', key: 'coin', action: 'random', value: { min: 150, max: 180 } }]);
 
     const win = (await eco.post('/prizes', { key: 'e2e_' + k + '_win', name: { fa: 'برد ' + k }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'add', value: 1 }] })).id;
-    await go(page, '#/economy/chance-games/new');
+    await go(page, '#/economy/play/chance/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill(wheelKey);
@@ -145,8 +145,8 @@ test.describe('legacy options in the console', () => {
   test('streak: online days, 01:30 day start, same-day claims, sign-up delay and infinity by claim', async ({ page }) => {
     const day = (await eco.post('/prizes', { key: 'e2e_' + k + '_day', name: { fa: 'روز ' + k }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'add', value: 1 }] })).id;
     const inf = (await eco.post('/prizes', { key: 'e2e_' + k + '_inf', name: { fa: 'بی‌پایان ' + k }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'random', value: { min: 150, max: 180 } }] })).id;
-    await open(page, '#/economy/streaks');
-    await go(page, '#/economy/streaks/new');
+    await open(page, '#/economy/progress/streaks');
+    await go(page, '#/economy/progress/streaks/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_daily');

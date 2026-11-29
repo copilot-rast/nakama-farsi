@@ -64,7 +64,7 @@ test('the page is in Ctrl K and downloads the export file', async ({ page }) => 
   await page.locator('.pl-pal-input').fill('انتقال تنظیمات');
   await expect(page.locator('.pl-pal-row').first()).toContainText('انتقال تنظیمات');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#\/system\/config-transfer/);
+  await expect(page).toHaveURL(/#\/system\/tools\/transfer/);
   await settle(page);
   const box = root(page).locator('[data-ct-page]');
   await expect(box.locator('[data-ct-export-card] h2')).toHaveText('خروجی گرفتن');
@@ -94,7 +94,7 @@ test('an admin previews an import, leaves one row out and applies it', async ({ 
   const coin = cur.rows.find((r: any) => r.key === 'coin');
   coin.values.sort = Number(coinSort) + 77;
   cur.rows.push(currencyRow(keep, 5), currencyRow(skip, 6));
-  await open(page, '#/system/config-transfer');
+  await open(page, '#/system/tools/transfer');
   const box = root(page).locator('[data-ct-page]');
   await box.locator('[data-ct-input]').setInputFiles({ name: 'dev.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
   const pv = box.locator('[data-ct-preview-result="preview"]');
@@ -138,7 +138,7 @@ test('an admin previews an import, leaves one row out and applies it', async ({ 
 });
 
 test('the settings panel saves the file size limit', async ({ page }) => {
-  await open(page, '#/system/config-transfer');
+  await open(page, '#/system/tools/transfer');
   await root(page).locator('[data-ct-open-settings]').click();
   const panel = page.locator('[data-ct-settings]');
   await expect(panel).toBeVisible();
@@ -174,7 +174,7 @@ test('a settings reader sees the page but cannot export or import', async ({ spa
     }
     const p = await spawn({ signedIn: false });
     await loginAs(p, who);
-    await p.goto(CONSOLE_URL + '/#/system/config-transfer');
+    await p.goto(CONSOLE_URL + '/#/system/tools/transfer');
     await settle(p);
     await expect(root(p).locator('[data-ct-admin-only]')).toContainText('فقط مدیر کنسول');
     await expect(root(p).locator('[data-ct-export]')).toBeDisabled();
@@ -186,7 +186,7 @@ test('a settings reader sees the page but cannot export or import', async ({ spa
 
 test('English and dark mobile layout', async ({ spawn }) => {
   const p = await spawn({ signedIn: true, locale: 'en', mode: 'dark', mobile: true, width: 390, height: 844 });
-  await open(p, '#/system/config-transfer');
+  await open(p, '#/system/tools/transfer');
   const box = root(p).locator('[data-ct-page]');
   await expect(box.locator('[data-ct-export-card] h2')).toHaveText('Export');
   await expect(box.locator('[data-ct-import-card] h2')).toHaveText('Import');

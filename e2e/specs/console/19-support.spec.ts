@@ -84,14 +84,14 @@ test.describe('support: tickets', () => {
     const number = created.data.number as string;
     expect(number).toMatch(/^T-[A-Z2-9]{6}$/);
 
-    await open(page, '#/support/tickets?status=waiting');
+    await open(page, '#/support/desk/tickets?status=waiting');
     await expect.poll(() => page.evaluate(() => (window as any).NakamaConsole.badges().tickets)).toBeGreaterThan(0);
     await expect(root(page).locator('[data-support-stats]')).toContainText('منتظر پاسخ');
     const row = rows(page).filter({ hasText: number });
     await expect(row).toContainText('سکه نرسید ' + k);
     await expect(row.locator('[data-ticket-status="open"]')).toHaveText('تازه');
     await row.click();
-    await expect(page).toHaveURL(new RegExp('#/support/tickets/' + id));
+    await expect(page).toHaveURL(new RegExp('#/support/desk/tickets/' + id));
     const tk = root(page).locator('[data-ticket]');
     await expect(tk.locator('[data-thread]')).toContainText('خریدم ولی سکه نیامد');
     const att = tk.locator('[data-attachment]').first();
@@ -141,7 +141,7 @@ test.describe('support: tickets', () => {
     expect(JSON.stringify(again.data)).toContain('TICKET_CLOSED');
     await expect(tk.locator('[data-thread]')).toContainText('اولویت را فوری کرد');
 
-    await open(page, '#/support/tickets?status=closed&priority=urgent');
+    await open(page, '#/support/desk/tickets?status=closed&priority=urgent');
     await expect(rows(page).filter({ hasText: number })).toHaveCount(1);
     const act = await base.get('/activity?userId=' + pl.id + '&kind=ticket');
     expect(act.items.map((x: any) => x.action)).toEqual(expect.arrayContaining(['created', 'staff_reply', 'rated', 'closed']));
@@ -149,7 +149,7 @@ test.describe('support: tickets', () => {
 
   test('a support agent creates a ticket for a player and the player gets it', async ({ page }) => {
     const pl = await newPlayer('staff');
-    await open(page, '#/support/tickets');
+    await open(page, '#/support/desk/tickets');
     await root(page).locator('[data-ticket-new]').click();
     const dlg = page.locator('[data-form-dialog="ticket-new"]');
     await dlg.locator('button[aria-haspopup="listbox"]').first().click();
@@ -158,7 +158,7 @@ test.describe('support: tickets', () => {
     await dlg.locator('input[aria-label="موضوع"]').fill('پیگیری خرید ' + k);
     await dlg.locator('textarea[aria-label="پیام"]').fill('سلام، خریدت را بررسی کردیم.');
     await dlg.locator('[data-dialog-ok]').click();
-    await expect(page).toHaveURL(/#\/support\/tickets\/[0-9a-f-]{36}/);
+    await expect(page).toHaveURL(/#\/support\/desk\/tickets\/[0-9a-f-]{36}/);
     await expect(root(page).locator('[data-ticket-status]').first()).toHaveText('منتظر بازیکن');
     const list = await rpc(pl, 'base_support_tickets', { lang: 'fa' });
     expect(list.data.items[0]).toMatchObject({ subject: 'پیگیری خرید ' + k, status: 'awaiting_player', unread: true });
@@ -171,7 +171,7 @@ test.describe('support: access and search', () => {
     try {
       const p = await spawn({ signedIn: false });
       await signIn(p, user);
-      await p.goto(p.url().split('#')[0] + '#/support/tickets');
+      await p.goto(p.url().split('#')[0] + '#/support/desk/tickets');
       await settle(p);
       const sections = await p.locator('.x-drawer [data-economy-nav]').evaluateAll((els) => els.map((e) => e.getAttribute('data-economy-nav')));
       expect(sections).toEqual(['support']);
@@ -190,8 +190,8 @@ test.describe('support: access and search', () => {
   });
 
   test('every new page is in the page search', async ({ page }) => {
-    await open(page, '#/support/tickets');
-    for (const [q, url] of [['گفتگوی زنده', /#\/support\/live-chat/], ['فعالیت بازیکنان', /#\/moderation\/activity/], ['کدهای معرف', /#\/economy\/referrals/], ['پیکربندی بازی', /#\/publication\/remote-config/], ['تیکت‌ها', /#\/support\/tickets/]] as [string, RegExp][]) {
+    await open(page, '#/support/desk/tickets');
+    for (const [q, url] of [['گفتگوی زنده', /#\/support\/desk\/live/], ['فعالیت بازیکنان', /#\/moderation\/people\/activity/], ['کدهای معرف', /#\/economy\/growth\/referrals/], ['پیکربندی بازی', /#\/system\/tools\/config/], ['تیکت‌ها', /#\/support\/desk\/tickets/]] as [string, RegExp][]) {
       await expect(page.locator('.pl-pal-input:visible')).toHaveCount(0);
       await page.keyboard.press('Control+k');
       await page.locator('.pl-pal-input:visible').fill(q);

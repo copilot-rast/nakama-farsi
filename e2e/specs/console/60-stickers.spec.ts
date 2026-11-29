@@ -40,19 +40,20 @@ test.afterAll(async () => {
 
 test.describe('stickers: hub, packs and settings', () => {
   test('the chat group has the stickers hub with packs and settings tabs, and the page search finds it', async ({ page }) => {
-    await open(page, '#/moderation/players');
-    await expect(page.locator('.x-drawer a[data-economy-page="stickers"]').first()).toHaveText('استیکرها');
-    await open(page, '#/moderation/stickers');
-    await expect(root(page).locator('[data-economy-tabs="stickers"] [data-economy-tab]')).toHaveText(['بسته‌ها', 'تنظیمات', 'پیام سریع بازی', 'گفتگوی مسابقه‌ها']);
+    await open(page, '#/moderation/people/manage');
+    await expect(page.locator('.x-drawer a[data-economy-page="chat"]').first()).toHaveText('گفتگو');
+    await open(page, '#/moderation/chat/stickers');
+    await expect(root(page).locator('[data-hub-sub="stickers"] [data-hub-list]')).toHaveText(['بسته‌ها', 'پیام سریع', 'گفتگوی مسابقه']);
+    await expect(root(page).locator('[data-hub-sub="stickers"] [data-hub-tool]')).toHaveText(['تنظیمات']);
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input:visible').fill('استیکر');
-    await expect(page.locator('.pl-pal-row').first()).toContainText('استیکرها');
+    await expect(page.locator('.pl-pal-row').first()).toContainText('بسته‌های استیکر');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/moderation\/stickers/);
+    await expect(page).toHaveURL(/#\/moderation\/chat\/stickers/);
   });
 
   test('a free pack is made in the editor with an uploaded and a linked picture; an item pack needs its item', async ({ page }) => {
-    await open(page, '#/moderation/stickers/new');
+    await open(page, '#/moderation/chat/stickers/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_happy');
@@ -73,7 +74,7 @@ test.describe('stickers: hub, packs and settings', () => {
     await expect(rows(page).first().locator('[data-sp-access="free"]')).toContainText('رایگان برای همه');
     await expect(rows(page).first()).toContainText('۲ استیکر');
 
-    await open(page, '#/moderation/stickers/new');
+    await open(page, '#/moderation/chat/stickers/new');
     await settlePanel(page);
     const v = panel(page);
     await field(v, 'کلید').locator('input').fill('e2e_' + k + '_vip');
@@ -91,7 +92,7 @@ test.describe('stickers: hub, packs and settings', () => {
   });
 
   test('sticker settings close private chats and keep stickers outside the quota', async ({ page }) => {
-    await open(page, '#/moderation/stickers/settings');
+    await open(page, '#/moderation/chat/stickers/settings');
     const form = page.locator('[data-settings-form="stickers"]');
     await expect(form.locator('label.x-toggle', { hasText: 'ارسال استیکر روشن باشد' })).toBeVisible();
     await form.locator('label.x-toggle', { hasText: 'پیام خصوصی' }).click();
@@ -104,7 +105,7 @@ test.describe('stickers: hub, packs and settings', () => {
 
   test('the chat quota settings can stop counting private messages', async ({ page }) => {
     await base.put('/chat-quota/settings', { enabled: true, dailyMessages: 5 });
-    await open(page, '#/moderation/chat-quota/settings');
+    await open(page, '#/moderation/chat/quota/settings');
     const form = page.locator('[data-settings-form="chat-quota"]');
     await form.locator('label.x-toggle', { hasText: 'پیام خصوصی شمرده شود' }).click();
     await form.locator('label.x-toggle', { hasText: 'اتاق' }).first().click();
@@ -114,17 +115,17 @@ test.describe('stickers: hub, packs and settings', () => {
   });
 
   test('the hub reads in English', async ({ page }) => {
-    await open(page, '#/moderation/stickers');
+    await open(page, '#/moderation/chat/stickers');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(root(page).locator('[data-economy-tabs="stickers"] [data-economy-tab]')).toHaveText(['Packs', 'Settings', 'Match chat', 'Match chats']);
+    await expect(root(page).locator('[data-hub-sub="stickers"] [data-hub-list]')).toHaveText(['Packs', 'Quick messages', 'Match chat']);
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });
 
   test('packs, settings and the editor fit a phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['#/moderation/stickers', '#/moderation/stickers/settings', '#/moderation/stickers/new']) {
+    for (const hash of ['#/moderation/chat/stickers', '#/moderation/chat/stickers/settings', '#/moderation/chat/stickers/new']) {
       await open(page, hash);
       await settle(page);
       await test.step(hash, () => noHorizontalScroll(page));

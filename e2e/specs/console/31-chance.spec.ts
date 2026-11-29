@@ -69,10 +69,10 @@ test.afterAll(async () => {
 
 test.describe('chance games: console', () => {
   test('prize group editor: weights with live shares, duplicate refused, list row', async ({ page }) => {
-    await open(page, '#/economy/prize-groups');
+    await open(page, '#/economy/rewards/groups');
     await expect(root(page)).toContainText('فقط یکی از جایزه‌هایش');
     await expect(rows(page).filter({ hasText: 'star_box_coins' })).toHaveCount(1);
-    await go(page, '#/economy/prize-groups/new');
+    await go(page, '#/economy/rewards/groups/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('گروه جایزهٔ تازه');
@@ -102,10 +102,10 @@ test.describe('chance games: console', () => {
   });
 
   test('chance game editor: chances table with a live sum of 100, prize or group slots, free turn and ticket price', async ({ page }) => {
-    await open(page, '#/economy/chance-games');
+    await open(page, '#/economy/play/chance');
     await expect(root(page)).toContainText('گردونه، جعبهٔ شانس');
     await expect(rows(page).filter({ hasText: 'star_wheel_daily' })).toHaveCount(1);
-    await go(page, '#/economy/chance-games/new');
+    await go(page, '#/economy/play/chance/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('بازی شانس تازه');
@@ -221,26 +221,26 @@ test.describe('chance games: console', () => {
     await page.locator('.pl-pal-input').fill('بازی شانس');
     await expect(page.locator('.pl-pal-row').first()).toContainText('بازی شانس');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/chance-games/);
+    await expect(page).toHaveURL(/#\/economy\/play\/chance/);
     await expect(page.locator('.pl-pal-input')).toHaveCount(0);
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('گروه‌های جایزه');
     await expect(page.locator('.pl-pal-row').first()).toContainText('گروه‌های جایزه');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/prizes\/groups/);
+    await expect(page).toHaveURL(/#\/economy\/rewards\/groups/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/economy/chance-games?q=' + gameKey);
+    await go(page, '#/economy/play/chance?q=' + gameKey);
     const en = rows(page).filter({ hasText: 'Test wheel ' + k });
     await expect(en).toHaveCount(1);
     await expect(en.locator('[data-ch-price]')).toContainText('Ticket: 5');
     await expect(en.locator('[data-ch-rows]')).toHaveText('3 slots, 1 with a prize');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
     const m = await spawn({ signedIn: true, mobile: true, mode: 'dark' });
-    await open(m, '#/economy/chance-games');
+    await open(m, '#/economy/play/chance');
     await expect(rows(m).filter({ hasText: 'گردونهٔ روزانه' })).toHaveCount(1);
     await noHorizontalScroll(m);
-    await go(m, '#/economy/prize-groups');
+    await go(m, '#/economy/rewards/groups');
     await noHorizontalScroll(m);
   });
 });

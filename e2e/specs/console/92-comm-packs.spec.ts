@@ -61,7 +61,7 @@ test.afterAll(async () => {
 
 test.describe('communication packs: console', () => {
   test('a text pack for matches only is made in the pack editor and listed with its kind and place', async ({ page }) => {
-    await open(page, '#/moderation/stickers/new');
+    await open(page, '#/moderation/chat/stickers/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(words);
@@ -84,7 +84,7 @@ test.describe('communication packs: console', () => {
   });
 
   test('match chat settings check the window against count and gap, then save', async ({ page }) => {
-    await open(page, '#/moderation/stickers/match-chat');
+    await open(page, '#/moderation/chat/stickers/quick');
     const form = page.locator('[data-settings-form="comms"]');
     await expect(form.locator('label.x-toggle', { hasText: 'پیام سریع بازی روشن باشد' })).toBeVisible();
     await field(form, 'فاصلهٔ دو پیام (ثانیه)').locator('input').fill('10');
@@ -143,7 +143,7 @@ test.describe('communication packs: player', () => {
   });
 
   test('staff stop one player and close the match chat from the channels tab', async ({ page }) => {
-    await open(page, '#/moderation/stickers/channels');
+    await open(page, '#/moderation/chat/stickers/match');
     await search(page, matchId);
     const row = root(page).locator(`[data-cm-channel="${matchId}"]`).locator('xpath=ancestor::tr');
     await expect(row.locator('[data-cm-status="open"]')).toContainText('باز');

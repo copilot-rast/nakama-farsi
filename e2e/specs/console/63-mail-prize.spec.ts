@@ -57,7 +57,7 @@ test.describe('in-app mail with an attached prize', () => {
     expect(errCode(await rpc(a, 'publication_inbox_claim', { notificationId: plain.id }))).toBe('MESSAGE_HAS_NO_PRIZE');
     expect(errCode(await rpc(b, 'publication_inbox_claim', { notificationId: plain.id }))).toBe('MESSAGE_NOT_FOUND');
 
-    await open(page, '#/publication/notifications/new');
+    await open(page, '#/publication/messages/notifications/new');
     await expect(root(page).locator('[data-nt-prize-pick]')).toBeVisible();
     await root(page).locator('[data-nt-channels] [data-value="sms"]').click();
     await expect(root(page).locator('[data-nt-prize-pick]')).toBeHidden();

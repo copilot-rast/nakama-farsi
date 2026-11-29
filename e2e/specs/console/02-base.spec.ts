@@ -197,7 +197,7 @@ test.describe('base: categories and tags', () => {
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first()).toContainText('تگ عمومی ' + k);
 
-    await go(page, '#/economy/prizes/new');
+    await go(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     const catField = field(p, /^دسته‌بندی$/);

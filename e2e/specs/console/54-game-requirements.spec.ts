@@ -67,7 +67,7 @@ test.afterAll(async () => {
 
 test.describe('game room entry requirements', () => {
   test('room editor: folded requirements with a summary, item ticket, meta ticket, paths and a refusal message; game-level excluded tag', async ({ page }) => {
-    await open(page, '#/economy/games?q=' + gameKey);
+    await open(page, '#/economy/play/games?q=' + gameKey);
     await rows(page).filter({ hasText: gameKey }).click();
     await settlePanel(page);
     const p = panel(page);
@@ -180,11 +180,11 @@ test.describe('game room entry requirements', () => {
   });
 
   test('English summary and the requirements panel at 390px without sideways scroll', async ({ page }) => {
-    await open(page, '#/economy/games?q=' + gameKey);
+    await open(page, '#/economy/play/games?q=' + gameKey);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await page.setViewportSize({ width: 390, height: 844 });
-    await go(page, '#/economy/games?q=' + gameKey);
+    await go(page, '#/economy/play/games?q=' + gameKey);
     await rows(page).filter({ hasText: gameKey }).click();
     await settlePanel(page);
     const p = panel(page);

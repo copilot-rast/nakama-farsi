@@ -44,7 +44,7 @@ test('referral list shows display names and old invites move to the current rule
   const me = await rpc(a, 'economy_referral_me', {});
   expect(me.data.recent[0].displayName).toBe('راننده تازه');
 
-  await open(page, '#/economy/referrals?referrerId=' + a.id);
+  await open(page, '#/economy/growth/referrals?referrerId=' + a.id);
   const row = rows(page).filter({ hasText: b.username });
   await expect(row.locator(`[data-referral-person="${b.id}"] [data-display-name]`)).toHaveText('راننده تازه');
   await expect(row.locator(`[data-referral-person="${a.id}"] [data-display-name]`)).toHaveText('دعوت‌کننده');

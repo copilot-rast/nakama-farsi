@@ -33,7 +33,7 @@ test.describe('unity sdk guide', () => {
 
   test('the side menu and Ctrl K reach the guide', async ({ page }) => {
     await open(page, '#/system/updates');
-    await expect(page.locator('.pl-side a.pl-nav[href="#/system/sdk"]')).toHaveText('پکیج یونیتی');
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/system/sdk"]')).toHaveText('پکیج یونیتی');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('یونیتی');
     await expect(page.locator('.pl-pal-row').first().locator('.pl-pal-label')).toHaveText('پکیج یونیتی');

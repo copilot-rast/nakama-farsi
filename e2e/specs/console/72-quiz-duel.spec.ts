@@ -73,7 +73,7 @@ test.describe('quiz duels console', () => {
   test('duel categories: create with a color, too few questions until three are added, IN_USE delete', async ({ page }) => {
     await openQuiz(page, 'duel-categories');
     await expect(page.locator('[data-quiz-group] a[href="#/quiz/duel-categories"]')).toBeAttached();
-    await expect(page.locator('[data-pl-mode="quiz"]')).toBeVisible();
+    await expect(page.locator('[data-pl-mode="compete"]')).toBeVisible();
     await root(page).locator('[data-quiz-action="new-duel-category"]').click();
     const p = panel(page);
     await p.locator('input[name="key"]').fill(CAT);

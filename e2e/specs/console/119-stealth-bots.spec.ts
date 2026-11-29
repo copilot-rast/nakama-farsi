@@ -30,7 +30,7 @@ test.afterAll(async () => {
 
 test.describe('stealth bots console', () => {
   test('turn stealth on for one game, set the timing and see it saved', async ({ page }) => {
-    await open(page, '#/economy/bots/stealth?game=' + key);
+    await open(page, '#/economy/play/bots/stealth?game=' + key);
     const r = root(page);
     await expect(r.locator('[data-settings-form="stealth-bots"]')).toBeVisible();
     await expect(r.locator('[data-sb-summary]')).toContainText('خاموش');
@@ -57,13 +57,13 @@ test.describe('stealth bots console', () => {
   });
 
   test('the game form links to the section and the bots page has the tab and status', async ({ page }) => {
-    await open(page, '#/economy/bots/stealth?game=' + key);
-    await expect(page.locator('a[href="#/economy/bots"]').first()).toBeAttached();
-    await open(page, '#/economy/games');
+    await open(page, '#/economy/play/bots/stealth?game=' + key);
+    await expect(page.locator('a[href="#/economy/play/bots"]').first()).toBeAttached();
+    await open(page, '#/economy/play/games');
     await search(page, key);
     await rows(page).first().click();
-    await expect(page.locator('[data-gm-stealth="on"] a[href^="#/economy/bots/stealth?game=' + key + '"]')).toBeVisible();
-    await open(page, '#/economy/bots');
+    await expect(page.locator('[data-gm-stealth="on"] a[href^="#/economy/play/bots/stealth?game=' + key + '"]')).toBeVisible();
+    await open(page, '#/economy/play/bots');
     await search(page, prefix);
     await expect(rows(page)).toHaveCount(2);
     await expect(rows(page).first().locator('[data-bot-now="idle"]')).toBeVisible();
@@ -74,14 +74,14 @@ test.describe('stealth bots console', () => {
   });
 
   test('ctrl+k finds the section', async ({ page }) => {
-    await open(page, '#/economy/bots');
+    await open(page, '#/economy/play/bots');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('بات پنهان');
-    await expect(page.locator('.pl-pal-row[href^="#/economy/bots/stealth"]').first()).toBeVisible();
+    await expect(page.locator('.pl-pal-row[href^="#/economy/play/bots/stealth"]').first()).toBeVisible();
   });
 
   test('pool growth, level look and one match are settings with defaults', async ({ page }) => {
-    await open(page, '#/economy/bots/stealth?game=' + key);
+    await open(page, '#/economy/play/bots/stealth?game=' + key);
     const r = root(page);
     await expect(r.locator('[data-settings-form="stealth-bots"]')).toBeVisible();
     await expect(field(r, 'بیشترین تعداد ربات‌های استخر').locator('input')).toHaveValue(/2[,٬]?000|۲[,٬]?۰۰۰/);
@@ -101,7 +101,7 @@ test.describe('stealth bots console', () => {
     expect(saved.defaults.poolMax).toBe(2000);
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('ربات تازه بساز');
-    await expect(page.locator('.pl-pal-row[href^="#/economy/bots/stealth"]').first()).toBeVisible();
+    await expect(page.locator('.pl-pal-row[href^="#/economy/play/bots/stealth"]').first()).toBeVisible();
   });
 
   test('friend rules hold the random decline range', async ({ page }) => {

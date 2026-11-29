@@ -44,9 +44,9 @@ test.afterAll(async () => {
 
 test.describe('sponsors: console', () => {
   test('sponsor editor: key rule, links, private contact, contract window in the project zone, list row and locked key', async ({ page }) => {
-    await open(page, '#/publication/sponsors');
+    await open(page, '#/publication/ads/sponsors');
     await expect(rows(page).filter({ hasText: 'آبمیوهٔ نوا' })).toHaveCount(1);
-    await go(page, '#/publication/sponsors/new');
+    await go(page, '#/publication/ads/sponsors/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('اسپانسر جدید');
@@ -92,8 +92,8 @@ test.describe('sponsors: console', () => {
   });
 
   test('sponsored banner: sponsor picker, sponsor action, list chip, placement sponsor and SPONSOR_REQUIRED', async ({ page }) => {
-    await open(page, '#/publication/banners');
-    await go(page, '#/publication/banners/new');
+    await open(page, '#/publication/ads/banners');
+    await go(page, '#/publication/ads/banners/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(bkey);
@@ -111,8 +111,8 @@ test.describe('sponsors: console', () => {
     await search(page, bkey);
     await expect(rows(page).first().locator(`[data-bn-sponsor="${skey}"]`)).toHaveText('با حمایت کافه ستاره ' + k);
 
-    await open(page, '#/publication/banner-lists');
-    await go(page, '#/publication/banner-lists/' + placeId);
+    await open(page, '#/publication/ads/banners/placements');
+    await go(page, '#/publication/ads/banners/placements/' + placeId);
     await settlePanel(page);
     await pickRef(panel(page), 'اسپانسر جایگاه', 'آبمیوهٔ نوا');
     await savePanel(page);
@@ -146,8 +146,8 @@ test.describe('sponsors: console', () => {
     expect(mine).toMatchObject({ name: 'Star Cafe ' + k, links: [expect.objectContaining({ type: 'telegram' })] });
     expect(mine.contactEmail).toBeUndefined();
 
-    await open(page, '#/publication/sponsors');
-    await go(page, '#/publication/sponsors/' + sponsorId);
+    await open(page, '#/publication/ads/sponsors');
+    await go(page, '#/publication/ads/sponsors/' + sponsorId);
     await settlePanel(page);
     const rep = panel(page).locator('[data-sp-report]');
     await expect(rep.locator('[data-sp-views]')).toContainText('۲');
@@ -175,7 +175,7 @@ test.describe('sponsors: console', () => {
     expect((await rpc(P, 'publication_banners', { placement: place })).data.items).toEqual([]);
     expect(JSON.stringify((await rpc(P, 'publication_banner_click', { bannerId })).data)).toContain('BANNER_NOT_AVAILABLE');
     expect(JSON.stringify((await rpc(Q, 'publication_sponsor_click', { sponsorId })).data)).toContain('SPONSOR_NOT_AVAILABLE');
-    await go(page, '#/publication/banner-lists/' + placeId);
+    await go(page, '#/publication/ads/banners/placements/' + placeId);
     await settlePanel(page);
     await panel(page).locator('[data-bn-try-player]').fill(P.username);
     await panel(page).locator('[data-bn-try-run]').click();
@@ -190,28 +190,28 @@ test.describe('sponsors: console', () => {
   });
 
   test('sidebar, page search, English and 390px cards in dark mode without sideways scroll', async ({ page, spawn }) => {
-    await open(page, '#/publication/sponsors');
-    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/sponsors"] svg')).toHaveCount(1);
-    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/sponsors"]')).toContainText('اسپانسرها');
-    await go(page, '#/publication/faqs');
+    await open(page, '#/publication/ads/sponsors');
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/ads"] svg')).toHaveCount(1);
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/ads"]')).toContainText('تبلیغات');
+    await go(page, '#/publication/content/faqs');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('اسپانسرها');
     await expect(page.locator('.pl-pal-row').first()).toContainText('اسپانسرها');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/publication\/sponsors/);
+    await expect(page).toHaveURL(/#\/publication\/ads\/sponsors/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/publication/sponsors?q=' + skey);
+    await go(page, '#/publication/ads/sponsors?q=' + skey);
     const en = rows(page).filter({ hasText: 'Star Cafe ' + k });
     await expect(en).toHaveCount(1);
     await expect(en).toContainText('Ended');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
 
     const m = await spawn({ signedIn: true, mode: 'dark', mobile: true });
-    await open(m, '#/publication/sponsors');
+    await open(m, '#/publication/ads/sponsors');
     await expect(m.locator('html')).toHaveClass(/dark/);
     await noHorizontalScroll(m);
-    await go(m, '#/publication/sponsors/' + sponsorId);
+    await go(m, '#/publication/ads/sponsors/' + sponsorId);
     await settlePanel(m);
     await expect(panel(m).locator('[data-sp-report]')).toBeVisible();
     await noHorizontalScroll(m);

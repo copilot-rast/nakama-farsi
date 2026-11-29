@@ -42,7 +42,7 @@ async function byKey(resource: string, key: string, prop = 'key') {
 
 test.describe('economy', () => {
   test('currency: create with Persian digits, edit, list shows it', async ({ page }) => {
-    await open(page, '#/economy/currencies');
+    await open(page, '#/economy/progress/currencies');
     await root(page).getByRole('button', { name: 'ارز جدید' }).first().click();
     await settlePanel(page);
     const p = panel(page);
@@ -69,7 +69,7 @@ test.describe('economy', () => {
   });
 
   test('meta: server-only meta with a decimal default', async ({ page }) => {
-    await open(page, '#/economy/metas');
+    await open(page, '#/economy/progress/metas');
     await root(page).getByRole('button', { name: 'متای جدید' }).first().click();
     await settlePanel(page);
     const p = panel(page);
@@ -86,7 +86,7 @@ test.describe('economy', () => {
   });
 
   test('prize: item rows for currency, meta and storage', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, /^کلید$/).locator('input').fill(k + 'p');
@@ -122,7 +122,7 @@ test.describe('economy', () => {
       { type: 'storage', key: 'e2e_badge', action: 'give', value: { tier: 2 } },
     ]);
     expect(prize.message).toEqual({ fa: 'تبریک!' });
-    await go(page, '#/economy/prizes?q=' + k + 'p');
+    await go(page, '#/economy/rewards/prizes?q=' + k + 'p');
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first()).toContainText('+۱۰ الماس ' + k);
     await expect(rows(page).first()).toContainText('e2e_badge');
@@ -222,7 +222,7 @@ test.describe('economy', () => {
     taxo.categories.push(curCat.id, prodCat.id);
     taxo.tags.push(general.id);
 
-    await open(page, '#/economy/currencies/' + ids.currencies);
+    await open(page, '#/economy/progress/currencies/' + ids.currencies);
     await settlePanel(page);
     let p = panel(page);
     const catField = field(p, /^دسته‌بندی$/);

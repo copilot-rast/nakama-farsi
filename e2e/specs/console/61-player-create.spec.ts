@@ -34,7 +34,7 @@ test.describe('console: create a player without verification', () => {
     const phone = testPhone();
     const name = uid('pc');
     const sentBefore = codeCount(phone.e164);
-    await open(page, '#/moderation/players');
+    await open(page, '#/moderation/people/manage');
     await root(page).locator('[data-player-new]').first().click();
     const form = page.locator('[data-player-form]');
     await expect(form).toBeVisible();
@@ -69,7 +69,7 @@ test.describe('console: create a player without verification', () => {
 
   test('by email: no confirmation email, the player signs in with the password at once', async ({ page }) => {
     const email = uid('pc') + '@example.com';
-    await open(page, '#/moderation/players');
+    await open(page, '#/moderation/people/manage');
     await root(page).locator('[data-player-new]').first().click();
     const form = page.locator('[data-player-form]');
     await form.locator('select').first().selectOption('email');
@@ -88,7 +88,7 @@ test.describe('console: create a player without verification', () => {
     expect(userIdOfToken(login.data.token)).toBe(id);
     expect((await emailLogin(email, 'wrong-pass-9999')).status).toBe(401);
 
-    await open(page, '#/moderation/players');
+    await open(page, '#/moderation/people/manage');
     await root(page).locator('[data-player-new]').first().click();
     const again = page.locator('[data-player-form]');
     await again.locator('select').first().selectOption('email');
@@ -102,7 +102,7 @@ test.describe('console: create a player without verification', () => {
 
   test('English, dark, 390px: the panel fits and an audit row hides the password', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
-    await open(m, '#/moderation/players');
+    await open(m, '#/moderation/people/manage');
     await expect(root(m).locator('[data-player-new]').first()).toHaveText('New player');
     await root(m).locator('[data-player-new]').first().click();
     await expect(m.locator('[data-player-form]')).toContainText('no confirmation email and no SMS are sent');

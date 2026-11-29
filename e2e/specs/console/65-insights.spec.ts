@@ -47,13 +47,13 @@ test.describe('analytics: sessions, retention and heatmaps', () => {
     const ov = await base.get('/insights/overview?platform=' + TAG);
     expect(ov.totals).toMatchObject({ sessions: 2, players: 2, newPlayers: 2 });
     expect(ov.active.dau).toBe(2);
-    await open(page, '#/system/insights?platform=' + TAG);
+    await open(page, '#/system/analytics/server?platform=' + TAG);
     await expect(root(page).locator('h1')).toHaveText('آنالیتیکس');
     await expect(root(page).locator('[data-in-kpi="dau"]')).toContainText('۲');
     await expect(root(page).locator('[data-in-kpi="sessions"]')).toContainText('۲');
     await expect(root(page).locator('[data-in-chart="players"] svg')).toBeVisible();
     await expect(root(page).locator('[data-in-retention]')).toContainText('روز ۱');
-    await open(page, '#/system/insights/sessions?userId=' + players[0].id);
+    await open(page, '#/system/analytics/sessions?userId=' + players[0].id);
     await expect(root(page).locator('[data-in-sessions]')).toContainText(TAG + '-s0');
     await expect(root(page).locator('[data-in-sessions]')).toContainText('تمام‌شده');
   });
@@ -68,8 +68,8 @@ test.describe('analytics: sessions, retention and heatmaps', () => {
     expect(errCode(await rpc(p, 'insights_heatmap', { map: 'bad map!', uploadId: 'x', data: '1,2,3' }))).toBe('HEATMAP_INVALID');
     const cfg = await rpc(p, 'insights_config', {});
     expect(cfg.data.heatmap.maps).toContain(MAP);
-    await open(page, '#/system/insights/heatmaps?map=' + MAP);
-    await expect(root(page).locator('[data-economy-tab="heatmaps"]')).toHaveAttribute('aria-current', 'page');
+    await open(page, '#/system/analytics/heatmaps?map=' + MAP);
+    await expect(root(page).locator('[data-hub-tab="heatmaps"]')).toHaveAttribute('aria-current', 'page');
     await expect(root(page).locator('[data-in-heat="' + MAP + '"] canvas')).toBeVisible();
     await expect(root(page).locator('[data-in-kpi="points"]')).toContainText('۲۴۲');
     await expect(root(page).locator('[data-in-kpi="uploads"]')).toContainText('۲');
@@ -86,7 +86,7 @@ test.describe('analytics: sessions, retention and heatmaps', () => {
   });
 
   test('settings save retention days, Ctrl K reaches the heatmaps', async ({ page }) => {
-    await open(page, '#/system/insights/settings');
+    await open(page, '#/system/analytics/settings');
     const form = page.locator('[data-settings-form="insights"]');
     await expect(form).toBeVisible();
     const days = form.locator('input[dir="ltr"]').nth(1);
@@ -98,20 +98,20 @@ test.describe('analytics: sessions, retention and heatmaps', () => {
     await page.locator('.pl-pal-input').fill('هیت‌مپ');
     await expect(page.locator('.pl-pal-row').first().locator('.pl-pal-label')).toHaveText('هیت‌مپ');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/system\/insights\/heatmaps/);
+    await expect(page).toHaveURL(/#\/system\/analytics\/heatmaps/);
   });
 
   test('English, dark, 390px', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
-    await open(m, '#/system/insights?platform=' + TAG);
+    await open(m, '#/system/analytics/server?platform=' + TAG);
     await expect(root(m).locator('h1')).toHaveText('Analytics');
     await expect(root(m).locator('[data-in-kpi="dau"]')).toContainText('2');
     await noHorizontalScroll(m);
-    await open(m, '#/system/insights/heatmaps?map=' + MAP);
+    await open(m, '#/system/analytics/heatmaps?map=' + MAP);
     await expect(root(m).locator('[data-in-heat="' + MAP + '"] canvas')).toBeVisible();
     await noHorizontalScroll(m);
-    await open(m, '#/system/insights/sessions');
-    await expect(root(m).locator('[data-economy-tab="insights-sessions"]')).toHaveAttribute('aria-current', 'page');
+    await open(m, '#/system/analytics/sessions');
+    await expect(root(m).locator('[data-hub-list="insights-sessions"]')).toHaveAttribute('aria-selected', 'true');
     await noHorizontalScroll(m);
   });
 });

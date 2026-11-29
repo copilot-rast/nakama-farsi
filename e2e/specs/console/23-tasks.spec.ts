@@ -56,9 +56,9 @@ test.afterAll(async () => {
 
 test.describe('tasks: console', () => {
   test('task editor: live condition sentence, validation, save, list sentence, search and the sub-task filter', async ({ page }) => {
-    await open(page, '#/economy/tasks');
+    await open(page, '#/economy/progress/tasks');
     await expect(root(page)).toContainText('کارهایی که بازیکن در بازی انجام می‌دهد');
-    await go(page, '#/economy/tasks/new');
+    await go(page, '#/economy/progress/tasks/new');
     await settlePanel(page);
     let p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_daily');
@@ -86,7 +86,7 @@ test.describe('tasks: console', () => {
     await expect(rows(page).first().locator('[data-task-sentence]')).toHaveText(`«ضربهٔ آزمایشی ${k}» ۳ بار · فقط مقدار ۵ به بالا · هر روز`);
     await expect(rows(page).first()).toContainText('جایزهٔ تسک ' + k);
 
-    await go(page, '#/economy/tasks/new');
+    await go(page, '#/economy/progress/tasks/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_combo');
@@ -103,10 +103,10 @@ test.describe('tasks: console', () => {
     await eco.post('/tasks', { key: 'e2e_' + k + '_combo_b', name: { fa: 'زیرتسک ب ' + k }, eventTypeId: daily.eventTypeId, target: 5, parentId: combo.id, isActive: true });
     expect(sub.repeat).toBe('once');
 
-    await go(page, '#/economy/tasks?level=sub&q=e2e_' + k);
+    await go(page, '#/economy/progress/tasks?level=sub&q=e2e_' + k);
     await expect(rows(page)).toHaveCount(2);
     await expect(rows(page).first()).toContainText('ترکیبی ' + k);
-    await go(page, '#/economy/tasks?level=top&q=e2e_' + k);
+    await go(page, '#/economy/progress/tasks?level=top&q=e2e_' + k);
     await expect(rows(page).filter({ hasText: 'ترکیبی ' + k })).toContainText('۲ زیرتسک');
     await rows(page).filter({ hasText: 'ترکیبی ' + k }).locator('td').first().click();
     await settlePanel(page);
@@ -119,7 +119,7 @@ test.describe('tasks: console', () => {
   test('group editor: tasks in the chosen order, hand-out sentence, and a repeating task is refused', async ({ page }) => {
     const one = await eco.post('/tasks', { key: 'e2e_' + k + '_g1', name: { fa: 'گام یک ' + k }, eventTypeId: made.types[0], target: 1, prizeId: prize.id, isActive: true });
     const two = await eco.post('/tasks', { key: 'e2e_' + k + '_g2', name: { fa: 'گام دو ' + k }, eventTypeId: made.types[0], target: 1, prizeId: prize.id, isActive: true });
-    await open(page, '#/economy/task-groups/new');
+    await open(page, '#/economy/progress/tasks/groups/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_grp');
@@ -188,13 +188,13 @@ test.describe('tasks: console', () => {
     await page.locator('.pl-pal-input').fill('گروه‌های تسک');
     await expect(page.locator('.pl-pal-row').first()).toContainText('گروه‌های تسک');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/tasks\/groups/);
+    await expect(page).toHaveURL(/#\/economy\/progress\/tasks\/groups/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/economy/tasks?q=e2e_' + k + '_daily');
+    await go(page, '#/economy/progress/tasks?q=e2e_' + k + '_daily');
     await expect(rows(page).first().locator('[data-task-sentence]')).toHaveText(`"Test hit ${k}" 3 times · only values from 5 · every day`);
     await page.setViewportSize({ width: 390, height: 844 });
-    await go(page, '#/economy/tasks?q=e2e_' + k);
+    await go(page, '#/economy/progress/tasks?q=e2e_' + k);
     await noHorizontalScroll(page);
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
   });

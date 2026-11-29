@@ -59,7 +59,7 @@ test.afterAll(async () => {
 
 test.describe('events: definitions', () => {
   test('an event type made in the console is accepted from the game within its range; built-in events are locked to the server', async ({ page }) => {
-    await open(page, '#/economy/event-types/new');
+    await open(page, '#/economy/growth/events/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('Bad Key');
@@ -88,7 +88,7 @@ test.describe('events: definitions', () => {
     for (let i = 0; i < 3; i++) expect((await rpc(P, 'economy_event_record', { key, value: 2 })).status).toBe(200);
     expect((await rpc(P, 'economy_event_record', { key, value: 2 })).data.message).toBe('TOO_MANY_EVENTS');
 
-    await go(page, '#/economy/event-types?q=login');
+    await go(page, '#/economy/growth/events?q=login');
     const login = rows(page).filter({ hasText: 'login' }).first();
     await expect(login).toContainText('داخلی');
     await expect(login).toContainText('فقط سرور');
@@ -104,7 +104,7 @@ test.describe('events: definitions', () => {
 
   test('an event prize rule shows a live sentence, refuses impossible repeats and pays automatically', async ({ page }) => {
     const key = 'e2e_' + k + '_tap';
-    await open(page, '#/economy/event-rules/new');
+    await open(page, '#/economy/growth/events/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     const ruleKey = 'e2e_' + k + '_rule';
@@ -152,7 +152,7 @@ test.describe('events: definitions', () => {
     made.metas.push(xp.id, lvl.id);
     const key = 'e2e_' + k + '_tap';
 
-    await open(page, '#/economy/meta-rules/new');
+    await open(page, '#/economy/progress/metas/rules/new');
     await settlePanel(page);
     let p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_mr');
@@ -165,7 +165,7 @@ test.describe('events: definitions', () => {
     made.metaRules.push(mr.id);
     expect(mr).toMatchObject({ action: 'add', valueSource: 'event', amount: 50 });
 
-    await go(page, '#/economy/level-tables/new');
+    await go(page, '#/economy/progress/metas/levels/new');
     await settlePanel(page);
     p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_lv');
@@ -191,7 +191,7 @@ test.describe('events: definitions', () => {
     await search(page, 'e2e_' + k + '_lv');
     await expect(rows(page).first()).toContainText('۳ سطح');
 
-    await go(page, '#/economy/streaks/new');
+    await go(page, '#/economy/progress/streaks/new');
     await settlePanel(page);
     p = panel(page);
     await expect(p).toContainText('به Hiro نیازی ندارد');
@@ -270,7 +270,7 @@ test.describe('events: settings, log and the player card', () => {
     expect(progress.streaks.find((x: any) => x.key === 'e2e_' + k + '_sk')).toMatchObject({ count: 0, run: 2 });
 
     await card.getByRole('link', { name: 'گزارش رویدادها' }).click();
-    await expect(page).toHaveURL(new RegExp('#/economy/events/report\\?userId=' + P.id));
+    await expect(page).toHaveURL(new RegExp('#/economy/growth/events/report\\?userId=' + P.id));
     await expect(rows(page).first()).toBeVisible();
     await expect(rows(page).filter({ hasText: 'کنسول' }).first()).toContainText(key);
     await expect(rows(page).filter({ hasText: 'بازی' }).first()).toBeVisible();
@@ -285,15 +285,15 @@ test.describe('events: settings, log and the player card', () => {
     await page.locator('.pl-pal-input').fill('روزهای پیاپی');
     await expect(page.locator('.pl-pal-row').first()).toContainText('روزهای پیاپی');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/streaks/);
-    const tabs = page.locator('.pl-side');
-    const cur = tabs.locator('a.pl-nav[aria-current="page"]');
+    await expect(page).toHaveURL(/#\/economy\/progress\/streaks/);
+    await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toContainText('پیشرفت');
+    const cur = root(page).locator('.eco-hub a.eco-tab[aria-current="page"]');
     await expect(cur).toContainText('روزهای پیاپی');
     const inView = await cur.evaluate((el) => { const a = el.getBoundingClientRect(); const b = el.parentElement!.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1; });
     expect(inView).toBe(true);
     await page.locator('.pl-side-search').click();
     await page.locator('.pl-pal-input').fill('جدول سطح');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/economy\/metas\/levels/);
+    await expect(page).toHaveURL(/#\/economy\/progress\/metas\/levels/);
   });
 });

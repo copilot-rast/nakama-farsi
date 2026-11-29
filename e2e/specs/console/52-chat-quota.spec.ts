@@ -62,15 +62,16 @@ test.afterAll(async () => {
 
 test.describe('private chat quota: hub, settings and rules', () => {
   test('the chat group has the private chat quota hub with rules, settings and report tabs', async ({ page }) => {
-    await open(page, '#/moderation/players');
-    const link = page.locator('.x-drawer a[data-economy-page="chat-quota"]').first();
-    await expect(link).toHaveText('سهمیهٔ پیام خصوصی');
-    await open(page, '#/moderation/chat-quota');
-    await expect(root(page).locator('[data-economy-tabs="chat-quota"] [data-economy-tab]')).toHaveText(['قانون‌ها', 'تنظیمات', 'آمار']);
+    await open(page, '#/moderation/people/manage');
+    const link = page.locator('.x-drawer a[data-economy-page="chat"]').first();
+    await expect(link).toHaveText('گفتگو');
+    await open(page, '#/moderation/chat/quota');
+    await expect(root(page).locator('[data-hub-tab="quota"]')).toHaveAttribute('aria-current', 'page');
+    await expect(root(page).locator('[data-hub-sub="quota"] [data-hub-tool]')).toHaveText(['آمار', 'تنظیمات']);
   });
 
   test('settings turn the quota on with a daily count, a pack meta and a reset time, refuse a bad time and show the pack products', async ({ page }) => {
-    await open(page, '#/moderation/chat-quota/settings');
+    await open(page, '#/moderation/chat/quota/settings');
     const form = page.locator('[data-settings-form="chat-quota"]');
     await expect(form.locator('[data-cq-summary]')).toBeVisible();
     await form.locator('label.x-toggle', { hasText: 'سهمیهٔ پیام خصوصی روشن باشد' }).click();
@@ -96,7 +97,7 @@ test.describe('private chat quota: hub, settings and rules', () => {
   });
 
   test('a tag rule is made unlimited in its editor and listed', async ({ page }) => {
-    await open(page, '#/moderation/chat-quota/new');
+    await open(page, '#/moderation/chat/quota/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'نام قانون').locator('input').fill('e2e_' + k + ' ویژه');
@@ -165,7 +166,7 @@ test.describe('private chat quota: player card and report', () => {
     await c.send('x');
     const refused = await c.send('y');
     expect(notice((refused as any).message)).toMatchObject({ code: 'DM_QUOTA_EXCEEDED' });
-    await open(page, '#/moderation/chat-quota/report?days=1');
+    await open(page, '#/moderation/chat/quota/report?days=1');
     const stats = root(page).locator('[data-cq-stats]');
     await expect(stats).toContainText('ردشده به خاطر سهمیه');
     await expect(stats).toContainText('از بسته‌ها');
@@ -179,18 +180,22 @@ test.describe('private chat quota: player card and report', () => {
   });
 
   test('the settings and tabs read in English', async ({ page }) => {
-    await open(page, '#/moderation/chat-quota/settings');
+    await open(page, '#/moderation/chat/quota');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(root(page).locator('[data-hub-tab="quota"]')).toHaveText('DM quota');
+    await expect(root(page).locator('[data-hub-sub="quota"] [data-hub-tool]')).toHaveText(['Stats', 'Settings']);
+    await root(page).locator('[data-hub-tool="chat-quota-settings"]').click();
     await expect(page.locator('[data-settings-form="chat-quota"]')).toContainText('Private chat quota is on');
-    await expect(root(page).locator('[data-economy-tabs="chat-quota"] [data-economy-tab]')).toHaveText(['Rules', 'Settings', 'Report']);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-settings-form="chat-quota"]')).toHaveCount(0);
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });
 
   test('settings, rules, report and the player card fit a phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['#/moderation/chat-quota/settings', '#/moderation/chat-quota', '#/moderation/chat-quota/report']) {
+    for (const hash of ['#/moderation/chat/quota/settings', '#/moderation/chat/quota', '#/moderation/chat/quota/report']) {
       await open(page, hash);
       await settle(page);
       await noHorizontalScroll(page);
