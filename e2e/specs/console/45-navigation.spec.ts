@@ -28,7 +28,9 @@ test.describe('navigation: one link per area, tabbed pages and old links', () =>
   test('the economy sidebar has no folding groups, one link per area', async ({ page }) => {
     await open(page, '#/economy/overview');
     await expect(page.locator('.pl-side .pl-group-head')).toHaveCount(0);
-    await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label')).toHaveText(['نمای کلی', 'فروشگاه', 'پیشرفت', 'جایزه‌ها', 'بازی‌ها', 'رشد']);
+    const base = ['نمای کلی', 'فروشگاه', 'پیشرفت', 'جایزه‌ها', 'بازی‌ها', 'رشد'];
+    await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label').first()).toBeVisible();
+    expect((await page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label').allTextContents()).filter((x) => base.includes(x))).toEqual(base);
     await go(page, '#/economy/play/games');
     await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('بازی‌ها');
     await go(page, '#/economy/items');

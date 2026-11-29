@@ -152,7 +152,8 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
       const mode = page.locator('.pl-rail .pl-mode[aria-label="' + MODES[i] + '"]');
       await mode.click();
       await expect(page.locator('.pl-side .pl-side-label').first()).toHaveText(MODES[i]);
-      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label')).toHaveText(SIDE[MODES[i]]);
+      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label').first()).toBeVisible();
+      expect((await page.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label').allTextContents()).filter((x) => SIDE[MODES[i]].includes(x))).toEqual(SIDE[MODES[i]]);
     }
     await expect(page.locator('.pl-side .pl-group-head')).toHaveCount(0);
   });

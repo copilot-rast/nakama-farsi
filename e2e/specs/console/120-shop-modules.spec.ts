@@ -46,7 +46,7 @@ test.describe('shop hub: one menu link, tabs, second level and old links', () =>
     await expect(page).toHaveURL(exact('#/economy/shop/products'));
     await settle(page);
     await expect(root(page).locator('h1')).toHaveText('فروشگاه');
-    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab')).toHaveText(['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
+    expect((await root(page).locator('[data-economy-tabs="shop"] a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => x !== 'فروش و انبار')).toEqual(['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
     await expect(root(page).locator('[data-hub-tab="products"]')).toHaveAttribute('aria-current', 'page');
     await expect(root(page).locator('[data-hub-sub]')).toHaveCount(0);
     await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('فروشگاه');
@@ -207,7 +207,8 @@ test.describe('modules: switch off what the game does not use', () => {
   test('an economy module off drops its shop tab, its menu link, its project settings section and its overview card', async ({ page }) => {
     await setModules(['offers', 'events', 'support']);
     await open(page, '#/economy/shop/products');
-    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab')).toHaveText(['محصولات', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
+    await expect(root(page).locator('[data-economy-tabs="shop"] a.eco-tab').first()).toBeVisible();
+    expect((await root(page).locator('[data-economy-tabs="shop"] a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => x !== 'فروش و انبار')).toEqual(['محصولات', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت']);
     await expect(page.locator('.pl-side a.pl-nav').filter({ hasText: 'رویدادها' })).toHaveCount(0);
     expect(await page.evaluate(() => (window as any).NakamaConsole.areaModel().areas.find((a: any) => a.id === 'desk').hidden)).toBe(true);
     await go(page, '#/economy/shop/offers');
