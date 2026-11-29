@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"errors"
 	"github.com/heroiclabs/nakama/v3/internal/inapp"
+	"github.com/heroiclabs/nakama/v3/internal/mailer"
 	"net/http"
 	"strconv"
 	"strings"
@@ -98,6 +99,7 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	}
 	svc.setupImageStore(env)
 	inapp.SetSender(svc.inappSender())
+	mailer.SetSender(svc.mailSender())
 	go svc.workerLoop(ctx)
 	go svc.otpSweepLoop(ctx)
 	go svc.bannerSweepLoop(ctx)

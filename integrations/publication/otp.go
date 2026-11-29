@@ -363,6 +363,9 @@ func (s *service) rpcOTPRequest(ctx context.Context, userID, payload string) (an
 	if !st.IsEnabled {
 		return nil, fail(http.StatusServiceUnavailable, "OTP_DISABLED", "", "SMS login is turned off")
 	}
+	if err := s.phoneLoginAllowed(ctx); err != nil {
+		return nil, err
+	}
 	phone, err := s.otpPhone(ctx, in.Phone, in.Country)
 	if err != nil {
 		return nil, err
@@ -576,6 +579,9 @@ func (s *service) rpcOTPVerify(ctx context.Context, userID, payload string) (any
 	}
 	if !st.IsEnabled {
 		return nil, fail(http.StatusServiceUnavailable, "OTP_DISABLED", "", "SMS login is turned off")
+	}
+	if err := s.phoneLoginAllowed(ctx); err != nil {
+		return nil, err
 	}
 	phone, err := s.otpPhone(ctx, in.Phone, in.Country)
 	if err != nil {
