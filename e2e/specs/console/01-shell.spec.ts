@@ -1,29 +1,21 @@
 import { expect, test } from '../../lib/fixtures';
 import { ADMIN, go, loginAs, open, root, settle, watchErrors } from '../../lib/console';
 
-const PAGES: [string, string][] = [
-  ['#/economy/overview', 'نمای کلی'],
-  ['#/economy/currencies', 'ارزها'],
-  ['#/economy/metas', 'متاها'],
-  ['#/economy/tasks', 'تسک‌ها'],
-  ['#/economy/streaks', 'روزهای پیاپی'],
-  ['#/economy/shop', 'فروشگاه'],
-  ['#/economy/prizes', 'جایزه‌ها'],
-  ['#/economy/events', 'رویدادها'],
-  ['#/publication/faqs', 'سؤال‌های متداول'],
-  ['#/publication/news', 'اخبار'],
-  ['#/publication/comments', 'کامنت‌ها'],
-  ['#/publication/banners', 'بنرها'],
-  ['#/publication/sponsors', 'اسپانسرها'],
-  ['#/publication/notifications', 'اعلان‌ها'],
-  ['#/publication/auto-rules', 'اعلان‌های خودکار'],
-  ['#/moderation/players', 'مدیریت بازیکنان'],
-  ['#/moderation/restrictions', 'تعلیق و سکوت'],
-  ['#/moderation/reports', 'گزارش‌ها'],
-  ['#/moderation/player-reports', 'گزارش بازیکن‌ها'],
-  ['#/moderation/chat-words', 'فیلتر کلمات'],
-  ['#/moderation/chat-quota', 'سهمیهٔ پیام خصوصی'],
-  ['#/system/updates', 'به‌روزرسانی‌ها'],
+const PAGES: [string, string, string][] = [
+  ['economy', '#/economy/overview', 'نمای کلی'],
+  ['economy', '#/economy/shop', 'فروشگاه'],
+  ['economy', '#/economy/progress', 'پیشرفت'],
+  ['economy', '#/economy/rewards', 'جایزه‌ها'],
+  ['economy', '#/economy/play', 'بازی‌ها'],
+  ['economy', '#/economy/growth', 'رشد'],
+  ['publication', '#/publication/content', 'محتوا'],
+  ['publication', '#/publication/ads', 'تبلیغات'],
+  ['publication', '#/publication/messages', 'پیام به بازیکن'],
+  ['community', '#/moderation/flags', 'گزارش‌ها'],
+  ['community', '#/moderation/chat', 'گفتگو'],
+  ['community', '#/support/desk', 'پشتیبانی'],
+  ['system', '#/system/updates', 'به‌روزرسانی‌ها'],
+  ['system', '#/system/tools', 'ابزار سرور'],
 ];
 const NATIVE_TABS = ['users', 'general', 'config', 'data-management', 'audit-log'];
 
@@ -53,8 +45,7 @@ test.describe('console shell', () => {
 
   test('every section page opens from the rail with its heading and is the only active link', async ({ page }) => {
     await open(page, '#/economy/overview');
-    for (const [hash, title] of PAGES) {
-      const group = hash.split('/')[1];
+    for (const [group, hash, title] of PAGES) {
       await page.locator(`.pl-rail .pl-mode[data-pl-mode="${group}"]`).click();
       await page.locator(`.pl-side a.pl-nav[href^="${hash}"]`).click();
       await expect(page).toHaveURL(new RegExp(hash.replace(/[/#?]/g, '\\$&')));
@@ -77,24 +68,24 @@ test.describe('console shell', () => {
   });
 
   test('EN/FA switch re-renders our sections and pages in the other language', async ({ page }) => {
-    await open(page, '#/economy/currencies');
-    await expect(root(page).locator('h1')).toHaveText('ارزها');
+    await open(page, '#/economy/progress/currencies');
+    await expect(root(page).locator('h1')).toHaveText('پیشرفت');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(root(page).locator('h1')).toHaveText('Currencies');
+    await expect(root(page).locator('h1')).toHaveText('Progress');
     await expect(page.locator('.x-drawer [data-economy-nav="economy"]').first()).toContainText('Economy');
     await expect(page.locator('.x-drawer [data-economy-nav="publication"]').first()).toContainText('Publishing');
-    await expect(page.locator('.x-drawer a[data-economy-page="news"]').first()).toContainText('News');
+    await expect(page.locator('.x-drawer a[data-economy-page="content"]').first()).toContainText('Content');
     await expect(page.locator('.pl-rail .pl-mode[data-pl-mode="economy"]')).toHaveAttribute('aria-label', 'Economy');
-    await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('Currencies');
-    await go(page, '#/publication/news');
-    await expect(root(page).locator('h1')).toHaveText('News');
+    await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('Progress');
+    await go(page, '#/publication/content/news');
+    await expect(root(page).locator('h1')).toHaveText('Content');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa-IR');
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
-    await expect(page.locator('.x-drawer a[data-economy-page="news"]').first()).toContainText('اخبار');
-    await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText('اخبار');
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
+    await expect(page.locator('.x-drawer a[data-economy-page="content"]').first()).toContainText('محتوا');
+    await expect(page.locator('.pl-side a.pl-nav[aria-current="page"]')).toHaveText(/^محتوا/);
   });
 
   test('dark mode toggle persists over a reload and back', async ({ page }) => {
@@ -121,20 +112,20 @@ test.describe('console shell', () => {
 
   test('reload and back keep our routes and their query', async ({ page }) => {
     await open(page, '#/economy/shop/products');
-    await go(page, '#/publication/news?status=published');
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
+    await go(page, '#/publication/content/news?status=published');
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
     await page.reload();
     await page.locator('#economy-root').waitFor();
     await settle(page);
-    await expect(page).toHaveURL(/#\/publication\/news\?status=published/);
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
+    await expect(page).toHaveURL(/#\/publication\/content\/news\?status=published/);
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
     await expect(root(page).locator('.eco-filters select').first()).toHaveValue('published');
     await page.goBack();
     await expect(page).toHaveURL(/#\/economy\/shop\/products/);
     await expect(root(page).locator('h1')).toHaveText('فروشگاه');
     await page.goForward();
-    await expect(page).toHaveURL(/#\/publication\/news/);
-    await expect(root(page).locator('h1')).toHaveText('اخبار');
+    await expect(page).toHaveURL(/#\/publication\/content\/news/);
+    await expect(root(page).locator('h1')).toHaveText('محتوا');
   });
 
   test('legacy hashes redirect to the matching project settings section', async ({ page }) => {

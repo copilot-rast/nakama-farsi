@@ -51,7 +51,7 @@ test.describe('game: support', () => {
     await expect(page.locator('#ticket-thread [data-attachment] img')).toBeVisible();
     const number = await page.locator('#ticket-number').innerText();
 
-    const c = await agent(spawn, '#/support/tickets?q=' + encodeURIComponent(number));
+    const c = await agent(spawn, '#/support/desk/tickets?q=' + encodeURIComponent(number));
     await root(c).locator('tbody tr.x-table-row', { hasText: number }).click();
     const tk = root(c).locator('[data-ticket]');
     await expect(tk.locator('[data-attachment] img')).toBeVisible();
@@ -79,7 +79,7 @@ test.describe('game: support', () => {
 
   test('a player and a console agent chat live: queue, take, typing on both sides, messages, then the agent closes it into a ticket', async ({ page, spawn }) => {
     const me = await start(page, 'lc');
-    const c = await agent(spawn, '#/support/live-chat');
+    const c = await agent(spawn, '#/support/desk/live');
     await c.locator('[data-lc-tabs] [data-value="queue"]').click();
     await page.locator('#menu-support').click();
     await screen(page, 'support');

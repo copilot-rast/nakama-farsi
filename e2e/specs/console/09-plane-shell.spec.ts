@@ -11,10 +11,11 @@ async function visit(page: Page, hash: string) {
 const MODES: [string, string, string][] = [
   ['game', 'بازی', '#/'],
   ['economy', 'اقتصاد', '#/economy/overview'],
-  ['publication', 'انتشار', '#/publication/faqs'],
-  ['moderation', 'بازیکنان و گفتگو', '#/moderation/players'],
-  ['support', 'پشتیبانی', '#/support/tickets'],
-  ['system', 'سامانه', '#/system/updates'],
+  ['compete', 'رقابت', '#/cups/list'],
+  ['publication', 'انتشار', '#/publication/content/news'],
+  ['community', 'گفتگو و پشتیبانی', '#/moderation/flags/reports'],
+  ['analytics', 'آنالیتیکس', '#/insights/overview'],
+  ['system', 'سامانه و توسعه', '#/system/updates'],
 ];
 
 test.describe('plane shell: look', () => {
@@ -76,34 +77,34 @@ test.describe('plane shell: rail, sidebar and top bar', () => {
     }
   });
 
-  test('economy sidebar lists its 14 entries with their icons, current state and breadcrumbs', async ({ page }) => {
+  test('economy sidebar lists its area links with their icons, current state and breadcrumbs', async ({ page }) => {
     await visit(page, '#/economy/shop/products');
     const side = page.locator('.pl-side a.pl-nav');
-    await expect(side).toHaveCount(14);
-    for (const [hash, label] of [['#/economy/tasks', 'تسک‌ها'], ['#/economy/achievements', 'دستاوردها'], ['#/economy/chance-games', 'بازی شانس'], ['#/economy/prizes', 'جایزه‌ها'], ['#/economy/games', 'بازی‌ها'], ['#/economy/events', 'رویدادها']]) {
-      const link = page.locator(`.pl-side a.pl-nav[href="${hash}"]`);
-      await expect(link).toContainText(label);
+    await expect(side).toHaveCount(6);
+    for (const [label, crumb] of [['پیشرفت', 'ارزها'], ['جایزه‌ها', 'جایزه‌ها'], ['بازی‌ها', 'بازی‌ها'], ['رشد', 'رویدادها']]) {
+      const link = page.locator('.pl-side a.pl-nav', { hasText: label });
       await expect(link.locator('svg')).toHaveCount(1);
       await link.click();
       await expect(link).toHaveAttribute('aria-current', 'page');
-      await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText(label);
-      await expect(page.locator('#economy-root h1, #economy-root h2').first()).toContainText(label);
+      await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText(crumb);
+      await expect(page.locator('#economy-root h1').first()).toHaveText(label);
     }
   });
 
   test('breadcrumbs follow the route and sidebar badges match the old sidebar', async ({ page }) => {
-    await visit(page, '#/economy/currencies');
+    await visit(page, '#/economy/progress/currencies');
     await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText('ارزها');
     await expect(page.locator('.pl-crumbs')).toContainText('اقتصاد');
-    await visit(page, '#/moderation/players');
-    const old = await page.locator('.x-drawer a[href^="#/moderation/reports"] .eco-nav-badge').first().textContent({ timeout: 2000 }).catch(() => null);
-    const badge = page.locator('.pl-side a[href^="#/moderation/reports"] .pl-badge');
+    await visit(page, '#/moderation/people/manage');
+    await page.locator('.pl-rail .pl-mode[data-pl-mode="community"]').click();
+    const old = await page.locator('.x-drawer a[data-economy-page="flags"] .eco-nav-badge').first().textContent({ timeout: 2000 }).catch(() => null);
+    const badge = page.locator('.pl-side a[href^="#/moderation/flags"] .pl-badge');
     if (old && old.trim()) await expect(badge).toHaveText(old.trim());
     else await expect(badge).toHaveCount(0);
   });
 
   test('EN/FA from the top bar; LTR puts the rail on the left', async ({ page }) => {
-    await visit(page, '#/economy/currencies');
+    await visit(page, '#/economy/progress/currencies');
     let r = await page.locator('.pl-rail').boundingBox();
     expect(r!.x).toBeGreaterThan(1000);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
@@ -116,17 +117,17 @@ test.describe('plane shell: rail, sidebar and top bar', () => {
   });
 
   test('project settings opens from the rail settings view and the top bar gear, and closes back to the page', async ({ page }) => {
-    await visit(page, '#/publication/news');
+    await visit(page, '#/publication/content/news');
     await page.locator('.pl-rail .pl-mode[data-pl-mode="settings"]').click();
     await page.locator('.pl-side [data-ps-entry="rail"]').click();
     await expect(page.locator('.ps-window')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('.ps-window')).toHaveCount(0);
-    await expect(page).toHaveURL(/#\/publication\/news$/);
+    await expect(page).toHaveURL(/#\/publication\/content\/news$/);
     await page.locator('[data-ps-entry="topbar"]').click();
     await expect(page.locator('.ps-window')).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page).toHaveURL(/#\/publication\/news$/);
+    await expect(page).toHaveURL(/#\/publication\/content\/news$/);
   });
 
   test('search from the sidebar jumps to any page, including project settings sections', async ({ page }) => {

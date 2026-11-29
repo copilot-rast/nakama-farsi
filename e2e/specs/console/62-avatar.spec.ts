@@ -62,10 +62,10 @@ test.afterAll(async () => {
 test.describe('avatar designer: console and game', () => {
   test('the shop has the avatar tab with categories, items, types and settings', async ({ page }) => {
     await open(page, '#/economy/items');
-    await expect(root(page).locator('[data-shop-tab="avatar"]')).toHaveText('آواتار');
+    await expect(root(page).locator('[data-hub-tab="avatar"]')).toHaveText('آواتار');
     await open(page, '#/economy/avatar');
-    await expect(root(page).locator('[data-shop-sub="avatar"] [data-shop-list]')).toHaveText(['دسته‌ها', 'آیتم‌ها', 'نوع‌ها']);
-    await expect(root(page).locator('[data-shop-sub="avatar"] [data-shop-tool]')).toHaveText(['تنظیمات']);
+    await expect(root(page).locator('[data-hub-sub="avatar"] [data-hub-list]')).toHaveText(['دسته‌ها', 'آیتم‌ها', 'نوع‌ها']);
+    await expect(root(page).locator('[data-hub-sub="avatar"] [data-hub-tool]')).toHaveText(['تنظیمات']);
   });
 
   test('a type, two categories and a paid item are made in the editors', async ({ page }) => {
@@ -176,8 +176,8 @@ test.describe('avatar designer: console and game', () => {
   test('the hub reads in English', async ({ page }) => {
     await open(page, '#/economy/avatar');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
-    await expect(root(page).locator('[data-shop-sub="avatar"] [data-shop-list]')).toHaveText(['Categories', 'Items', 'Types']);
-    await expect(root(page).locator('[data-shop-sub="avatar"] [data-shop-tool]')).toHaveText(['Settings']);
+    await expect(root(page).locator('[data-hub-sub="avatar"] [data-hub-list]')).toHaveText(['Categories', 'Items', 'Types']);
+    await expect(root(page).locator('[data-hub-sub="avatar"] [data-hub-tool]')).toHaveText(['Settings']);
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });

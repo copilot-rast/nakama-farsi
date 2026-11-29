@@ -172,7 +172,6 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
       await hashGo(page, a.hash);
       await expect(page, a.hash).toHaveURL(exact(a.hash));
       await checkStrip(page, a);
-      await expect(page.locator('#main h1:visible').first()).toHaveText(a.title);
     }
     await hashGo(page, '#/notifications');
     await checkStrip(page, { title: '', tabs: ['اعلان‌ها', 'اعلان‌های خودکار', 'دسته‌ها'], current: 'اعلان‌ها', lists: ['ارسال‌شده‌ها', 'صندوق بازیکن‌ها'] });

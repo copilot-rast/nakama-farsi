@@ -51,7 +51,7 @@ test.describe('publication', () => {
   test('faq with a markdown answer shows up in the game', async ({ page, spawn }) => {
     const cat = await base.post('/categories', { key: k + 'f', keyType: 'faq', name: { fa: 'راهنمای ' + k, en: 'Help ' + k }, description: {}, iconUrl: '', metadata: {}, sort: 0 });
     made.categories.push(cat.id);
-    await open(page, '#/publication/faqs/new');
+    await open(page, '#/publication/content/faqs/new');
     await settlePanel(page);
     const p = panel(page);
     await fillTranslated(p, 'question', { fa: 'چطور سکه بگیرم؟ ' + k, en: 'How do I get coins? ' + k });
@@ -73,7 +73,7 @@ test.describe('publication', () => {
     expect(list.items).toHaveLength(1);
     made.faqs.push(list.items[0].id);
     expect(list.items[0].categoryId).toBe(cat.id);
-    await go(page, '#/publication/faqs?q=' + k);
+    await go(page, '#/publication/content/faqs?q=' + k);
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first()).toContainText('راهنمای ' + k);
 
@@ -92,7 +92,7 @@ test.describe('publication', () => {
   });
 
   test('news with cover, rich body and actions; comment moderation round trip with the game', async ({ page, spawn }) => {
-    await open(page, '#/publication/news/new');
+    await open(page, '#/publication/content/news/new');
     await settlePanel(page);
     const p = panel(page);
     await fillTranslated(p, 'title', { fa: 'خبر تازه ' + k, en: 'Fresh news ' + k });
@@ -135,7 +135,7 @@ test.describe('publication', () => {
     ]);
     expect(news.allowComment).toBe(true);
     expect(news.freeComment).toBe(false);
-    await go(page, '#/publication/news?q=' + k);
+    await go(page, '#/publication/content/news?q=' + k);
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first().locator('img')).toHaveAttribute('src', news.coverUrl);
 
@@ -166,9 +166,10 @@ test.describe('publication', () => {
     let seen = await rpc(other, 'publication_news_comments', { newsId: news.id });
     expect(seen.data.items.map((c: any) => c.message)).not.toContain(msg);
 
-    await open(page, '#/publication/comments?status=pending&newsId=' + news.id);
+    await open(page, '#/publication/content/comments?status=pending&newsId=' + news.id);
     const pendingTotal = (await pub.get('/comments?status=pending&limit=1')).total;
-    await expect(page.locator('.x-drawer a[data-economy-page="comments"] .eco-nav-badge')).toHaveText(persian(pendingTotal));
+    await expect(page.locator('.x-drawer a[data-economy-page="content"] .eco-nav-badge')).toHaveText(persian(pendingTotal));
+    await expect(root(page).locator('a[data-hub-tab="comments"] .eco-tab-badge')).toHaveText(persian(pendingTotal));
     const crow = rows(page).filter({ hasText: msg });
     await expect(crow).toHaveCount(1);
     await expect(crow).toContainText('خبر تازه ' + k);
@@ -187,7 +188,7 @@ test.describe('publication', () => {
     await game.locator('#article [data-action="goto"]').click();
     await screen(game, 'shop');
 
-    await go(page, '#/publication/comments?status=accepted&newsId=' + news.id);
+    await go(page, '#/publication/content/comments?status=accepted&newsId=' + news.id);
     const arow = rows(page).filter({ hasText: msg });
     await expect(arow.locator('button', { hasText: 'رد کردن' })).toHaveAttribute('title', 'کامنت از دید بازیکنان پنهان می‌شود.');
     await arow.locator('button', { hasText: 'رد کردن' }).click();
@@ -197,7 +198,7 @@ test.describe('publication', () => {
     const own = await rpc({ ...other, token: me.token }, 'publication_news_comments', { newsId: news.id });
     expect(own.data.items.find((c: any) => c.message === msg)).toMatchObject({ isAccepted: false, mine: true });
 
-    await go(page, '#/publication/comments?status=pending&newsId=' + news.id);
+    await go(page, '#/publication/content/comments?status=pending&newsId=' + news.id);
     const drow = rows(page).filter({ hasText: msg });
     await drow.getByRole('button', { name: 'حذف' }).click();
     await drow.getByRole('button', { name: 'بله، حذف شود' }).click();
@@ -212,7 +213,7 @@ test.describe('publication', () => {
     await expect(game.locator('body')).toHaveAttribute('data-socket', 'open');
     await expect(game.locator('#inbox-badge')).toBeHidden();
 
-    await open(page, '#/publication/notifications/new');
+    await open(page, '#/publication/messages/notifications/new');
     await settle(page);
     await expect(root(page).locator('button[role="radio"][data-value="in_app"]')).toHaveAttribute('aria-checked', 'true');
     const title = 'پیام زنده ' + k;
@@ -221,7 +222,7 @@ test.describe('publication', () => {
     await pickUser(page, me.username);
     await expect(root(page).locator('[data-recipient-count="1"]')).toBeVisible();
     await root(page).locator('.eco-compose-aside').getByRole('button', { name: 'ارسال اعلان' }).click();
-    await expect(page).toHaveURL(/#\/publication\/notifications\/[0-9a-f-]{36}/);
+    await expect(page).toHaveURL(/#\/publication\/messages\/notifications\/[0-9a-f-]{36}/);
     await expect(toasts(page).filter({ hasText: 'اعلان در صف ارسال قرار گرفت.' })).toBeVisible();
 
     await expect(game.locator('#note-toast')).toBeVisible({ timeout: 20_000 });
@@ -251,7 +252,7 @@ test.describe('publication', () => {
       const phone = testPhone();
       const withAddr = await newPlayer(ch.key + 'a', { phone: phone.e164, email: ch.key + '.' + k + '@example.com', lang: 'en' });
       const without = await newPlayer(ch.key + 'b');
-      await open(page, '#/publication/notifications/new');
+      await open(page, '#/publication/messages/notifications/new');
       await settle(page);
       await root(page).locator(`button[role="radio"][data-value="${ch.key}"]`).click();
       await expect(root(page).locator('.eco-sandbox-note')).toContainText('حالت آزمایشی');
@@ -268,7 +269,7 @@ test.describe('publication', () => {
       await expect(root(page).locator('.eco-compose-aside')).toContainText(ch.key === 'sms' ? '۱ نفر شماره دارند' : '۱ نفر ایمیل دارند');
       await expect(root(page).locator('.eco-compose-aside')).toContainText('۱ نفر نشانی ندارند و کنار گذاشته می‌شوند.');
       await root(page).locator('.eco-compose-aside').getByRole('button', { name: 'ارسال اعلان' }).click();
-      await expect(page).toHaveURL(/#\/publication\/notifications\/[0-9a-f-]{36}/);
+      await expect(page).toHaveURL(/#\/publication\/messages\/notifications\/[0-9a-f-]{36}/);
       await expect(root(page)).toContainText('انجام شد', { timeout: 30_000 });
       await expect(tile(page, 'گیرندگان')).toHaveText('۲');
       await expect(tile(page, 'ارسال‌شده')).toHaveText('۱');
@@ -339,7 +340,7 @@ test.describe('publication', () => {
       const result = card.locator('[data-test-result="sandbox"]');
       await expect(result).toContainText('حالت آزمایشی: چیزی ارسال نشد.');
       await expect(result.locator('[data-test-mode]')).toHaveAttribute('data-test-mode', 'pattern (kavenegar template e2e-login)');
-      await expect.poll(() => fs.readFileSync(SERVER_LOG, 'utf8').slice(logSize)).toContain('live would send pattern (kavenegar template e2e-login)');
+      await expect.poll(() => fs.readFileSync(SERVER_LOG).subarray(logSize).toString('utf8')).toContain('live would send pattern (kavenegar template e2e-login)');
     } finally {
       restoreConfig();
     }

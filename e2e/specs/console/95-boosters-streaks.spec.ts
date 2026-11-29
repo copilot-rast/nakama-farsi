@@ -60,7 +60,7 @@ test.afterAll(async () => {
 
 test.describe('boosters and streak extras', () => {
   test('console: a prize gives a timed booster; the booster doubles meta rule XP and does not stack', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(boostKey);
@@ -95,8 +95,8 @@ test.describe('boosters and streak extras', () => {
   test('console: streak with week start, special days and an infinity phase; the player view shows them', async ({ page }) => {
     const day = (await eco.post('/prizes', { key: 'e2e_' + k + '_day', name: { fa: 'روز ' + k }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'add', value: 1 }] })).id;
     const extra = (await eco.post('/prizes', { key: 'e2e_' + k + '_extra', name: { fa: 'ویژه ' + k }, isRepeatable: true, items: [{ type: 'currency', key: 'coin', action: 'add', value: 100 }] })).id;
-    await open(page, '#/economy/streaks');
-    await go(page, '#/economy/streaks/new');
+    await open(page, '#/economy/progress/streaks');
+    await go(page, '#/economy/progress/streaks/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(streakKey);

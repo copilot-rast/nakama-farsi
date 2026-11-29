@@ -66,13 +66,13 @@ test.afterAll(async () => {
 
 test.describe('meta relations: tab and editor', () => {
   test('the metas hub has a relations tab, the old address redirects, and a relation is built in its editor', async ({ page }) => {
-    await open(page, '#/economy/metas');
-    const tab = root(page).locator('[data-economy-tab="meta-relations"]');
-    await expect(tab).toHaveText('رابطهٔ متاها');
+    await open(page, '#/economy/progress/metas');
+    const tab = root(page).locator('[data-hub-list="meta-relations"]');
+    await expect(tab).toHaveText('رابطه‌ها');
     await tab.click();
-    await expect(page).toHaveURL(/#\/economy\/metas\/relations/);
-    await page.goto(CONSOLE_URL + '/#/economy/meta-relations');
-    await expect(page).toHaveURL(/#\/economy\/metas\/relations/);
+    await expect(page).toHaveURL(/#\/economy\/progress\/metas\/relations/);
+    await page.goto(CONSOLE_URL + '/#/economy/progress/metas/relations');
+    await expect(page).toHaveURL(/#\/economy\/progress\/metas\/relations/);
     await root(page).getByRole('button', { name: 'رابطهٔ تازه' }).first().click();
     await settlePanel(page);
     const p = panel(page);
@@ -109,7 +109,7 @@ test.describe('meta relations: tab and editor', () => {
   });
 
   test('the editor asks for a result and refuses a duplicate target', async ({ page }) => {
-    await open(page, '#/economy/metas/relations/new');
+    await open(page, '#/economy/progress/metas/relations/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, /^کلید$/).locator('input').fill('e2e_' + k + '_bad');
@@ -131,7 +131,7 @@ test.describe('meta relations: tab and editor', () => {
 
 test.describe('meta relations: the meta studio', () => {
   test('a meta row opens its studio with inputs and outputs; items are added and edited in place with the meta locked', async ({ page }) => {
-    await open(page, '#/economy/metas');
+    await open(page, '#/economy/progress/metas');
     await search(page, 'e2e_' + k + '_xp');
     await rows(page).first().locator('td').first().click();
     await settleStudio(page);
@@ -180,18 +180,18 @@ test.describe('meta relations: the meta studio', () => {
     await expect(studio(page)).toHaveCount(0);
     await expect(page).not.toHaveURL(/studio=/);
 
-    await page.goto(CONSOLE_URL + '/#/economy/metas?studio=' + M.lvl.id);
+    await page.goto(CONSOLE_URL + '/#/economy/progress/metas?studio=' + M.lvl.id);
     await settleStudio(page);
     await expect(studio(page).locator('[data-studio-group="relations-in"]')).toContainText('بالا رفتن ' + k);
     await studio(page).locator('[data-studio-edit-meta]').click();
     await settlePanel(page);
-    await expect(page).toHaveURL(new RegExp('#/economy/metas/' + M.lvl.id));
+    await expect(page).toHaveURL(new RegExp('#/economy/progress/metas/' + M.lvl.id));
     await expect(field(panel(page), /^کلید$/).locator('input')).toHaveValue('e2e_' + k + '_lvl');
   });
 
   test('the studio fits a phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, '#/economy/metas?studio=' + M.xp.id);
+    await open(page, '#/economy/progress/metas?studio=' + M.xp.id);
     await settleStudio(page);
     const box = await panel(page).locator('[role="dialog"]').boundingBox();
     expect(box!.width).toBeLessThanOrEqual(390);

@@ -118,8 +118,8 @@ test.describe('audit fixes', () => {
   test('economy and publishing tab titles are translated and name the page', async ({ page, spawn }) => {
     await open(page, '#/economy/products');
     await expect(page).toHaveTitle(/^اقتصاد - فروشگاه \|/);
-    await open(page, '#/publication/news');
-    await expect(page).toHaveTitle(/^انتشار - اخبار \|/);
+    await open(page, '#/publication/content/news');
+    await expect(page).toHaveTitle(/^انتشار - محتوا \|/);
     const en = await spawn({ signedIn: true, locale: 'en' });
     await open(en, '#/economy/products');
     await expect(en).toHaveTitle(/^Economy - Shop \|/);

@@ -116,12 +116,12 @@ test.describe('voice: tokens', () => {
     const two = await rpc(P, 'voice_token', { matchId: 'x', room: 'lobby' });
     expect(JSON.stringify(two.data)).toContain('VOICE_ROOM_REQUIRED');
 
-    await open(page, '#/economy/games/' + gameId);
+    await open(page, '#/economy/play/games/' + gameId);
     const panel = page.locator('[data-economy="panel"]');
     await expect(panel.locator('form')).toBeVisible();
     await panel.getByText('چت صوتی', { exact: true }).click();
     await savePanel(page);
-    await open(page, '#/economy/games?q=' + gameKey);
+    await open(page, '#/economy/play/games?q=' + gameKey);
     await expect(rows(page).filter({ hasText: gameKey })).toContainText('بی‌ویس');
     expect((await rpc(P, 'voice_token', { room: 'lobby', gameKey })).data).toEqual({ enabled: false, reason: 'GAME_VOICE_DISABLED', gameKey });
     expect((await eco.get('/games/' + gameId)).voiceEnabled).toBe(false);

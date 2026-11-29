@@ -67,7 +67,7 @@ test.describe('voice: staff mute', () => {
     room = first.data.room;
     expect((await rpc(B, 'voice_token', { room: 'lobby', gameKey })).data.room).toBe(room);
 
-    await open(page, '#/moderation/voice-rooms?q=' + gameKey);
+    await open(page, '#/moderation/chat/voice?q=' + gameKey);
     const rowA = root(page).locator('tr', { has: page.locator(`[data-vr-action="${A.id}"]`) });
     const rowB = root(page).locator('tr', { has: page.locator(`[data-vr-action="${B.id}"]`) });
     await expect(rowA.locator(`[data-vr-room="${room}"]`)).toContainText('اتاق باز');
@@ -100,7 +100,7 @@ test.describe('voice: staff mute', () => {
     const res = await consoleApi('POST', '/v2/console/base/voice/rooms/' + encodeURIComponent(room) + '/mute', { userId: '00000000-0000-4000-8000-00000000abcd' });
     expect(res.status).toBe(404);
     expect(JSON.stringify(res.data)).toContain('VOICE_PARTICIPANT_NOT_FOUND');
-    await open(page, '#/moderation/voice-rooms?q=' + gameKey);
+    await open(page, '#/moderation/chat/voice?q=' + gameKey);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(root(page)).toContainText('Voice rooms');
     await expect(root(page).locator(`[data-vr-action="${A.id}"]`)).toHaveText('Mute');
@@ -110,7 +110,7 @@ test.describe('voice: staff mute', () => {
 
   test('the voice rooms and match chat pages fit a phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const hash of ['#/moderation/voice-rooms?q=' + gameKey, '#/moderation/stickers/match-chat', '#/moderation/stickers/channels']) {
+    for (const hash of ['#/moderation/chat/voice?q=' + gameKey, '#/moderation/chat/stickers/quick', '#/moderation/chat/stickers/match']) {
       await open(page, hash);
       await test.step(hash, () => noHorizontalScroll(page));
     }

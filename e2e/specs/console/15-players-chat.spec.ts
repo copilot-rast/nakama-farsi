@@ -87,12 +87,12 @@ test.describe('players: tags', () => {
     expect(mine.data.items.map((i: any) => i.name)).toEqual(['VIP ' + k]);
     expect((await rpc(B, 'base_my_tags', {})).data.items).toEqual([]);
 
-    await go(page, '#/moderation/players?tagId=' + tag.id);
+    await go(page, '#/moderation/people/manage?tagId=' + tag.id);
     await settle(page);
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first()).toContainText(A.username);
 
-    await go(page, '#/moderation/players');
+    await go(page, '#/moderation/people/manage');
     await search(page, k.replace(/_/g, ''));
     await expect(rows(page)).toHaveCount(3);
     await root(page).locator(`[data-select="${B.id}"]`).click();
@@ -107,10 +107,10 @@ test.describe('players: tags', () => {
 
     const preview = await pub.get(`/notifications/preview-target?mode=tags&tagIds=${tag.id}`);
     expect(preview.count).toBe(3);
-    await go(page, '#/publication/notifications/new?tagId=' + tag.id);
+    await go(page, '#/publication/messages/notifications/new?tagId=' + tag.id);
     await expect(root(page).locator('[data-recipient-count="3"]')).toBeVisible();
 
-    await go(page, '#/moderation/players?q=' + k.replace(/_/g, ''));
+    await go(page, '#/moderation/people/manage?q=' + k.replace(/_/g, ''));
     await settle(page);
     await root(page).locator(`[data-select="${B.id}"]`).click();
     await root(page).locator(`[data-select="${C.id}"]`).click();
@@ -174,7 +174,7 @@ test.describe('players: suspension', () => {
     await expect.poll(async () => (await rpc(B, 'base_my_status', {})).status).toBe(401);
     expect((await base.get('/players?status=suspended&q=' + encodeURIComponent(B.username))).total).toBe(1);
 
-    await go(page, '#/moderation/restrictions?userId=' + B.id);
+    await go(page, '#/moderation/people/restrictions?userId=' + B.id);
     await settle(page);
     const row = rows(page).filter({ hasText: 'e2e به خاطر آزار دیگران' });
     await expect(row).toHaveCount(1);
@@ -210,7 +210,7 @@ test.describe('chat: word filter', () => {
     expect(flag).toMatchObject({ channelLabel: room, status: 'open', senderId: A.id });
     expect(flag.matched.map((m: any) => m.word)).toEqual(['تلگرام']);
 
-    await open(page, '#/moderation/chat-words');
+    await open(page, '#/moderation/chat/words');
     const tryBox = root(page).locator('[data-word-try]');
     await tryBox.fill('you are an i.d.i.o.t');
     await expect(root(page).locator('[data-word-shown]')).toHaveText('you are an *.*.*.*.*');
@@ -219,7 +219,7 @@ test.describe('chat: word filter', () => {
     await expect(root(page).locator('[data-word-normalized]')).toHaveText('کثافت');
 
     const word = 'e2e' + k.replace(/_/g, '').slice(-8) + 'bad';
-    await go(page, '#/moderation/chat-words/new');
+    await go(page, '#/moderation/chat/words/new');
     await settlePanel(page);
     await field(panel(page), 'کلمه یا عبارت').locator('input').fill(word);
     await field(panel(page), 'چه شود؟').locator('select').selectOption('block');
@@ -240,7 +240,7 @@ test.describe('chat: word filter', () => {
     expect((await a.send('hello ' + word + 's')).ok).toBe(true);
     expect((await history(A, a.channelId, 1))[0].text).toBe('hello ' + '*'.repeat(word.length + 1));
 
-    await go(page, '#/moderation/chat-words/new');
+    await go(page, '#/moderation/chat/words/new');
     await settlePanel(page);
     await field(panel(page), 'کلمه یا عبارت').locator('input').fill('ﺍﺣﻤﻖ');
     await field(panel(page), 'چه شود؟').locator('select').selectOption('mask');
@@ -267,14 +267,14 @@ test.describe('chat: reports', () => {
     expect((await rpc(A, 'base_report_message', { messageId: bad.id, titleKey: 'abuse' })).data.message).toBe('CANNOT_REPORT_OWN');
     expect((await rpc(C, 'base_report_message', { messageId: bad.id, titleKey: 'nope' })).data.message).toBe('REPORT_TITLE_NOT_FOUND');
 
-    await open(page, '#/moderation/reports');
-    await expect(page.locator('.pl-side a[href^="#/moderation/reports"] .pl-badge')).toBeVisible();
+    await open(page, '#/moderation/flags/reports');
+    await expect(page.locator('.pl-side a[href^="#/moderation/flags"] .pl-badge')).toBeVisible();
     await search(page, k);
     const row = rows(page).filter({ hasText: 'e2e پیام آزاردهنده' });
     await expect(row).toHaveCount(1);
     await expect(row).toContainText('آزار یا تهدید');
     await row.locator('td').first().click();
-    await expect(page).toHaveURL(new RegExp('#/moderation/reports/' + rep.data.reportId));
+    await expect(page).toHaveURL(new RegExp('#/moderation/flags/reports/' + rep.data.reportId));
     const detail = root(page).locator('[data-report]');
     await expect(detail.locator('[data-report-context] [data-reported]')).toContainText('e2e پیام آزاردهنده');
     await expect(detail.locator('[data-report-context]')).toContainText('e2e سلام به همه');
@@ -306,7 +306,7 @@ test.describe('chat: reports', () => {
     const second = await a.send('e2e پیام دوم ' + k);
     if (!second.ok) throw new Error('second message refused');
     const rep2 = await rpc(C, 'base_report_message', { messageId: second.id, titleKey: 'spam' });
-    await go(page, '#/moderation/reports/' + rep2.data.reportId);
+    await go(page, '#/moderation/flags/reports/' + rep2.data.reportId);
     await detail.locator('[data-report-actions] button[data-value="delete"]').click();
     await detail.locator('[data-report-submit]').click();
     await expect(toasts(page).filter({ hasText: 'پیام پاک شد.' })).toBeVisible();
@@ -350,12 +350,12 @@ test.describe('players and chat: access', () => {
       await p.locator('input[name="password"]').fill(user.pass);
       await p.keyboard.press('Enter');
       await p.locator('.x-drawer [data-economy-nav="moderation"]').first().waitFor({ state: 'attached', timeout: 20_000 });
-      await p.goto(CONSOLE_URL + '/#/moderation/reports');
+      await p.goto(CONSOLE_URL + '/#/moderation/flags/reports');
       await settle(p);
       const pages = await p.locator('.x-drawer [data-economy-nav="moderation"] a[data-economy-page]').evaluateAll((els) => els.map((e) => e.getAttribute('data-economy-page')));
-      expect(pages).toEqual(['reports', 'player-reports', 'chat-words', 'chat-quota', 'stickers', 'voice-rooms']);
-      await expect(p.locator('.pl-side .pl-group-label')).toHaveText(['گزارش و گفتگو']);
-      await expect(p.locator('.x-drawer [data-economy-nav="moderation"] [data-economy-group="people"]')).toHaveCount(0);
+      expect(pages).toEqual(['flags', 'chat']);
+      await expect(p.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label')).toHaveText(['گزارش‌ها', 'گفتگو']);
+      await expect(p.locator('.x-drawer [data-economy-nav="moderation"] a[data-economy-page="people"]')).toHaveCount(0);
       await p.goto(CONSOLE_URL + '/#/project-settings/report-titles');
       await expect(psWindow(p)).toBeVisible();
       const ids = await psWindow(p).locator('.ps-list [role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-ps-section')));

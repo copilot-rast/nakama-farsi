@@ -257,7 +257,7 @@ test.describe('accounts: access', () => {
       const ids = await psWindow(p).locator('.ps-list [role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-ps-section')));
       expect(ids).toEqual(['otp', 'sms', 'email', 'push']);
       await settle(p);
-      await expect(root(p).locator('[data-settings-form="otp"] form')).toBeVisible();
+      await expect(p.locator('[data-settings-form="otp"] form')).toBeVisible();
       await p.goto(CONSOLE_URL + '/#/project-settings/countries');
       await expect(p).toHaveURL(/#\/project-settings\/otp$/);
     } finally {

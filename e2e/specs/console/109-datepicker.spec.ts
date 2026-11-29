@@ -115,7 +115,7 @@ test.afterAll(async () => {
 });
 
 async function newRule(page: Page, ruleKey: string, labels: { key: string; event: string; prize: RegExp; start: RegExp; end: RegExp }, start: [string, string], end: [string, string], snap?: string) {
-  await open(page, '#/economy/event-rules/new');
+  await open(page, '#/economy/growth/events/prizes/new');
   await settlePanel(page);
   const p = panel(page);
   await field(p, labels.key).locator('input').fill(ruleKey);
@@ -154,7 +154,7 @@ test.describe('date picker', () => {
     expect(new Date(rule.endsAt).toISOString()).toBe(tehranIso(endDay, '09:05'));
 
     await page.reload();
-    await open(page, '#/economy/event-rules/' + rule.id);
+    await open(page, '#/economy/growth/events/prizes/' + rule.id);
     await settlePanel(page);
     const s = field(panel(page), /^شروع$/);
     await expect(s.locator('input')).toHaveValue(fa(jalali(startDay) + ' 14:30'));
@@ -176,10 +176,10 @@ test.describe('date picker', () => {
     const page = await spawn({ signedIn: true });
     const id = made.rules[0];
     const before = await eco.get('/event-rules/' + id);
-    await open(page, '#/economy/event-rules');
+    await open(page, '#/economy/growth/events/prizes');
     await chooseCalendar(page, 'gregory');
     expect(await page.evaluate(() => localStorage.getItem('nakama.date.calendar'))).toBe('gregory');
-    await open(page, '#/economy/event-rules/' + id);
+    await open(page, '#/economy/growth/events/prizes/' + id);
     await settlePanel(page);
     const s = field(panel(page), /^شروع$/);
     const startDay = new Date(new Date(before.startsAt).getTime() + 210 * 60000).toISOString().slice(0, 10);
@@ -195,7 +195,7 @@ test.describe('date picker', () => {
     expect(after.endsAt).toBe(before.endsAt);
     await chooseCalendar(page, 'auto');
     expect(await page.evaluate(() => localStorage.getItem('nakama.date.calendar'))).toBeNull();
-    await open(page, '#/economy/event-rules/' + id);
+    await open(page, '#/economy/growth/events/prizes/' + id);
     await settlePanel(page);
     await expect(field(panel(page), /^شروع$/).locator('input')).toHaveValue(fa(jalali(startDay) + ' 14:30'));
   });
@@ -207,7 +207,7 @@ test.describe('date picker', () => {
     const rule = await newRule(page, 'e2e_' + k + '_dpen', { key: 'Key', event: 'Event', prize: /^Prize$/, start: /^Starts$/, end: /^Ends$/ }, [startDay, '08:00'], [endDay, '23:45']);
     expect(new Date(rule.startsAt).toISOString()).toBe(tehranIso(startDay, '08:00'));
     expect(new Date(rule.endsAt).toISOString()).toBe(tehranIso(endDay, '23:45'));
-    await open(page, '#/economy/event-rules/' + rule.id);
+    await open(page, '#/economy/growth/events/prizes/' + rule.id);
     await settlePanel(page);
     const s = field(panel(page), /^Starts$/);
     await expect(s.locator('input')).toHaveValue(startDay.replace(/-/g, '/') + ' 08:00');
@@ -221,7 +221,7 @@ test.describe('date picker', () => {
 
   test('banner start, gift code expiry and typed text use the console zone', async ({ spawn }) => {
     const page = await spawn({ signedIn: true });
-    await open(page, '#/publication/banners/new');
+    await open(page, '#/publication/ads/banners/new');
     await settlePanel(page);
     const b = field(panel(page), /^شروع$/);
     await expect(b.locator('[data-zone-shown]')).toContainText('Asia/Tehran');
@@ -250,7 +250,7 @@ test.describe('date picker', () => {
 
   test('quiet hours use the time picker and keep HH:MM', async ({ spawn }) => {
     const page = await spawn({ signedIn: true });
-    await open(page, '#/publication/auto-rules/new');
+    await open(page, '#/publication/messages/auto/new');
     await settlePanel(page);
     const q = field(panel(page), 'سکوت از');
     const pop = await openPicker(q);

@@ -66,11 +66,11 @@ test.afterAll(async () => {
 test.describe('offers: hub, editors and settings', () => {
   test('the shop has the offers tab; a daily offer is built in its editor and listed', async ({ page }) => {
     await open(page, '#/economy/shop/products');
-    await expect(root(page).locator('[data-shop-tab="offers"]')).toHaveText('پیشنهادها');
+    await expect(root(page).locator('[data-hub-tab="offers"]')).toHaveText('پیشنهادها');
     await open(page, '#/economy/offers');
-    const sub = root(page).locator('[data-shop-sub="offers"]');
-    await expect(sub.locator('[data-shop-list]')).toHaveText(['روزانه', 'پیشنهاد ورود']);
-    await expect(sub.locator('[data-shop-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'گزارش', 'تنظیمات']);
+    const sub = root(page).locator('[data-hub-sub="offers"]');
+    await expect(sub.locator('[data-hub-list]')).toHaveText(['روزانه', 'پیشنهاد ورود']);
+    await expect(sub.locator('[data-hub-tool]')).toHaveText(['پیش‌نمایش بازیکن', 'گزارش', 'تنظیمات']);
     await root(page).getByRole('button', { name: 'پیشنهاد روزانهٔ تازه' }).first().click();
     await settlePanel(page);
     const p = panel(page);

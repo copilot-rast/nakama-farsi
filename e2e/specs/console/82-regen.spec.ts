@@ -28,7 +28,7 @@ test.afterAll(async () => {
 
 test.describe('regenerating currency', () => {
   test('turn regen on in the currency editor and read it back', async ({ page }) => {
-    await open(page, '#/economy/currencies');
+    await open(page, '#/economy/progress/currencies');
     await search(page, k + 'h');
     await expect(rows(page)).toHaveCount(1);
     await rows(page).first().locator('td').first().click();
@@ -92,7 +92,7 @@ test.describe('regenerating currency', () => {
   });
 
   test('regen off from the editor clears the setting', async ({ page }) => {
-    await open(page, '#/economy/currencies');
+    await open(page, '#/economy/progress/currencies');
     await search(page, k + 'h');
     await rows(page).first().locator('td').first().click();
     await settlePanel(page);

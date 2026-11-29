@@ -70,7 +70,7 @@ test.describe('heatmap CSV upload from the console', () => {
   });
 
   test('a new map from plain, gzip and zip files with a per-file report', async ({ page }) => {
-    await open(page, '#/system/insights/heatmaps');
+    await open(page, '#/system/analytics/heatmaps');
     const p = await openUpload(page);
     await p.locator('[data-in-up-target] [data-value="new"]').click();
     await p.locator('[data-in-up-key]').fill(MAP);
@@ -113,7 +113,7 @@ test.describe('heatmap CSV upload from the console', () => {
   });
 
   test('the same file counts once, replace starts the map over', async ({ page }) => {
-    await open(page, '#/system/insights/heatmaps?map=' + MAP);
+    await open(page, '#/system/analytics/heatmaps?map=' + MAP);
     let p = await openUpload(page);
     await expect(p.locator('[data-in-up-map]')).toHaveValue(MAP);
     await p.locator('[data-in-up-input]').setInputFiles([{ name: 'again.csv', mimeType: 'text/csv', buffer: Buffer.from(lap(40, 'Ali')) }]);
@@ -143,7 +143,7 @@ test.describe('heatmap CSV upload from the console', () => {
 
   test('English, dark, 390px', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
-    await open(m, '#/system/insights/heatmaps?map=' + MAP);
+    await open(m, '#/system/analytics/heatmaps?map=' + MAP);
     await expect(root(m).locator('[data-in-heat="' + MAP + '"] canvas')).toBeVisible();
     await noHorizontalScroll(m);
     const p = await openUpload(m);

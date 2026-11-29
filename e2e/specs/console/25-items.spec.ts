@@ -120,7 +120,7 @@ test.describe('items: console', () => {
   });
 
   test('prize editor picks an item, product editor saves the purchase rules and the shop answers them', async ({ page }) => {
-    await open(page, '#/economy/prizes/new');
+    await open(page, '#/economy/rewards/prizes/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill('e2e_' + k + '_prize');

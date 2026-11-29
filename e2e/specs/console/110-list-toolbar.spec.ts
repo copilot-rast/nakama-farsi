@@ -24,7 +24,7 @@ async function box(page: Page, sel: string) {
 }
 
 test('players toolbar: one row of controls, count, filter chip with clear, pager at the bottom', async ({ page }) => {
-  await open(page, '#/moderation/players');
+  await open(page, '#/moderation/people/manage');
   await search(page, key);
   const bar = root(page).locator('.eco-toolbar');
   await expect(bar).toHaveAttribute('role', 'search');
@@ -93,7 +93,7 @@ test('players toolbar: one row of controls, count, filter chip with clear, pager
 });
 
 test('selection bar appears only with a selection; header checkbox selects the page', async ({ page }) => {
-  await open(page, '#/moderation/players?q=' + key);
+  await open(page, '#/moderation/people/manage?q=' + key);
   await settle(page);
   const sel = root(page).locator('[data-bulk-bar]');
   await expect(sel).toBeHidden();
@@ -133,7 +133,7 @@ test('template bundle pager and toolbar (cups) use the same controls', async ({ 
 });
 
 test('form hints sit 6px under the input with room between lines', async ({ page }) => {
-  await open(page, '#/moderation/players');
+  await open(page, '#/moderation/people/manage');
   await root(page).locator('[data-player-new]').click();
   const form = page.locator('[data-player-form]');
   const fieldBox = form.locator('.eco-field').filter({ has: page.locator('.eco-field-foot p:not([hidden])') }).first();
@@ -151,7 +151,7 @@ test('form hints sit 6px under the input with room between lines', async ({ page
 
 test('english, light and 390px: toolbar wraps without sideways scroll, Latin digits', async ({ spawn }) => {
   const page = await spawn({ signedIn: true, locale: 'en', mobile: true, width: 390, height: 844 });
-  await page.goto('/#/moderation/players?q=' + key);
+  await page.goto('/#/moderation/people/manage?q=' + key);
   await page.locator('#economy-root .eco-toolbar').waitFor();
   await settle(page);
   await expect(root(page).locator('[data-list-count]')).toHaveText('23 items');
@@ -160,6 +160,6 @@ test('english, light and 390px: toolbar wraps without sideways scroll, Latin dig
   const s = await box(page, '.eco-toolbar .eco-search input');
   const r = await box(page, '[data-list-refresh]');
   expect(Math.abs((s.y + s.height / 2) - (r.y + r.height / 2))).toBeLessThan(2);
-  await go(page, '#/economy/bots');
+  await go(page, '#/economy/play/bots');
   await noHorizontalScroll(page);
 });

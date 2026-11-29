@@ -64,7 +64,7 @@ test.afterAll(async () => {
 
 test.describe('streak milestones', () => {
   test('the streak editor saves milestone rows with an optional prize and the re-pay switch, off by default', async ({ page }) => {
-    await open(page, '#/economy/streaks/new');
+    await open(page, '#/economy/progress/streaks/new');
     await settlePanel(page);
     const p = panel(page);
     await field(p, 'کلید').locator('input').fill(skey);
@@ -99,12 +99,12 @@ test.describe('streak milestones', () => {
     await search(page, skey);
     await expect(rows(page).first().locator('[data-sk-milestones]')).toHaveText('نقطهٔ امن: روز ۳، ۱۰');
 
-    await go(page, '#/economy/streaks/' + saved.id);
+    await go(page, '#/economy/progress/streaks/' + saved.id);
     await settlePanel(page);
     await panel(page).getByText('جایزهٔ روزها دوباره داده شود').click();
     await savePanel(page);
     expect((await byKey('streaks', skey)).repayAfterFall).toBe(true);
-    await go(page, '#/economy/streaks/' + saved.id);
+    await go(page, '#/economy/progress/streaks/' + saved.id);
     await settlePanel(page);
     await panel(page).getByText('جایزهٔ روزها دوباره داده شود').click();
     await savePanel(page);
@@ -147,19 +147,19 @@ test.describe('streak milestones', () => {
   });
 
   test('English strings, and the editor at 390px in dark mode without sideways scroll', async ({ page, spawn }) => {
-    await open(page, '#/economy/streaks');
+    await open(page, '#/economy/progress/streaks');
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/economy/streaks/' + streakId);
+    await go(page, '#/economy/progress/streaks/' + streakId);
     await settlePanel(page);
     await expect(panel(page)).toContainText('Safe days (milestones)');
     await expect(panel(page)).toContainText('Pay day rewards again');
-    await go(page, '#/economy/streaks?q=' + skey);
+    await go(page, '#/economy/progress/streaks?q=' + skey);
     await expect(rows(page).first().locator('[data-sk-milestones]')).toHaveText('Safe at day 3, 10');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
 
     const m = await spawn({ signedIn: true, mode: 'dark', mobile: true });
-    await open(m, '#/economy/streaks/' + streakId);
+    await open(m, '#/economy/progress/streaks/' + streakId);
     await expect(m.locator('html')).toHaveClass(/dark/);
     await settlePanel(m);
     const ms = panel(m).locator('[data-rows="milestones"]');

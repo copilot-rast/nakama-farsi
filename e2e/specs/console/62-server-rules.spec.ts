@@ -38,7 +38,7 @@ test.describe('server rules: maintenance, storage lock, account deletion', () =>
     const p = await devicePlayer('e2e-sr-' + Date.now());
     players.push(p);
     expect((await rpc(p, 'economy_catalog', { lang: 'fa' })).status).toBe(200);
-    await open(page, '#/system/server-rules');
+    await open(page, '#/system/tools/rules');
     const form = page.locator('[data-settings-form="server-rules"]');
     await expect(form).toBeVisible();
     await form.getByText('حالت تعمیر روشن باشد').click();
@@ -75,7 +75,7 @@ test.describe('server rules: maintenance, storage lock, account deletion', () =>
     const del = await rpc(p, 'base_account_delete', { confirm: true });
     expect(del.data).toMatchObject({ deleted: false, graceDays: 14 });
     expect((await base.get('/server-rules')).pendingDeletions).toBeGreaterThan(0);
-    await open(page, '#/system/server-rules');
+    await open(page, '#/system/tools/rules');
     await expect(root(page).locator('.eco-notice').filter({ hasText: 'در صف حذف است' })).toBeVisible();
     expect((await rpc(p, 'base_account_delete_cancel', {})).status).toBe(200);
     expect(errCode(await rpc(p, 'base_account_delete_cancel', {}))).toBe('NO_PENDING_DELETION');
@@ -83,9 +83,9 @@ test.describe('server rules: maintenance, storage lock, account deletion', () =>
 
   test('English, dark, 390px', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
-    await open(m, '#/system/server-rules');
-    await expect(root(m).locator('h1')).toHaveText('Server rules');
-    await expect(root(m).locator('[data-settings-form="server-rules"]')).toContainText('Maintenance is on');
+    await open(m, '#/system/tools/rules');
+    await expect(root(m).locator('h1')).toHaveText('Server tools');
+    await expect(m.locator('[data-settings-form="server-rules"]')).toContainText('Maintenance is on');
     await noHorizontalScroll(m);
   });
 });

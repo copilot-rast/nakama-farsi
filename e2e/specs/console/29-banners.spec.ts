@@ -51,9 +51,9 @@ test.afterAll(async () => {
 
 test.describe('banners: console', () => {
   test('placement editor: key rule, layout, list row and locked key', async ({ page }) => {
-    await open(page, '#/publication/banner-lists');
+    await open(page, '#/publication/ads/banners/placements');
     await expect(rows(page).filter({ hasText: 'چرخ‌فلک منوی اصلی' })).toHaveCount(1);
-    await go(page, '#/publication/banner-lists/new');
+    await go(page, '#/publication/ads/banners/placements/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('جایگاه جدید');
@@ -81,8 +81,8 @@ test.describe('banners: console', () => {
   });
 
   test('banner editor: live preview, per-language image upload, product action, schedule in the project zone', async ({ page }) => {
-    await open(page, '#/publication/banners');
-    await go(page, '#/publication/banners/new');
+    await open(page, '#/publication/ads/banners');
+    await go(page, '#/publication/ads/banners/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('بنر جدید');
@@ -147,8 +147,8 @@ test.describe('banners: console', () => {
     const live = await pub.post('/banners', { key: bkey + '_open', listId: placeId, priority: 50, title: { fa: 'برای همه ' + k }, action: { type: 'screen', value: 'tasks' } });
     await pub.post('/banners', { key: bkey + '_fans', listId: placeId, priority: 40, title: { fa: 'فقط هواداران ' + k }, audienceTagIds: [tagId] });
 
-    await open(page, '#/publication/banner-lists');
-    await go(page, '#/publication/banner-lists/' + placeId);
+    await open(page, '#/publication/ads/banners/placements');
+    await go(page, '#/publication/ads/banners/placements/' + placeId);
     await settlePanel(page);
     const p = panel(page);
     await expect(p.locator('[data-bl-item]')).toHaveCount(3);
@@ -180,8 +180,8 @@ test.describe('banners: console', () => {
     const after = await rpc(P, 'publication_banners', { placement: place });
     expect(after.data.items.map((x: any) => x.key)).toEqual([bkey + '_open', bkey + '_fans']);
 
-    await open(page, '#/publication/banners');
-    await go(page, '#/publication/banners/' + live.id);
+    await open(page, '#/publication/ads/banners');
+    await go(page, '#/publication/ads/banners/' + live.id);
     await settlePanel(page);
     const stats = panel(page).locator('[data-bn-stats]');
     await expect(stats.locator('[data-bn-stat-views]')).toHaveText('۱ نمایش در ۱۴ روز');
@@ -191,7 +191,7 @@ test.describe('banners: console', () => {
     await search(page, bkey + '_open');
     await expect(rows(page).first().locator('[data-bn-row-stats]')).toContainText('۱ نمایش، ۱ کلیک');
 
-    await open(page, '#/publication/banner-lists');
+    await open(page, '#/publication/ads/banners/placements');
     const used = await consoleApi('DELETE', '/v2/console/publication/banner-lists/' + placeId);
     expect(used.status).toBe(409);
     expect(used.data.error).toBe('IN_USE');
@@ -201,17 +201,17 @@ test.describe('banners: console', () => {
   });
 
   test('sidebar, page search, English and 390px cards in dark mode without sideways scroll', async ({ page, spawn }) => {
-    await open(page, '#/publication/banners');
-    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/banners"] svg')).toHaveCount(1);
-    await expect(root(page).locator('[data-economy-tabs="banners"] a[data-economy-tab="banner-lists"]')).toContainText('جایگاه‌های بنر');
+    await open(page, '#/publication/ads/banners');
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/publication/ads"] svg')).toHaveCount(1);
+    await expect(root(page).locator('[data-hub-sub="banners"] [data-hub-tool="banner-lists"]')).toContainText('جایگاه‌های بنر');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('جایگاه‌های بنر');
     await expect(page.locator('.pl-pal-row').first()).toContainText('جایگاه‌های بنر');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/publication\/banners\/placements/);
+    await expect(page).toHaveURL(/#\/publication\/ads\/banners\/placements/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/publication/banners?q=' + bkey);
+    await go(page, '#/publication/ads/banners?q=' + bkey);
     const en = rows(page).filter({ hasText: 'Galaxy sale ' + k });
     await expect(en).toHaveCount(1);
     await expect(en).toContainText('Scheduled');
@@ -219,12 +219,12 @@ test.describe('banners: console', () => {
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
 
     const m = await spawn({ signedIn: true, mode: 'dark', mobile: true });
-    await open(m, '#/publication/banners');
+    await open(m, '#/publication/ads/banners');
     await expect(m.locator('html')).toHaveClass(/dark/);
     await noHorizontalScroll(m);
-    await go(m, '#/publication/banner-lists');
+    await go(m, '#/publication/ads/banners/placements');
     await noHorizontalScroll(m);
-    await go(m, '#/publication/banners/' + (await byKey('banners', bkey)).id);
+    await go(m, '#/publication/ads/banners/' + (await byKey('banners', bkey)).id);
     await settlePanel(m);
     await expect(panel(m).locator('[data-bn-preview]')).toBeVisible();
     await noHorizontalScroll(m);

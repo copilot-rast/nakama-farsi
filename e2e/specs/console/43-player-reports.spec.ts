@@ -67,17 +67,17 @@ test.describe('player reports: client RPCs', () => {
 
 test.describe('player reports: console review', () => {
   test('list with context chips and badge, take for review, internal note, mute with closing the other report, audit log and the reporter sees the outcome', async ({ page }) => {
-    await open(page, '#/moderation/player-reports');
+    await open(page, '#/moderation/flags/reports/players');
     await settle(page);
-    await expect(root(page).locator('h1')).toHaveText('گزارش بازیکن‌ها');
-    const nav = page.locator('.pl-side a[href^="#/moderation/player-reports"]').first();
+    await expect(root(page).locator('h1')).toHaveText('گزارش‌ها');
+    const nav = page.locator('.pl-side a[href^="#/moderation/flags"]').first();
     await expect(nav).toBeVisible();
     const row = rows(page).filter({ hasText: 'بازیکن b ' + k.slice(-4) }).filter({ hasText: 'بازی: stargame' });
     await expect(row).toHaveCount(1);
     await expect(row).toContainText('تقلب ' + k.slice(-4));
     await expect(row).toContainText('باز');
     await row.click();
-    await expect(page).toHaveURL(new RegExp('#/moderation/player-reports/' + reportId));
+    await expect(page).toHaveURL(new RegExp('#/moderation/flags/reports/players/' + reportId));
     const detail = root(page).locator(`[data-player-report="${reportId}"]`);
     await expect(detail.locator('[data-pr-note]')).toContainText('در مسابقه از ربات استفاده کرد');
     await expect(detail).toContainText('مسابقه: e2e-match-');
@@ -120,7 +120,7 @@ test.describe('player reports: console review', () => {
   });
 
   test('player card links to player reports and the status filter', async ({ page }) => {
-    await open(page, '#/moderation/player-reports?status=resolved&targetId=' + B.id);
+    await open(page, '#/moderation/flags/reports/players?status=resolved&targetId=' + B.id);
     await settle(page);
     await expect(rows(page)).toHaveCount(2);
     await page.goto(page.url().split('#')[0] + '#/players/' + B.id);

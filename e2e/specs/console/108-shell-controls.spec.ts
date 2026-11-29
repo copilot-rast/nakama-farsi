@@ -154,7 +154,7 @@ test.describe('shell controls', () => {
       expect(native.fonts).toEqual([native.body]);
       expect(native.fills).toContain(native.axis);
       expect(native.fills.filter((f) => f !== native.axis && f !== native.title)).toEqual([]);
-      await page.goto('/#/system/insights');
+      await page.goto('/#/system/analytics/server');
       const svg = page.locator('[data-in-chart="players"] svg');
       await expect(svg).toBeVisible();
       const overlay = await svg.evaluate((e) => [...new Set([...e.querySelectorAll('text')].map((t) => getComputedStyle(t).fontFamily))]);

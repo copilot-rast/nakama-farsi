@@ -74,7 +74,7 @@ test('the page is in Ctrl K, shows the preview and needs an admin to run', async
   await page.locator('.pl-pal-input').fill('داده‌های نمونه');
   await expect(page.locator('.pl-pal-row').first()).toContainText('داده‌های نمونه');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#\/system\/sample-data/);
+  await expect(page).toHaveURL(/#\/system\/tools\/samples/);
   await settle(page);
   const box = root(page).locator('[data-sample-page="stargame"]');
   await expect(box).toBeVisible();
@@ -102,7 +102,7 @@ test('the page is in Ctrl K, shows the preview and needs an admin to run', async
     expect(refused.status).toBe(403);
     const p = await spawn({ signedIn: false });
     await loginAs(p, who);
-    await p.goto(CONSOLE_URL + '/#/system/sample-data');
+    await p.goto(CONSOLE_URL + '/#/system/tools/samples');
     await settle(p);
     await expect(root(p).locator('[data-sc-admin-only]')).toContainText('فقط مدیر کنسول');
     await expect(root(p).locator('[data-sc-run]')).toBeDisabled();
@@ -134,7 +134,7 @@ test('an admin removes the sample data from the page, and a second run is a no-o
   expect(d.preview.changes.find((c: any) => c.kind === 'referral_rule')).toBeUndefined();
   for (const tb of d.preview.tables) for (const kp of tb.kept) if (kp.reason === 'in_use_switched_off') switchedOff.push({ table: tb.table, key: kp.key });
   const deleted = d.preview.deleted;
-  await open(page, '#/system/sample-data');
+  await open(page, '#/system/tools/samples');
   const box = root(page).locator('[data-sample-page="stargame"]');
   await box.locator('[data-sc-run]').click();
   const dialog = page.locator('[role="alertdialog"]');
@@ -180,7 +180,7 @@ test('an admin removes the sample data from the page, and a second run is a no-o
 
 test('English and dark mobile layout', async ({ spawn }) => {
   const p = await spawn({ signedIn: true, locale: 'en', mode: 'dark', mobile: true, width: 390, height: 844 });
-  await open(p, '#/system/sample-data');
+  await open(p, '#/system/tools/samples');
   const box = root(p).locator('[data-sample-page="stargame"]');
   await expect(box.locator('h2')).toHaveText('Remove the Star Catcher sample data');
   await expect(box.locator('[data-sc-stat="deleted"]')).toContainText('0');

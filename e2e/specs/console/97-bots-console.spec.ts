@@ -16,8 +16,8 @@ test.afterAll(async () => {
 
 test.describe('bots console', () => {
   test('bulk create, search, edit, disable and top up', async ({ page }) => {
-    await open(page, '#/economy/bots');
-    await expect(page.locator('a[href^="#/economy/bots"]').first()).toBeAttached();
+    await open(page, '#/economy/play/bots');
+    await expect(page.locator('a[href^="#/economy/play/bots"]').first()).toBeAttached();
     await expect(root(page).locator('[data-bot-kpis] [data-bot-kpi="total"]')).toBeVisible();
     await root(page).locator('[data-bot-action="bulk"]').first().click();
     const form = page.locator('[data-bot-bulk-form]');
@@ -43,7 +43,7 @@ test.describe('bots console', () => {
   });
 
   test('csv dry run shows problems per line, then import', async ({ page }) => {
-    await open(page, '#/economy/bots');
+    await open(page, '#/economy/play/bots');
     await root(page).locator('[data-bot-action="import"]').click();
     const f = page.locator('[data-bot-import-form]');
     await f.locator('textarea').first().fill(`username,level,template\n${prefix}x,7,hard\nbad name,3,\n`);
@@ -57,7 +57,7 @@ test.describe('bots console', () => {
   });
 
   test('game matches list opens and shows its filters', async ({ page }) => {
-    await open(page, '#/economy/game-matches');
+    await open(page, '#/economy/play/matches');
     await expect(root(page).locator('.eco-filters')).toBeVisible();
   });
 });

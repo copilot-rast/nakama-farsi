@@ -40,7 +40,7 @@ test.afterAll(async () => {
 
 test.describe('games: console', () => {
   test('list shows the seeded games with their code, the registry warning for a game without code', async ({ page }) => {
-    await open(page, '#/economy/games');
+    await open(page, '#/economy/play/games');
     await expect(root(page)).toContainText('منطق بازی در کد افزونه است');
     const ttt = rows(page).filter({ hasText: 'stargame_tictactoe' });
     await expect(ttt).toHaveCount(1);
@@ -69,7 +69,7 @@ test.describe('games: console', () => {
   });
 
   test('editor of a registered game: locked key, rooms rows and the form drawn from the game schema', async ({ page }) => {
-    await open(page, '#/economy/games');
+    await open(page, '#/economy/play/games');
     await rows(page).filter({ hasText: 'stargame_tictactoe' }).click();
     await settlePanel(page);
     const p = panel(page);
@@ -99,7 +99,7 @@ test.describe('games: console', () => {
   });
 
   test('new game: players check, room rows with fee and prize, platforms, JSON settings for a key without code', async ({ page }) => {
-    await open(page, '#/economy/games/new');
+    await open(page, '#/economy/play/games/new');
     await settlePanel(page);
     const p = panel(page);
     await expect(p).toContainText('تنظیم بازی تازه');
@@ -197,23 +197,23 @@ test.describe('games: console', () => {
 
   test('sidebar entry, page search, English and 390px dark cards without sideways scroll', async ({ page, spawn }) => {
     await open(page, '#/economy/overview');
-    await expect(page.locator('.pl-side a.pl-nav[href="#/economy/games"] svg')).toHaveCount(1);
+    await expect(page.locator('.pl-side a.pl-nav[href^="#/economy/play"] svg')).toHaveCount(1);
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input').fill('بازی‌ها');
     const hit = page.locator('.pl-pal-row').filter({ has: page.locator('.pl-pal-label', { hasText: /^بازی‌ها$/ }) }).first();
     await expect(hit).toBeVisible();
     await hit.click();
-    await expect(page).toHaveURL(/#\/economy\/games/);
+    await expect(page).toHaveURL(/#\/economy\/play\/games/);
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await go(page, '#/economy/games?q=stargame_tictactoe');
+    await go(page, '#/economy/play/games?q=stargame_tictactoe');
     const en = rows(page).filter({ hasText: 'Tic-tac-toe' });
     await expect(en).toHaveCount(1);
     await expect(en).toContainText('2 players');
     await expect(en).toContainText('Live match');
     await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click().catch(() => null);
     const m = await spawn({ signedIn: true, mobile: true, mode: 'dark' });
-    await open(m, '#/economy/games');
+    await open(m, '#/economy/play/games');
     await expect(rows(m).filter({ hasText: 'دوز' })).toHaveCount(1);
     await noHorizontalScroll(m);
     await rows(m).filter({ hasText: 'دوز' }).click();
