@@ -21412,11 +21412,16 @@ function studioHash(id) {
   return hashFor('metas', null, q);
 }
 
+function metaListHash() {
+  var r = parseRoute(location.hash);
+  return !!r && r.page === 'metas' && !r.id;
+}
+
 function closeMetaStudio() {
   if (!STUDIO) return;
   STUDIO = null;
   if (panelState && panelState.key.indexOf('studio/') === 0) closePanel();
-  if (/^#\/economy\/metas(\?|$)/.test(location.hash)) replaceHash(studioHash(null));
+  if (metaListHash()) replaceHash(studioHash(null));
 }
 
 function openMetaStudio(id) {
@@ -21435,7 +21440,7 @@ function openMetaStudio(id) {
   panelState = { el: el, key: 'studio/' + id, esc: esc };
   STUDIO = { id: id, el: el, body: body, footer: footer, meta: null, editing: null };
   document.body.appendChild(el);
-  if (/^#\/economy\/metas(\?|$)/.test(location.hash)) replaceHash(studioHash(id));
+  if (metaListHash()) replaceHash(studioHash(id));
   studioOverview();
 }
 
@@ -35167,11 +35172,34 @@ function psOrder(id) {
   return n;
 }
 
+function psGroupLast(allowed, s) {
+  var i = allowed.indexOf(s);
+  return i === allowed.length - 1 || psGroupOf(allowed[i + 1].id) !== psGroupOf(s.id);
+}
+
+function psLinksFor(group) {
+  return PS_LINKS.filter(function (l) { return l.group === group && psLinkOk(l); });
+}
+
+function psLinkOk(l) {
+  return !!areaDrawer()[l.href.split('?')[0]];
+}
+
+function psLinksKey() {
+  return PS_LINKS.filter(psLinkOk).map(function (l) { return l.href; }).join(',');
+}
+
+function psLinkItem(l) {
+  var a = h('a', { href: l.href, class: 'ps-item ps-link', 'data-ps-link': l.href }, icon('shop-tool', 'h-4 w-4'), h('span', { class: 'truncate', text: textFor(l.label) }));
+  return a;
+}
+
 function psGroupOf(id) {
   for (var i = 0; i < PS_GROUPS.length; i++) if (PS_GROUPS[i][1].indexOf(id) !== -1) return PS_GROUPS[i][0];
   return 'pages';
 }
 
+var PS_LINKS = [];
 var PS_LEGACY = {
   'settings/brand': 'brand',
   'settings/setup': 'setup',
@@ -35351,7 +35379,7 @@ function psHide() {
 }
 
 function psPaintList(allowed, page) {
-  var key = lang() + '|' + page + '|' + allowed.map(function (s) { return s.id; }).join(',');
+  var key = lang() + '|' + page + '|' + allowed.map(function (s) { return s.id; }).join(',') + '|' + psLinksKey();
   if (ps.listKey === key) return;
   ps.listKey = key;
   ps.title.textContent = t('ps.title');
@@ -35359,7 +35387,7 @@ function psPaintList(allowed, page) {
   ps.list.setAttribute('aria-orientation', window.matchMedia && window.matchMedia('(max-width: 767px)').matches ? 'horizontal' : 'vertical');
   var focused = ps.list.contains(document.activeElement);
   var have = Array.prototype.map.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) { return a.getAttribute('data-ps-section'); }).join(',');
-  if (have && have === allowed.map(function (s) { return s.id; }).join(',')) {
+  if (have && have === allowed.map(function (s) { return s.id; }).join(',') && ps.list.getAttribute('data-links') === psLinksKey()) {
     var cur = null;
     Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-group]'), function (g) { g.textContent = t('ps.group.' + g.getAttribute('data-ps-group')); });
     Array.prototype.forEach.call(ps.list.querySelectorAll('[data-ps-section]'), function (a) {
@@ -35375,6 +35403,7 @@ function psPaintList(allowed, page) {
     return;
   }
   clear(ps.list);
+  ps.list.setAttribute('data-links', psLinksKey());
   var current = null;
   var lastGroup = null;
   allowed.forEach(function (s) {
@@ -35393,6 +35422,7 @@ function psPaintList(allowed, page) {
     });
     if (on) current = a;
     ps.list.appendChild(a);
+    if (psGroupLast(allowed, s)) psLinksFor(grp).forEach(function (l) { ps.list.appendChild(psLinkItem(l)); });
   });
   if (current) {
     if (focused) current.focus({ preventScroll: true });
@@ -35573,6 +35603,7 @@ function areaDrain() {
       AREA_MODES.splice(after === -1 ? AREA_MODES.length : after + 1, 0, { id: d.mode, icon: d.modeDef.icon || 'page', label: d.modeDef.label || null });
     }
     if (d.groupMode) Object.keys(d.groupMode).forEach(function (g) { AREA_GROUP_MODE[g] = d.groupMode[g]; });
+    if (d.psLinks) d.psLinks.forEach(function (l) { PS_LINKS.push(l); });
     if (d.id) areaRegister(d);
   }
   areaSeen = q.length;
@@ -35904,7 +35935,6 @@ function foreignChrome(on) {
   var head = h1 && h1.parentElement && h1.parentElement.parentElement && host.el.contains(h1.parentElement.parentElement) ? h1.parentElement.parentElement : null;
   var cur = old.length === 1 ? old[0] : null;
   var placed = cur && cur.getAttribute('data-key') === key && (head ? cur.previousElementSibling === head : host.bundle ? cur.parentElement === host.el || (host.el.firstElementChild && cur.parentElement === host.el.firstElementChild) : cur.nextElementSibling === host.el);
-  if (h1 && h1.textContent !== strip.label) { h1.setAttribute('data-hub-title', h1.textContent); h1.textContent = strip.label; }
   if (placed) return;
   Array.prototype.forEach.call(old, function (x) { x.remove(); });
   var box = h('div', { class: 'eco-hub-foreign' + (host.bundle ? '' : ' eco-hub-native'), 'data-hub-foreign': e.area.id, 'data-key': key, 'data-l10n-skip': '', 'data-economy': 'hub' }, strip.el);
@@ -35950,6 +35980,7 @@ function areaModel() {
   areaDrain();
   if (!token()) return null;
   var areas = [];
+  if (PS_LINKS.length) areas.push({ id: 'ps-links', mode: 'settings', hidden: true, match: PS_LINKS.map(function (l) { return l.href.split('?')[0]; }) });
   AREAS.forEach(function (area) {
     var paths = areaPaths(area);
     if (!areaVisible(area)) { areas.push({ id: area.id, mode: area.mode, hidden: true, match: paths }); return; }
@@ -35962,13 +35993,14 @@ function areaModel() {
 function areaSearch() {
   areaDrain();
   var out = [];
+  PS_LINKS.filter(psLinkOk).forEach(function (l) { out.push({ label: textFor(l.label), href: l.href, group: t('ps.title') + ' · ' + t('ps.group.' + l.group), tab: true, icon: 'settings' }); });
   AREAS.forEach(function (area) {
     if (!areaVisible(area)) return;
     var mode = AREA_MODES.filter(function (m) { return m.id === area.mode; })[0];
     var group = (mode ? modeLabel(mode) + ' · ' : '') + areaLabel(area);
     var seen = {};
     areaVisibleTabs(area).forEach(function (tab) {
-      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+      tabLists(tab).concat(tabAllTools(area, tab)).forEach(function (e) {
         if (seen[e.key]) return;
         seen[e.key] = true;
         var label = entrySearchLabel(e);
@@ -35978,6 +36010,33 @@ function areaSearch() {
     });
   });
   return out;
+}
+
+function hubBadgeSet(a, n) {
+  var b = a.querySelector('.eco-tab-badge');
+  if (!n) { if (b) b.remove(); return; }
+  var txt = fmtNum(n);
+  if (!b) a.appendChild(h('span', { class: 'eco-tab-badge tabular-nums', text: txt }));
+  else if (b.textContent !== txt) b.textContent = txt;
+}
+
+function hubPaintBadges() {
+  Array.prototype.forEach.call(document.querySelectorAll('.eco-hub[data-hub]'), function (box) {
+    var area = AREA_BY[box.getAttribute('data-hub')];
+    if (!area) return;
+    areaVisibleTabs(area).forEach(function (tab) {
+      var a = box.querySelector('a[data-hub-tab="' + tab.id + '"]');
+      if (a) hubBadgeSet(a, tabBadge(tab));
+      tab.lists.forEach(function (e) {
+        var l = box.querySelector('a[data-hub-list="' + e.id + '"]');
+        if (l) hubBadgeSet(l, entryBadge(e));
+      });
+    });
+  });
+}
+
+function tabAllTools(area, tab) {
+  return tab.tools.concat(area.tools).filter(entryOk);
 }
 
 var NATIVE_PURPLE = /^(#6b59ee|rgb\(107, ?89, ?238\))$/i;
@@ -36423,7 +36482,8 @@ function captureRouter(app) {
 function sectionTitle(sec) {
   var r = parseRoute(location.hash);
   var page = r && r.section === sec ? r.page : null;
-  return t(SECTION_LABEL[sec]) + (page ? ' - ' + t('nav.' + page) : '');
+  var e = page ? entryOf(page) : null;
+  return t(SECTION_LABEL[sec]) + (page ? ' - ' + (e ? areaLabel(e.area) : t('nav.' + page)) : '');
 }
 
 function sectionPageTitle(v) {
@@ -36810,6 +36870,7 @@ function sync() {
   syncSidebar(route, false);
   dockPsButton();
   foreignChrome(!route && !!token());
+  hubPaintBadges();
   if (!route) { if (rendered || document.getElementById(ROOT_ID)) unmount(); return; }
   var root = document.getElementById(ROOT_ID);
   var main = document.querySelector('#main > main');
@@ -36953,7 +37014,7 @@ function consoleTabs() {
     if (!areaVisible(area)) return;
     var tabs = [];
     areaVisibleTabs(area).forEach(function (tab) {
-      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+      tabLists(tab).concat(tabAllTools(area, tab)).forEach(function (e) {
         if (!tabs.some(function (x) { return x.id === e.id; })) tabs.push({ id: e.id, href: entryHref(e), label: entrySearchLabel(e), first: !tabs.length });
       });
     });

@@ -40,7 +40,8 @@ function captureRouter(app) {
 function sectionTitle(sec) {
   var r = parseRoute(location.hash);
   var page = r && r.section === sec ? r.page : null;
-  return t(SECTION_LABEL[sec]) + (page ? ' - ' + t('nav.' + page) : '');
+  var e = page ? entryOf(page) : null;
+  return t(SECTION_LABEL[sec]) + (page ? ' - ' + (e ? areaLabel(e.area) : t('nav.' + page)) : '');
 }
 
 function sectionPageTitle(v) {
@@ -427,6 +428,7 @@ function sync() {
   syncSidebar(route, false);
   dockPsButton();
   foreignChrome(!route && !!token());
+  hubPaintBadges();
   if (!route) { if (rendered || document.getElementById(ROOT_ID)) unmount(); return; }
   var root = document.getElementById(ROOT_ID);
   var main = document.querySelector('#main > main');
@@ -570,7 +572,7 @@ function consoleTabs() {
     if (!areaVisible(area)) return;
     var tabs = [];
     areaVisibleTabs(area).forEach(function (tab) {
-      tabLists(tab).concat(tabTools(area, tab, null)).forEach(function (e) {
+      tabLists(tab).concat(tabAllTools(area, tab)).forEach(function (e) {
         if (!tabs.some(function (x) { return x.id === e.id; })) tabs.push({ id: e.id, href: entryHref(e), label: entrySearchLabel(e), first: !tabs.length });
       });
     });
