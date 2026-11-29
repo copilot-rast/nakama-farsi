@@ -1,17 +1,24 @@
 import { expect, test } from '../../lib/fixtures';
 import { base, consoleApi } from '../../lib/api';
 import { open, openSettings, psWindow, toasts } from '../../lib/console';
+import { sql } from '../../lib/db';
 import { API_URL, SERVER_KEY } from '../../lib/env';
 
 const WEB_ID = '123456789012-e2eweb.apps.googleusercontent.com';
 
 let saved: any;
+let hadRow = false;
 
 test.beforeAll(async () => {
+  hadRow = sql('SELECT count(*) FROM base_login_settings') !== '0';
   saved = await base.get('/login-settings');
 });
 
 test.afterAll(async () => {
+  if (!hadRow) {
+    sql('DELETE FROM base_login_settings');
+    return;
+  }
   const { mailMode, otpEnabled, updatedBy, updatedAt, ...rest } = saved;
   await base.put('/login-settings', rest);
 });
@@ -72,8 +79,9 @@ test.describe('project settings: login methods', () => {
 
   test('turning a method off reaches the public read and a wrong server key is refused', async ({ page }) => {
     await openSettings(page, 'login');
-    const steam = form(page).locator('.eco-field').filter({ hasText: 'استیم' }).locator('[role="switch"], input[type="checkbox"]').first();
-    await steam.click();
+    const steam = form(page).locator('.eco-field').filter({ hasText: 'استیم' });
+    await steam.locator('label.x-toggle').first().click();
+    await expect(steam.locator('[role="switch"]').first()).toHaveAttribute('aria-checked', 'false');
     await save(page);
     await expect(toasts(page).last()).toBeVisible();
     await expect.poll(async () => (await publicMethods()).body.methods.steam).toBe(false);
@@ -93,7 +101,7 @@ test.describe('project settings: login methods', () => {
   });
 
   test('Ctrl K finds the section and English shows the English labels', async ({ page, spawn }) => {
-    await open(page, '#/players');
+    await open(page, '#/economy/payments');
     await page.keyboard.press('Control+k');
     await page.locator('.pl-pal-input:visible').fill('روش‌های ورود');
     await expect(page.locator('.pl-pal-row').first()).toContainText('روش‌های ورود');
