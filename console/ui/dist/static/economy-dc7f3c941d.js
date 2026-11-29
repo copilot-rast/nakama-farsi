@@ -1561,6 +1561,73 @@ var MESSAGES = {
     'code.LIMIT_REQUIRED': 'دست‌کم یک سقف بگذارید.',
     'tab.accounts': 'قوانین حساب',
     'tab.otp': 'ورود با پیامک',
+    'tab.login': 'روش‌های ورود',
+    'desc.login': 'روش‌هایی که بازیکن با آن‌ها وارد می‌شود، شناسه‌های گوگل، و کد ایمیل برای تغییر رمز و تأیید ایمیل.',
+    'lg.methods': 'روش‌های مجاز',
+    'lg.method.device': 'مهمان (دستگاه)',
+    'lg.method.custom': 'شناسهٔ اختصاصی',
+    'lg.method.email': 'ایمیل و رمز',
+    'lg.method.google': 'گوگل',
+    'lg.method.apple': 'اپل',
+    'lg.method.facebook': 'فیس‌بوک',
+    'lg.method.steam': 'استیم',
+    'lg.method.gameCenter': 'گیم سنتر',
+    'lg.method.phone': 'پیامک',
+    'lg.google': 'ورود با گوگل',
+    'f.lg.googleClients': 'شناسه‌های کلاینت مجاز',
+    'f.lg.googleClients.hint': 'شناسه‌ها را از Google Cloud Console بیاورید. توکنی که برای برنامهٔ دیگری ساخته شده رد می‌شود. اگر فهرست خالی باشد، هیچ ورود گوگلی پذیرفته نمی‌شود.',
+    'lg.google.add': 'افزودن شناسه',
+    'lg.google.empty': 'هنوز شناسه‌ای نیست؛ ورود با گوگل بسته است.',
+    'f.lg.platform': 'پلتفرم',
+    'lg.platform.web': 'وب',
+    'lg.platform.android': 'اندروید',
+    'lg.platform.ios': 'آی‌اواس',
+    'f.lg.clientId': 'شناسهٔ کلاینت',
+    'f.lg.clientLabel': 'یادداشت',
+    'f.lg.collision': 'اگر ایمیل گوگل قبلاً با رمز ثبت شده باشد',
+    'f.lg.collision.hint': 'هیچ‌وقت حساب دوم ساخته نمی‌شود.',
+    'lg.collision.link_verified': 'وصل به همان حساب، اگر هر دو ایمیل تأییدشده باشند',
+    'lg.collision.refuse': 'همیشه رد کن؛ بازیکن اول با رمز وارد شود',
+    'lg.email': 'ایمیل',
+    'f.lg.unverifiedLogin': 'ورود با ایمیل تأییدنشده مجاز باشد',
+    'f.lg.unverifiedLogin.hint': 'اگر خاموش باشد، ورود با رمز تا تأیید ایمیل رد می‌شود.',
+    'f.lg.sandbox': 'حالت آزمایشی',
+    'f.lg.sandbox.hint': 'کد فرستاده نمی‌شود و فقط در لاگ سرور می‌آید.',
+    'f.lg.resetEnabled': 'تغییر رمز با کد ایمیل',
+    'f.lg.verifyEnabled': 'تأیید ایمیل با کد',
+    'f.lg.verifyOnSignup': 'بعد از ثبت‌نام کد تأیید بفرست',
+    'f.lg.verifyOnSignup.hint': 'برای حسابی که تازه با ایمیل ساخته شده.',
+    'f.lg.verifyOnReset': 'تغییر رمز، ایمیل را هم تأیید کند',
+    'f.lg.verifyOnReset.hint': 'کسی که کد را از ایمیل خوانده، صاحب ایمیل است.',
+    'f.lg.logoutOnReset': 'بعد از تغییر رمز، همهٔ نشست‌ها بسته شوند',
+    'f.lg.logoutOnReset.hint': 'دستگاه‌های دیگر باید با رمز تازه وارد شوند.',
+    'lg.codes': 'کد ایمیل',
+    'f.lg.codeLength': 'تعداد رقم کد',
+    'f.lg.ttl': 'اعتبار کد (ثانیه)',
+    'f.lg.ttl.hint': 'پیش‌فرض ۹۰۰ ثانیه، یعنی ۱۵ دقیقه.',
+    'f.lg.attempts': 'بیشترین تلاش برای هر کد',
+    'f.lg.resend': 'فاصلهٔ ارسال دوباره (ثانیه)',
+    'f.lg.emailHourly': 'سقف ساعتی هر ایمیل',
+    'f.lg.emailDaily': 'سقف روزانهٔ هر ایمیل',
+    'f.lg.ipHourly': 'سقف ساعتی هر آی‌پی',
+    'f.lg.ipHourly.hint': 'برای هر حساب هم همین سقف حساب می‌شود.',
+    'lg.templates': 'متن ایمیل‌ها',
+    'lg.placeholders': 'جای‌نگهدارها',
+    'f.lg.resetSubject': 'موضوع ایمیل تغییر رمز',
+    'f.lg.resetBody': 'متن ایمیل تغییر رمز',
+    'f.lg.verifySubject': 'موضوع ایمیل تأیید',
+    'f.lg.verifyBody': 'متن ایمیل تأیید',
+    'f.lg.body.hint': 'هر متن باید {code} داشته باشد.',
+    'lg.notice.google': 'ورود با گوگل روشن است ولی شناسه‌ای ثبت نشده؛ سرور همهٔ توکن‌های گوگل را با GOOGLE_NOT_CONFIGURED رد می‌کند.',
+    'lg.notice.mail': 'هیچ سرویس ایمیلی فعال نیست؛ کد تغییر رمز و تأیید فرستاده نمی‌شود.',
+    'lg.notice.mail.setup': 'تنظیم ایمیل',
+    'lg.notice.sandbox': 'حالت آزمایشی روشن است؛ کدها فقط در لاگ سرور می‌آیند.',
+    'lg.notice.otp': 'ورود با پیامک در تنظیمات خودش خاموش است.',
+    'code.LOGIN_METHODS_EMPTY': 'دست‌کم یک روش ورود را روشن بگذارید.',
+    'code.GOOGLE_CLIENT_ID_INVALID': 'این شناسهٔ کلاینت درست نیست.',
+    'code.GOOGLE_CLIENT_ID_DUPLICATE': 'این شناسه در فهرست هست.',
+    'code.TEMPLATE_NEEDS_CODE': 'متن باید {code} داشته باشد.',
+    'code.TOO_MANY': 'تعداد بیش از حد مجاز است.',
     'tab.app-versions': 'نسخه‌های برنامه',
     'desc.countries': 'کشورهایی که بازیکن می‌تواند انتخاب کند و شماره‌اش را با پیش‌شمارهٔ آن‌ها وارد کند.',
     'desc.app-versions': 'آخرین نسخه و کمترین نسخهٔ مجاز هر پلتفرم. نسخه‌های قدیمی‌تر از کمترین نسخه باید به‌روز شوند.',
@@ -8465,6 +8532,73 @@ var MESSAGES = {
     'code.LIMIT_REQUIRED': 'Set at least one limit.',
     'tab.accounts': 'Account rules',
     'tab.otp': 'SMS login',
+    'tab.login': 'Login methods',
+    'desc.login': 'How players sign in, the Google client IDs, and the email codes for password reset and email confirmation.',
+    'lg.methods': 'Allowed methods',
+    'lg.method.device': 'Guest (device)',
+    'lg.method.custom': 'Custom ID',
+    'lg.method.email': 'Email and password',
+    'lg.method.google': 'Google',
+    'lg.method.apple': 'Apple',
+    'lg.method.facebook': 'Facebook',
+    'lg.method.steam': 'Steam',
+    'lg.method.gameCenter': 'Game Center',
+    'lg.method.phone': 'SMS',
+    'lg.google': 'Google sign-in',
+    'f.lg.googleClients': 'Allowed client IDs',
+    'f.lg.googleClients.hint': 'Copy them from Google Cloud Console. A token made for another app is refused. With an empty list no Google sign-in is accepted.',
+    'lg.google.add': 'Add client ID',
+    'lg.google.empty': 'No client ID yet; Google sign-in is closed.',
+    'f.lg.platform': 'Platform',
+    'lg.platform.web': 'Web',
+    'lg.platform.android': 'Android',
+    'lg.platform.ios': 'iOS',
+    'f.lg.clientId': 'Client ID',
+    'f.lg.clientLabel': 'Note',
+    'f.lg.collision': 'When the Google email already has a password account',
+    'f.lg.collision.hint': 'A second account is never made.',
+    'lg.collision.link_verified': 'Link to that account when both emails are confirmed',
+    'lg.collision.refuse': 'Always refuse; the player signs in with the password first',
+    'lg.email': 'Email',
+    'f.lg.unverifiedLogin': 'Unconfirmed emails may sign in',
+    'f.lg.unverifiedLogin.hint': 'When off, password sign-in is refused until the email is confirmed.',
+    'f.lg.sandbox': 'Test mode',
+    'f.lg.sandbox.hint': 'Codes are not sent, only written to the server log.',
+    'f.lg.resetEnabled': 'Password reset by email code',
+    'f.lg.verifyEnabled': 'Email confirmation by code',
+    'f.lg.verifyOnSignup': 'Send a confirmation code after sign-up',
+    'f.lg.verifyOnSignup.hint': 'For accounts just made with an email.',
+    'f.lg.verifyOnReset': 'A password reset also confirms the email',
+    'f.lg.verifyOnReset.hint': 'Whoever read the code owns the inbox.',
+    'f.lg.logoutOnReset': 'Sign out every session after a reset',
+    'f.lg.logoutOnReset.hint': 'Other devices must sign in with the new password.',
+    'lg.codes': 'Email code',
+    'f.lg.codeLength': 'Code digits',
+    'f.lg.ttl': 'Code lifetime (seconds)',
+    'f.lg.ttl.hint': 'Default 900 seconds, which is 15 minutes.',
+    'f.lg.attempts': 'Tries per code',
+    'f.lg.resend': 'Resend wait (seconds)',
+    'f.lg.emailHourly': 'Hourly limit per email',
+    'f.lg.emailDaily': 'Daily limit per email',
+    'f.lg.ipHourly': 'Hourly limit per IP',
+    'f.lg.ipHourly.hint': 'The same limit counts per account.',
+    'lg.templates': 'Email texts',
+    'lg.placeholders': 'Placeholders',
+    'f.lg.resetSubject': 'Reset email subject',
+    'f.lg.resetBody': 'Reset email text',
+    'f.lg.verifySubject': 'Confirmation email subject',
+    'f.lg.verifyBody': 'Confirmation email text',
+    'f.lg.body.hint': 'Every text must contain {code}.',
+    'lg.notice.google': 'Google sign-in is on but no client ID is set; the server refuses every Google token with GOOGLE_NOT_CONFIGURED.',
+    'lg.notice.mail': 'No email service is active; reset and confirmation codes cannot be sent.',
+    'lg.notice.mail.setup': 'Set up email',
+    'lg.notice.sandbox': 'Test mode is on; codes only go to the server log.',
+    'lg.notice.otp': 'SMS login is off in its own settings.',
+    'code.LOGIN_METHODS_EMPTY': 'Keep at least one login method on.',
+    'code.GOOGLE_CLIENT_ID_INVALID': 'This client ID is not valid.',
+    'code.GOOGLE_CLIENT_ID_DUPLICATE': 'This client ID is already in the list.',
+    'code.TEMPLATE_NEEDS_CODE': 'The text must contain {code}.',
+    'code.TOO_MANY': 'Too many entries.',
     'tab.app-versions': 'App versions',
     'desc.countries': 'Countries players can pick, and whose dialling codes they can use to sign in.',
     'desc.app-versions': 'The latest and the lowest allowed version per platform. Anything older than the lowest version must update.',
@@ -35485,6 +35619,116 @@ document.addEventListener('keydown', function (e) {
   if (e.key && e.key.length > 1 && !/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) document.documentElement.setAttribute('data-eco-kbd', '');
 }, true);
 document.addEventListener('pointerdown', function () { document.documentElement.removeAttribute('data-eco-kbd'); }, true);
+
+var LOGIN_METHODS = ['device', 'custom', 'email', 'google', 'apple', 'facebook', 'steam', 'gameCenter', 'phone'];
+var LOGIN_GOOGLE_PLATFORMS = ['web', 'android', 'ios'];
+
+PH_ICONS.lock = '<path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/>';
+
+function loginMethodRows() {
+  var out = [];
+  for (var i = 0; i < LOGIN_METHODS.length; i += 3) {
+    out.push({ type: 'row', fields: LOGIN_METHODS.slice(i, i + 3).map(function (m) {
+      return { name: 'methods.' + m, type: 'bool', inline: true, label: 'lg.method.' + m };
+    }) });
+  }
+  return out;
+}
+
+var LOGIN_GOOGLE_COLS = [
+  { name: 'platform', type: 'select', label: 'f.lg.platform', required: true, options: function () { return LOGIN_GOOGLE_PLATFORMS.map(function (p) { return { value: p, label: t('lg.platform.' + p) }; }); } },
+  { name: 'clientId', type: 'text', ltr: true, mono: true, wide: true, label: 'f.lg.clientId', required: true },
+  { name: 'label', type: 'text', label: 'f.lg.clientLabel', optional: true }
+];
+
+function loginFields() {
+  return [].concat(
+    [{ type: 'heading', label: 'lg.methods' }],
+    loginMethodRows(),
+    [
+      { type: 'heading', label: 'lg.google' },
+      { name: 'googleClients', type: 'rows', label: 'f.lg.googleClients', hint: 'f.lg.googleClients.hint', addLabel: 'lg.google.add', emptyText: 'lg.google.empty', max: 20, empty: [], columns: LOGIN_GOOGLE_COLS, newRow: function () { return { platform: 'web', clientId: '', label: '' }; } },
+      { name: 'emailCollision', type: 'select', label: 'f.lg.collision', hint: 'f.lg.collision.hint', required: true, noPlaceholder: true, options: function () { return ['link_verified', 'refuse'].map(function (v) { return { value: v, label: t('lg.collision.' + v) }; }); } },
+      { type: 'heading', label: 'lg.email' },
+      { type: 'row', fields: [
+        { name: 'unverifiedLogin', type: 'bool', inline: true, label: 'f.lg.unverifiedLogin', hint: 'f.lg.unverifiedLogin.hint' },
+        { name: 'codes.sandbox', type: 'bool', inline: true, label: 'f.lg.sandbox', hint: 'f.lg.sandbox.hint' }
+      ] },
+      { type: 'row', fields: [
+        { name: 'codes.resetEnabled', type: 'bool', inline: true, label: 'f.lg.resetEnabled' },
+        { name: 'codes.verifyEnabled', type: 'bool', inline: true, label: 'f.lg.verifyEnabled' }
+      ] },
+      { type: 'row', fields: [
+        { name: 'codes.verifyOnSignup', type: 'bool', inline: true, label: 'f.lg.verifyOnSignup', hint: 'f.lg.verifyOnSignup.hint' },
+        { name: 'codes.verifyOnReset', type: 'bool', inline: true, label: 'f.lg.verifyOnReset', hint: 'f.lg.verifyOnReset.hint' }
+      ] },
+      { name: 'codes.logoutOnReset', type: 'bool', inline: true, label: 'f.lg.logoutOnReset', hint: 'f.lg.logoutOnReset.hint' },
+      { type: 'heading', label: 'lg.codes' },
+      { type: 'row', fields: [
+        { name: 'codes.codeLength', type: 'number', label: 'f.lg.codeLength', required: true, min: 4, max: 10 },
+        { name: 'codes.ttlSeconds', type: 'number', label: 'f.lg.ttl', hint: 'f.lg.ttl.hint', required: true, min: 60, max: 86400 }
+      ] },
+      { type: 'row', fields: [
+        { name: 'codes.maxAttempts', type: 'number', label: 'f.lg.attempts', required: true, min: 1, max: 20 },
+        { name: 'codes.resendSeconds', type: 'number', label: 'f.lg.resend', required: true, min: 10, max: 3600 }
+      ] },
+      { type: 'row', fields: [
+        { name: 'codes.emailHourly', type: 'number', label: 'f.lg.emailHourly', required: true, min: 1, max: 100 },
+        { name: 'codes.emailDaily', type: 'number', label: 'f.lg.emailDaily', required: true, min: 1, max: 1000, check: function (v, vals) { var hr = vals.codes && vals.codes.emailHourly; return v != null && hr != null && Number(v) < Number(hr) ? t('code.DAILY_BELOW_HOURLY') : null; } }
+      ] },
+      { name: 'codes.ipHourly', type: 'number', label: 'f.lg.ipHourly', hint: 'f.lg.ipHourly.hint', required: true, min: 1, max: 10000 },
+      { type: 'heading', label: 'lg.templates' },
+      { type: 'static', label: 'lg.placeholders', render: function () { return h('span', { class: 'text-sm', dir: 'ltr', text: '{code}  {minutes}  {app}  {email}' }); } },
+      tr('templates.resetSubject', { label: 'f.lg.resetSubject', required: true, max: 200 }),
+      tr('templates.resetBody', { label: 'f.lg.resetBody', hint: 'f.lg.body.hint', multiline: true, rows: 5, required: true, max: 4000 }),
+      tr('templates.verifySubject', { label: 'f.lg.verifySubject', required: true, max: 200 }),
+      tr('templates.verifyBody', { label: 'f.lg.verifyBody', hint: 'f.lg.body.hint', multiline: true, rows: 4, required: true, max: 4000 })
+    ]);
+}
+
+function loginNotices(v, meta) {
+  var box = h('div', { class: 'flex flex-col gap-2 mb-4', 'data-login-notices': '' });
+  var clients = (v.googleClients || []).filter(function (c) { return c && c.clientId; });
+  if (v.methods && v.methods.google && !clients.length) box.appendChild(notice('warning', t('lg.notice.google')));
+  if (meta.mailMode === 'none' && !(v.codes && v.codes.sandbox)) box.appendChild(notice('warning', t('lg.notice.mail'), h('a', { href: hashFor('email'), class: 'eco-link text-sm', text: t('lg.notice.mail.setup') })));
+  if (v.codes && v.codes.sandbox) box.appendChild(notice('warning', t('lg.notice.sandbox')));
+  if (v.methods && v.methods.phone && meta.otpEnabled === false) box.appendChild(notice('secondary', t('lg.notice.otp'), h('a', { href: hashFor('otp'), class: 'eco-link text-sm', text: t('tab.otp') })));
+  return box;
+}
+
+function loginSettingsPage(container) {
+  var frame = tabFrame(t('desc.login'));
+  clear(container).appendChild(frame.el);
+  var meta = {};
+  var head = h('div', {});
+  var page = apiPage(baseApi, '/login-settings', null, function (values) {
+    meta = { mailMode: values.mailMode, otpEnabled: values.otpEnabled };
+    return loginFields();
+  }, {
+    id: 'login',
+    onchange: function (v) { clear(head).appendChild(loginNotices(v, meta)); },
+    fixPayload: function (p) {
+      p.googleClients = (p.googleClients || []).filter(function (c) { return c && (c.clientId || c.label); }).map(function (c) { return { platform: c.platform || 'web', clientId: c.clientId || '', label: c.label || '' }; });
+      delete p.mailMode;
+      delete p.otpEnabled;
+      return p;
+    }
+  });
+  frame.content.appendChild(head);
+  frame.content.appendChild(page.el);
+  page.load();
+}
+
+(function () {
+  if (psSection('login')) return;
+  PS_SECTIONS.push({ id: 'login', label: 'tab.login', icon: 'lock', acl: 'SETTINGS', render: function (box) { loginSettingsPage(box); } });
+  for (var i = 0; i < PS_GROUPS.length; i++) {
+    if (PS_GROUPS[i][0] !== 'account') continue;
+    var ids = PS_GROUPS[i][1];
+    if (ids.indexOf('login') === -1) ids.splice(ids.indexOf('accounts') + 1, 0, 'login');
+  }
+  PS_SECTIONS.sort(function (a, b) { return psOrder(a.id) - psOrder(b.id); });
+})();
 
 PH_ICONS['shop-tool'] = '<path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>';
 var AREAS = [];

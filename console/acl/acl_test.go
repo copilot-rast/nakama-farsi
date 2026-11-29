@@ -259,7 +259,7 @@ func TestCheckACLHttpBaseAccounts(t *testing.T) {
 	settingsRead := NewPermission(console.AclResources_SETTINGS, PermissionRead)
 	settingsWrite := NewPermission(console.AclResources_SETTINGS, PermissionWrite)
 	notificationWrite := NewPermission(console.AclResources_NOTIFICATION, PermissionWrite)
-	for _, path := range []string{"/v2/console/base/account-rules", "/v2/console/base/app-versions", "/v2/console/base/app-versions/{id}", "/v2/console/base/app-versions/catalog", "/v2/console/base/countries", "/v2/console/base/countries/{id}"} {
+	for _, path := range []string{"/v2/console/base/account-rules", "/v2/console/base/login-settings", "/v2/console/base/app-versions", "/v2/console/base/app-versions/{id}", "/v2/console/base/app-versions/catalog", "/v2/console/base/countries", "/v2/console/base/countries/{id}"} {
 		if !CheckACLHttp(http.MethodGet, path, settingsRead) || CheckACLHttp(http.MethodGet, path, notificationWrite) {
 			t.Fatalf("GET %s must need settings read", path)
 		}
