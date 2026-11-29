@@ -118,12 +118,12 @@ func (s *service) startStripe(ctx context.Context, userID string, product produc
 	}
 	id := uuid.Must(uuid.NewV4()).String()
 	once := paymentOnceKey(product, userID)
-	if err := s.freeOnceKey(ctx, once); err != nil {
+	if err := s.freeOnceKey(ctx, once, product); err != nil {
 		return nil, err
 	}
 	if _, err := s.db.ExecContext(ctx, `INSERT INTO economy_payment (id, user_id, product_id, method, sandbox, status, original_toman, final_toman, amount_rial, discount_percent, once_key, currency, amount_minor)
 		VALUES ($1,$2,$3,'stripe',$4,'pending',0,0,0,$5,$6,$7,$8)`, id, userID, product.ID, testMode, product.DiscountPercent, once, currency, amount); err != nil {
-		return nil, onceInsertError(err)
+		return nil, s.onceInsertError(ctx, err, once, product)
 	}
 	name := product.Key
 	if langs, l, err := localized.ForUser(ctx, s.db, userID, lang); err == nil {

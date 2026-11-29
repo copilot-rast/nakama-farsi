@@ -15,11 +15,12 @@ import (
 )
 
 type appError struct {
-	Code    string
-	Message string
-	Field   string
-	Status  int
-	Meta    map[string]any
+	Code     string
+	Message  string
+	Field    string
+	Status   int
+	Meta     map[string]any
+	Detailed bool
 }
 
 func (e *appError) Error() string {
@@ -116,6 +117,9 @@ func (s *service) runtimeError(err error) error {
 		return re
 	}
 	if app, ok := asApp(err); ok {
+		if app.Detailed && app.Meta != nil {
+			return runtime.NewError(chanceErrorMessage(app), int(grpcCode(app.Status)))
+		}
 		return runtime.NewError(app.Code, int(grpcCode(app.Status)))
 	}
 	switch {

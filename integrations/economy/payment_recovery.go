@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -285,7 +286,7 @@ func paymentOnceKey(p productView, userID string) any {
 	return productOnceKey(p, userID)
 }
 
-func (s *service) freeOnceKey(ctx context.Context, key any) error {
+func (s *service) freeOnceKey(ctx context.Context, key any, product productView) error {
 	if key == nil {
 		return nil
 	}
@@ -305,8 +306,9 @@ func (s *service) freeOnceKey(ctx context.Context, key any) error {
 	if err != nil {
 		return err
 	}
-	if st.OncePending == "hold" && created.After(s.now().Add(-time.Duration(st.OnceHoldMinutes)*time.Minute)) {
-		return conflict("PAYMENT_IN_PROGRESS", "a payment for this product is still open: "+id)
+	until := created.Add(time.Duration(st.OnceHoldMinutes) * time.Minute)
+	if st.OncePending == "hold" && until.After(s.now()) {
+		return s.paymentInProgress(ctx, id, until, product)
 	}
 	if _, err := s.closePayment(ctx, id, "expired", "REPLACED"); err != nil {
 		return err
@@ -314,11 +316,58 @@ func (s *service) freeOnceKey(ctx context.Context, key any) error {
 	return nil
 }
 
-func onceInsertError(err error) error {
-	if c, unique := isUniqueViolation(err); unique && c == "economy_payment_once_idx" {
-		return conflict("PAYMENT_IN_PROGRESS", "a payment for this product is already open")
+func (s *service) onceInsertError(ctx context.Context, err error, key any, product productView) error {
+	c, unique := isUniqueViolation(err)
+	if !unique || c != "economy_payment_once_idx" {
+		return err
 	}
-	return err
+	var id string
+	var created time.Time
+	if key != nil && s.db.QueryRowContext(ctx, `SELECT id::text, created_at FROM economy_payment WHERE once_key=$1 AND status='pending'`, key).Scan(&id, &created) == nil {
+		var until time.Time
+		if st, err := loadPaymentSettings(ctx, s.db); err == nil && st.OncePending == "hold" {
+			until = created.Add(time.Duration(st.OnceHoldMinutes) * time.Minute)
+		}
+		return s.paymentInProgress(ctx, id, until, product)
+	}
+	return conflict("PAYMENT_IN_PROGRESS", "a payment for this product is already open")
+}
+
+func (s *service) paymentInProgress(ctx context.Context, id string, until time.Time, product productView) error {
+	e := conflict("PAYMENT_IN_PROGRESS", "a payment for this product is still open: "+id)
+	e.Detailed = true
+	meta := map[string]any{"paymentId": id}
+	if !until.IsZero() {
+		meta["heldUntil"] = until.UTC().Format(time.RFC3339)
+	}
+	if p, err := s.loadPayment(ctx, s.db, id); err == nil {
+		meta["method"] = p.Method
+		if u := pendingRedirect(p); u != "" {
+			meta["redirectUrl"] = u
+		}
+		if isStore(p.Method) {
+			meta["developerPayload"] = p.ID
+			if sku := product.SKU[p.Method]; sku != "" {
+				meta["sku"] = sku
+			}
+		}
+	}
+	e.Meta = meta
+	return e
+}
+
+func pendingRedirect(p payment) string {
+	switch {
+	case p.Method == "zarinpal" && p.Authority.Valid && p.Authority.String != "":
+		start := zarinpalLiveStart
+		if p.Sandbox {
+			start = zarinpalSandboxStart
+		}
+		return start + "/" + url.PathEscape(p.Authority.String)
+	case p.Method == "zibal" && p.TrackID.Valid && p.TrackID.String != "":
+		return strings.TrimRight(zibalBase, "/") + "/start/" + url.PathEscape(p.TrackID.String)
+	}
+	return ""
 }
 
 func (s *service) expiredAllowed(ctx context.Context, p payment, sandbox bool) error {

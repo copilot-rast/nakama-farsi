@@ -617,12 +617,12 @@ func (s *service) startStore(ctx context.Context, userID string, product product
 		final = *product.offer.Final
 	}
 	once := paymentOnceKey(product, userID)
-	if err := s.freeOnceKey(ctx, once); err != nil {
+	if err := s.freeOnceKey(ctx, once, product); err != nil {
 		return nil, err
 	}
 	if _, err := s.db.ExecContext(ctx, `INSERT INTO economy_payment (id, user_id, product_id, method, sandbox, status, original_toman, final_toman, amount_rial, discount_percent, user_offer_id, friend_gift_id, once_key)
 		VALUES ($1,$2,$3,$4,$5,'pending',$6,$7,$8,$9,$10,$11,$12)`, id, userID, product.ID, pm.Method, pm.Config.flag("sandbox"), price, final, final*10, product.DiscountPercent, product.offerID(), product.friendGiftID(), once); err != nil {
-		return nil, onceInsertError(err)
+		return nil, s.onceInsertError(ctx, err, once, product)
 	}
 	return map[string]any{"paymentId": id, "status": "store", "sku": sku, "developerPayload": id}, nil
 }
@@ -643,7 +643,7 @@ func (s *service) startGateway(ctx context.Context, userID string, product produ
 	id := uuid.Must(uuid.NewV4()).String()
 	sandbox := pm.Config.flag("sandbox")
 	once := paymentOnceKey(product, userID)
-	if err := s.freeOnceKey(ctx, once); err != nil {
+	if err := s.freeOnceKey(ctx, once, product); err != nil {
 		return nil, err
 	}
 	err := s.inTx(ctx, func(tx *sql.Tx) error {
@@ -665,7 +665,7 @@ func (s *service) startGateway(ctx context.Context, userID string, product produ
 		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO economy_payment (id, user_id, product_id, method, sandbox, status, original_toman, final_toman, amount_rial, gift_id, discount_percent, user_offer_id, friend_gift_id, once_key)
 			VALUES ($1,$2,$3,$4,$5,'pending',$6,$7,$8,$9,$10,$11,$12,$13)`, id, userID, product.ID, pm.Method, sandbox, original, final, final*10, giftID, percent, product.offerID(), product.friendGiftID(), once); err != nil {
-			return onceInsertError(err)
+			return s.onceInsertError(ctx, err, once, product)
 		}
 		if giftID != nil {
 			if _, err := tx.ExecContext(ctx, `INSERT INTO economy_gift_use (id, gift_id, user_id, payment_id, status) VALUES ($1,$2,$3,$4,'reserved')`,

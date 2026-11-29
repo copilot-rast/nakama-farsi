@@ -1,8 +1,12 @@
 package main
 
 import (
+	"database/sql"
+	"encoding/json"
 	"net/http"
 	"testing"
+
+	"github.com/heroiclabs/nakama-common/runtime"
 )
 
 func newPaymentHarness(t *testing.T) *harness {
@@ -171,8 +175,20 @@ func TestStoreOneTimeOnceKeyAtStart(t *testing.T) {
 	product := h.storeProduct("vip", true)
 	bob := h.user()
 	first := h.mustRPC(bob, "economy_purchase_start", map[string]any{"productId": product, "method": "bazaar"})["paymentId"].(string)
-	if c := h.rpcCode(bob, "economy_purchase_start", map[string]any{"productId": product, "method": "bazaar"}); c != "PAYMENT_IN_PROGRESS" {
-		t.Fatalf("second start while the first is open = %s", c)
+	_, err := h.rpc(bob, "economy_purchase_start", map[string]any{"productId": product, "method": "bazaar"})
+	app, ok := asApp(err)
+	if !ok || app.Code != "PAYMENT_IN_PROGRESS" {
+		t.Fatalf("second start while the first is open = %v", err)
+	}
+	if app.Meta["paymentId"] != first || app.Meta["method"] != "bazaar" || app.Meta["developerPayload"] != first || app.Meta["sku"] == nil || app.Meta["heldUntil"] == nil || app.Meta["redirectUrl"] != nil {
+		t.Fatalf("in-progress meta = %+v", app.Meta)
+	}
+	var wire struct {
+		Code string         `json:"code"`
+		Meta map[string]any `json:"meta"`
+	}
+	if re, ok := h.s.runtimeError(err).(*runtime.Error); !ok || json.Unmarshal([]byte(re.Message), &wire) != nil || wire.Code != "PAYMENT_IN_PROGRESS" || wire.Meta["paymentId"] != first {
+		t.Fatalf("in-progress error on the wire = %v", h.s.runtimeError(err))
 	}
 	h.mustAPI(200, http.MethodPut, "/payment-settings", map[string]any{"oncePending": "replace"})
 	second := h.mustRPC(bob, "economy_purchase_start", map[string]any{"productId": product, "method": "bazaar"})["paymentId"].(string)
@@ -304,5 +320,24 @@ func TestInAppChargedButUnfinishedGrantIsRetried(t *testing.T) {
 	}
 	if c := h.rpcCode(bob, "economy_purchase_start", map[string]any{"productId": product, "method": "in_app"}); c != "PRODUCT_ALREADY_BOUGHT" && c != "PRIZE_ALREADY_CLAIMED" {
 		t.Fatalf("buy again = %s", c)
+	}
+}
+
+func TestPendingRedirect(t *testing.T) {
+	cases := []struct {
+		p    payment
+		want string
+	}{
+		{payment{Method: "zarinpal", Authority: sql.NullString{String: "A0001", Valid: true}}, zarinpalLiveStart + "/A0001"},
+		{payment{Method: "zarinpal", Sandbox: true, Authority: sql.NullString{String: "A0002", Valid: true}}, zarinpalSandboxStart + "/A0002"},
+		{payment{Method: "zibal", TrackID: sql.NullString{String: "77", Valid: true}}, zibalBase + "/start/77"},
+		{payment{Method: "zarinpal"}, ""},
+		{payment{Method: "bazaar", Authority: sql.NullString{String: "x", Valid: true}}, ""},
+		{payment{Method: "stripe", Authority: sql.NullString{String: "cs_1", Valid: true}}, ""},
+	}
+	for _, c := range cases {
+		if got := pendingRedirect(c.p); got != c.want {
+			t.Errorf("%s: %q, want %q", c.p.Method, got, c.want)
+		}
 	}
 }
