@@ -35750,7 +35750,7 @@ function entryTab(e) {
 
 function areaPanelPage(page) {
   var e = entryOf(page);
-  if (!e || e.foreign || e.ps || !e.tool || !entryIsSettings(e)) return false;
+  if (!e || e.foreign || e.ps || !e.tool || !entryIsSettings(e) || e.area.def.fullSettings) return false;
   var list = entryListOf(e);
   return !!list && !!list.page && !list.foreign;
 }
