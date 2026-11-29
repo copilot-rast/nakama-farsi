@@ -29512,6 +29512,7 @@ function stealthBotsPage(container, query) {
 }
 
 function stealthSearchItems() {
+  if (!pageAllowed('stealth-bots')) return [];
   var href = hashFor('stealth-bots');
   var group = t('nav.bots') + ' · ' + t('nav.stealth-bots');
   return ['f.sb.grow', 'f.sb.poolMax', 'f.sb.look', 'f.sb.oneMatch', 'f.sb.presences', 'f.sb.guard', 'f.sb.fallback'].map(function (k) {
