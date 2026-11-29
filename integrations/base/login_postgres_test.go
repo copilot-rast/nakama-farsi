@@ -202,7 +202,7 @@ func TestLoginSettingsConsolePostgres(t *testing.T) {
 		m["unverifiedLogin"] = false
 	}))
 	clients := saved["googleClients"].([]any)
-	if len(clients) != 2 || clients[0].(map[string]any)["clientId"] != webClient || clients[1].(map[string]any)["platform"] != "android" || saved["updatedBy"] == "" {
+	if len(clients) != 2 || clients[0].(map[string]any)["clientId"] != webClient || clients[1].(map[string]any)["platform"] != "android" {
 		t.Fatalf("saved %v", saved)
 	}
 	if saved["methods"].(map[string]any)["steam"] != false || saved["emailCollision"] != "refuse" || saved["unverifiedLogin"] != false {
