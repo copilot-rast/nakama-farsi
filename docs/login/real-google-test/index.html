@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google sign-in test</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; margin: .6rem 0 .2rem; }
+input { width: 100%; padding: .4rem; font-family: monospace; }
+pre { background: #f4f4f4; padding: .8rem; white-space: pre-wrap; word-break: break-all; }
+button { margin: .6rem .4rem 0 0; padding: .4rem .8rem; }
+</style>
+</head>
+<body>
+<h1>Google sign-in test</h1>
+<p>Serve this page from an origin listed under "Authorized JavaScript origins" of the web client, for example <code>http://localhost:7480</code>.</p>
+<label>Web client ID <input id="client" placeholder="1234-abc.apps.googleusercontent.com"></label>
+<label>Server URL <input id="server" value="http://127.0.0.1:7450"></label>
+<label>Server key <input id="key" value="defaultkey"></label>
+<button id="init">Show the Google button</button>
+<button id="methods">Read login methods</button>
+<div id="gbtn" style="margin-top:1rem"></div>
+<h2>Result</h2>
+<pre id="out">-</pre>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var q = new URLSearchParams(location.search);
+['client', 'server', 'key'].forEach(function (k) { if (q.get(k)) $(k).value = q.get(k); });
+function show(label, v) { $('out').textContent = label + '\n' + (typeof v === 'string' ? v : JSON.stringify(v, null, 2)); }
+function auth() { return 'Basic ' + btoa($('key').value + ':'); }
+function claims(token) {
+  var p = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(decodeURIComponent(escape(atob(p + '==='.slice((p.length + 3) % 4)))));
+}
+async function call(path, init) {
+  var res = await fetch($('server').value.replace(/\/+$/, '') + path, init);
+  var text = await res.text();
+  var body;
+  try { body = JSON.parse(text); } catch (e) { body = text; }
+  return { status: res.status, body: body };
+}
+async function signedIn(resp) {
+  var token = resp.credential;
+  var c = claims(token);
+  var r = await call('/v2/account/authenticate/google?create=true', { method: 'POST', headers: { Authorization: auth(), 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) });
+  show('aud=' + c.aud + ' azp=' + (c.azp || '-') + ' email=' + (c.email || '-') + ' verified=' + c.email_verified, r);
+}
+$('init').onclick = function () {
+  google.accounts.id.initialize({ client_id: $('client').value.trim(), callback: signedIn });
+  google.accounts.id.renderButton($('gbtn'), { theme: 'outline', size: 'large' });
+};
+$('methods').onclick = async function () {
+  show('GET /v2/login/methods', await call('/v2/login/methods', { headers: { Authorization: auth() } }));
+};
+</script>
+</body>
+</html>
