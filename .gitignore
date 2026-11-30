@@ -719,3 +719,4 @@ MigrationBackup/
 
 # Never drop vendored Go code (e.g. go-redis internal/.../logs matched [Ll]ogs/ above)
 !vendor/**
+!docs/handoff/files/*.tgz
