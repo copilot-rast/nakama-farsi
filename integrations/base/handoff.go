@@ -1,7 +1,11 @@
 package main
 
 import (
+	"encoding/json"
+	"io/fs"
 	"net/http"
+	"path"
+	"strconv"
 	"strings"
 	"time"
 
@@ -76,7 +80,94 @@ func (s *service) handoffGet(w http.ResponseWriter, r *http.Request) {
 	out["fileName"] = handoffkit.FileName(b, time.Now())
 	out["commit"] = buildinfo.Get().Commit
 	out["connection"] = handoffkit.Resolve(s.handoffServer(), set)
+	out["files"] = handoffFiles(content.FS)
 	writeJSON(w, http.StatusOK, out)
+}
+
+type handoffFile struct {
+	File      string `json:"file"`
+	Title     string `json:"title"`
+	TitleEn   string `json:"titleEn"`
+	Summary   string `json:"summary"`
+	SummaryEn string `json:"summaryEn"`
+	Size      int64  `json:"size"`
+}
+
+const handoffFilesDir = "files"
+
+func handoffFiles(fsys fs.FS) []handoffFile {
+	out := []handoffFile{}
+	raw, err := fs.ReadFile(fsys, handoffFilesDir+"/index.json")
+	if err != nil {
+		return out
+	}
+	var list []handoffFile
+	if json.Unmarshal(raw, &list) != nil {
+		return out
+	}
+	for _, f := range list {
+		if f.File == "" || f.File == "index.json" || path.Base(f.File) != f.File || strings.HasPrefix(f.File, ".") {
+			continue
+		}
+		info, err := fs.Stat(fsys, handoffFilesDir+"/"+f.File)
+		if err != nil || info.IsDir() {
+			continue
+		}
+		f.Size = info.Size()
+		out = append(out, f)
+	}
+	return out
+}
+
+func handoffFileType(name string) string {
+	switch strings.ToLower(path.Ext(name)) {
+	case ".tgz", ".gz":
+		return "application/gzip"
+	case ".zip":
+		return "application/zip"
+	case ".json":
+		return "application/json"
+	case ".pdf":
+		return "application/pdf"
+	}
+	return "application/octet-stream"
+}
+
+func (s *service) handoffFileGet(w http.ResponseWriter, r *http.Request) {
+	_, refused := s.handoffAccess(r)
+	s.serveHandoffFile(w, r, content.FS, refused)
+}
+
+func (s *service) serveHandoffFile(w http.ResponseWriter, r *http.Request, fsys fs.FS, refused string) {
+	if refused != "" {
+		s.writeError(w, fail(http.StatusForbidden, refused, "", "the handoff files are not available for this console user"))
+		return
+	}
+	name := pathVar(r, "file")
+	var found *handoffFile
+	for _, f := range handoffFiles(fsys) {
+		if f.File == name {
+			f := f
+			found = &f
+			break
+		}
+	}
+	if found == nil {
+		s.writeError(w, fail(http.StatusNotFound, "HANDOFF_FILE_NOT_FOUND", "file", "no such handoff file"))
+		return
+	}
+	raw, err := fs.ReadFile(fsys, handoffFilesDir+"/"+found.File)
+	if err != nil {
+		s.writeError(w, fail(http.StatusNotFound, "HANDOFF_FILE_NOT_FOUND", "file", "no such handoff file"))
+		return
+	}
+	w.Header().Set("Content-Type", handoffFileType(found.File))
+	w.Header().Set("Content-Disposition", `attachment; filename="`+found.File+`"`)
+	w.Header().Set("Content-Length", strconv.Itoa(len(raw)))
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(raw)
 }
 
 func (s *service) handoffDownload(w http.ResponseWriter, r *http.Request) {

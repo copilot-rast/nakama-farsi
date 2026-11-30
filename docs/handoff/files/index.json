@@ -1,0 +1,16 @@
+[
+  {
+    "file": "comms-sdk-0.3.0.tgz",
+    "title": "SDK وب comms",
+    "titleEn": "comms web SDK",
+    "summary": "بستهٔ ‎@comms/sdk‎ نسخهٔ 0.3.0 برای چت، تماس و جلسه در وب. روش نصب در بخش «چت و تماس با comms» راهنما آمده است.",
+    "summaryEn": "@comms/sdk 0.3.0 for chat, calls and meetings on the web. Install steps are in the guide section «Chat and calls with comms»."
+  },
+  {
+    "file": "comms-react-0.1.0.tgz",
+    "title": "کامپوننت‌های React comms (اختیاری)",
+    "titleEn": "comms React components (optional)",
+    "summary": "بستهٔ ‎@comms/react‎ نسخهٔ 0.1.0 با کامپوننت‌های آماده. به SDK وب comms نیاز دارد. روش نصب در بخش «چت و تماس با comms» راهنما آمده است.",
+    "summaryEn": "@comms/react 0.1.0 with ready-made components. Needs the comms web SDK. Install steps are in the guide section «Chat and calls with comms»."
+  }
+]

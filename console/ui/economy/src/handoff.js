@@ -34,30 +34,59 @@ function handoffDate(d) {
   return fmtDate(String(d) + 'T12:00:00Z', false);
 }
 
-function handoffDownload(btn) {
-  setBusy(btn, true, t('hf.downloading'));
-  var headers = { Accept: 'text/html' };
+function handoffSave(path, btn, busyLabel, fallbackName, doneText, accept) {
+  setBusy(btn, true, busyLabel);
+  var headers = { Accept: accept };
   var tk = token();
   if (tk) headers.Authorization = 'Bearer ' + tk;
-  return fetch(BASE_BASE + '/handoff/download', { headers: headers, credentials: 'same-origin' }).then(function (res) {
+  return fetch(BASE_BASE + path, { headers: headers, credentials: 'same-origin' }).then(function (res) {
     if (res.status === 401) { toLogin(); throw new ApiError(401, 'UNAUTHENTICATED', ''); }
     if (!res.ok) {
       return res.json().catch(function () { return {}; }).then(function (d) { throw new ApiError(res.status, d && d.error, d && d.message); });
     }
     var cd = res.headers.get('Content-Disposition') || '';
     var m = /filename="([^"]+)"/.exec(cd);
-    var name = m ? m[1] : ((HANDOFF.meta && HANDOFF.meta.fileName) || 'handoff.html');
+    var name = m ? m[1] : fallbackName;
     return res.blob().then(function (blob) {
       var url = URL.createObjectURL(blob);
       var a = h('a', { href: url, download: name, class: 'hidden', 'data-handoff-file': name });
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
-      toast('success', t('hf.downloaded'));
+      toast('success', doneText);
     });
   }, function () { throw new ApiError(0, 'NETWORK', ''); }).catch(function (err) {
     toast('error', errorText(err));
   }).then(function () { setBusy(btn, false); });
+}
+
+function handoffDownload(btn) {
+  return handoffSave('/handoff/download', btn, t('hf.downloading'), (HANDOFF.meta && HANDOFF.meta.fileName) || 'handoff.html', t('hf.downloaded'), 'text/html');
+}
+
+function handoffFileText(f, key) {
+  return lang() === 'fa' ? (f[key] || f[key + 'En'] || '') : (f[key + 'En'] || f[key] || '');
+}
+
+function handoffFilesView(files) {
+  if (!files || !files.length) return null;
+  return h('section', { class: 'eco-hf-files', 'aria-labelledby': 'eco-hf-files', 'data-handoff-files': '' },
+    h('div', {},
+      h('h3', { id: 'eco-hf-files', class: 'eco-hf-h', text: t('hf.files') }),
+      h('p', { class: 'eco-hf-muted', text: t('hf.files.hint') })),
+    h('ul', { class: 'eco-hf-list' }, files.map(function (f) {
+      var btn = button({ variant: 'secondary', size: 'sm', icon: 'handoff', label: t('hf.files.get'), onclick: function () {
+        handoffSave('/handoff/files/' + encodeURIComponent(f.file), btn, t('hf.files.getting'), f.file, t('hf.files.done', { name: f.file }), 'application/octet-stream');
+      } });
+      btn.setAttribute('aria-label', t('hf.files.get') + ': ' + handoffFileText(f, 'title'));
+      btn.setAttribute('data-handoff-file-get', f.file);
+      return h('li', { class: 'eco-hf-frow', 'data-handoff-file-row': f.file },
+        h('div', { class: 'eco-hf-fmain' },
+          h('span', { class: 'eco-hf-part-title', text: handoffFileText(f, 'title') }),
+          h('span', { class: 'eco-hf-text', text: handoffFileText(f, 'summary') }),
+          h('span', { class: 'eco-hf-fmeta' }, mono(f.file), h('span', { text: fileSize(f.size || 0) }))),
+        btn);
+    })));
 }
 
 function handoffPart(label, title, count, scope) {
@@ -114,6 +143,7 @@ function handoffBody(body, meta, dl) {
     h('div', { class: 'eco-hf-get' },
       h('div', { class: 'eco-hf-get-row' }, dl, h('span', { class: 'eco-hf-file' }, mono(meta.fileName || ''))),
       h('p', { class: 'eco-hf-muted', text: t(meta.connection && meta.connection.keyShown ? 'hf.keys.shown' : 'hf.keys') })),
+    handoffFilesView(meta.files),
     handoffChanges(meta)));
 }
 

@@ -228,7 +228,7 @@ func CheckACLHttp(method, path string, userPermissions Permission) bool {
 		requiredPermissions = NewPermission(console.AclResources_LEADERBOARD, PermissionRead)
 	case method != "" && strings.HasPrefix(path, "/v2/console/base/cups"):
 		requiredPermissions = NewPermission(console.AclResources_LEADERBOARD, PermissionWrite)
-	case method == http.MethodGet && (path == "/v2/console/base/handoff" || path == "/v2/console/base/handoff/download" || path == "/v2/console/base/handoff/connection"):
+	case method == http.MethodGet && (path == "/v2/console/base/handoff" || path == "/v2/console/base/handoff/download" || path == "/v2/console/base/handoff/connection" || strings.HasPrefix(path, "/v2/console/base/handoff/files/")):
 		requiredPermissions = None()
 	case method == http.MethodGet && path == "/v2/console/base/sample-data/stargame":
 		requiredPermissions = NewPermission(console.AclResources_SETTINGS, PermissionRead)

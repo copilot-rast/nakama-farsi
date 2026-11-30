@@ -180,6 +180,7 @@ func (s *service) registerConsoleHTTP(initializer runtime.Initializer) error {
 		{consolePrefix + "/handoff", http.MethodGet, s.handoffGet},
 		{consolePrefix + "/handoff/download", http.MethodGet, s.handoffDownload},
 		{consolePrefix + "/handoff/connection", http.MethodGet, s.connectionGet},
+		{consolePrefix + "/handoff/files/{file}", http.MethodGet, s.handoffFileGet},
 	}
 	for _, res := range []resource{categoriesResource, tagsResource} {
 		base := consolePrefix + "/" + res.name

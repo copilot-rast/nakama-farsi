@@ -376,6 +376,12 @@ func TestHandoffReadableByEveryConsoleUser(t *testing.T) {
 	if CheckACLHttp(http.MethodGet, "/v2/console/base/handoff/other", none) {
 		t.Fatal("only the three handoff routes are open")
 	}
+	if !CheckACLHttp(http.MethodGet, "/v2/console/base/handoff/files/comms-sdk-0.3.0.tgz", none) {
+		t.Fatal("handoff files must be open to every signed-in console user")
+	}
+	if CheckACLHttp(http.MethodDelete, "/v2/console/base/handoff/files/comms-sdk-0.3.0.tgz", none) {
+		t.Fatal("DELETE on handoff files must not be open")
+	}
 }
 
 func TestCheckACLHttpSampleCleanup(t *testing.T) {

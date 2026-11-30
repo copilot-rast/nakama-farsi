@@ -1019,6 +1019,11 @@ a.eco-ov-kpi:focus-visible,.eco-ov-tile:focus-visible,.eco-ov-legend-row:focus-v
 .eco-hf-get-row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
 .eco-hf-file{min-width:0;overflow-wrap:anywhere;color:rgb(var(--secondary-color-600))}
 .eco-hf-changes{display:flex;flex-direction:column;gap:.5rem}
+.eco-hf-files{display:flex;flex-direction:column;gap:.5rem}
+.eco-hf-frow{display:flex;align-items:center;gap:.75rem;padding:.75rem 0;border-bottom:1px solid rgb(var(--secondary-color-100))}
+.eco-hf-frow:last-child{border-bottom:0}
+.eco-hf-fmain{display:flex;flex:1;min-width:0;flex-direction:column;gap:.25rem}
+.eco-hf-fmeta{display:flex;flex-wrap:wrap;gap:.75rem;font-size:.75rem;font-variant-numeric:tabular-nums;color:rgb(var(--secondary-color-500))}
 .eco-hf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.5rem}
 .eco-hf-h{font-weight:600;color:rgb(var(--secondary-color-900))}
 .eco-hf-list{display:flex;flex-direction:column}
@@ -1031,9 +1036,10 @@ a.eco-ov-kpi:focus-visible,.eco-ov-tile:focus-visible,.eco-ov-legend-row:focus-v
 .dark .eco-hf-part{border-color:rgb(var(--secondary-color-700));background:rgb(var(--secondary-color-800))}
 .dark .eco-hf-part-title,.dark .eco-hf-h{color:rgb(var(--secondary-color-50))}
 .dark .eco-hf-get{border-color:rgb(var(--primary-color-800));background:rgb(var(--secondary-color-800))}
-.dark .eco-hf-row{border-color:rgb(var(--secondary-color-800))}
+.dark .eco-hf-row,.dark .eco-hf-frow{border-color:rgb(var(--secondary-color-800))}
+.dark .eco-hf-fmeta{color:rgb(var(--secondary-color-400))}
 .dark .eco-hf-text{color:rgb(var(--secondary-color-100))}
-@media (max-width:480px){.eco-hf-row{flex-wrap:wrap;gap:.25rem .75rem}.eco-hf-text{flex-basis:100%;order:3}}
+@media (max-width:480px){.eco-hf-row{flex-wrap:wrap;gap:.25rem .75rem}.eco-hf-row .eco-hf-text{flex-basis:100%;order:3}.eco-hf-frow{flex-wrap:wrap}}
 .eco-hf-conn{display:flex;flex-direction:column;gap:.5rem}
 .eco-conn-list{display:flex;flex-direction:column;border:1px solid rgb(var(--secondary-color-200));border-radius:.5rem;margin:0}
 .eco-conn-row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.5rem .75rem;border-bottom:1px solid rgb(var(--secondary-color-100))}

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/heroiclabs/nakama-common/runtime"
+	content "github.com/heroiclabs/nakama/v3/docs/handoff"
 )
 
 func TestHandoffDefaultsServeEveryConsoleUser(t *testing.T) {
@@ -77,5 +78,68 @@ func TestHandoffUsesLiveServerKey(t *testing.T) {
 	s.connectionGet(rec, httptest.NewRequest(http.MethodGet, "/v2/console/base/handoff/connection", nil))
 	if !strings.Contains(rec.Body.String(), key) {
 		t.Fatalf("connection %s", rec.Body.String())
+	}
+}
+
+func TestHandoffListsEmbeddedFiles(t *testing.T) {
+	s := &service{}
+	rec := httptest.NewRecorder()
+	s.handoffGet(rec, httptest.NewRequest(http.MethodGet, "/v2/console/base/handoff", nil))
+	var meta struct {
+		Files []handoffFile `json:"files"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &meta); err != nil {
+		t.Fatal(err)
+	}
+	names := map[string]handoffFile{}
+	for _, f := range meta.Files {
+		names[f.File] = f
+	}
+	sdk, ok := names["comms-sdk-0.3.0.tgz"]
+	if !ok || sdk.Size <= 0 || sdk.Title == "" || sdk.TitleEn == "" || sdk.Summary == "" {
+		t.Fatalf("files %+v", meta.Files)
+	}
+	if _, ok := names["comms-react-0.1.0.tgz"]; !ok {
+		t.Fatalf("react tgz missing %+v", meta.Files)
+	}
+}
+
+func handoffFileRequest(name string) *http.Request {
+	r := httptest.NewRequest(http.MethodGet, "/v2/console/base/handoff/files/x", nil)
+	r.SetPathValue("file", name)
+	return r
+}
+
+func TestHandoffFileDownload(t *testing.T) {
+	s := &service{}
+	rec := httptest.NewRecorder()
+	s.handoffFileGet(rec, handoffFileRequest("comms-sdk-0.3.0.tgz"))
+	if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "application/gzip" || rec.Header().Get("Content-Disposition") != `attachment; filename="comms-sdk-0.3.0.tgz"` || rec.Header().Get("X-Content-Type-Options") != "nosniff" || rec.Header().Get("Cache-Control") != "no-store" {
+		t.Fatalf("download %d %v", rec.Code, rec.Header())
+	}
+	if b := rec.Body.Bytes(); len(b) < 2 || b[0] != 0x1f || b[1] != 0x8b {
+		t.Fatal("not a gzip body")
+	}
+}
+
+func TestHandoffFileRefusesUnknownNames(t *testing.T) {
+	s := &service{}
+	for _, name := range []string{"index.json", "../handoff.json", "general/handoff.json", "nope.tgz", ""} {
+		rec := httptest.NewRecorder()
+		s.handoffFileGet(rec, handoffFileRequest(name))
+		if rec.Code != http.StatusNotFound {
+			t.Fatalf("%q -> %d", name, rec.Code)
+		}
+	}
+}
+
+func TestHandoffFileRefusedAccess(t *testing.T) {
+	s := &service{}
+	for _, code := range []string{CodeHandoffOff, CodeHandoffAdminsOnly} {
+		rec := httptest.NewRecorder()
+		s.serveHandoffFile(rec, handoffFileRequest("comms-sdk-0.3.0.tgz"), content.FS, code)
+		if rec.Code != http.StatusForbidden || !strings.Contains(rec.Body.String(), code) {
+			t.Fatalf("%s -> %d %s", code, rec.Code, rec.Body.String())
+		}
 	}
 }

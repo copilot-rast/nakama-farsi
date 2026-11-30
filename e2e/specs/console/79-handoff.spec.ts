@@ -3,7 +3,7 @@ import { expect, test } from '../../lib/fixtures';
 import { noHorizontalScroll, open, root, settle, toasts } from '../../lib/console';
 import { base, consoleApi } from '../../lib/api';
 import { bearerOf, dropConsoleUser, makeConsoleUser, signIn } from '../../lib/support';
-import { CONSOLE_URL, SERVER_KEY } from '../../lib/env';
+import { CONSOLE_PASSWORD, CONSOLE_URL, CONSOLE_USER, SERVER_KEY } from '../../lib/env';
 
 const SECRET = /[0-9a-f]{64}|NAKAMA_CONSOLE_PASSWORD=|http_key\s*[:=]\s*\S|RkFront-Test/;
 
@@ -111,6 +111,45 @@ test.describe('front-end handoff', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-handoff]')).toHaveCount(0);
     await expect(btn).toBeFocused();
+  });
+
+  test('attached files: listed in meta, served only by listed name, downloaded from the panel', async ({ page }) => {
+    const meta = await base.get('/handoff');
+    const sdk = (meta.files || []).find((f: any) => f.file === 'comms-sdk-0.3.0.tgz');
+    expect(sdk).toBeTruthy();
+    expect(sdk.size).toBeGreaterThan(1000);
+    expect(sdk.title).toBe('SDK وب comms');
+    expect((meta.files || []).some((f: any) => f.file === 'comms-react-0.1.0.tgz')).toBe(true);
+    const url = CONSOLE_URL + '/v2/console/base/handoff/files/';
+    expect((await fetch(url + sdk.file)).status).toBe(401);
+    const auth = { Authorization: 'Basic ' + Buffer.from(CONSOLE_USER + ':' + CONSOLE_PASSWORD).toString('base64') };
+    const res = await fetch(url + sdk.file, { headers: auth });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('application/gzip');
+    expect(res.headers.get('content-disposition')).toBe('attachment; filename="' + sdk.file + '"');
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    expect(bytes.length).toBe(sdk.size);
+    expect([bytes[0], bytes[1]]).toEqual([0x1f, 0x8b]);
+    for (const bad of ['index.json', 'nope.tgz', '..%2Fgeneral%2Fhandoff.json']) {
+      expect((await fetch(url + bad, { headers: auth })).status).toBe(404);
+    }
+    await open(page, '#/economy/overview');
+    await page.locator('button[data-pl-handoff]').click();
+    const files = page.locator('[data-handoff-files]');
+    await expect(files).toBeVisible();
+    await expect(files.locator('#eco-hf-files')).toHaveText('فایل‌های همراه');
+    await expect(files.locator('[data-handoff-file-row]')).toHaveCount(meta.files.length);
+    const row = files.locator('[data-handoff-file-row="' + sdk.file + '"]');
+    await expect(row).toContainText('SDK وب comms');
+    await expect(row).toContainText(/کیلوبایت|مگابایت/);
+    await expect(row).not.toContainText(/[0-9]+ (کیلوبایت|مگابایت)/);
+    const wait = page.waitForEvent('download');
+    await row.locator('[data-handoff-file-get]').click();
+    const dl = await wait;
+    expect(dl.suggestedFilename()).toBe(sdk.file);
+    expect(fs.statSync(await dl.path()).size).toBe(sdk.size);
+    await expect(toasts(page).filter({ hasText: 'فایل ' + sdk.file + ' دانلود شد.' }).first()).toBeVisible();
+    await page.keyboard.press('Escape');
   });
 
   test('the live server key is in the panel, the file and the SDK page; off hides it everywhere', async ({ page }) => {
