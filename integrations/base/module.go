@@ -30,6 +30,7 @@ type service struct {
 	env        map[string]string
 	google     *googleid.Verifier
 	googleOnce sync.Once
+	commsSync  bool
 }
 
 func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.NakamaModule, initializer runtime.Initializer) error {

@@ -7,6 +7,7 @@ Releases are tagged on `main` as `v3.42-fa.N`: the upstream version this fork is
 ## [Unreleased] — on `dev`, based on heroiclabs/nakama `37618ad4` (3.42.0 + master of 2026-11-12)
 
 ### Added
+- comms friend links: «سرور ویس» setting `commsLinks` (`friends` by default, `everyone`, `off`) links mutual friends in comms (shared space for calls, direct chat; unfriend or block removes the space and mutes the chat), reconciles on `comms_user_token`, new client RPC `comms_peer`; front guide section «چت و تماس با comms».
 - Username change policy (off by default): first change free, a price ladder in an economy currency (defaults 50, 100, 200, 400, 800 gems), hours between changes, `base_username_quote`, `base_username_change {username, expectedCost?}`, UpdateAccount charges the same way, staff rename from the player card without price or wait, history of every change (`base_username_change` table) and an `account` activity entry.
 - Player codes: every account gets a short public code (6 upper-case letters and digits by default, set in «قوانین حساب») from a database trigger; `base_my_code`, `base_player_codes`, `base_user_by_code` with the relationship and online state for friends; friend RPCs take `codes`; console player search finds codes.
 - Friend notices and privacy: inbox notices 1130 (request declined) and 1131 (removed as a friend), each with its own switch (on); «وضعیت آنلاین فقط برای دوستان» filters StatusFollow and «پیام خصوصی فقط بین دوستان» refuses DM joins and messages with `FRIENDSHIP_REQUIRED` (both off).

@@ -517,6 +517,7 @@ func (s *service) afterAddFriends(ctx context.Context, _ runtime.Logger, _ *sql.
 		s.logger.Warn("Base friend rejections not cleared: %v", err)
 	}
 	s.dropSuggestionPairs(ctx, userID, ids)
+	s.commsAfterFriends(userID, ids, false)
 	return nil
 }
 
@@ -761,5 +762,8 @@ func (s *service) registerFriendHooks(initializer runtime.Initializer) error {
 	if err := initializer.RegisterBeforeDeleteFriends(hookchain.Before("DeleteFriends", s.beforeDeleteFriends)); err != nil {
 		return err
 	}
-	return initializer.RegisterBeforeListFriends(hookchain.Before("ListFriends", s.beforeListFriends))
+	if err := initializer.RegisterBeforeListFriends(hookchain.Before("ListFriends", s.beforeListFriends)); err != nil {
+		return err
+	}
+	return s.registerCommsLinkHooks(initializer)
 }

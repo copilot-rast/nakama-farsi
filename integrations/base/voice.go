@@ -54,12 +54,13 @@ type voiceSettings struct {
 	UserTokens bool              `json:"userTokens"`
 	UserTTL    int               `json:"userTokenTtlSeconds"`
 	UserPerMin int               `json:"userTokensPerMinute"`
+	CommsLinks string            `json:"commsLinks"`
 	UpdatedBy  string            `json:"updatedBy"`
 	UpdatedAt  time.Time         `json:"updatedAt"`
 }
 
 func defaultVoiceSettings() voiceSettings {
-	return voiceSettings{Config: map[string]string{}, Secrets: map[string]string{}, TTLSeconds: 600, CanPublish: true, Allowed: []string{}, ListenOnly: []string{}, PerMinute: voiceTokenLimit, UserTTL: commsUserTokenTTL, UserPerMin: commsUserTokenLimit}
+	return voiceSettings{Config: map[string]string{}, Secrets: map[string]string{}, TTLSeconds: 600, CanPublish: true, Allowed: []string{}, ListenOnly: []string{}, PerMinute: voiceTokenLimit, UserTTL: commsUserTokenTTL, UserPerMin: commsUserTokenLimit, CommsLinks: commsLinksFriends}
 }
 
 func (s *service) configureVoice(env map[string]string) {
@@ -74,8 +75,8 @@ func (s *service) configureVoice(env map[string]string) {
 func (s *service) loadVoiceSettings(ctx context.Context, q queryer) (voiceSettings, error) {
 	out := defaultVoiceSettings()
 	var cfg, sealed, allowed, listen string
-	err := q.QueryRowContext(ctx, `SELECT enabled, provider, config::text, secrets_sealed, ttl_seconds, open_rooms, can_publish, to_jsonb(allowed_tag_ids)::text, to_jsonb(listen_only_tag_ids)::text, tokens_per_minute, max_room_players, user_tokens, user_token_ttl_seconds, user_tokens_per_minute, updated_by, updated_at FROM base_voice_settings WHERE id=1`).
-		Scan(&out.Enabled, &out.Provider, &cfg, &sealed, &out.TTLSeconds, &out.OpenRooms, &out.CanPublish, &allowed, &listen, &out.PerMinute, &out.MaxPlayers, &out.UserTokens, &out.UserTTL, &out.UserPerMin, &out.UpdatedBy, &out.UpdatedAt)
+	err := q.QueryRowContext(ctx, `SELECT enabled, provider, config::text, secrets_sealed, ttl_seconds, open_rooms, can_publish, to_jsonb(allowed_tag_ids)::text, to_jsonb(listen_only_tag_ids)::text, tokens_per_minute, max_room_players, user_tokens, user_token_ttl_seconds, user_tokens_per_minute, comms_links, updated_by, updated_at FROM base_voice_settings WHERE id=1`).
+		Scan(&out.Enabled, &out.Provider, &cfg, &sealed, &out.TTLSeconds, &out.OpenRooms, &out.CanPublish, &allowed, &listen, &out.PerMinute, &out.MaxPlayers, &out.UserTokens, &out.UserTTL, &out.UserPerMin, &out.CommsLinks, &out.UpdatedBy, &out.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return out, nil
 	}
@@ -121,7 +122,7 @@ func (v voiceSettings) view() map[string]any {
 	}
 	return map[string]any{"enabled": v.Enabled, "provider": v.Provider, "config": v.Config, "secrets": masked, "ttlSeconds": v.TTLSeconds,
 		"openRooms": v.OpenRooms, "canPublish": v.CanPublish, "allowedTagIds": v.Allowed, "listenOnlyTagIds": v.ListenOnly, "tokensPerMinute": v.PerMinute, "maxRoomPlayers": v.MaxPlayers,
-		"userTokens": v.UserTokens, "userTokenTtlSeconds": v.UserTTL, "userTokensPerMinute": v.UserPerMin, "userTokenReady": v.Provider == voice.KindComms && voice.UserTokenReady(voice.Config{Values: v.Config, Secrets: v.Secrets}),
+		"userTokens": v.UserTokens, "userTokenTtlSeconds": v.UserTTL, "userTokensPerMinute": v.UserPerMin, "commsLinks": v.CommsLinks, "userTokenReady": v.Provider == voice.KindComms && voice.UserTokenReady(voice.Config{Values: v.Config, Secrets: v.Secrets}),
 		"updatedBy": v.UpdatedBy, "updatedAt": v.UpdatedAt}
 }
 
@@ -148,7 +149,13 @@ func (s *service) voiceSettingsGet(w http.ResponseWriter, r *http.Request) {
 func (s *service) voiceMerge(old voiceSettings, in voiceSettings) (voiceSettings, error) {
 	in.Provider = strings.TrimSpace(in.Provider)
 	out := voiceSettings{Enabled: in.Enabled, Provider: in.Provider, Config: map[string]string{}, Secrets: map[string]string{}, TTLSeconds: in.TTLSeconds, OpenRooms: in.OpenRooms, CanPublish: in.CanPublish,
-		Allowed: []string{}, ListenOnly: []string{}, PerMinute: in.PerMinute, MaxPlayers: in.MaxPlayers, UserTokens: in.UserTokens, UserTTL: in.UserTTL, UserPerMin: in.UserPerMin}
+		Allowed: []string{}, ListenOnly: []string{}, PerMinute: in.PerMinute, MaxPlayers: in.MaxPlayers, UserTokens: in.UserTokens, UserTTL: in.UserTTL, UserPerMin: in.UserPerMin, CommsLinks: strings.TrimSpace(in.CommsLinks)}
+	if out.CommsLinks == "" {
+		out.CommsLinks = commsLinksFriends
+	}
+	if !validCommsLinks(out.CommsLinks) {
+		return out, badRequest("INVALID_RULE", "commsLinks", "friends, everyone or off")
+	}
 	if out.TTLSeconds < 60 || out.TTLSeconds > 86400 {
 		return out, badRequest("INVALID_RULE", "ttlSeconds", "between 60 and 86400 seconds")
 	}
@@ -277,13 +284,13 @@ func (s *service) voiceSettingsPut(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	cfg, _ := json.Marshal(next.Config)
-	_, err = s.db.ExecContext(r.Context(), `INSERT INTO base_voice_settings (id, enabled, provider, config, secrets_sealed, ttl_seconds, open_rooms, can_publish, allowed_tag_ids, listen_only_tag_ids, tokens_per_minute, max_room_players, user_tokens, user_token_ttl_seconds, user_tokens_per_minute, updated_by, updated_at)
-		VALUES (1,$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,now())
+	_, err = s.db.ExecContext(r.Context(), `INSERT INTO base_voice_settings (id, enabled, provider, config, secrets_sealed, ttl_seconds, open_rooms, can_publish, allowed_tag_ids, listen_only_tag_ids, tokens_per_minute, max_room_players, user_tokens, user_token_ttl_seconds, user_tokens_per_minute, comms_links, updated_by, updated_at)
+		VALUES (1,$1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,now())
 		ON CONFLICT (id) DO UPDATE SET enabled=EXCLUDED.enabled, provider=EXCLUDED.provider, config=EXCLUDED.config, secrets_sealed=EXCLUDED.secrets_sealed,
 		ttl_seconds=EXCLUDED.ttl_seconds, open_rooms=EXCLUDED.open_rooms, can_publish=EXCLUDED.can_publish, allowed_tag_ids=EXCLUDED.allowed_tag_ids,
 		listen_only_tag_ids=EXCLUDED.listen_only_tag_ids, tokens_per_minute=EXCLUDED.tokens_per_minute, max_room_players=EXCLUDED.max_room_players,
-		user_tokens=EXCLUDED.user_tokens, user_token_ttl_seconds=EXCLUDED.user_token_ttl_seconds, user_tokens_per_minute=EXCLUDED.user_tokens_per_minute, updated_by=EXCLUDED.updated_by, updated_at=now()`,
-		next.Enabled, next.Provider, string(cfg), sealed, next.TTLSeconds, next.OpenRooms, next.CanPublish, next.Allowed, next.ListenOnly, next.PerMinute, next.MaxPlayers, next.UserTokens, next.UserTTL, next.UserPerMin, consoleUser(r))
+		user_tokens=EXCLUDED.user_tokens, user_token_ttl_seconds=EXCLUDED.user_token_ttl_seconds, user_tokens_per_minute=EXCLUDED.user_tokens_per_minute, comms_links=EXCLUDED.comms_links, updated_by=EXCLUDED.updated_by, updated_at=now()`,
+		next.Enabled, next.Provider, string(cfg), sealed, next.TTLSeconds, next.OpenRooms, next.CanPublish, next.Allowed, next.ListenOnly, next.PerMinute, next.MaxPlayers, next.UserTokens, next.UserTTL, next.UserPerMin, next.CommsLinks, consoleUser(r))
 	if err != nil {
 		s.writeError(w, err)
 		return
@@ -647,5 +654,6 @@ func (s *service) rpcCommsUserToken(ctx context.Context, userID, payload string)
 		code, _ := voiceErrorCode(err)
 		return nil, runtime.NewError(code, int(codes.Internal))
 	}
+	s.commsAfterToken(settings, userID)
 	return map[string]any{"enabled": true, "url": voice.PublicURL(cfg), "appId": signer.AppID, "token": token, "expiresAt": exp.UTC().Format(time.RFC3339)}, nil
 }

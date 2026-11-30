@@ -41,6 +41,7 @@ func (s *service) clientRPCs() map[string]clientRPC {
 		"base_my_reports":             s.rpcMyReports,
 		"voice_token":                 s.rpcVoiceToken,
 		"comms_user_token":            s.rpcCommsUserToken,
+		"comms_peer":                  s.rpcCommsPeer,
 
 		"base_support_info":           s.rpcSupportInfo,
 		"base_support_tickets":        s.rpcTicketList,

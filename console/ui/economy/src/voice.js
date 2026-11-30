@@ -38,6 +38,9 @@ function voiceFields(values) {
         { name: 'userTokenTtlSeconds', type: 'number', label: 'f.vc.ut.ttl', hint: 'f.vc.ut.ttl.hint', required: true, min: 60, max: 600, when: when },
         { name: 'userTokensPerMinute', type: 'number', label: 'f.vc.ut.perMinute', hint: 'f.vc.ut.perMinute.hint', required: true, min: 1, max: 600, when: when }
       ] });
+      out.push({ name: 'commsLinks', type: 'select', label: 'f.vc.links', hint: 'f.vc.links.hint', noPlaceholder: true, when: when, options: function () {
+        return ['friends', 'everyone', 'off'].map(function (m) { return { value: m, label: t('vc.links.' + m) }; });
+      } });
     }
   });
   out.push({ type: 'heading', label: 'vc.rules' });
@@ -72,11 +75,12 @@ function voiceValues(data) {
   if (!v.userTokenTtlSeconds) v.userTokenTtlSeconds = 300;
   if (!v.userTokensPerMinute) v.userTokensPerMinute = 10;
   v.userTokens = !!v.userTokens;
+  if (!v.commsLinks) v.commsLinks = 'friends';
   return v;
 }
 
 function voicePayload(values, raw) {
-  var out = { enabled: !!raw.enabled, provider: raw.provider || '', ttlSeconds: Number(raw.ttlSeconds) || 0, canPublish: !!raw.canPublish, openRooms: !!raw.openRooms, tokensPerMinute: Number(raw.tokensPerMinute) || 30, maxRoomPlayers: Number(raw.maxRoomPlayers) || 0, allowedTagIds: raw.allowedTagIds || [], listenOnlyTagIds: raw.listenOnlyTagIds || [], userTokens: raw.provider === 'comms' && !!raw.userTokens, userTokenTtlSeconds: Number(raw.userTokenTtlSeconds) || 300, userTokensPerMinute: Number(raw.userTokensPerMinute) || 10, config: {}, secrets: {} };
+  var out = { enabled: !!raw.enabled, provider: raw.provider || '', ttlSeconds: Number(raw.ttlSeconds) || 0, canPublish: !!raw.canPublish, openRooms: !!raw.openRooms, tokensPerMinute: Number(raw.tokensPerMinute) || 30, maxRoomPlayers: Number(raw.maxRoomPlayers) || 0, allowedTagIds: raw.allowedTagIds || [], listenOnlyTagIds: raw.listenOnlyTagIds || [], userTokens: raw.provider === 'comms' && !!raw.userTokens, userTokenTtlSeconds: Number(raw.userTokenTtlSeconds) || 300, userTokensPerMinute: Number(raw.userTokensPerMinute) || 10, commsLinks: raw.commsLinks || 'friends', config: {}, secrets: {} };
   var spec = (values.providers || []).filter(function (p) { return p.kind === out.provider; })[0];
   if (spec) {
     spec.fields.forEach(function (f) {
