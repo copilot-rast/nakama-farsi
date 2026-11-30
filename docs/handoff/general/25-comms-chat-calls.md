@@ -31,12 +31,30 @@ summary: نصب SDK وب comms، وصل شدن، چت با دوست، پیام �
 
 ```bash
 pnpm add ./vendor/comms-sdk-0.3.0.tgz livekit-client
-pnpm add ./vendor/comms-react-0.1.0.tgz
 ```
 
 * بستهٔ `@comms/sdk` لازم است و به هیچ فریم‌ورکی وابسته نیست.
 * بستهٔ `livekit-client` فقط برای تماس و جلسه لازم است و فقط وقتی بار می‌شود که تماس وصل شود.
 * بستهٔ `@comms/react` اختیاری است. کامپوننت‌های آماده دارد (چت، تماس، جلسه)، راست‌به‌چپ و فارسی را پشتیبانی می‌کند و به React ۱۹ نیاز دارد.
+
+بستهٔ `@comms/react` خودش به `@comms/sdk` نیاز دارد و نصب‌کننده آن را در npm پیدا نمی‌کند. پس پیش از نصبش، به نصب‌کننده بگویید `@comms/sdk` را از همان فایل بردارد. در pnpm، در فایل `pnpm-workspace.yaml`:
+
+```yaml
+overrides:
+  "@comms/sdk": "file:./vendor/comms-sdk-0.3.0.tgz"
+```
+
+در npm، بعد از نصب `@comms/sdk`، این را به `package.json` اضافه کنید:
+
+```json
+{ "overrides": { "@comms/sdk": "$@comms/sdk" } }
+```
+
+بعد:
+
+```bash
+pnpm add ./vendor/comms-react-0.1.0.tgz react react-dom
+```
 
 پیش از اولین درخواست از مرورگر:
 
