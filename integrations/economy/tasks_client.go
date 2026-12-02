@@ -178,10 +178,12 @@ func (v *taskViewer) view(ctx context.Context, t *taskDef) (map[string]any, erro
 	}
 	pending := 0
 	pendingClaim := ""
-	for _, r := range e.rows[t.ID] {
-		if r.Status == "completed" && r.Scope != sl.Scope {
-			pending++
-			pendingClaim = r.ClaimID
+	if !v.inPeriodGroup(ctx, t) {
+		for _, r := range e.rows[t.ID] {
+			if r.Status == "completed" && r.Scope != sl.Scope {
+				pending++
+				pendingClaim = r.ClaimID
+			}
 		}
 	}
 	claimID := ""
@@ -263,6 +265,38 @@ func (v *taskViewer) view(ctx context.Context, t *taskDef) (map[string]any, erro
 	return out, nil
 }
 
+func (v *taskViewer) inPeriodGroup(ctx context.Context, t *taskDef) bool {
+	gid := t.GroupID
+	if gid == "" && t.ParentID != "" {
+		if p := v.e.tasks[t.ParentID]; p != nil {
+			gid = p.GroupID
+		}
+	}
+	if gid == "" {
+		return false
+	}
+	g, _ := v.e.group(ctx, gid)
+	return g.periodic()
+}
+
+func (v *taskViewer) lateView(ctx context.Context, t *taskDef, r userTaskRow) (map[string]any, error) {
+	tv, err := v.view(ctx, t)
+	if err != nil {
+		return nil, err
+	}
+	target := t.Target
+	if t.Condition == "children" {
+		target, _ = tv["target"].(float64)
+	}
+	tv["state"], tv["scope"], tv["value"], tv["target"], tv["progress"] = "completed", r.Scope, target, target, 1.0
+	tv["claimable"], tv["claimId"], tv["late"], tv["pending"] = true, r.ClaimID, true, 0
+	tv["periodEndsAt"], tv["expiresAt"] = nil, nil
+	if t.Condition == "children" {
+		tv["children"] = []map[string]any{}
+	}
+	return tv, nil
+}
+
 func (v *taskViewer) tagKeys(ids []string) []string {
 	out := []string{}
 	for _, id := range ids {
@@ -293,11 +327,20 @@ func (v *taskViewer) groupView(ctx context.Context, g *groupDef) (map[string]any
 		}
 	}
 	sortTasks(members)
-	scope := "g" + itoa(st.Cycle)
+	scope := e.groupScope(g, st)
+	periodic := g.periodic()
+	var win periodWindow
+	if periodic {
+		win = e.clk.window(g.Period, e.now)
+	}
+	handedNow := st.Handed
+	if periodic && st.PeriodKey != win.Scope {
+		handedNow = nil
+	}
 	tasks := []map[string]any{}
 	done := 0
 	unfinished := 0
-	for _, id := range st.Handed {
+	for _, id := range handedNow {
 		t := e.tasks[id]
 		if t == nil {
 			continue
@@ -323,7 +366,7 @@ func (v *taskViewer) groupView(ctx context.Context, g *groupDef) (map[string]any
 	e.ignoreG = true
 	remaining := 0
 	for _, t := range members {
-		if containsString(st.Handed, t.ID) {
+		if containsString(handedNow, t.ID) {
 			continue
 		}
 		sl, err := e.slot(ctx, t)
@@ -347,11 +390,36 @@ func (v *taskViewer) groupView(ctx context.Context, g *groupDef) (map[string]any
 		}
 	}
 	finished := !g.Repeatable && unfinished == 0 && remaining == 0 && len(st.Handed) > 0
+	if periodic {
+		canRequest, finished = false, false
+	}
 	out := map[string]any{
 		"id": g.ID, "key": g.Key, "name": v.text(g.Name), "description": v.text(g.Description), "iconUrl": g.IconURL, "categoryKey": v.cats[g.CategoryID],
 		"cycle": st.Cycle, "activeCount": g.ActiveCount, "orderMode": g.OrderMode, "handout": g.Handout, "handoutMinutes": g.HandoutMins, "repeatable": g.Repeatable,
 		"total": len(members), "done": done, "remaining": remaining, "tasks": tasks, "nextAt": timeOrNil(st.NextAt), "canRequest": canRequest, "finished": finished,
-		"expiresAt": timeOrNil(g.EndsAt),
+		"expiresAt": timeOrNil(g.EndsAt), "period": nil, "periodStartsAt": nil, "periodEndsAt": nil, "unclaimed": []map[string]any{},
+	}
+	if periodic {
+		start := e.clk.instant(win.Start)
+		out["period"], out["periodStartsAt"], out["periodEndsAt"] = g.Period, timeOrNil(&start), timeOrNil(win.End)
+		out["nextAt"], out["expiresAt"] = timeOrNil(minTime(win.End, g.EndsAt)), timeOrNil(minTime(win.End, g.EndsAt))
+		out["periodUnclaimed"] = g.Unclaimed
+		if g.Unclaimed == "keep" {
+			late := []map[string]any{}
+			for _, t := range members {
+				for _, r := range e.rows[t.ID] {
+					if r.Status != "completed" || r.Scope == scope || r.ClaimID == "" || !strings.HasPrefix(r.Scope, periodPrefixes[g.Period]) {
+						continue
+					}
+					lv, err := v.lateView(ctx, t, r)
+					if err != nil {
+						return nil, false, err
+					}
+					late = append(late, lv)
+				}
+			}
+			out["unclaimed"] = late
+		}
 	}
 	if v.admin {
 		out["open"] = open
@@ -420,15 +488,17 @@ func (s *service) rpcTasksList(ctx context.Context, userID, payload string) (any
 		if !ok {
 			continue
 		}
-		for _, tv := range gv["tasks"].([]map[string]any) {
-			if tv["claimable"] == true {
-				ready++
+		for _, list := range []string{"tasks", "unclaimed"} {
+			for _, tv := range gv[list].([]map[string]any) {
+				if tv["claimable"] == true {
+					ready++
+				}
 			}
 		}
 		gviews = append(gviews, gv)
 	}
 	settings, _ := loadEventSettings(ctx, s.db)
-	return map[string]any{"lang": lang, "timezone": settings.Timezone, "items": items, "groups": gviews, "ready": ready}, nil
+	return map[string]any{"lang": lang, "timezone": settings.Timezone, "monthCalendar": settings.MonthCalendar, "now": s.now().UTC().Format(time.RFC3339), "items": items, "groups": gviews, "ready": ready}, nil
 }
 
 func (s *service) findGroup(ctx context.Context, key string) (*groupDef, error) {
@@ -509,7 +579,7 @@ func (s *service) rpcTaskGroupNext(ctx context.Context, userID, payload string) 
 	if err != nil {
 		return nil, err
 	}
-	if g.Handout == "auto" {
+	if g.Handout == "auto" || g.Handout == "period" {
 		return nil, conflict("HANDOUT_AUTOMATIC", "missions of this group are handed out automatically")
 	}
 	res, err := s.refreshGroups(ctx, userID, []string{g.ID}, g.ID)

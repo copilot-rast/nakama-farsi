@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"hash/fnv"
 	"math/rand/v2"
 	"net/http"
 	"sort"
@@ -69,6 +70,8 @@ type groupDef struct {
 	OrderMode    string
 	Handout      string
 	HandoutMins  int
+	Period       string
+	Unclaimed    string
 	Repeatable   bool
 	Audience     []string
 	LevelTableID string
@@ -140,7 +143,7 @@ func loadTasks(ctx context.Context, q dbRunner, where string, args ...any) ([]*t
 }
 
 const groupColumns = `g.id::text, g.key, g.name::text, g.description::text, g.icon_url, COALESCE(g.category_id::text,''), g.active_count, g.order_mode, g.handout, g.handout_minutes,
-	g.is_repeatable, g.audience_tag_ids::text, COALESCE(g.level_table_id::text,''), g.min_level, g.max_level, g.starts_at, g.ends_at, g.is_active, g.sort`
+	g.is_repeatable, g.audience_tag_ids::text, COALESCE(g.level_table_id::text,''), g.min_level, g.max_level, g.starts_at, g.ends_at, g.is_active, g.sort, g.handout_period, g.period_unclaimed`
 
 func loadGroups(ctx context.Context, q dbRunner, where string, args ...any) ([]*groupDef, error) {
 	rows, err := q.QueryContext(ctx, `SELECT `+groupColumns+` FROM economy_task_group g `+where+` ORDER BY g.sort, g.created_at, g.id`, args...)
@@ -155,7 +158,7 @@ func loadGroups(ctx context.Context, q dbRunner, where string, args ...any) ([]*
 		var minL, maxL sql.NullInt64
 		var starts, ends sql.NullTime
 		if err := rows.Scan(&g.ID, &g.Key, &g.Name, &g.Description, &g.IconURL, &g.CategoryID, &g.ActiveCount, &g.OrderMode, &g.Handout, &g.HandoutMins,
-			&g.Repeatable, &audience, &g.LevelTableID, &minL, &maxL, &starts, &ends, &g.Active, &g.Sort); err != nil {
+			&g.Repeatable, &audience, &g.LevelTableID, &minL, &maxL, &starts, &ends, &g.Active, &g.Sort, &g.Period, &g.Unclaimed); err != nil {
 			return nil, err
 		}
 		g.Audience = parseTextArray(audience)
@@ -194,10 +197,35 @@ type userTaskRow struct {
 }
 
 type groupState struct {
-	Cycle  int
-	Handed []string
-	NextAt *time.Time
-	Exists bool
+	Cycle     int
+	Handed    []string
+	NextAt    *time.Time
+	PeriodKey string
+	Exists    bool
+}
+
+func (g *groupDef) periodic() bool { return g != nil && g.Handout == "period" }
+
+var periodPrefixes = map[string]string{"day": "d", "week": "w", "month": "m"}
+
+var repeatPeriods = map[string]string{"daily": "day", "weekly": "week", "monthly": "month"}
+
+type periodWindow struct {
+	Scope string
+	Start time.Time
+	End   *time.Time
+}
+
+func (c eventClock) window(period string, now time.Time) periodWindow {
+	start := c.periodStart(period, now)
+	return periodWindow{Scope: periodPrefixes[period] + dateKey(start), Start: start, End: c.periodEnd(period, now)}
+}
+
+func (e *taskEnv) groupScope(g *groupDef, st *groupState) string {
+	if g.periodic() {
+		return e.clk.window(g.Period, e.now).Scope
+	}
+	return "g" + strconv.Itoa(st.Cycle)
 }
 
 type taskEnv struct {
@@ -280,7 +308,7 @@ func (e *taskEnv) groupState(ctx context.Context, id string) (*groupState, error
 	st := &groupState{Cycle: 1}
 	var handed string
 	var next sql.NullTime
-	err := e.q.QueryRowContext(ctx, `SELECT cycle, handed::text, next_at FROM economy_user_task_group WHERE group_id=$1 AND user_id=$2`, id, e.userID).Scan(&st.Cycle, &handed, &next)
+	err := e.q.QueryRowContext(ctx, `SELECT cycle, handed::text, next_at, period_key FROM economy_user_task_group WHERE group_id=$1 AND user_id=$2`, id, e.userID).Scan(&st.Cycle, &handed, &next, &st.PeriodKey)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return nil, err
 	}
@@ -513,6 +541,15 @@ func (e *taskEnv) slot(ctx context.Context, t *taskDef) (taskSlot, error) {
 		}
 		sl.Scope = "g" + strconv.Itoa(st.Cycle)
 		sl.ExpiresAt = minTime(t.EndsAt, g.EndsAt)
+		if g.periodic() {
+			w := e.clk.window(g.Period, e.now)
+			if st.PeriodKey != w.Scope {
+				return taskSlot{State: "hidden", Reason: "notHanded"}, nil
+			}
+			start := w.Start
+			sl.Scope, sl.WindowStart, sl.PeriodEnd = w.Scope, &start, w.End
+			sl.ExpiresAt = minTime(w.End, sl.ExpiresAt)
+		}
 		ok, err := e.depsDone(ctx, t)
 		if err != nil {
 			return taskSlot{}, err
@@ -553,16 +590,12 @@ func (e *taskEnv) slot(ctx context.Context, t *taskDef) (taskSlot, error) {
 	sl.Completions = completions
 	sl.State = "open"
 	switch t.Repeat {
-	case "daily", "weekly":
-		period := "day"
-		prefix := "d"
-		if t.Repeat == "weekly" {
-			period, prefix = "week", "w"
-		}
-		start := e.clk.periodStart(period, e.now)
-		sl.Scope = prefix + dateKey(start)
+	case "daily", "weekly", "monthly":
+		w := e.clk.window(repeatPeriods[t.Repeat], e.now)
+		start := w.Start
+		sl.Scope = w.Scope
 		sl.WindowStart = &start
-		sl.PeriodEnd = e.clk.periodEnd(period, e.now)
+		sl.PeriodEnd = w.End
 		sl.ExpiresAt = minTime(sl.PeriodEnd, t.EndsAt)
 		if t.MaxCompletions > 0 {
 			current := false
@@ -773,6 +806,9 @@ func (s *service) applyTasks(ctx context.Context, tx *sql.Tx, userID, typeID str
 	}
 	e := s.newTaskEnv(ctx, tx, userID, now, clk, tags)
 	e.addTasks(list)
+	if err := s.refreshStalePeriods(ctx, tx, e, list, clk); err != nil {
+		return err
+	}
 	type due struct {
 		t  *taskDef
 		sl taskSlot
@@ -956,6 +992,11 @@ func (s *service) claimTask(ctx context.Context, userID, taskID, claimID, actor 
 	if groupID == "" && t.ParentID != "" {
 		_ = s.db.QueryRowContext(ctx, `SELECT COALESCE(group_id::text,'') FROM economy_task WHERE id=$1`, t.ParentID).Scan(&groupID)
 	}
+	if groupID != "" {
+		if err := s.checkPeriodClaim(ctx, groupID, scope); err != nil {
+			return nil, err
+		}
+	}
 	createdHere := false
 	var existingPrize string
 	err = s.db.QueryRowContext(ctx, `SELECT prize_id::text FROM economy_reward_claim WHERE id=$1`, cid).Scan(&existingPrize)
@@ -1042,6 +1083,21 @@ func (s *service) claimTask(ctx context.Context, userID, taskID, claimID, actor 
 	return &res, nil
 }
 
+func (s *service) checkPeriodClaim(ctx context.Context, groupID, scope string) error {
+	gs, err := loadGroups(ctx, s.db, `WHERE g.id=$1`, groupID)
+	if err != nil || len(gs) == 0 || !gs[0].periodic() || gs[0].Unclaimed != "drop" {
+		return err
+	}
+	settings, err := loadEventSettings(ctx, s.db)
+	if err != nil {
+		return err
+	}
+	if settings.clock().window(gs[0].Period, s.now()).Scope != scope {
+		return conflict("TASK_EXPIRED", "the period of this mission is over and its prize was not received in time")
+	}
+	return nil
+}
+
 type groupRefresh struct {
 	GroupID string
 	Handed  []string
@@ -1109,7 +1165,7 @@ func (s *service) refreshGroup(ctx context.Context, tx *sql.Tx, userID, groupID 
 	st := &groupState{Exists: true}
 	var handedRaw string
 	var next sql.NullTime
-	if err := tx.QueryRowContext(ctx, `SELECT cycle, handed::text, next_at FROM economy_user_task_group WHERE group_id=$1 AND user_id=$2 FOR UPDATE`, groupID, userID).Scan(&st.Cycle, &handedRaw, &next); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT cycle, handed::text, next_at, period_key FROM economy_user_task_group WHERE group_id=$1 AND user_id=$2 FOR UPDATE`, groupID, userID).Scan(&st.Cycle, &handedRaw, &next, &st.PeriodKey); err != nil {
 		return nil, err
 	}
 	st.Handed = parseTextArray(handedRaw)
@@ -1128,6 +1184,9 @@ func (s *service) refreshGroup(ctx context.Context, tx *sql.Tx, userID, groupID 
 	}
 	if err := e.ensureRows(ctx, ids); err != nil {
 		return nil, err
+	}
+	if g.periodic() {
+		return s.handOutPeriod(ctx, tx, e, g, st, members)
 	}
 	scope := "g" + strconv.Itoa(st.Cycle)
 	finishedInCycle := func(id string) bool {
@@ -1269,6 +1328,123 @@ func (s *service) refreshGroup(ctx context.Context, tx *sql.Tx, userID, groupID 
 		}
 	}
 	return handed, nil
+}
+
+func (s *service) refreshStalePeriods(ctx context.Context, tx *sql.Tx, e *taskEnv, list []*taskDef, clk eventClock) error {
+	ids := []string{}
+	for _, t := range list {
+		gid := t.GroupID
+		if gid == "" && t.ParentID != "" {
+			p, err := e.task(ctx, t.ParentID)
+			if err != nil {
+				return err
+			}
+			if p != nil {
+				gid = p.GroupID
+			}
+		}
+		if gid != "" && !containsString(ids, gid) {
+			ids = append(ids, gid)
+		}
+	}
+	sort.Strings(ids)
+	for _, gid := range ids {
+		g, err := e.group(ctx, gid)
+		if err != nil {
+			return err
+		}
+		if !g.periodic() || !g.Active {
+			continue
+		}
+		st, err := e.groupState(ctx, gid)
+		if err != nil {
+			return err
+		}
+		if st.Exists && st.PeriodKey == clk.window(g.Period, e.now).Scope {
+			continue
+		}
+		if _, err := s.refreshGroup(ctx, tx, e.userID, gid, false, clk); err != nil {
+			return err
+		}
+		delete(e.gstate, gid)
+	}
+	return nil
+}
+
+func (s *service) handOutPeriod(ctx context.Context, tx *sql.Tx, e *taskEnv, g *groupDef, st *groupState, members []*taskDef) ([]string, error) {
+	w := e.clk.window(g.Period, e.now)
+	changed := false
+	if st.PeriodKey != w.Scope {
+		if st.PeriodKey != "" {
+			st.Cycle++
+		}
+		st.Handed, st.NextAt, st.PeriodKey = nil, nil, w.Scope
+		changed = true
+	}
+	e.ignoreG = true
+	pool := []*taskDef{}
+	for _, t := range members {
+		if containsString(st.Handed, t.ID) {
+			continue
+		}
+		sl, err := e.slot(ctx, t)
+		if err != nil {
+			e.ignoreG = false
+			return nil, err
+		}
+		if sl.open() {
+			pool = append(pool, t)
+		}
+	}
+	e.ignoreG = false
+	give := g.ActiveCount - len(st.Handed)
+	if give > len(pool) {
+		give = len(pool)
+	}
+	if give < 0 {
+		give = 0
+	}
+	pool = orderPeriodPool(pool, g, e.userID, w.Scope, st.Cycle)
+	handed := []string{}
+	for _, t := range pool[:give] {
+		st.Handed = append(st.Handed, t.ID)
+		handed = append(handed, t.ID)
+		if _, err := tx.ExecContext(ctx, `INSERT INTO economy_user_task (task_id, user_id, scope, window_start, status, created_at, updated_at) VALUES ($1,$2,$3,$4::date,'active',$5,$5) ON CONFLICT DO NOTHING`,
+			t.ID, e.userID, w.Scope, dateKey(w.Start), e.now); err != nil {
+			return nil, err
+		}
+		changed = true
+	}
+	if changed {
+		if st.Handed == nil {
+			st.Handed = []string{}
+		}
+		if _, err := tx.ExecContext(ctx, `UPDATE economy_user_task_group SET cycle=$3, handed=$4, next_at=NULL, period_key=$5, updated_at=now() WHERE group_id=$1 AND user_id=$2`,
+			g.ID, e.userID, st.Cycle, st.Handed, st.PeriodKey); err != nil {
+			return nil, err
+		}
+	}
+	return handed, nil
+}
+
+func orderPeriodPool(pool []*taskDef, g *groupDef, userID, scope string, cycle int) []*taskDef {
+	out := append([]*taskDef(nil), pool...)
+	if len(out) < 2 {
+		return out
+	}
+	if g.OrderMode == "random" {
+		h := fnv.New64a()
+		_, _ = h.Write([]byte(userID + "|" + g.ID + "|" + scope))
+		seed := h.Sum64()
+		r := rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
+		r.Shuffle(len(out), func(i, j int) { out[i], out[j] = out[j], out[i] })
+		return out
+	}
+	if cycle < 1 {
+		cycle = 1
+	}
+	off := ((cycle - 1) * g.ActiveCount) % len(out)
+	return append(out[off:], out[:off]...)
 }
 
 func sortTasks(list []*taskDef) {

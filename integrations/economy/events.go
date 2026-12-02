@@ -43,15 +43,16 @@ type eventSettings struct {
 	RelationChainDepth int `json:"relationChainDepth"`
 
 	RelationPrizeMissing string `json:"relationPrizeMissing"`
+	MonthCalendar        string `json:"monthCalendar"`
 	UpdatedAt            string `json:"updatedAt,omitempty"`
 	loc                  *time.Location
 }
 
 func loadEventSettings(ctx context.Context, q queryer) (eventSettings, error) {
-	st := eventSettings{Timezone: defaultTimezone, WeekStart: 6, RetentionDays: 30, PlayerRateLimit: 120, RelationChainDepth: 8, RelationPrizeMissing: "complete"}
+	st := eventSettings{Timezone: defaultTimezone, WeekStart: 6, RetentionDays: 30, PlayerRateLimit: 120, RelationChainDepth: 8, RelationPrizeMissing: "complete", MonthCalendar: dayclock.Gregorian}
 	var updated time.Time
-	err := q.QueryRowContext(ctx, `SELECT timezone, week_start, retention_days, player_rate_limit, relation_chain_depth, relation_prize_missing, updated_at FROM economy_event_settings WHERE id=1`).
-		Scan(&st.Timezone, &st.WeekStart, &st.RetentionDays, &st.PlayerRateLimit, &st.RelationChainDepth, &st.RelationPrizeMissing, &updated)
+	err := q.QueryRowContext(ctx, `SELECT timezone, week_start, retention_days, player_rate_limit, relation_chain_depth, relation_prize_missing, month_calendar, updated_at FROM economy_event_settings WHERE id=1`).
+		Scan(&st.Timezone, &st.WeekStart, &st.RetentionDays, &st.PlayerRateLimit, &st.RelationChainDepth, &st.RelationPrizeMissing, &st.MonthCalendar, &updated)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return st, err
 	}
@@ -71,13 +72,14 @@ func (st eventSettings) clock() eventClock {
 	if loc == nil {
 		loc = time.UTC
 	}
-	return eventClock{loc: loc, weekStart: time.Weekday(st.WeekStart)}
+	return eventClock{loc: loc, weekStart: time.Weekday(st.WeekStart), calendar: st.MonthCalendar}
 }
 
 type eventClock struct {
 	loc         *time.Location
 	weekStart   time.Weekday
 	startMinute int
+	calendar    string
 }
 
 func (c eventClock) withDay(zone string, minute int) eventClock {
@@ -85,7 +87,7 @@ func (c eventClock) withDay(zone string, minute int) eventClock {
 		return c
 	}
 	d := dayclock.New(zone, minute, c.loc)
-	return eventClock{loc: d.Loc, weekStart: c.weekStart, startMinute: d.StartMinute}
+	return eventClock{loc: d.Loc, weekStart: c.weekStart, startMinute: d.StartMinute, calendar: c.calendar}
 }
 
 var epochDate = time.Date(1970, 1, 1, 0, 0, 0, 0, time.UTC)
@@ -106,6 +108,8 @@ func (c eventClock) periodStart(period string, t time.Time) time.Time {
 		day := c.civil(t)
 		back := (int(t.In(c.loc).Weekday()) - int(c.weekStart) + 7) % 7
 		return day.AddDate(0, 0, -back)
+	case "month":
+		return dayclock.MonthStart(c.civil(t), c.calendar)
 	}
 	return epochDate
 }
@@ -121,6 +125,8 @@ func (c eventClock) periodEnd(period string, t time.Time) *time.Time {
 		next = c.instant(c.periodStart(period, t).AddDate(0, 0, 1))
 	case "week":
 		next = c.instant(c.periodStart(period, t).AddDate(0, 0, 7))
+	case "month":
+		next = c.instant(dayclock.NextMonthStart(c.periodStart(period, t), c.calendar))
 	default:
 		return nil
 	}
@@ -221,6 +227,7 @@ type streakChange struct {
 	Phase            string `json:"phase,omitempty"`
 	InfinityCurrency string `json:"infinityCurrency,omitempty"`
 	InfinityAmount   int64  `json:"infinityAmount,omitempty"`
+	emit             bool
 }
 
 type levelChange struct {
@@ -413,7 +420,36 @@ func (s *service) recordEvent(ctx context.Context, in eventInput) (*eventOutcome
 		s.noteReferralDone(ctx, out.referrals)
 		out.referrals = nil
 	}
+	s.emitStreakDays(ctx, in.UserID, et.Key, out, in.depth)
 	return out, nil
+}
+
+const streakDayEvent = "streak_day"
+
+func (s *service) emitStreakDays(ctx context.Context, userID, source string, out *eventOutcome, depth int) {
+	if source == streakDayEvent || depth+1 > maxEventDepth {
+		return
+	}
+	var list []streakChange
+	for _, ch := range out.Streaks {
+		if ch.Advanced && ch.emit && ch.Count > 0 {
+			list = append(list, ch)
+		}
+	}
+	for _, ch := range list {
+		v := float64(ch.Count)
+		extra, err := s.recordEvent(ctx, eventInput{UserID: userID, Key: streakDayEvent, Value: &v, Metadata: map[string]any{"streak": ch.Key, "best": ch.Best}, Source: "server", depth: depth + 1})
+		if err != nil {
+			if app, ok := asApp(err); !ok || app.Code != "EVENT_TYPE_NOT_FOUND" {
+				s.logger.Warn("Economy %s event for %s not recorded: %v", streakDayEvent, userID, err)
+			}
+			continue
+		}
+		out.Tasks = append(out.Tasks, extra.Tasks...)
+		out.Claims = append(out.Claims, extra.Claims...)
+		out.Achievements = append(out.Achievements, extra.Achievements...)
+		out.Levels = append(out.Levels, extra.Levels...)
+	}
 }
 
 func (s *service) settleOutcome(ctx context.Context, userID string, out *eventOutcome, depth int) {

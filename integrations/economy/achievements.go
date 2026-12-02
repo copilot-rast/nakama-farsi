@@ -250,8 +250,11 @@ func (s *service) applyTaskAchievements(ctx context.Context, q dbRunner, userID 
 				checked = true
 				var total, done int64
 				if err := q.QueryRowContext(ctx, `SELECT count(*), count(ut.task_id) FROM economy_task m
+					JOIN economy_task_group g ON g.id=m.group_id
+					LEFT JOIN economy_user_task_group ug ON ug.group_id=g.id AND ug.user_id=$2
 					LEFT JOIN economy_user_task ut ON ut.task_id=m.id AND ut.user_id=$2 AND ut.scope=$3 AND ut.status<>'active'
-					WHERE m.group_id=$1 AND m.parent_id IS NULL AND m.is_active`, a.GroupID, userID, scope).Scan(&total, &done); err != nil {
+					WHERE m.group_id=$1 AND m.parent_id IS NULL AND m.is_active
+						AND (g.handout<>'period' OR (ug.period_key=$3 AND m.id::text = ANY(ug.handed)))`, a.GroupID, userID, scope).Scan(&total, &done); err != nil {
 					return err
 				}
 				groupDone = total > 0 && done >= total

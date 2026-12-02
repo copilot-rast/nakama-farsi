@@ -71,7 +71,7 @@ func eventResources() []resource {
 		{
 			name:    "streaks",
 			table:   "economy_streak",
-			json:    `jsonb_build_object('id',t.id,'key',t.key,'name',t.name,'description',t.description,'eventTypeId',t.event_type_id,'periodDays',t.period_days,'gracePeriods',t.grace_periods,'missAction',t.miss_action,'cycleLength',t.cycle_length,'repayAfterFall',t.repay_after_fall,'weekLength',t.week_length,'infinity',t.infinity,'infinityCurrency',t.infinity_currency,'infinityMin',t.infinity_min,'infinityMax',t.infinity_max,'infinityMode',t.infinity_mode,'infinityPrizeId',t.infinity_prize_id,'dayZone',t.day_zone,'dayStartMinute',t.day_start_minute,'signupDelayDays',t.signup_delay_days,'claimWindow',t.claim_window,'extras',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',x.id,'day',x.day,'prizeId',x.prize_id,'grantMode',x.grant_mode) ORDER BY x.day),'[]'::jsonb) FROM economy_streak_extra x WHERE x.streak_id=t.id),'isActive',t.is_active,'sort',t.sort,'createdAt',t.created_at,'updatedAt',t.updated_at,'rewards',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',r.id,'day',r.day,'prizeId',r.prize_id,'grantMode',r.grant_mode) ORDER BY r.day),'[]'::jsonb) FROM economy_streak_reward r WHERE r.streak_id=t.id),'milestones',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',m.id,'day',m.day,'prizeId',m.prize_id,'grantMode',m.grant_mode) ORDER BY m.day),'[]'::jsonb) FROM economy_streak_milestone m WHERE m.streak_id=t.id),'players',(SELECT count(*) FROM economy_user_streak u WHERE u.streak_id=t.id AND u.count > 0))`,
+			json:    `jsonb_build_object('id',t.id,'key',t.key,'name',t.name,'description',t.description,'eventTypeId',t.event_type_id,'periodDays',t.period_days,'gracePeriods',t.grace_periods,'missAction',t.miss_action,'cycleLength',t.cycle_length,'repayAfterFall',t.repay_after_fall,'weekLength',t.week_length,'infinity',t.infinity,'infinityCurrency',t.infinity_currency,'infinityMin',t.infinity_min,'infinityMax',t.infinity_max,'infinityMode',t.infinity_mode,'infinityPrizeId',t.infinity_prize_id,'dayZone',t.day_zone,'dayStartMinute',t.day_start_minute,'signupDelayDays',t.signup_delay_days,'claimWindow',t.claim_window,'emitEvent',t.emit_event,'extras',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',x.id,'day',x.day,'prizeId',x.prize_id,'grantMode',x.grant_mode) ORDER BY x.day),'[]'::jsonb) FROM economy_streak_extra x WHERE x.streak_id=t.id),'isActive',t.is_active,'sort',t.sort,'createdAt',t.created_at,'updatedAt',t.updated_at,'rewards',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',r.id,'day',r.day,'prizeId',r.prize_id,'grantMode',r.grant_mode) ORDER BY r.day),'[]'::jsonb) FROM economy_streak_reward r WHERE r.streak_id=t.id),'milestones',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',m.id,'day',m.day,'prizeId',m.prize_id,'grantMode',m.grant_mode) ORDER BY m.day),'[]'::jsonb) FROM economy_streak_milestone m WHERE m.streak_id=t.id),'players',(SELECT count(*) FROM economy_user_streak u WHERE u.streak_id=t.id AND u.count > 0))`,
 			search:  []string{"t.key", translatedSearch("t.name")},
 			filters: map[string]string{"isActive": "t.is_active = ?::boolean", "eventTypeId": "t.event_type_id::text = ?"},
 			save:    saveStreak,
@@ -524,6 +524,7 @@ func saveStreak(s *service, ctx context.Context, tx *sql.Tx, id string, create b
 		DayStartMinute   int    `json:"dayStartMinute"`
 		SignupDelayDays  int    `json:"signupDelayDays"`
 		ClaimWindow      string `json:"claimWindow"`
+		EmitEvent        *bool  `json:"emitEvent"`
 	}
 	if err := decodeInto(raw, &in); err != nil {
 		return err
@@ -722,9 +723,9 @@ func saveStreak(s *service, ctx context.Context, tx *sql.Tx, id string, create b
 		extras = append(extras, reward{day: x.Day, prize: prize, mode: mode})
 	}
 	if err := execSave(ctx, tx, "economy_streak", id, create, []string{"key", "name", "description", "event_type_id", "period_days", "grace_periods", "miss_action", "cycle_length", "repay_after_fall", "is_active", "sort", "week_length", "infinity", "infinity_currency", "infinity_min", "infinity_max",
-		"infinity_mode", "infinity_prize_id", "day_zone", "day_start_minute", "signup_delay_days", "claim_window"},
+		"infinity_mode", "infinity_prize_id", "day_zone", "day_start_minute", "signup_delay_days", "claim_window", "emit_event"},
 		[]any{key, i18nJSON(name), i18nJSON(desc), typeID, in.PeriodDays, in.GracePeriods, in.MissAction, in.CycleLength, in.RepayAfterFall, in.IsActive, in.Sort, in.WeekLength, in.Infinity, in.InfinityCurrency, in.InfinityMin, in.InfinityMax,
-			in.InfinityMode, infPrize, in.DayZone, in.DayStartMinute, in.SignupDelayDays, in.ClaimWindow}); err != nil {
+			in.InfinityMode, infPrize, in.DayZone, in.DayStartMinute, in.SignupDelayDays, in.ClaimWindow, in.EmitEvent == nil || *in.EmitEvent}); err != nil {
 		return err
 	}
 	for _, x := range extras {
@@ -812,10 +813,17 @@ func (s *service) consoleEventSettingsPut(w http.ResponseWriter, r *http.Request
 		s.writeError(w, err)
 		return
 	}
-	if _, err := s.db.ExecContext(r.Context(), `INSERT INTO economy_event_settings (id, timezone, week_start, retention_days, player_rate_limit, relation_chain_depth, relation_prize_missing, updated_at) VALUES (1,$1,$2,$3,$4,$5,$6,now())
+	if in.MonthCalendar == "" {
+		in.MonthCalendar = dayclock.Gregorian
+	}
+	if err := oneOf("monthCalendar", "INVALID_CALENDAR", in.MonthCalendar, dayclock.Gregorian, dayclock.Jalali); err != nil {
+		s.writeError(w, err)
+		return
+	}
+	if _, err := s.db.ExecContext(r.Context(), `INSERT INTO economy_event_settings (id, timezone, week_start, retention_days, player_rate_limit, relation_chain_depth, relation_prize_missing, month_calendar, updated_at) VALUES (1,$1,$2,$3,$4,$5,$6,$7,now())
 		ON CONFLICT (id) DO UPDATE SET timezone=EXCLUDED.timezone, week_start=EXCLUDED.week_start, retention_days=EXCLUDED.retention_days, player_rate_limit=EXCLUDED.player_rate_limit,
-			relation_chain_depth=EXCLUDED.relation_chain_depth, relation_prize_missing=EXCLUDED.relation_prize_missing, updated_at=now()`,
-		in.Timezone, in.WeekStart, in.RetentionDays, in.PlayerRateLimit, in.RelationChainDepth, in.RelationPrizeMissing); err != nil {
+			relation_chain_depth=EXCLUDED.relation_chain_depth, relation_prize_missing=EXCLUDED.relation_prize_missing, month_calendar=EXCLUDED.month_calendar, updated_at=now()`,
+		in.Timezone, in.WeekStart, in.RetentionDays, in.PlayerRateLimit, in.RelationChainDepth, in.RelationPrizeMissing, in.MonthCalendar); err != nil {
 		s.writeError(w, err)
 		return
 	}

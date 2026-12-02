@@ -243,14 +243,14 @@ func milestoneDays(list []streakMilestone) []int {
 
 func (s *service) applyStreaks(ctx context.Context, tx *sql.Tx, userID, typeID string, now time.Time, clk eventClock, out *eventOutcome) error {
 	rows, err := tx.QueryContext(ctx, `SELECT id::text, key, period_days, grace_periods, miss_action, COALESCE(cycle_length,0), repay_after_fall, week_length, infinity, infinity_currency, infinity_min, infinity_max,
-		day_zone, day_start_minute, signup_delay_days, claim_window, infinity_mode, COALESCE(infinity_prize_id::text,'') FROM economy_streak WHERE event_type_id=$1 AND is_active ORDER BY sort, created_at, id`, typeID)
+		day_zone, day_start_minute, signup_delay_days, claim_window, infinity_mode, COALESCE(infinity_prize_id::text,''), emit_event FROM economy_streak WHERE event_type_id=$1 AND is_active ORDER BY sort, created_at, id`, typeID)
 	if err != nil {
 		return err
 	}
 	type streak struct {
 		id, key, miss, infCur string
 		days, grace, cycle    int
-		repay, inf            bool
+		repay, inf, emit      bool
 		week                  int
 		infMin, infMax        int64
 		zone, window, infMode string
@@ -262,7 +262,7 @@ func (s *service) applyStreaks(ctx context.Context, tx *sql.Tx, userID, typeID s
 	for rows.Next() {
 		var st streak
 		if err := rows.Scan(&st.id, &st.key, &st.days, &st.grace, &st.miss, &st.cycle, &st.repay, &st.week, &st.inf, &st.infCur, &st.infMin, &st.infMax,
-			&st.zone, &st.dayStart, &st.delay, &st.window, &st.infMode, &st.infPrize); err != nil {
+			&st.zone, &st.dayStart, &st.delay, &st.window, &st.infMode, &st.infPrize, &st.emit); err != nil {
 			rows.Close()
 			return err
 		}
@@ -320,7 +320,7 @@ func (s *service) applyStreaks(ctx context.Context, tx *sql.Tx, userID, typeID s
 		}
 		floor := streakFloor(next.Peak, rule.Milestones)
 		out.Streaks = append(out.Streaks, streakChange{StreakID: sk.id, Key: sk.key, Count: next.Count, Best: next.Best, Advanced: true, Reset: step.Reset,
-			Floored: step.Floored, Floor: floor, NextMilestone: streakNextMilestone(next.Peak, rule.Milestones)})
+			Floored: step.Floored, Floor: floor, NextMilestone: streakNextMilestone(next.Peak, rule.Milestones), emit: sk.emit})
 		claimsOpen := sk.delay <= 0 || created == nil || sclk.dayIndex(now) >= sclk.dayIndex(*created)+int64(sk.delay)
 		var expires *time.Time
 		if sk.window == "period" {

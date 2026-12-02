@@ -20,7 +20,7 @@ const taskJSON = `jsonb_build_object('id',t.id,'key',t.key,'name',t.name,'descri
 	'players',(SELECT count(DISTINCT u.user_id) FROM economy_user_task u WHERE u.task_id=t.id),'completed',(SELECT count(*) FROM economy_user_task u WHERE u.task_id=t.id AND u.status<>'active'))`
 
 const taskGroupJSON = `jsonb_build_object('id',t.id,'key',t.key,'name',t.name,'description',t.description,'iconUrl',t.icon_url,'categoryId',t.category_id,'activeCount',t.active_count,
-	'orderMode',t.order_mode,'handout',t.handout,'handoutMinutes',t.handout_minutes,'isRepeatable',t.is_repeatable,'audienceTagIds',to_jsonb(t.audience_tag_ids),'levelTableId',t.level_table_id,
+	'orderMode',t.order_mode,'handout',t.handout,'handoutMinutes',t.handout_minutes,'handoutPeriod',t.handout_period,'periodUnclaimed',t.period_unclaimed,'isRepeatable',t.is_repeatable,'audienceTagIds',to_jsonb(t.audience_tag_ids),'levelTableId',t.level_table_id,
 	'minLevel',t.min_level,'maxLevel',t.max_level,'startsAt',t.starts_at,'endsAt',t.ends_at,'isActive',t.is_active,'sort',t.sort,'createdAt',t.created_at,'updatedAt',t.updated_at,
 	'taskIds',(SELECT COALESCE(jsonb_agg(m.id ORDER BY m.sort, m.created_at),'[]'::jsonb) FROM economy_task m WHERE m.group_id=t.id AND m.parent_id IS NULL),
 	'players',(SELECT count(*) FROM economy_user_task_group u WHERE u.group_id=t.id))`
@@ -55,7 +55,7 @@ func taskResources() []resource {
 			table:   "economy_task_group",
 			json:    taskGroupJSON,
 			search:  []string{"t.key", translatedSearch("t.name")},
-			filters: map[string]string{"isActive": "t.is_active = ?::boolean", "handout": "t.handout = ?", "categoryId": "t.category_id::text = ?"},
+			filters: map[string]string{"isActive": "t.is_active = ?::boolean", "handout": "t.handout = ?", "handoutPeriod": "(t.handout = 'period' AND t.handout_period = ?)", "categoryId": "t.category_id::text = ?"},
 			save:    saveTaskGroup,
 			remove: func(s *service, ctx context.Context, tx *sql.Tx, id string) error {
 				return refuseIfUsed(ctx, tx, id, `SELECT EXISTS (SELECT 1 FROM economy_user_task_group WHERE group_id=$1 AND cardinality(handed) > 0) OR EXISTS (SELECT 1 FROM economy_achievement WHERE task_group_id=$1)`)
@@ -204,7 +204,7 @@ func saveTask(s *service, ctx context.Context, tx *sql.Tx, id string, create boo
 	if in.Repeat == "" {
 		in.Repeat = "once"
 	}
-	if err := oneOf("repeat", "INVALID_REPEAT", in.Repeat, "once", "daily", "weekly", "interval"); err != nil {
+	if err := oneOf("repeat", "INVALID_REPEAT", in.Repeat, "once", "daily", "weekly", "monthly", "interval"); err != nil {
 		return err
 	}
 	if in.Repeat == "interval" {
@@ -275,8 +275,14 @@ func saveTask(s *service, ctx context.Context, tx *sql.Tx, id string, create boo
 		lv = levelTarget{}
 		starts, ends = nil, nil
 	}
-	if group != nil && in.Repeat != "once" {
-		return badRequest("GROUP_TASK_REPEAT", "repeat", "missions in a group run once per round of the group")
+	if group != nil {
+		var handout, period string
+		if err := tx.QueryRowContext(ctx, `SELECT handout, handout_period FROM economy_task_group WHERE id=$1`, *group).Scan(&handout, &period); err != nil {
+			return err
+		}
+		if err := groupRepeatError(handout, period, in.Repeat, "repeat"); err != nil {
+			return err
+		}
 	}
 	deps, err := cleanDependencies(ctx, tx, id, in.DependsOn)
 	if err != nil {
@@ -298,6 +304,19 @@ func saveTask(s *service, ctx context.Context, tx *sql.Tx, id string, create boo
 		[]any{key, i18nJSON(name), i18nJSON(desc), icon, category, tags, in.Condition, typeID, in.Metric, target, vmin, vmax,
 			in.Repeat, in.RepeatMinutes, in.MaxCompletions, parent, deps, group, prize, in.GrantMode, in.Notify, audience, lv.table, lv.min, lv.max,
 			starts, ends, in.IsActive, in.Sort})
+}
+
+func groupRepeatError(handout, period, repeat, field string) error {
+	if repeat == "once" {
+		return nil
+	}
+	if handout == "period" {
+		if repeatPeriods[repeat] == period {
+			return nil
+		}
+		return badRequest("GROUP_TASK_PERIOD", field, "a mission in this group runs once or repeats with the group ("+period+")")
+	}
+	return badRequest("GROUP_TASK_REPEAT", field, "missions in a group run once per round of the group")
 }
 
 func cleanDependencies(ctx context.Context, tx *sql.Tx, id string, raw []string) ([]string, error) {
@@ -373,6 +392,8 @@ func saveTaskGroup(s *service, ctx context.Context, tx *sql.Tx, id string, creat
 		OrderMode      string   `json:"orderMode"`
 		Handout        string   `json:"handout"`
 		HandoutMinutes int      `json:"handoutMinutes"`
+		HandoutPeriod  string   `json:"handoutPeriod"`
+		PeriodUnclaim  string   `json:"periodUnclaimed"`
 		IsRepeatable   bool     `json:"isRepeatable"`
 		AudienceTagIDs []string `json:"audienceTagIds"`
 		LevelTableID   string   `json:"levelTableId"`
@@ -432,7 +453,19 @@ func saveTaskGroup(s *service, ctx context.Context, tx *sql.Tx, id string, creat
 	if in.Handout == "" {
 		in.Handout = "auto"
 	}
-	if err := oneOf("handout", "INVALID_HANDOUT", in.Handout, "auto", "request", "timer"); err != nil {
+	if err := oneOf("handout", "INVALID_HANDOUT", in.Handout, "auto", "request", "timer", "period"); err != nil {
+		return err
+	}
+	if in.HandoutPeriod == "" {
+		in.HandoutPeriod = "day"
+	}
+	if err := oneOf("handoutPeriod", "INVALID_HANDOUT_PERIOD", in.HandoutPeriod, "day", "week", "month"); err != nil {
+		return err
+	}
+	if in.PeriodUnclaim == "" {
+		in.PeriodUnclaim = "keep"
+	}
+	if err := oneOf("periodUnclaimed", "INVALID_PERIOD_UNCLAIMED", in.PeriodUnclaim, "keep", "drop"); err != nil {
 		return err
 	}
 	if in.Handout == "timer" {
@@ -455,13 +488,30 @@ func saveTaskGroup(s *service, ctx context.Context, tx *sql.Tx, id string, creat
 		return err
 	}
 	if err := execSave(ctx, tx, "economy_task_group", id, create, []string{"key", "name", "description", "icon_url", "category_id", "active_count", "order_mode", "handout", "handout_minutes",
-		"is_repeatable", "audience_tag_ids", "level_table_id", "min_level", "max_level", "starts_at", "ends_at", "is_active", "sort"},
+		"handout_period", "period_unclaimed", "is_repeatable", "audience_tag_ids", "level_table_id", "min_level", "max_level", "starts_at", "ends_at", "is_active", "sort"},
 		[]any{key, i18nJSON(name), i18nJSON(desc), icon, category, in.ActiveCount, in.OrderMode, in.Handout, in.HandoutMinutes,
-			in.IsRepeatable, audience, lv.table, lv.min, lv.max, starts, ends, in.IsActive, in.Sort}); err != nil {
+			in.HandoutPeriod, in.PeriodUnclaim, in.IsRepeatable, audience, lv.table, lv.min, lv.max, starts, ends, in.IsActive, in.Sort}); err != nil {
 		return err
 	}
 	if in.TaskIDs == nil {
-		return nil
+		if create {
+			return nil
+		}
+		rows, err := tx.QueryContext(ctx, `SELECT key, repeat FROM economy_task WHERE group_id=$1 AND parent_id IS NULL ORDER BY sort, created_at`, id)
+		if err != nil {
+			return err
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var k, repeat string
+			if err := rows.Scan(&k, &repeat); err != nil {
+				return err
+			}
+			if err := groupRepeatError(in.Handout, in.HandoutPeriod, repeat, "handout"); err != nil {
+				return err
+			}
+		}
+		return rows.Err()
 	}
 	members := []string{}
 	for i, r := range in.TaskIDs {
@@ -481,8 +531,8 @@ func saveTaskGroup(s *service, ctx context.Context, tx *sql.Tx, id string, creat
 		if parent.Valid {
 			return badRequest("SUBTASK_IN_GROUP", field, "sub-tasks follow their parent; put the parent in the group")
 		}
-		if repeat != "once" {
-			return badRequest("GROUP_TASK_REPEAT", field, "missions in a group run once per round of the group")
+		if err := groupRepeatError(in.Handout, in.HandoutPeriod, repeat, field); err != nil {
+			return err
 		}
 		members = append(members, *ref)
 	}
