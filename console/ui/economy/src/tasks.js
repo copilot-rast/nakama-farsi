@@ -36,6 +36,11 @@ function taskSentenceCell(it) {
 
 function handoutSentence(it) {
   var parts = [t('tg.active', { n: fmtNum(it.activeCount || 1) }), t('tg.order.' + it.orderMode)];
+  if (it.handout === 'period') {
+    parts.push(t('tg.handout.period.' + (it.handoutPeriod || 'day')));
+    if (it.periodUnclaimed === 'drop') parts.push(t('tg.unclaimed.drop.short'));
+    return parts.join(' · ');
+  }
   parts.push(it.handout === 'timer' ? t('tg.handout.timer.after', { time: minutesText(it.handoutMinutes) }) : t('tg.handout.' + it.handout));
   if (it.isRepeatable) parts.push(t('tg.repeatable'));
   return parts.join(' · ');
@@ -52,6 +57,25 @@ function levelRow() {
 }
 
 function isEvent(v) { return v.condition !== 'children'; }
+function isPeriodGroup(v) { return v.handout === 'period'; }
+
+function groupRoundTag(g) {
+  if (!g.open) return tag(t('tk.reason.' + (g.reason || 'groupClosed')), 'secondary');
+  if (g.period) return tag(t('tg.periodopt.' + g.period), 'primary');
+  return tag(t('tg.round', { n: fmtNum(g.cycle) }), 'primary');
+}
+
+function taskSearchItems() {
+  var out = [];
+  if (pageAllowed('task-groups')) {
+    var group = t('nav.tasks') + ' · ' + t('nav.task-groups');
+    ['day', 'week', 'month'].forEach(function (p) { out.push({ label: t('pal.tg.period.' + p), href: hashFor('task-groups', null, { handout: 'period', handoutPeriod: p }), group: group, icon: 'sliders' }); });
+  }
+  if (pageAllowed('tasks')) out.push({ label: t('pal.tk.monthly'), href: hashFor('tasks', null, { repeat: 'monthly' }), group: t('nav.tasks'), icon: 'sliders' });
+  if (pageAllowed('event-types')) out.push({ label: t('f.es.monthCalendar'), href: hashFor('events'), group: t('nav.event-types'), icon: 'sliders' });
+  if (pageAllowed('streaks')) out.push({ label: t('f.sk.emitEvent'), href: hashFor('streaks'), group: t('nav.streaks'), icon: 'sliders' });
+  return out;
+}
 function isTop(v) { return !v.parentId; }
 
 RESOURCES.tasks = {
@@ -114,8 +138,8 @@ RESOURCES.tasks = {
     } },
     { type: 'heading', label: 'tk.h.repeat', when: isTop },
     { type: 'row', when: isTop, fields: [
-      { name: 'repeat', type: 'select', label: 'f.tk.repeat', required: true, noPlaceholder: true, options: opts('tk.repeatopt.', ['once', 'daily', 'weekly', 'interval']), when: isTop,
-        check: function (v, vals) { return vals.groupId && v !== 'once' ? t('code.GROUP_TASK_REPEAT') : null; } },
+      { name: 'repeat', type: 'select', label: 'f.tk.repeat', required: true, noPlaceholder: true, options: opts('tk.repeatopt.', ['once', 'daily', 'weekly', 'monthly', 'interval']), when: isTop,
+        check: function (v, vals) { return vals.groupId && v === 'interval' ? t('code.GROUP_TASK_REPEAT') : null; } },
       { name: 'repeatMinutes', type: 'number', label: 'f.tk.repeatMinutes', hint: 'f.tk.repeatMinutes.hint', required: true, min: 1, max: 525600, when: function (v) { return isTop(v) && v.repeat === 'interval'; } },
       { name: 'maxCompletions', type: 'number', label: 'f.tk.maxCompletions', hint: 'f.tk.maxCompletions.hint', optional: true, min: 1, when: function (v) { return isTop(v) && v.repeat !== 'once'; } }
     ] },
@@ -153,7 +177,8 @@ RESOURCES.tasks = {
 
 RESOURCES['task-groups'] = {
   filters: [
-    { name: 'handout', label: 'filter.tg.handout', options: opts('tg.handoutopt.', ['auto', 'request', 'timer']) },
+    { name: 'handout', label: 'filter.tg.handout', options: opts('tg.handoutopt.', ['auto', 'request', 'timer', 'period']) },
+    { name: 'handoutPeriod', label: 'filter.tg.period', options: opts('tg.periodopt.', ['day', 'week', 'month']) },
     activeFilter()
   ],
   columns: [
@@ -178,10 +203,12 @@ RESOURCES['task-groups'] = {
       { name: 'orderMode', type: 'select', label: 'f.tg.orderMode', required: true, noPlaceholder: true, options: opts('tg.order.', ['ordered', 'random']) }
     ] },
     { type: 'row', fields: [
-      { name: 'handout', type: 'select', label: 'f.tg.handout', hint: 'f.tg.handout.hint', required: true, noPlaceholder: true, options: opts('tg.handoutopt.', ['auto', 'request', 'timer']) },
-      { name: 'handoutMinutes', type: 'number', label: 'f.tg.handoutMinutes', required: true, min: 1, max: 525600, when: function (v) { return v.handout === 'timer'; } }
+      { name: 'handout', type: 'select', label: 'f.tg.handout', hint: 'f.tg.handout.hint', required: true, noPlaceholder: true, options: opts('tg.handoutopt.', ['auto', 'request', 'timer', 'period']) },
+      { name: 'handoutMinutes', type: 'number', label: 'f.tg.handoutMinutes', required: true, min: 1, max: 525600, when: function (v) { return v.handout === 'timer'; } },
+      { name: 'handoutPeriod', type: 'select', label: 'f.tg.handoutPeriod', hint: 'f.tg.handoutPeriod.hint', required: true, noPlaceholder: true, options: opts('tg.periodopt.', ['day', 'week', 'month']), when: isPeriodGroup }
     ] },
-    { name: 'isRepeatable', type: 'bool', inline: true, label: 'f.tg.repeatable', hint: 'f.tg.repeatable.hint', empty: false },
+    { name: 'periodUnclaimed', type: 'select', label: 'f.tg.periodUnclaimed', hint: 'f.tg.periodUnclaimed.hint', required: true, noPlaceholder: true, options: opts('tg.unclaimed.', ['keep', 'drop']), when: isPeriodGroup },
+    { name: 'isRepeatable', type: 'bool', inline: true, label: 'f.tg.repeatable', hint: 'f.tg.repeatable.hint', empty: false, when: function (v) { return !isPeriodGroup(v); } },
     { type: 'heading', label: 'tg.h.tasks' },
     { name: 'taskIds', type: 'refMulti', resource: 'tasks', filter: { level: 'top' }, label: 'f.tg.tasks', hint: 'f.tg.tasks.hint', optional: true, empty: [] },
     { type: 'heading', label: 'ev.h.who' },
@@ -191,12 +218,14 @@ RESOURCES['task-groups'] = {
     { name: 'isActive', type: 'bool', inline: true, label: 'f.isActive' }
   ],
   defaults: function () {
-    return { key: '', name: {}, description: {}, iconUrl: '', categoryId: null, activeCount: 1, orderMode: 'ordered', handout: 'auto', handoutMinutes: 60, isRepeatable: false, taskIds: [],
+    return { key: '', name: {}, description: {}, iconUrl: '', categoryId: null, activeCount: 1, orderMode: 'ordered', handout: 'auto', handoutMinutes: 60, handoutPeriod: 'day', periodUnclaimed: 'keep', isRepeatable: false, taskIds: [],
       audienceTagIds: [], levelTableId: null, minLevel: null, maxLevel: null, startsAt: null, endsAt: null, isActive: true, sort: 0 };
   },
   fixPayload: function (p) {
     if (p.sort == null) p.sort = 0;
     if (p.handout !== 'timer') p.handoutMinutes = 0;
+    p.handoutPeriod = p.handoutPeriod || 'day';
+    p.periodUnclaimed = p.periodUnclaimed || 'keep';
     if (p.minLevel == null && p.maxLevel == null) p.levelTableId = null;
     p.taskIds = p.taskIds || [];
     return p;
@@ -314,9 +343,10 @@ function playerTasksCard() {
   (p.groups || []).filter(function (g) { return g.isActive; }).forEach(function (g) {
     var head = h('div', { class: 'flex flex-wrap items-center gap-2 text-sm' },
       h('span', { class: 'font-medium', text: g.name || g.key }),
-      tag(g.open ? t('tg.round', { n: fmtNum(g.cycle) }) : t('tk.reason.' + (g.reason || 'groupClosed')), g.open ? 'primary' : 'secondary'),
-      h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 tabular-nums', text: t('tg.progress', { n: fmtNum(g.done), total: fmtNum(g.total) }) }),
-      g.nextAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('tg.nextAt', { date: fmtDate(g.nextAt, true) }) }) : null,
+      groupRoundTag(g),
+      h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 tabular-nums', text: g.period ? t('tg.progress', { n: fmtNum(g.done), total: fmtNum((g.tasks || []).length) }) : t('tg.progress', { n: fmtNum(g.done), total: fmtNum(g.total) }) }),
+      g.periodEndsAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', 'data-group-period-end': '', text: t('tg.periodEnds', { date: fmtDate(g.periodEndsAt, true) }) })
+        : g.nextAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('tg.nextAt', { date: fmtDate(g.nextAt, true) }) }) : null,
       h('span', { class: 'flex-1' }));
     if (write && g.open && g.canRequest) {
       var nx = button({ variant: 'link', size: 'sm', label: t('tg.next'), onclick: function () {
@@ -327,6 +357,10 @@ function playerTasksCard() {
     }
     var box = h('div', { class: 'mt-3 border-t border-secondary-200 dark:border-secondary-700 pt-4', 'data-pp-group': g.key }, head);
     (g.tasks || []).forEach(function (it) { box.appendChild(taskLine(id, it, write, 0)); });
+    if ((g.unclaimed || []).length) {
+      box.appendChild(h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mt-2', text: t('tg.unclaimedN', { n: fmtNum(g.unclaimed.length) }) }));
+      g.unclaimed.forEach(function (it) { box.appendChild(taskLine(id, it, write, 0)); });
+    }
     if (g.open && !(g.tasks || []).length) box.appendChild(h('p', { class: 'text-sm text-secondary-500 dark:text-secondary-400 py-1', text: t('tg.empty') }));
     body.appendChild(box);
   });

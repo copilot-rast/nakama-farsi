@@ -592,7 +592,7 @@ window.NakamaConsole = {
   areaModel: areaModel,
   areaAt: function (hash) { return areaAt(hash === undefined ? location.hash : hash); },
   areaSearch: function () { return token() ? areaSearch() : []; },
-  searchItems: function () { return token() && typeof stealthSearchItems === 'function' ? stealthSearchItems() : []; },
+  searchItems: function () { return token() ? (typeof stealthSearchItems === 'function' ? stealthSearchItems() : []).concat(typeof taskSearchItems === 'function' ? taskSearchItems() : []) : []; },
   navGroups: {
     isOpen: function (section, group) { return navGroupOpen(section, group); },
     set: function (section, group, open) { setNavGroupOpen(section, group, !!open); schedule(); }

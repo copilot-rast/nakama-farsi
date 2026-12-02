@@ -2612,6 +2612,41 @@ var MESSAGES = {
     'code.INVALID_ACTIVE_COUNT': "بین ۱ تا ۲۰.",
     'code.INVALID_ORDER_MODE': "ترتیب درست نیست.",
     'code.INVALID_HANDOUT': "روش دادن درست نیست.",
+    'tk.repeat.monthly': "هر ماه",
+    'tk.repeatopt.monthly': "هر ماه از نو",
+    'tg.handoutopt.period': "هر روز، هفته یا ماه از نو",
+    'tg.handout.period.day': "هر روز تسک‌های تازه",
+    'tg.handout.period.week': "هر هفته تسک‌های تازه",
+    'tg.handout.period.month': "هر ماه تسک‌های تازه",
+    'f.tg.handoutPeriod': "دوره",
+    'f.tg.handoutPeriod.hint': "سر هر دوره، هر بازیکن به تعداد «تسک هم‌زمان» تسک تازه می‌گیرد. تسک‌هایی که تمام نشده‌اند با پایان دوره از بین می‌روند.",
+    'tg.periodopt.day': "روزانه",
+    'tg.periodopt.week': "هفتگی",
+    'tg.periodopt.month': "ماهانه",
+    'filter.tg.period': "دوره",
+    'f.tg.periodUnclaimed': "جایزه‌ای که تا پایان دوره گرفته نشده",
+    'f.tg.periodUnclaimed.hint': "تسکی که تمام شده ولی بازیکن جایزه‌اش را نگرفته، بعد از پایان دوره چه شود.",
+    'tg.unclaimed.keep': "بعداً هم گرفتنی است",
+    'tg.unclaimed.drop': "از دست می‌رود",
+    'tg.unclaimed.drop.short': "جایزهٔ گرفته‌نشده با دوره تمام می‌شود",
+    'tg.periodEnds': "پایان دوره: {date}",
+    'tg.unclaimedN': "{n} جایزهٔ گرفته‌نشده از دوره‌های قبل",
+    'pal.tg.period.day': "گروه‌های تسک روزانه",
+    'pal.tg.period.week': "گروه‌های تسک هفتگی",
+    'pal.tg.period.month': "گروه‌های تسک ماهانه",
+    'pal.tk.monthly': "تسک‌های ماهانه",
+    'es.h.month': "ماه",
+    'f.es.monthCalendar': "تقویم ماه",
+    'f.es.monthCalendar.hint': "تسک‌ها و گروه‌های ماهانه با شروع ماه در این تقویم از نو شروع می‌شوند.",
+    'es.calendar.gregorian': "میلادی",
+    'es.calendar.jalali': "شمسی",
+    'f.sk.emitEvent': "رویداد «روز پیاپی» ثبت شود",
+    'f.sk.emitEvent.hint': "هر روز که این استریک جلو برود، رویداد streak_day با طول استریک ثبت می‌شود تا تسک‌ها بتوانند از آن استفاده کنند.",
+    'code.GROUP_TASK_PERIOD': "تسکِ این گروه یا یک‌باره است یا با همان دورهٔ گروه تکرار می‌شود.",
+    'code.INVALID_HANDOUT_PERIOD': "دوره باید روزانه، هفتگی یا ماهانه باشد.",
+    'code.INVALID_PERIOD_UNCLAIMED': "این گزینه درست نیست.",
+    'code.INVALID_CALENDAR': "تقویم باید میلادی یا شمسی باشد.",
+    'code.TASK_EXPIRED': "دورهٔ این تسک تمام شده و جایزه‌اش دیگر گرفتنی نیست.",
     'code.INVALID_HANDOUT_MINUTES': "صبر باید بین ۱ دقیقه و یک سال باشد.",
     'code.TASK_NOT_AVAILABLE': "این تسک الان برای بازیکن باز نیست.",
     'code.TASK_ALREADY_COMPLETED': "این تسک قبلاً تمام شده.",
@@ -9593,6 +9628,41 @@ var MESSAGES = {
     'code.INVALID_ACTIVE_COUNT': "Between 1 and 20.",
     'code.INVALID_ORDER_MODE': "Unknown order.",
     'code.INVALID_HANDOUT': "Unknown hand-out.",
+    'tk.repeat.monthly': "every month",
+    'tk.repeatopt.monthly': "Again every month",
+    'tg.handoutopt.period': "Fresh every day, week or month",
+    'tg.handout.period.day': "new tasks every day",
+    'tg.handout.period.week': "new tasks every week",
+    'tg.handout.period.month': "new tasks every month",
+    'f.tg.handoutPeriod': "Period",
+    'f.tg.handoutPeriod.hint': "At the start of each period every player gets as many fresh tasks as Active at once. Unfinished tasks end with the period.",
+    'tg.periodopt.day': "Daily",
+    'tg.periodopt.week': "Weekly",
+    'tg.periodopt.month': "Monthly",
+    'filter.tg.period': "Period",
+    'f.tg.periodUnclaimed': "Prize not taken by the end of the period",
+    'f.tg.periodUnclaimed.hint': "What happens to a finished task whose prize the player has not taken when the period ends.",
+    'tg.unclaimed.keep': "Can still be taken",
+    'tg.unclaimed.drop': "Is lost",
+    'tg.unclaimed.drop.short': "untaken prizes end with the period",
+    'tg.periodEnds': "Period ends: {date}",
+    'tg.unclaimedN': "{n} untaken prizes from earlier periods",
+    'pal.tg.period.day': "Daily task groups",
+    'pal.tg.period.week': "Weekly task groups",
+    'pal.tg.period.month': "Monthly task groups",
+    'pal.tk.monthly': "Monthly tasks",
+    'es.h.month': "Month",
+    'f.es.monthCalendar': "Month calendar",
+    'f.es.monthCalendar.hint': "Monthly tasks and monthly groups start again when a month of this calendar starts.",
+    'es.calendar.gregorian': "Gregorian",
+    'es.calendar.jalali': "Solar Hijri (Jalali)",
+    'f.sk.emitEvent': "Record the streak day event",
+    'f.sk.emitEvent.hint': "Each day this streak moves forward, a streak_day event with the streak length is recorded so tasks can use it.",
+    'code.GROUP_TASK_PERIOD': "A task in this group runs once or repeats with the group's period.",
+    'code.INVALID_HANDOUT_PERIOD': "The period must be daily, weekly or monthly.",
+    'code.INVALID_PERIOD_UNCLAIMED': "Unknown option.",
+    'code.INVALID_CALENDAR': "The calendar must be Gregorian or Jalali.",
+    'code.TASK_EXPIRED': "The period of this task is over and its prize can no longer be taken.",
     'code.INVALID_HANDOUT_MINUTES': "The wait must be between 1 minute and one year.",
     'code.TASK_NOT_AVAILABLE': "This task is not open for the player right now.",
     'code.TASK_ALREADY_COMPLETED': "This task is already done.",
@@ -21108,6 +21178,7 @@ RESOURCES.streaks = {
       { name: 'claimWindow', type: 'select', label: 'f.sk.claimWindow', hint: 'f.sk.claimWindow.hint', required: true, noPlaceholder: true, options: opts('sk.claimWindow.', ['open', 'period']) },
       { name: 'signupDelayDays', type: 'number', label: 'f.sk.signupDelay', hint: 'f.sk.signupDelay.hint', required: true, min: 0, max: 365 }
     ] },
+    { name: 'emitEvent', type: 'bool', inline: true, label: 'f.sk.emitEvent', hint: 'f.sk.emitEvent.hint', empty: true },
     { name: 'isActive', type: 'bool', inline: true, label: 'f.isActive' },
     { type: 'heading', label: 'sk.h.rewards' },
     { name: 'rewards', type: 'rows', addLabel: 'sk.add', emptyText: 'sk.empty', max: 365,
@@ -21163,7 +21234,7 @@ RESOURCES.streaks = {
       { name: 'infinityMax', type: 'number', label: 'f.sk.infMax', required: true, min: 1, when: function (v) { return !!v.infinity && v.infinityMode !== 'claim'; } }
     ] }
   ],
-  defaults: function () { return { key: '', name: {}, description: {}, eventTypeId: null, periodDays: 1, cycleLength: 7, gracePeriods: 0, missAction: 'reset', weekLength: 7, isActive: true, sort: 0, rewards: [], milestones: [], extras: [], repayAfterFall: false, infinity: false, infinityCurrency: null, infinityMin: 150, infinityMax: 180, infinityMode: 'pay', infinityPrizeId: null, dayZone: '', dayStartMinute: 0, claimWindow: 'open', signupDelayDays: 0 }; },
+  defaults: function () { return { key: '', name: {}, description: {}, eventTypeId: null, periodDays: 1, cycleLength: 7, gracePeriods: 0, missAction: 'reset', weekLength: 7, isActive: true, sort: 0, rewards: [], milestones: [], extras: [], repayAfterFall: false, infinity: false, infinityCurrency: null, infinityMin: 150, infinityMax: 180, infinityMode: 'pay', infinityPrizeId: null, dayZone: '', dayStartMinute: 0, claimWindow: 'open', signupDelayDays: 0, emitEvent: true }; },
   fixPayload: function (p) {
     if (p.sort == null) p.sort = 0;
     if (!p.weekLength) p.weekLength = 7;
@@ -21177,6 +21248,7 @@ RESOURCES.streaks = {
     p.dayStartMinute = Number(p.dayStartMinute) || 0;
     p.signupDelayDays = Number(p.signupDelayDays) || 0;
     p.claimWindow = p.claimWindow || 'open';
+    p.emitEvent = p.emitEvent !== false;
     p.extras = p.extras || [];
     delete p.extrasNote;
     return p;
@@ -21243,7 +21315,9 @@ var EVENT_SETTINGS_FIELDS = [
   { type: 'row', fields: [
     { name: 'relationChainDepth', type: 'number', label: 'f.es.chain', hint: 'f.es.chain.hint', required: true, min: 0, max: 25 },
     { name: 'relationPrizeMissing', type: 'select', label: 'f.es.prizeMissing', hint: 'f.es.prizeMissing.hint', required: true, noPlaceholder: true, options: opts('es.prizeMissing.', ['complete', 'wait']) }
-  ] }
+  ] },
+  { type: 'heading', label: 'es.h.month' },
+  { name: 'monthCalendar', type: 'select', label: 'f.es.monthCalendar', hint: 'f.es.monthCalendar.hint', required: true, noPlaceholder: true, options: opts('es.calendar.', ['gregorian', 'jalali']) }
 ];
 
 function eventSettingsPage(container) {
@@ -22620,6 +22694,11 @@ function taskSentenceCell(it) {
 
 function handoutSentence(it) {
   var parts = [t('tg.active', { n: fmtNum(it.activeCount || 1) }), t('tg.order.' + it.orderMode)];
+  if (it.handout === 'period') {
+    parts.push(t('tg.handout.period.' + (it.handoutPeriod || 'day')));
+    if (it.periodUnclaimed === 'drop') parts.push(t('tg.unclaimed.drop.short'));
+    return parts.join(' · ');
+  }
   parts.push(it.handout === 'timer' ? t('tg.handout.timer.after', { time: minutesText(it.handoutMinutes) }) : t('tg.handout.' + it.handout));
   if (it.isRepeatable) parts.push(t('tg.repeatable'));
   return parts.join(' · ');
@@ -22636,6 +22715,25 @@ function levelRow() {
 }
 
 function isEvent(v) { return v.condition !== 'children'; }
+function isPeriodGroup(v) { return v.handout === 'period'; }
+
+function groupRoundTag(g) {
+  if (!g.open) return tag(t('tk.reason.' + (g.reason || 'groupClosed')), 'secondary');
+  if (g.period) return tag(t('tg.periodopt.' + g.period), 'primary');
+  return tag(t('tg.round', { n: fmtNum(g.cycle) }), 'primary');
+}
+
+function taskSearchItems() {
+  var out = [];
+  if (pageAllowed('task-groups')) {
+    var group = t('nav.tasks') + ' · ' + t('nav.task-groups');
+    ['day', 'week', 'month'].forEach(function (p) { out.push({ label: t('pal.tg.period.' + p), href: hashFor('task-groups', null, { handout: 'period', handoutPeriod: p }), group: group, icon: 'sliders' }); });
+  }
+  if (pageAllowed('tasks')) out.push({ label: t('pal.tk.monthly'), href: hashFor('tasks', null, { repeat: 'monthly' }), group: t('nav.tasks'), icon: 'sliders' });
+  if (pageAllowed('event-types')) out.push({ label: t('f.es.monthCalendar'), href: hashFor('events'), group: t('nav.event-types'), icon: 'sliders' });
+  if (pageAllowed('streaks')) out.push({ label: t('f.sk.emitEvent'), href: hashFor('streaks'), group: t('nav.streaks'), icon: 'sliders' });
+  return out;
+}
 function isTop(v) { return !v.parentId; }
 
 RESOURCES.tasks = {
@@ -22698,8 +22796,8 @@ RESOURCES.tasks = {
     } },
     { type: 'heading', label: 'tk.h.repeat', when: isTop },
     { type: 'row', when: isTop, fields: [
-      { name: 'repeat', type: 'select', label: 'f.tk.repeat', required: true, noPlaceholder: true, options: opts('tk.repeatopt.', ['once', 'daily', 'weekly', 'interval']), when: isTop,
-        check: function (v, vals) { return vals.groupId && v !== 'once' ? t('code.GROUP_TASK_REPEAT') : null; } },
+      { name: 'repeat', type: 'select', label: 'f.tk.repeat', required: true, noPlaceholder: true, options: opts('tk.repeatopt.', ['once', 'daily', 'weekly', 'monthly', 'interval']), when: isTop,
+        check: function (v, vals) { return vals.groupId && v === 'interval' ? t('code.GROUP_TASK_REPEAT') : null; } },
       { name: 'repeatMinutes', type: 'number', label: 'f.tk.repeatMinutes', hint: 'f.tk.repeatMinutes.hint', required: true, min: 1, max: 525600, when: function (v) { return isTop(v) && v.repeat === 'interval'; } },
       { name: 'maxCompletions', type: 'number', label: 'f.tk.maxCompletions', hint: 'f.tk.maxCompletions.hint', optional: true, min: 1, when: function (v) { return isTop(v) && v.repeat !== 'once'; } }
     ] },
@@ -22737,7 +22835,8 @@ RESOURCES.tasks = {
 
 RESOURCES['task-groups'] = {
   filters: [
-    { name: 'handout', label: 'filter.tg.handout', options: opts('tg.handoutopt.', ['auto', 'request', 'timer']) },
+    { name: 'handout', label: 'filter.tg.handout', options: opts('tg.handoutopt.', ['auto', 'request', 'timer', 'period']) },
+    { name: 'handoutPeriod', label: 'filter.tg.period', options: opts('tg.periodopt.', ['day', 'week', 'month']) },
     activeFilter()
   ],
   columns: [
@@ -22762,10 +22861,12 @@ RESOURCES['task-groups'] = {
       { name: 'orderMode', type: 'select', label: 'f.tg.orderMode', required: true, noPlaceholder: true, options: opts('tg.order.', ['ordered', 'random']) }
     ] },
     { type: 'row', fields: [
-      { name: 'handout', type: 'select', label: 'f.tg.handout', hint: 'f.tg.handout.hint', required: true, noPlaceholder: true, options: opts('tg.handoutopt.', ['auto', 'request', 'timer']) },
-      { name: 'handoutMinutes', type: 'number', label: 'f.tg.handoutMinutes', required: true, min: 1, max: 525600, when: function (v) { return v.handout === 'timer'; } }
+      { name: 'handout', type: 'select', label: 'f.tg.handout', hint: 'f.tg.handout.hint', required: true, noPlaceholder: true, options: opts('tg.handoutopt.', ['auto', 'request', 'timer', 'period']) },
+      { name: 'handoutMinutes', type: 'number', label: 'f.tg.handoutMinutes', required: true, min: 1, max: 525600, when: function (v) { return v.handout === 'timer'; } },
+      { name: 'handoutPeriod', type: 'select', label: 'f.tg.handoutPeriod', hint: 'f.tg.handoutPeriod.hint', required: true, noPlaceholder: true, options: opts('tg.periodopt.', ['day', 'week', 'month']), when: isPeriodGroup }
     ] },
-    { name: 'isRepeatable', type: 'bool', inline: true, label: 'f.tg.repeatable', hint: 'f.tg.repeatable.hint', empty: false },
+    { name: 'periodUnclaimed', type: 'select', label: 'f.tg.periodUnclaimed', hint: 'f.tg.periodUnclaimed.hint', required: true, noPlaceholder: true, options: opts('tg.unclaimed.', ['keep', 'drop']), when: isPeriodGroup },
+    { name: 'isRepeatable', type: 'bool', inline: true, label: 'f.tg.repeatable', hint: 'f.tg.repeatable.hint', empty: false, when: function (v) { return !isPeriodGroup(v); } },
     { type: 'heading', label: 'tg.h.tasks' },
     { name: 'taskIds', type: 'refMulti', resource: 'tasks', filter: { level: 'top' }, label: 'f.tg.tasks', hint: 'f.tg.tasks.hint', optional: true, empty: [] },
     { type: 'heading', label: 'ev.h.who' },
@@ -22775,12 +22876,14 @@ RESOURCES['task-groups'] = {
     { name: 'isActive', type: 'bool', inline: true, label: 'f.isActive' }
   ],
   defaults: function () {
-    return { key: '', name: {}, description: {}, iconUrl: '', categoryId: null, activeCount: 1, orderMode: 'ordered', handout: 'auto', handoutMinutes: 60, isRepeatable: false, taskIds: [],
+    return { key: '', name: {}, description: {}, iconUrl: '', categoryId: null, activeCount: 1, orderMode: 'ordered', handout: 'auto', handoutMinutes: 60, handoutPeriod: 'day', periodUnclaimed: 'keep', isRepeatable: false, taskIds: [],
       audienceTagIds: [], levelTableId: null, minLevel: null, maxLevel: null, startsAt: null, endsAt: null, isActive: true, sort: 0 };
   },
   fixPayload: function (p) {
     if (p.sort == null) p.sort = 0;
     if (p.handout !== 'timer') p.handoutMinutes = 0;
+    p.handoutPeriod = p.handoutPeriod || 'day';
+    p.periodUnclaimed = p.periodUnclaimed || 'keep';
     if (p.minLevel == null && p.maxLevel == null) p.levelTableId = null;
     p.taskIds = p.taskIds || [];
     return p;
@@ -22898,9 +23001,10 @@ function playerTasksCard() {
   (p.groups || []).filter(function (g) { return g.isActive; }).forEach(function (g) {
     var head = h('div', { class: 'flex flex-wrap items-center gap-2 text-sm' },
       h('span', { class: 'font-medium', text: g.name || g.key }),
-      tag(g.open ? t('tg.round', { n: fmtNum(g.cycle) }) : t('tk.reason.' + (g.reason || 'groupClosed')), g.open ? 'primary' : 'secondary'),
-      h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 tabular-nums', text: t('tg.progress', { n: fmtNum(g.done), total: fmtNum(g.total) }) }),
-      g.nextAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('tg.nextAt', { date: fmtDate(g.nextAt, true) }) }) : null,
+      groupRoundTag(g),
+      h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 tabular-nums', text: g.period ? t('tg.progress', { n: fmtNum(g.done), total: fmtNum((g.tasks || []).length) }) : t('tg.progress', { n: fmtNum(g.done), total: fmtNum(g.total) }) }),
+      g.periodEndsAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', 'data-group-period-end': '', text: t('tg.periodEnds', { date: fmtDate(g.periodEndsAt, true) }) })
+        : g.nextAt ? h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('tg.nextAt', { date: fmtDate(g.nextAt, true) }) }) : null,
       h('span', { class: 'flex-1' }));
     if (write && g.open && g.canRequest) {
       var nx = button({ variant: 'link', size: 'sm', label: t('tg.next'), onclick: function () {
@@ -22911,6 +23015,10 @@ function playerTasksCard() {
     }
     var box = h('div', { class: 'mt-3 border-t border-secondary-200 dark:border-secondary-700 pt-4', 'data-pp-group': g.key }, head);
     (g.tasks || []).forEach(function (it) { box.appendChild(taskLine(id, it, write, 0)); });
+    if ((g.unclaimed || []).length) {
+      box.appendChild(h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mt-2', text: t('tg.unclaimedN', { n: fmtNum(g.unclaimed.length) }) }));
+      g.unclaimed.forEach(function (it) { box.appendChild(taskLine(id, it, write, 0)); });
+    }
     if (g.open && !(g.tasks || []).length) box.appendChild(h('p', { class: 'text-sm text-secondary-500 dark:text-secondary-400 py-1', text: t('tg.empty') }));
     body.appendChild(box);
   });
@@ -37322,7 +37430,7 @@ window.NakamaConsole = {
   areaModel: areaModel,
   areaAt: function (hash) { return areaAt(hash === undefined ? location.hash : hash); },
   areaSearch: function () { return token() ? areaSearch() : []; },
-  searchItems: function () { return token() && typeof stealthSearchItems === 'function' ? stealthSearchItems() : []; },
+  searchItems: function () { return token() ? (typeof stealthSearchItems === 'function' ? stealthSearchItems() : []).concat(typeof taskSearchItems === 'function' ? taskSearchItems() : []) : []; },
   navGroups: {
     isOpen: function (section, group) { return navGroupOpen(section, group); },
     set: function (section, group, open) { setNavGroupOpen(section, group, !!open); schedule(); }

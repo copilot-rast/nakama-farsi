@@ -453,6 +453,7 @@ RESOURCES.streaks = {
       { name: 'claimWindow', type: 'select', label: 'f.sk.claimWindow', hint: 'f.sk.claimWindow.hint', required: true, noPlaceholder: true, options: opts('sk.claimWindow.', ['open', 'period']) },
       { name: 'signupDelayDays', type: 'number', label: 'f.sk.signupDelay', hint: 'f.sk.signupDelay.hint', required: true, min: 0, max: 365 }
     ] },
+    { name: 'emitEvent', type: 'bool', inline: true, label: 'f.sk.emitEvent', hint: 'f.sk.emitEvent.hint', empty: true },
     { name: 'isActive', type: 'bool', inline: true, label: 'f.isActive' },
     { type: 'heading', label: 'sk.h.rewards' },
     { name: 'rewards', type: 'rows', addLabel: 'sk.add', emptyText: 'sk.empty', max: 365,
@@ -508,7 +509,7 @@ RESOURCES.streaks = {
       { name: 'infinityMax', type: 'number', label: 'f.sk.infMax', required: true, min: 1, when: function (v) { return !!v.infinity && v.infinityMode !== 'claim'; } }
     ] }
   ],
-  defaults: function () { return { key: '', name: {}, description: {}, eventTypeId: null, periodDays: 1, cycleLength: 7, gracePeriods: 0, missAction: 'reset', weekLength: 7, isActive: true, sort: 0, rewards: [], milestones: [], extras: [], repayAfterFall: false, infinity: false, infinityCurrency: null, infinityMin: 150, infinityMax: 180, infinityMode: 'pay', infinityPrizeId: null, dayZone: '', dayStartMinute: 0, claimWindow: 'open', signupDelayDays: 0 }; },
+  defaults: function () { return { key: '', name: {}, description: {}, eventTypeId: null, periodDays: 1, cycleLength: 7, gracePeriods: 0, missAction: 'reset', weekLength: 7, isActive: true, sort: 0, rewards: [], milestones: [], extras: [], repayAfterFall: false, infinity: false, infinityCurrency: null, infinityMin: 150, infinityMax: 180, infinityMode: 'pay', infinityPrizeId: null, dayZone: '', dayStartMinute: 0, claimWindow: 'open', signupDelayDays: 0, emitEvent: true }; },
   fixPayload: function (p) {
     if (p.sort == null) p.sort = 0;
     if (!p.weekLength) p.weekLength = 7;
@@ -522,6 +523,7 @@ RESOURCES.streaks = {
     p.dayStartMinute = Number(p.dayStartMinute) || 0;
     p.signupDelayDays = Number(p.signupDelayDays) || 0;
     p.claimWindow = p.claimWindow || 'open';
+    p.emitEvent = p.emitEvent !== false;
     p.extras = p.extras || [];
     delete p.extrasNote;
     return p;
@@ -588,7 +590,9 @@ var EVENT_SETTINGS_FIELDS = [
   { type: 'row', fields: [
     { name: 'relationChainDepth', type: 'number', label: 'f.es.chain', hint: 'f.es.chain.hint', required: true, min: 0, max: 25 },
     { name: 'relationPrizeMissing', type: 'select', label: 'f.es.prizeMissing', hint: 'f.es.prizeMissing.hint', required: true, noPlaceholder: true, options: opts('es.prizeMissing.', ['complete', 'wait']) }
-  ] }
+  ] },
+  { type: 'heading', label: 'es.h.month' },
+  { name: 'monthCalendar', type: 'select', label: 'f.es.monthCalendar', hint: 'f.es.monthCalendar.hint', required: true, noPlaceholder: true, options: opts('es.calendar.', ['gregorian', 'jalali']) }
 ];
 
 function eventSettingsPage(container) {
