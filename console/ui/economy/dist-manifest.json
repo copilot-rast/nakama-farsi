@@ -1,9 +1,9 @@
 {
   "note": "Files generated in console/ui/dist by scripts/build.mjs.",
   "files": [
-    "static/economy-45f21b3d88.js",
-    "static/economy-45f21b3d88.js.gz",
     "static/economy-9865056a9b.css",
-    "static/economy-9865056a9b.css.gz"
+    "static/economy-9865056a9b.css.gz",
+    "static/economy-d04ad47a61.js",
+    "static/economy-d04ad47a61.js.gz"
   ]
 }

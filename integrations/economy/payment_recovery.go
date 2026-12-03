@@ -29,6 +29,11 @@ type paymentSettings struct {
 	GoogleAcknowledge        bool   `json:"googleAcknowledge"`
 	StripeToleranceSeconds   int    `json:"stripeToleranceSeconds"`
 	PendingMinutes           int    `json:"pendingMinutes"`
+	RenewalCheck             bool   `json:"renewalCheck"`
+	RenewalIntervalMinutes   int    `json:"renewalIntervalMinutes"`
+	RenewalLookAheadHours    int    `json:"renewalLookAheadHours"`
+	RenewalGraceDays         int    `json:"renewalGraceDays"`
+	RenewalMaxPerPass        int    `json:"renewalMaxPerPass"`
 	UpdatedAt                string `json:"updatedAt,omitempty"`
 }
 
@@ -40,6 +45,7 @@ func defaultPaymentSettings() paymentSettings {
 		PaidConflict: "refund", OncePending: "hold", OnceHoldMinutes: 15,
 		ExpiredReceipts: "verified", CloseSandboxOnOff: true,
 		AppStorePayload: "optional", StoreConsumed: "accept", GoogleAcknowledge: true, StripeToleranceSeconds: 300,
+		RenewalCheck: true, RenewalIntervalMinutes: 360, RenewalLookAheadHours: 24, RenewalGraceDays: 3, RenewalMaxPerPass: 200,
 	}
 }
 
@@ -88,6 +94,14 @@ func validatePaymentSettings(st paymentSettings) error {
 		return badRequest("INVALID_SETTING", "stripeToleranceSeconds", "must be 30 to 3600")
 	case st.PendingMinutes < 0 || st.PendingMinutes > 10080:
 		return badRequest("INVALID_SETTING", "pendingMinutes", "must be 0 to 10080")
+	case st.RenewalIntervalMinutes < 15 || st.RenewalIntervalMinutes > 10080:
+		return badRequest("INVALID_SETTING", "renewalIntervalMinutes", "must be 15 to 10080")
+	case st.RenewalLookAheadHours < 1 || st.RenewalLookAheadHours > 720:
+		return badRequest("INVALID_SETTING", "renewalLookAheadHours", "must be 1 to 720")
+	case st.RenewalGraceDays < 0 || st.RenewalGraceDays > 60:
+		return badRequest("INVALID_SETTING", "renewalGraceDays", "must be 0 to 60")
+	case st.RenewalMaxPerPass < 1 || st.RenewalMaxPerPass > 5000:
+		return badRequest("INVALID_SETTING", "renewalMaxPerPass", "must be 1 to 5000")
 	}
 	return nil
 }

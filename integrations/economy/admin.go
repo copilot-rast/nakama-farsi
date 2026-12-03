@@ -92,7 +92,7 @@ const paymentAdminJSON = `jsonb_build_object('id',p.id,'userId',p.user_id,'usern
 	'method',p.method,'sandbox',p.sandbox,'status',p.status,'originalToman',p.original_toman,'finalToman',p.final_toman,'amountRial',p.amount_rial,'currency',p.currency,'amountMinor',p.amount_minor,
 	'coinCurrency',p.coin_currency,'coinAmount',p.coin_amount,'giftId',p.gift_id,'discountPercent',p.discount_percent,'authority',p.authority,'trackId',p.track_id,
 	'refId',p.ref_id,'storeToken',p.store_token,'cardMask',p.card_mask,'outcome',p.outcome,'error',p.error,'rewardGranted',p.reward_granted,'rewardError',p.reward_error,
-	'inquiryCount',p.inquiry_count,'grantAttempts',p.grant_attempts,'grantRetryAt',p.grant_retry_at,'refundStatus',p.refund_status,'refundNote',p.refund_note,'refundBy',p.refund_by,'refundAt',p.refund_at,'inquiredAt',p.inquired_at,'verifiedAt',p.verified_at,'createdAt',p.created_at,'updatedAt',p.updated_at)`
+	'inquiryCount',p.inquiry_count,'grantAttempts',p.grant_attempts,'grantRetryAt',p.grant_retry_at,'refundStatus',p.refund_status,'refundNote',p.refund_note,'refundBy',p.refund_by,'refundAt',p.refund_at,'inquiredAt',p.inquired_at,'verifiedAt',p.verified_at,'createdAt',p.created_at,'updatedAt',p.updated_at,'renewalOf',p.renewal_of)`
 
 const paymentAdminFrom = ` FROM economy_payment p LEFT JOIN users u ON u.id=p.user_id LEFT JOIN economy_product pr ON pr.id=p.product_id`
 
@@ -190,6 +190,7 @@ func (s *service) paymentDetail(r *http.Request, id string) (map[string]any, err
 		logs = append(logs, json.RawMessage(l))
 	}
 	out["logs"] = logs
+	out["subscriptionCheck"] = s.subscriptionCheckFor(r.Context(), id)
 	productID, _ := out["productId"].(string)
 	if product, err := s.fetchResource(r.Context(), s.db, resourceByName("products"), productID); err == nil {
 		out["product"] = product

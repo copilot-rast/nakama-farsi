@@ -152,6 +152,7 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	go svc.reconcileLoop(ctx)
 	go svc.eventLoop(ctx)
 	go svc.onlineLoop(ctx)
+	go svc.renewalLoop(ctx)
 	logger.Info("Economy module registered (uploads: %s storage)", cfg.storage.Driver)
 	return nil
 }

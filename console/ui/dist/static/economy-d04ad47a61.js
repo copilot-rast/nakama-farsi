@@ -900,6 +900,29 @@ var MESSAGES = {
     'f.ps.ack.hint': 'گوگل خرید تأییدنشده را بعد از سه روز پس می‌دهد.',
     'f.ps.stripeTolerance': 'بیشترین سن امضای وب‌هوک استرایپ (ثانیه)',
     'f.ps.stripeTolerance.hint': 'از ۳۰ تا ۳۶۰۰؛ پیش‌فرض ۳۰۰.',
+    'f.ps.renewal': 'تمدید اشتراک بازار',
+    'f.ps.renewalCheck': 'بررسی تمدید اشتراک‌ها از طرف سرور',
+    'f.ps.renewalCheck.hint': 'سرور اشتراک‌های بازار نزدیک به پایان دوره را از بازار می‌پرسد و اگر تمدید شده باشد، دورهٔ تازه را ثبت می‌کند و جایزه را می‌دهد.',
+    'f.ps.renewalInterval': 'فاصلهٔ هر دور بررسی (دقیقه)',
+    'f.ps.renewalInterval.hint': 'از ۱۵ تا ۱۰۰۸۰؛ پیش‌فرض ۳۶۰.',
+    'f.ps.renewalLookAhead': 'شروع بررسی پیش از پایان دوره (ساعت)',
+    'f.ps.renewalLookAhead.hint': 'از ۱ تا ۷۲۰؛ پیش‌فرض ۲۴.',
+    'f.ps.renewalGrace': 'ادامهٔ بررسی بعد از پایان دوره (روز)',
+    'f.ps.renewalGrace.hint': 'از ۰ تا ۶۰؛ پیش‌فرض ۳.',
+    'f.ps.renewalMax': 'بیشترین اشتراک در هر دور',
+    'f.ps.renewalMax.hint': 'از ۱ تا ۵۰۰۰؛ پیش‌فرض ۲۰۰.',
+    'pay.renewedByServer': 'تمدید از طرف سرور',
+    'pay.renewalOf': 'دورهٔ قبلی',
+    'pay.subCheck': 'آخرین بررسی تمدید',
+    'pay.subCheck.renewed': 'تمدید شد',
+    'pay.subCheck.already_recorded': 'این دوره قبلاً ثبت شده بود',
+    'pay.subCheck.unchanged': 'هنوز تمدید نشده',
+    'pay.subCheck.cancelled': 'اشتراک لغو شده',
+    'pay.subCheck.expired': 'اشتراک تمام شده',
+    'pay.subCheck.invalid': 'بازار این خرید را نمی‌شناسد',
+    'pay.subCheck.unavailable': 'بازار در دسترس نبود؛ دور بعد دوباره',
+    'pay.subCheck.other_user': 'اشتراک مال حساب دیگری است',
+    'pay.subCheck.no_sku': 'محصول شناسهٔ بازار ندارد',
     'pay.request': 'درخواست',
     'pay.response': 'پاسخ',
     'pay.duration': '{n} میلی‌ثانیه',
@@ -7989,6 +8012,29 @@ var MESSAGES = {
     'f.ps.ack.hint': 'Google refunds purchases that are not acknowledged within three days.',
     'f.ps.stripeTolerance': 'Oldest Stripe webhook signature (seconds)',
     'f.ps.stripeTolerance.hint': '30 to 3600; default 300.',
+    'f.ps.renewal': 'Bazaar subscription renewal',
+    'f.ps.renewalCheck': 'Server checks subscription renewals',
+    'f.ps.renewalCheck.hint': 'The server asks Bazaar about subscriptions near the end of their period; when one was renewed it records the new period and gives the prize.',
+    'f.ps.renewalInterval': 'Time between passes (minutes)',
+    'f.ps.renewalInterval.hint': '15 to 10080; default 360.',
+    'f.ps.renewalLookAhead': 'Start checking before the period ends (hours)',
+    'f.ps.renewalLookAhead.hint': '1 to 720; default 24.',
+    'f.ps.renewalGrace': 'Keep checking after the period ends (days)',
+    'f.ps.renewalGrace.hint': '0 to 60; default 3.',
+    'f.ps.renewalMax': 'Most subscriptions per pass',
+    'f.ps.renewalMax.hint': '1 to 5000; default 200.',
+    'pay.renewedByServer': 'Renewed by the server',
+    'pay.renewalOf': 'Previous period',
+    'pay.subCheck': 'Last renewal check',
+    'pay.subCheck.renewed': 'Renewed',
+    'pay.subCheck.already_recorded': 'This period was already recorded',
+    'pay.subCheck.unchanged': 'Not renewed yet',
+    'pay.subCheck.cancelled': 'Subscription cancelled',
+    'pay.subCheck.expired': 'Subscription ended',
+    'pay.subCheck.invalid': 'Bazaar does not know this purchase',
+    'pay.subCheck.unavailable': 'Bazaar was unreachable; next pass retries',
+    'pay.subCheck.other_user': 'Subscription belongs to another account',
+    'pay.subCheck.no_sku': 'Product has no Bazaar SKU',
     'pay.request': 'Request',
     'pay.response': 'Response',
     'pay.duration': '{n} ms',
@@ -17466,7 +17512,16 @@ function paymentStatus(it) {
   return h('div', { class: 'flex flex-wrap gap-1' },
     tag(t('status.' + it.status), STATUS_COLOR[it.status]),
     it.status === 'success' && !it.rewardGranted && !it.refundStatus ? tag(t('pay.reward.notGranted'), 'error') : null,
-    it.refundStatus ? tag(t('pay.refund.' + it.refundStatus), it.refundStatus === 'needed' ? 'warning' : 'secondary') : null);
+    it.refundStatus ? tag(t('pay.refund.' + it.refundStatus), it.refundStatus === 'needed' ? 'warning' : 'secondary') : null,
+    it.renewalOf ? tag(t('pay.renewedByServer'), 'primary') : null);
+}
+
+function subscriptionCheckCell(c) {
+  if (!c || !c.result) return null;
+  var tone = c.result === 'renewed' ? 'success' : c.result === 'unavailable' ? 'warning' : 'secondary';
+  return h('div', { class: 'flex flex-wrap items-center gap-2', 'data-sub-check': c.result },
+    tag(has('pay.subCheck.' + c.result) ? t('pay.subCheck.' + c.result) : c.result, tone),
+    c.checkedAt ? h('span', { class: 'text-xs text-secondary-500 whitespace-nowrap', text: fmtDate(c.checkedAt) }) : null);
 }
 
 function dl(rows) {
@@ -17547,6 +17602,8 @@ function paymentDetail(container, id) {
       ['pay.reward.error', p.rewardError ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.rewardError }) : null],
       ['pay.error', p.error ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.error }) : null],
       ['pay.outcome', p.outcome ? mono(p.outcome) : null],
+      ['pay.renewalOf', p.renewalOf ? h('a', { href: hashFor('payments', p.renewalOf), class: 'eco-link', 'data-payment-renewal-of': '' }, mono(String(p.renewalOf).slice(0, 8))) : null],
+      ['pay.subCheck', subscriptionCheckCell(p.subscriptionCheck)],
       ['pay.grantAttempts', p.status === 'success' && !p.rewardGranted ? h('span', { class: 'tabular-nums', text: fmtNum(p.grantAttempts || 0) }) : null],
       ['pay.grantRetryAt', p.status === 'success' && !p.rewardGranted && p.grantRetryAt ? dateCell(p.grantRetryAt) : null]
     ])));
@@ -18244,6 +18301,16 @@ var PAYMENT_SETTINGS_FIELDS = [
   { name: 'pendingMinutes', type: 'number', label: 'f.ps.pending', hint: 'f.ps.pending.hint', required: true, min: 0, max: 10080 },
   { name: 'expiredReceipts', type: 'select', label: 'f.ps.expired', hint: 'f.ps.expired.hint', required: true, noPlaceholder: true, options: opts('ps.expired.', ['verified', 'refuse']) },
   { name: 'closeSandboxOnOff', type: 'bool', inline: true, label: 'f.ps.sandbox', hint: 'f.ps.sandbox.hint' },
+  { type: 'heading', label: 'f.ps.renewal' },
+  { name: 'renewalCheck', type: 'bool', inline: true, label: 'f.ps.renewalCheck', hint: 'f.ps.renewalCheck.hint' },
+  { type: 'row', fields: [
+    { name: 'renewalIntervalMinutes', type: 'number', label: 'f.ps.renewalInterval', hint: 'f.ps.renewalInterval.hint', required: true, min: 15, max: 10080 },
+    { name: 'renewalMaxPerPass', type: 'number', label: 'f.ps.renewalMax', hint: 'f.ps.renewalMax.hint', required: true, min: 1, max: 5000 }
+  ] },
+  { type: 'row', fields: [
+    { name: 'renewalLookAheadHours', type: 'number', label: 'f.ps.renewalLookAhead', hint: 'f.ps.renewalLookAhead.hint', required: true, min: 1, max: 720 },
+    { name: 'renewalGraceDays', type: 'number', label: 'f.ps.renewalGrace', hint: 'f.ps.renewalGrace.hint', required: true, min: 0, max: 60 }
+  ] },
   { type: 'heading', label: 'f.ps.stores' },
   { name: 'liveAcceptsTestPurchases', type: 'bool', inline: true, label: 'f.ps.liveTest', hint: 'f.ps.liveTest.hint' },
   { type: 'row', fields: [
@@ -18263,7 +18330,7 @@ function paymentSettingsPage(container) {
   clear(container).appendChild(frame.el);
   var page = apiPage(paymentSettingsCall, '/payment-settings', null, PAYMENT_SETTINGS_FIELDS, { id: 'payments', fixPayload: function (p) {
     delete p.updatedAt;
-    ['retryMinutes', 'maxAttempts', 'onceHoldMinutes', 'stripeToleranceSeconds', 'pendingMinutes'].forEach(function (k) { p[k] = Number(p[k]); });
+    ['retryMinutes', 'maxAttempts', 'onceHoldMinutes', 'stripeToleranceSeconds', 'pendingMinutes', 'renewalIntervalMinutes', 'renewalLookAheadHours', 'renewalGraceDays', 'renewalMaxPerPass'].forEach(function (k) { p[k] = Number(p[k]); });
     return p;
   } });
   frame.content.appendChild(page.el);
@@ -18271,6 +18338,11 @@ function paymentSettingsPage(container) {
 }
 
 CUSTOM_PAGES['payment-settings'] = function (root) { paymentSettingsPage(root); };
+
+function paymentSearchItems() {
+  if (!pageAllowed('payment-settings')) return [];
+  return [{ label: t('f.ps.renewal'), href: hashFor('payment-settings'), group: t('pal.payment-settings'), icon: 'sliders' }];
+}
 
 var CHANNELS = ['in_app', 'push', 'push_in_app', 'sms', 'email'];
 var CHANNEL_ICON = { in_app: 'notifications', push: 'push', push_in_app: 'push', sms: 'comments', email: 'send' };
@@ -37863,7 +37935,7 @@ window.NakamaConsole = {
   areaModel: areaModel,
   areaAt: function (hash) { return areaAt(hash === undefined ? location.hash : hash); },
   areaSearch: function () { return token() ? areaSearch() : []; },
-  searchItems: function () { return token() ? (typeof stealthSearchItems === 'function' ? stealthSearchItems() : []).concat(typeof taskSearchItems === 'function' ? taskSearchItems() : []) : []; },
+  searchItems: function () { return token() ? (typeof stealthSearchItems === 'function' ? stealthSearchItems() : []).concat(typeof taskSearchItems === 'function' ? taskSearchItems() : []).concat(typeof paymentSearchItems === 'function' ? paymentSearchItems() : []) : []; },
   navGroups: {
     isOpen: function (section, group) { return navGroupOpen(section, group); },
     set: function (section, group, open) { setNavGroupOpen(section, group, !!open); schedule(); }

@@ -124,6 +124,27 @@ Payment settings (`GET/PUT /payment-settings`, «پرداخت‌ها ← تنظ�
 | `googleAcknowledge` | `true` | acknowledge Google purchases after the grant |
 | `stripeToleranceSeconds` | `300` | oldest accepted webhook signature, 30..3600 |
 
+## Bazaar subscription renewal by the server (2026-12-03)
+
+Before this, a renewed Bazaar subscription was recorded only when the app called `economy_purchase_review` or `economy_purchase_submit` again. Now a background job also renews on its own. The app flows are unchanged; the job only reads successful Bazaar subscription payments.
+
+- Loop: `renewalLoop` ticks every minute on every node. A pass runs only when `renewalCheck` is on and the node wins the single row `economy_subscription_renewal_pass` (`INSERT … ON CONFLICT DO UPDATE SET last_pass_at=now() WHERE last_pass_at <= now() - renewalIntervalMinutes`), so one node runs a pass per interval in a cluster. The pass summary (`{checked, results}`) is saved on that row.
+- Candidates (Bazaar only; in `renewalMethods`): successful `bazaar` payments whose `store_token` ends in `#<validUntilMs>` and whose product is still `is_subscription`. The latest period per (user, product, base token) is taken; it is checked when its end is between `now - renewalGraceDays` and `now + renewalLookAheadHours`, and only when `payment.sandbox` equals the method's current `sandbox` flag. Oldest-checked first, at most `renewalMaxPerPass`. The method must be configured (or in sandbox).
+- Token sent to Bazaar: `economy_payment.store_check_token` (the token the store was asked with; new column, filled by `finishStore` for subscription stores, tokens up to 4096 chars), else the last `store_validate` log token of that payment, else the base of `store_token`. The call is the same `validateStore` (`GET …/api/applications/{package}/subscriptions/{sku}/purchases/{token}`); in sandbox no call is made and the period is `now + 30 days`, as for the app.
+- Renewed (`validUntilTimestampMsec` later than the stored period and still in the future): a new `success` payment is inserted with the same user, product, method, sandbox flag and prices, `store_token = "{linkedSubscriptionToken ?? token}#{validUntilMs}"` (the same key the app path makes), `outcome='paid'`, `renewal_of` = the previous payment, then granted through `grantPayment` (prize with `source_type=payment`, `purchase_completed` event, activity `purchase/completed`). The insert is `ON CONFLICT (method, store_token) DO NOTHING`, so a period the app already recorded, or a later app review/submit of the same period, never grants twice (review returns the server's payment; a submit with a new payment id gets `TOKEN_ALREADY_USED`). If the grant fails the reward retry worker takes it like any paid payment. A base token used by another user is skipped (`other_user`).
+- Not renewed: nothing changes. Results kept per subscription in `economy_subscription_check (method, base_token)`: `renewed`, `already_recorded`, `unchanged`, `cancelled` (`autoRenewing:false`), `expired` (period over), `invalid` (store rejected the token), `unavailable` (network, 429, 5xx, credentials; checked again next pass, never marks anything failed), `other_user`, `no_sku`. Live calls also update the method's store health (source `renewal`).
+- Console: payment detail has `renewalOf` and `subscriptionCheck` (last result of its subscription); the list/detail status shows «تمدید از طرف سرور» for server renewals.
+
+| key | default | meaning |
+|---|---|---|
+| `renewalCheck` | `true` | server checks Bazaar subscription renewals |
+| `renewalIntervalMinutes` | `360` | time between passes, 15..10080 |
+| `renewalLookAheadHours` | `24` | start checking this long before a period ends, 1..720 |
+| `renewalGraceDays` | `3` | keep checking this long after a period ended, 0..60 |
+| `renewalMaxPerPass` | `200` | most subscriptions checked in one pass, 1..5000 |
+
+Schema (`20270222000000-economy-subscription-renewal.sql`): `economy_payment.store_check_token`, `economy_payment.renewal_of`, partial index `economy_payment_subscription_idx`, tables `economy_subscription_check`, `economy_subscription_renewal_pass`. Google Play and Apple are not renewed by the server yet.
+
 ## Client RPCs (game, user session)
 
 All take/return JSON. Errors use Nakama runtime errors with a stable `message` code (UPPER_SNAKE).

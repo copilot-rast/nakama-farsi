@@ -956,7 +956,11 @@ func (s *service) finishStore(ctx context.Context, p payment, product productVie
 	if check.StoreKey != "" {
 		key = check.StoreKey
 	}
+	checkToken := ""
 	if subscribedVia(product, p.Method) {
+		if len(token) <= 4096 {
+			checkToken = token
+		}
 		if check.ValidUntil == nil {
 			return nil, conflict("TOKEN_NOT_VERIFIED", "the store did not return the subscription period")
 		}
@@ -982,7 +986,7 @@ func (s *service) finishStore(ctx context.Context, p payment, product productVie
 			return nil, conflict("TOKEN_ALREADY_USED", "this store order was already used")
 		}
 	}
-	won, err := s.markSuccess(ctx, p, successFields{StoreToken: key, RefID: check.RefID, Outcome: "paid", Allowed: []string{"pending", "expired"}})
+	won, err := s.markSuccess(ctx, p, successFields{StoreToken: key, CheckToken: checkToken, RefID: check.RefID, Outcome: "paid", Allowed: []string{"pending", "expired"}})
 	if _, unique := isUniqueViolation(err); unique {
 		return nil, conflict("TOKEN_ALREADY_USED", "this purchase token was already used")
 	}

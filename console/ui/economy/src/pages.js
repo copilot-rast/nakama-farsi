@@ -482,7 +482,16 @@ function paymentStatus(it) {
   return h('div', { class: 'flex flex-wrap gap-1' },
     tag(t('status.' + it.status), STATUS_COLOR[it.status]),
     it.status === 'success' && !it.rewardGranted && !it.refundStatus ? tag(t('pay.reward.notGranted'), 'error') : null,
-    it.refundStatus ? tag(t('pay.refund.' + it.refundStatus), it.refundStatus === 'needed' ? 'warning' : 'secondary') : null);
+    it.refundStatus ? tag(t('pay.refund.' + it.refundStatus), it.refundStatus === 'needed' ? 'warning' : 'secondary') : null,
+    it.renewalOf ? tag(t('pay.renewedByServer'), 'primary') : null);
+}
+
+function subscriptionCheckCell(c) {
+  if (!c || !c.result) return null;
+  var tone = c.result === 'renewed' ? 'success' : c.result === 'unavailable' ? 'warning' : 'secondary';
+  return h('div', { class: 'flex flex-wrap items-center gap-2', 'data-sub-check': c.result },
+    tag(has('pay.subCheck.' + c.result) ? t('pay.subCheck.' + c.result) : c.result, tone),
+    c.checkedAt ? h('span', { class: 'text-xs text-secondary-500 whitespace-nowrap', text: fmtDate(c.checkedAt) }) : null);
 }
 
 function dl(rows) {
@@ -563,6 +572,8 @@ function paymentDetail(container, id) {
       ['pay.reward.error', p.rewardError ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.rewardError }) : null],
       ['pay.error', p.error ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.error }) : null],
       ['pay.outcome', p.outcome ? mono(p.outcome) : null],
+      ['pay.renewalOf', p.renewalOf ? h('a', { href: hashFor('payments', p.renewalOf), class: 'eco-link', 'data-payment-renewal-of': '' }, mono(String(p.renewalOf).slice(0, 8))) : null],
+      ['pay.subCheck', subscriptionCheckCell(p.subscriptionCheck)],
       ['pay.grantAttempts', p.status === 'success' && !p.rewardGranted ? h('span', { class: 'tabular-nums', text: fmtNum(p.grantAttempts || 0) }) : null],
       ['pay.grantRetryAt', p.status === 'success' && !p.rewardGranted && p.grantRetryAt ? dateCell(p.grantRetryAt) : null]
     ])));
@@ -1260,6 +1271,16 @@ var PAYMENT_SETTINGS_FIELDS = [
   { name: 'pendingMinutes', type: 'number', label: 'f.ps.pending', hint: 'f.ps.pending.hint', required: true, min: 0, max: 10080 },
   { name: 'expiredReceipts', type: 'select', label: 'f.ps.expired', hint: 'f.ps.expired.hint', required: true, noPlaceholder: true, options: opts('ps.expired.', ['verified', 'refuse']) },
   { name: 'closeSandboxOnOff', type: 'bool', inline: true, label: 'f.ps.sandbox', hint: 'f.ps.sandbox.hint' },
+  { type: 'heading', label: 'f.ps.renewal' },
+  { name: 'renewalCheck', type: 'bool', inline: true, label: 'f.ps.renewalCheck', hint: 'f.ps.renewalCheck.hint' },
+  { type: 'row', fields: [
+    { name: 'renewalIntervalMinutes', type: 'number', label: 'f.ps.renewalInterval', hint: 'f.ps.renewalInterval.hint', required: true, min: 15, max: 10080 },
+    { name: 'renewalMaxPerPass', type: 'number', label: 'f.ps.renewalMax', hint: 'f.ps.renewalMax.hint', required: true, min: 1, max: 5000 }
+  ] },
+  { type: 'row', fields: [
+    { name: 'renewalLookAheadHours', type: 'number', label: 'f.ps.renewalLookAhead', hint: 'f.ps.renewalLookAhead.hint', required: true, min: 1, max: 720 },
+    { name: 'renewalGraceDays', type: 'number', label: 'f.ps.renewalGrace', hint: 'f.ps.renewalGrace.hint', required: true, min: 0, max: 60 }
+  ] },
   { type: 'heading', label: 'f.ps.stores' },
   { name: 'liveAcceptsTestPurchases', type: 'bool', inline: true, label: 'f.ps.liveTest', hint: 'f.ps.liveTest.hint' },
   { type: 'row', fields: [
@@ -1279,7 +1300,7 @@ function paymentSettingsPage(container) {
   clear(container).appendChild(frame.el);
   var page = apiPage(paymentSettingsCall, '/payment-settings', null, PAYMENT_SETTINGS_FIELDS, { id: 'payments', fixPayload: function (p) {
     delete p.updatedAt;
-    ['retryMinutes', 'maxAttempts', 'onceHoldMinutes', 'stripeToleranceSeconds', 'pendingMinutes'].forEach(function (k) { p[k] = Number(p[k]); });
+    ['retryMinutes', 'maxAttempts', 'onceHoldMinutes', 'stripeToleranceSeconds', 'pendingMinutes', 'renewalIntervalMinutes', 'renewalLookAheadHours', 'renewalGraceDays', 'renewalMaxPerPass'].forEach(function (k) { p[k] = Number(p[k]); });
     return p;
   } });
   frame.content.appendChild(page.el);
@@ -1287,3 +1308,8 @@ function paymentSettingsPage(container) {
 }
 
 CUSTOM_PAGES['payment-settings'] = function (root) { paymentSettingsPage(root); };
+
+function paymentSearchItems() {
+  if (!pageAllowed('payment-settings')) return [];
+  return [{ label: t('f.ps.renewal'), href: hashFor('payment-settings'), group: t('pal.payment-settings'), icon: 'sliders' }];
+}

@@ -140,6 +140,7 @@ type successFields struct {
 	RefID      string
 	Card       string
 	StoreToken string
+	CheckToken string
 	Outcome    string
 	Allowed    []string
 }
@@ -160,8 +161,8 @@ func (s *service) markSuccess(ctx context.Context, p payment, f successFields) (
 			}
 			res, err := tx.ExecContext(ctx, `UPDATE economy_payment SET status='success', ref_id=COALESCE(NULLIF($2,''), ref_id), card_mask=COALESCE(NULLIF($3,''), card_mask),
 				store_token=COALESCE(NULLIF($4,''), store_token), outcome=$5, error=NULL, verified_at=now(), updated_at=now(), once_key=COALESCE(once_key, `+once+`),
-				reward_error=NULLIF($7,'')
-				WHERE id=$1 AND status = ANY($6)`, p.ID, f.RefID, f.Card, f.StoreToken, outcome, allowed, rewardErr)
+				reward_error=NULLIF($7,''), store_check_token=COALESCE(NULLIF($8,''), store_check_token)
+				WHERE id=$1 AND status = ANY($6)`, p.ID, f.RefID, f.Card, f.StoreToken, outcome, allowed, rewardErr, f.CheckToken)
 			if err != nil {
 				return err
 			}
