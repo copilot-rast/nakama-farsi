@@ -122,6 +122,46 @@ Players sign in with a mobile number and a one-time SMS code sent through the pr
 
 `GET/PUT /v2/console/publication/otp/settings` (full replace; the GET also lists the SMS providers for the picker; errors `INVALID_VALUE`, `PROVIDER_NOT_FOUND`, `PROVIDER_NOT_SMS`, `OTP_MESSAGE_NEEDS_CODE`, translated-text errors) and `GET /v2/console/publication/otp?q&status&page&limit` (recent requests with username, plus `phoneAccounts` and `last24h` counts; `q` matches the number with or without `+`/leading zero; the hash is never returned). ACL `NOTIFICATION` like the rest of publication. The project settings section «ورود با پیامک» is described in `docs/base/spec.md` (Accounts).
 
+## Shad SSO login (Sakoo SSO, شاد)
+
+Players open the game from inside the Shad app. Sakoo signs them in and sends them to the game's return URL with `userHash` and `ssoLinkId` in the query; the game hands both to the server, the server reads the person from Sakoo's merchant API and signs them into a Nakama account. Code in `integrations/publication/shad.go`, migration `20270221000000-publication-shad-sso.sql` (Up re-runnable, Down raises).
+
+### Provider API (merchant guide v2.0)
+
+- Base URL `https://sso-api.noyanet.com` (setting). Every call is server to server; the merchant username, password and token never reach a client.
+- `POST /api/v1/merchant/login {username, password}` → `{data: {access_token}}`. 400 missing fields, 401 wrong credentials.
+- `GET /api/v1/merchant/user?ssoLinkId&userHash` (Bearer) → `{data: {uuid, userHash, shadIdentifier, firstName, lastName, role}}`. `uuid` and `shadIdentifier` are the same for every role of one Shad account; `userHash` is per role. `role` is `Manager`, `Teacher`, `Student` or `user` (main Shad account), compared case-insensitively. Only the first successful fetch of one return URL answers; a repeat (even at once), a fetch after the link's window (10 minutes for the Rakhtkan link) or a mismatched pair answers 404. 400 missing/invalid values (`ssoLinkId` must be a UUID), 401 token missing/expired (fetch a new token and retry).
+- Reports (GET, Bearer, optional `link_id`, `from`, `to` = Gregorian `YYYY-MM-DD` Tehran days, `to` included, default the last Jalali month): `/api/v1/merchant/reports/{summary,hourly,daily,weekly,monthly,links}`. Series points carry `bucket_start` (Gregorian) and `label` (Jalali); weeks run Saturday to Friday, months are whole Jalali months. 400 bad date, 401 token, 404 `link_not_found`.
+- Errors are `{error}` or `{errors: {field: message}}`, some with `code`.
+
+### Data
+
+- `publication_shad_settings` (single row `id = 1`, created on first save; defaults apply without it): `is_enabled` (false), `base_url` (`https://sso-api.noyanet.com`; https, or http only for a loopback test server), `username` (''), `password` (sealed with the publication key like provider secrets; '' = none), `password_hint` (`…` + last 4), `password_set_at`, `roles` (all four: `manager`, `teacher`, `student`, `user`), `link_ids` (empty = any link of the merchant; UUIDs, at most 100), `identity` (`uuid` default | `userHash`), `name_every_login` (false), `timeout_seconds` 2–60 (10).
+- `publication_shad_account`: one row per mapping key: `key` (`uuid:<uuid>` or `hash:<userHash>`), `uuid`, `user_hash` (last seen), `shad_identifier`, `role`, `first_name`, `last_name`, `link_id`, `user_id` → users on delete cascade, `login_key`, `logins`, `created_at`, `last_login_at`.
+
+### Client RPCs (user session; a game signs in as a device guest first, like phone login)
+
+| RPC | Input | Output |
+|---|---|---|
+| `publication_shad_login` | `{userHash, ssoLinkId, link?}` | `{token, expiresAt, loginKey, userId, username, displayName, created, linked, profile: {firstName, lastName, role}}` |
+| `publication_shad_status` | `{}` | `{enabled, linked, profile?}` (`profile` = the caller's last Shad role and name) |
+
+- Order: settings off → `SSO_DISABLED`; bad `userHash` (empty, >512, spaces) or `ssoLinkId` (not a UUID) → `SSO_BAD_REQUEST`; link not in the allow-list → `SSO_LINK_NOT_ALLOWED`; no username/password → `SSO_NOT_CONFIGURED`. None of these call Sakoo, so the return URL stays usable.
+- Then the user fetch (consumes the return URL): 404 → `SSO_LINK_EXPIRED`; 400 → `SSO_BAD_REQUEST`; merchant login refused → `SSO_MERCHANT_LOGIN_FAILED`; network, timeout, 5xx, a second 401 or an answer without `uuid`/`userHash` → `SSO_PROVIDER_ERROR`. Role not allowed → `SSO_ROLE_NOT_ALLOWED` (nothing stored).
+- Account, in one transaction with an advisory lock on the Shad `uuid`: the mapping key follows `identity` (`uuid`: one game account per Shad person whatever the role; `userHash`: one per role). Not found by key: `uuid` mode reuses the oldest row with the same `uuid`, `userHash` mode the oldest row with the same `user_hash` (so switching the setting does not orphan players). Found → that account (`ACCOUNT_DISABLED` if banned). Not found with `link: true` → the caller's own account (a guest keeps progress; `ACCOUNT_HAS_SHAD` when it is already joined to another Shad account); without `link` → a new account via `AuthenticateCustom`. Then `restrict.RefuseSuspended` (`ACCOUNT_SUSPENDED`).
+- Display name: `firstName lastName` on a new account, on a linked account whose display name is empty, and on every login when `name_every_login` is on.
+- Session: like phone login. `loginKey` = `sh_` + 40 hex, the account's custom id; the front calls `authenticateCustom(loginKey, false)` for a session with a refresh token. It is empty for a linked account that already had its own custom id (use `token`). Login policy: custom ids starting `sh_` are not governed by the «روش‌های ورود» method switches (`loginpolicy.MethodShad`); the Shad switch here governs new sign-ins.
+- Token: one cached merchant token per node, keyed by base URL + username + password, reused until its JWT `exp` minus 30 s (an opaque token for an hour) or until a 401. Concurrent callers wait on one merchant login; on a 401 only the caller holding the refused token fetches a new one and retries once.
+- Logs never contain the password, the token or a full `userHash` (first and last 4 characters only). Events: player event `login` with `method: shad`, activity `signin` action `shad`.
+
+### Console
+
+- `GET/PUT /v2/console/publication/shad/settings` (full replace; `password` is write-only: empty keeps the saved one, `clearPassword: true` removes it; the GET adds `passwordSet`, `passwordHint`, `accounts`, `people`, `last24h`; turning it on without username and password → `SSO_NOT_CONFIGURED`; errors `INVALID_URL`, `INVALID_VALUE`, `INVALID_LINK_ID`, `SSO_ROLES_REQUIRED`). The audit log masks `password`.
+- `POST /v2/console/publication/shad/test {baseUrl?, username?, password?, timeoutSeconds?}`: merchant login only, with the typed values over the saved ones; `{ok, ms, baseUrl, tokenExpiresAt?}` or `SSO_MERCHANT_LOGIN_FAILED` / `SSO_PROVIDER_ERROR` / `SSO_NOT_CONFIGURED`. It does not touch the cached token.
+- `GET /v2/console/publication/shad/reports/{summary|hourly|daily|weekly|monthly|links}?from&to&linkId` → `{kind, from, to, linkId, data}` (`data` = the provider's `data`). Local checks: `INVALID_DATE` (not a Gregorian date, year outside 2000–2100, so a Jalali date is caught), `INVALID_RANGE`, `INVALID_LINK_ID`; provider 404 → `SSO_LINK_NOT_FOUND`, 400 → `SSO_REPORT_BAD_REQUEST`.
+- `GET /v2/console/publication/shad/accounts?q&role&userId&page&limit`: mappings with username.
+- ACL `NOTIFICATION`. Page: Project settings › «ورود با شاد» (`#/project-settings/shad`, group «حساب و ورود», Ctrl K), tabs «تنظیمات» (form + «آزمایش اتصال») and «گزارش‌ها» (`?tab=reports`: 7/30/90 days, daily/weekly/monthly, link filter when the allow-list has links; summary tiles, line chart, table, per-link table). The player card shows «شاد» (role, name, last login) when the player has a mapping (`shad` in `GET /v2/console/base/players/{id}`).
+
 ## In-app notifications from other plugins (phase 5)
 
 `internal/inapp` holds one sender that the publication plugin registers at start (`inapp.SetSender`). Base calls `inapp.Send` for support replies: the message becomes a normal `in_app` notification to the listed users (translated title and body, optional action), created by `support:<agent>`, delivered by the worker and shown in the inbox like any other. When the publication plugin is not loaded the support code only sends its live notice. A message may ask for `Channel: "push_in_app"` (friend gifts use it when the admin picks «صندوق پیام و پوش»); anything else is `in_app`.
