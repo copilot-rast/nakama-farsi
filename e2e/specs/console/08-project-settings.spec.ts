@@ -20,6 +20,7 @@ const SECTIONS: [string, string, string][] = [
   ['accounts', 'قوانین حساب', '[data-settings-form="accounts"] form'],
   ['friends', 'قوانین دوستی', '[data-settings-form="friends"] form'],
   ['otp', 'ورود با پیامک', '[data-settings-form="otp"] form'],
+  ['shad', 'ورود با شاد', '[data-settings-form="shad"] form'],
   ['app-versions', 'نسخه‌های برنامه', 'table.eco-table'],
   ['categories', 'دسته‌بندی‌ها', 'table.eco-table'],
   ['tags', 'تگ‌ها', 'table.eco-table'],
