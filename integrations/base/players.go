@@ -174,6 +174,15 @@ func (s *service) playerGet(w http.ResponseWriter, r *http.Request) {
 	if verified.Valid {
 		out["phoneVerifiedAt"] = verified.Time
 	}
+	var shadRole, shadFirst, shadLast string
+	var shadAt sql.NullTime
+	if err := s.db.QueryRowContext(r.Context(), `SELECT role, first_name, last_name, last_login_at FROM publication_shad_account WHERE user_id=$1 ORDER BY last_login_at DESC LIMIT 1`, id).Scan(&shadRole, &shadFirst, &shadLast, &shadAt); err != nil && !errors.Is(err, sql.ErrNoRows) {
+		s.writeError(w, err)
+		return
+	}
+	if shadAt.Valid {
+		out["shad"] = map[string]any{"role": shadRole, "firstName": shadFirst, "lastName": shadLast, "lastLoginAt": shadAt.Time}
+	}
 	out["history"] = history
 	out["reports"] = map[string]int64{"against": against, "by": by, "open": open}
 	out["playerReports"] = map[string]int64{"against": pAgainst, "by": pBy, "open": pOpen}

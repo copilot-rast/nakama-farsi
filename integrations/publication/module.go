@@ -41,6 +41,9 @@ type service struct {
 	now      func() time.Time
 	timeScan *timeScanGate
 
+	shadClient *http.Client
+	shadTokens *shadTokens
+
 	imageStore   objectstore.Store
 	imageBase    string
 	fetchPrivate bool
@@ -114,7 +117,8 @@ func newService(db *sql.DB, nk runtime.NakamaModule, logger runtime.Logger, cfg 
 	for k, v := range defaultBaseURLs {
 		urls[k] = v
 	}
-	return &service{db: db, nk: nk, logger: logger, cfg: cfg, client: &http.Client{Timeout: 20 * time.Second}, baseURLs: urls, now: time.Now, timeScan: &timeScanGate{}}
+	return &service{db: db, nk: nk, logger: logger, cfg: cfg, client: &http.Client{Timeout: 20 * time.Second}, baseURLs: urls, now: time.Now, timeScan: &timeScanGate{},
+		shadClient: &http.Client{}, shadTokens: newShadTokens()}
 }
 
 func loadSettings(env map[string]string) (settings, error) {

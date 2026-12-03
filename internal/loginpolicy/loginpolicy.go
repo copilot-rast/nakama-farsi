@@ -19,11 +19,13 @@ const (
 	MethodSteam      = "steam"
 	MethodGameCenter = "gameCenter"
 	MethodPhone      = "phone"
+	MethodShad       = "shad"
 
 	CollisionLinkVerified = "link_verified"
 	CollisionRefuse       = "refuse"
 
 	PhoneKeyPrefix = "ph_"
+	ShadKeyPrefix  = "sh_"
 )
 
 func MethodNames() []string {
@@ -64,6 +66,8 @@ func (m Methods) Allowed(method string) bool {
 		return m.GameCenter
 	case MethodPhone:
 		return m.Phone
+	case MethodShad:
+		return true
 	}
 	return false
 }
@@ -171,6 +175,9 @@ func (s Settings) GoogleClientFor(platform string) string {
 func CustomMethod(customID string) string {
 	if strings.HasPrefix(customID, PhoneKeyPrefix) {
 		return MethodPhone
+	}
+	if strings.HasPrefix(customID, ShadKeyPrefix) {
+		return MethodShad
 	}
 	return MethodCustom
 }
