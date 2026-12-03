@@ -16332,9 +16332,14 @@ function buildForm(fields, values, ctx) {
     entry.def = f;
     entry.control = control;
     if (t2 === 'bool' && f.inline) {
+      var boolErr = h('p', { class: 'text-xs text-error-600 dark:text-error-400 mt-1', role: 'alert', hidden: true });
       entry.wrap = h('div', { class: 'mb-5 eco-field' }, control,
-        f.hint ? h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mt-1', text: t(f.hint) }) : null);
-      entry.wrap.setError = function () {};
+        f.hint ? h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mt-1', text: t(f.hint) }) : null, boolErr);
+      entry.wrap.setError = function (msg) {
+        boolErr.textContent = msg || '';
+        boolErr.hidden = !msg;
+        entry.wrap.classList.toggle('eco-invalid', !!msg);
+      };
     } else {
       var hintKey = f.lockOnEdit && values.id ? 'f.key.locked' : f.hint;
       entry.wrap = field(label, control, hintKey ? t(hintKey) : null, { optional: f.optional });
