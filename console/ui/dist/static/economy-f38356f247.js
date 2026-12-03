@@ -1565,7 +1565,7 @@ var MESSAGES = {
     'desc.shad': "بازیکن از داخل اپ شاد وارد بازی می‌شود. حساب مرچنت، نقش‌های مجاز، لینک‌ها و گزارش‌های سامانهٔ سکو.",
     'shad.tab.settings': "تنظیمات",
     'shad.tab.reports': "گزارش‌ها",
-    'f.shad.enabled': "ورود با شاد روشن است",
+    'f.shad.enabled': "ورود با شاد روشن باشد",
     'f.shad.enabled.hint': "تا خاموش است، بازی هیچ درخواستی به شاد نمی‌فرستد و بازیکن خطای SSO_DISABLED می‌گیرد.",
     'shad.merchant': "حساب مرچنت",
     'f.shad.baseUrl': "نشانی سرویس",
@@ -3152,6 +3152,8 @@ var MESSAGES = {
     'act.signin.custom': "با {method} وارد شد",
     'act.signin.email': "با {method} وارد شد",
     'act.signin.phone': "با {method} وارد شد",
+    'act.signin.shad': "با {method} وارد شد",
+    'act.method.shad': "شاد",
     'act.signin.google': "با {method} وارد شد",
     'act.signin.apple': "با {method} وارد شد",
     'act.signin.facebook': "با {method} وارد شد",
@@ -8652,7 +8654,7 @@ var MESSAGES = {
     'desc.shad': "Players come into the game from inside the Shad app. Merchant account, allowed roles, links and the Sakoo reports.",
     'shad.tab.settings': "Settings",
     'shad.tab.reports': "Reports",
-    'f.shad.enabled': "Shad login is on",
+    'f.shad.enabled': "Turn on Shad login",
     'f.shad.enabled.hint': "While off, the game sends nothing to Shad and players get SSO_DISABLED.",
     'shad.merchant': "Merchant account",
     'f.shad.baseUrl': "Service address",
@@ -10239,6 +10241,8 @@ var MESSAGES = {
     'act.signin.custom': "Signed in with {method}",
     'act.signin.email': "Signed in with {method}",
     'act.signin.phone': "Signed in with {method}",
+    'act.signin.shad': "Signed in with {method}",
+    'act.method.shad': "Shad",
     'act.signin.google': "Signed in with {method}",
     'act.signin.apple': "Signed in with {method}",
     'act.signin.facebook': "Signed in with {method}",
@@ -36224,7 +36228,7 @@ function shadPeriodLabel(r) {
 
 function shadReportSkeleton() {
   return h('div', { 'data-shad-skeleton': '' },
-    h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4' }, [0, 1, 2].map(function () {
+    h('div', { class: 'grid grid-cols-3 gap-3 mb-4' }, [0, 1, 2].map(function () {
       return h('div', { class: 'rounded-md border border-secondary-200 dark:border-secondary-700 px-3 py-2' }, bar('50%', 'h-3 mb-2'), bar('35%', 'h-6'));
     })),
     card(h('div', { class: 'p-4' }, bar('30%', 'h-4 mb-3'), bar('100%', 'h-40'))),
@@ -36247,7 +36251,7 @@ function shadReportsPane(box, settings) {
   var controls = h('div', { class: 'flex flex-wrap items-center gap-3 mb-4' },
     segmented(SHAD_RANGES.map(function (d) { return { value: String(d), label: t('shad.range', { n: fmtNum(d) }) }; }), String(st.days), function (v) { st.days = Number(v); load(); }, t('shad.range.label')),
     segmented(SHAD_SERIES.map(function (s) { return { value: s, label: t('shad.series.' + s) }; }), st.series, function (v) { st.series = v; load(); }, t('shad.series.label')),
-    links.length ? selectInput('', [{ value: '', label: t('shad.link.all') }].concat(links.map(function (l) { return { value: l, label: l }; })), function (v) { st.link = v || ''; load(); }, { label: t('shad.link.label'), placeholder: false }) : null,
+    links.length ? h('div', { class: 'max-w-full', style: 'width:16rem', 'data-shad-link-filter': '' }, selectInput('', [{ value: '', label: t('shad.link.all') }].concat(links.map(function (l) { return { value: l, label: l }; })), function (v) { st.link = v || ''; load(); }, { label: t('shad.link.label'), placeholder: false })) : null,
     refreshButton(function () { load(); }));
   box.appendChild(controls);
   box.appendChild(body);
@@ -36272,7 +36276,7 @@ function shadReportsPane(box, settings) {
   function paint(sum, series, perLink) {
     clear(body);
     var tiles = shadSummaryTiles(sum && sum.data);
-    body.appendChild(h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4', 'data-shad-summary': '' }, tiles.length ? tiles.map(function (x) {
+    body.appendChild(h('div', { class: 'grid grid-cols-3 gap-3 mb-4', 'data-shad-summary': '' }, tiles.length ? tiles.map(function (x) {
       var tile = statTile(shadMetricLabel(x.key), x.value);
       tile.setAttribute('data-shad-metric', x.key);
       return tile;
@@ -36284,12 +36288,12 @@ function shadReportsPane(box, settings) {
     if (!rows.length || !metrics.length) chartCard.appendChild(emptyBlock(t('shad.report.empty'), t('shad.report.empty.hint')));
     else chartCard.appendChild(inLineChart({ name: 'shad-' + st.series, title: t('shad.series.title.' + st.series), labels: rows.map(shadPeriodLabel), series: metrics.map(function (m) { return { key: m, name: shadMetricLabel(m), values: rows.map(function (r) { return Number(r[m] || 0); }) }; }) }));
     body.appendChild(card(chartCard));
-    if (rows.length && metrics.length) body.appendChild(h('div', { class: 'mt-4', 'data-shad-table': '' }, card(shadSeriesTable(rows, metrics, t('shad.col.period')))));
+    if (rows.length && metrics.length) body.appendChild(h('div', { class: 'mt-4', 'data-shad-table': '' }, shadSeriesTable(rows, metrics, t('shad.col.period'))));
     var lrows = shadRows(perLink && perLink.data);
     var lmetrics = shadMetrics(lrows);
     if (lrows.length && lmetrics.length) {
       body.appendChild(h('h3', { class: 'font-medium mt-6 mb-2', text: t('shad.links.title') }));
-      body.appendChild(h('div', { 'data-shad-links': '' }, card(shadSeriesTable(lrows, lmetrics, t('shad.col.link')))));
+      body.appendChild(h('div', { 'data-shad-links': '' }, shadSeriesTable(lrows, lmetrics, t('shad.col.link'))));
     }
   }
   load();

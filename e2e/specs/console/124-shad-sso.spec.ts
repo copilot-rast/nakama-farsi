@@ -4,7 +4,7 @@ import { expect, test } from '../../lib/fixtures';
 import { consoleApi, devicePlayer, pub, rpc, uid } from '../../lib/api';
 import { open, openSettings, psWindow, toasts } from '../../lib/console';
 import { sql } from '../../lib/db';
-import { API_URL, SERVER_KEY } from '../../lib/env';
+import { API_URL, CONSOLE_URL, SERVER_KEY } from '../../lib/env';
 
 const LINK = 'ae155cff-e083-48a9-be3d-5b4e1609fd0c';
 const PASSWORD = 'e2e-merchant-pass-9876';
@@ -179,9 +179,9 @@ test.describe('project settings: Shad login', () => {
     expect(refused.status).toBe(403);
     expect(JSON.stringify(refused.data)).toContain('SSO_ROLE_NOT_ALLOWED');
     await pub.put('/shad/settings', { ...st });
-    await open(page, '#/players/' + guest.id);
-    const cell = page.locator('[data-player-shad="student"]');
-    await expect(cell).toContainText('شاد');
+    await page.goto(CONSOLE_URL + '/#/players/' + guest.id);
+    const cell = page.locator('[data-player-shad="user"]');
+    await expect(cell).toContainText('کاربر اصلی شاد');
     await expect(cell).toContainText('سارا محمدی');
   });
 
