@@ -790,9 +790,6 @@ func validateProductShape(in *productInput) error {
 			if sku[m] == "" {
 				return badRequest("SKU_REQUIRED", "sku", m+" needs a sku")
 			}
-			if m == "myket" && in.IsSubscription {
-				return badRequest("SUBSCRIPTION_NOT_SUPPORTED", "isSubscription", "Myket subscriptions are not supported")
-			}
 		}
 	}
 	return nil

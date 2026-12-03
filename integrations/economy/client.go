@@ -203,7 +203,7 @@ func (s *service) rpcCatalog(ctx context.Context, userID, payload string) (any, 
 			"iconUrl": p.IconURL, "coverUrl": p.CoverURL, "priceToman": p.PriceToman, "finalToman": final, "coinPrice": p.CoinPrice,
 			"priceMinor": p.PriceMinor, "priceCurrency": nullText(p.PriceCurrency), "finalMinor": finalMinor,
 			"discountPercent": p.DiscountPercent, "tagDiscountPercent": p.TagDiscountPercent, "coinOriginal": coinOriginal, "storeFinalToman": storeFinal,
-			"paymentMethods": available, "sku": sku, "isSubscription": p.IsSubscription,
+			"paymentMethods": available, "sku": sku, "isSubscription": p.IsSubscription, "subscriptionMethods": subscriptionMethods(p, available),
 			"categoryKey": categoryKey, "tags": tags, "minLevel": p.MinLevel, "maxLevel": p.MaxLevel, "exclusive": len(p.AudienceTagIDs) > 0,
 			"isOneTime": p.IsOneTime, "owned": st.Owned, "levelLocked": st.LevelLocked, "bought": st.Count > 0, "purchaseCount": st.Count,
 			"requiresKey": st.Missing, "purchaseMessage": langs.Resolve(p.PurchaseMessage, lang), "items": prizeItemKeys(prize.Items),
@@ -830,7 +830,7 @@ func (s *service) rpcPurchaseReview(ctx context.Context, userID, payload string)
 		if err != nil {
 			return nil, conflict("DEVELOPER_PAYLOAD_MISMATCH", "the purchase does not belong to a known payment")
 		}
-	} else if product.IsSubscription || s.payloadOptional(ctx, in.Method) {
+	} else if subscribedVia(product, in.Method) || s.payloadOptional(ctx, in.Method) {
 		var id string
 		err = s.db.QueryRowContext(ctx, `SELECT id::text FROM economy_payment WHERE user_id=$1 AND product_id=$2 AND method=$3 AND status IN ('pending','expired') ORDER BY created_at DESC LIMIT 1`, userID, product.ID, in.Method).Scan(&id)
 		if errors.Is(err, sql.ErrNoRows) {
@@ -871,7 +871,7 @@ func (s *service) storeCheck(ctx context.Context, pm paymentMethod, sandbox bool
 		cfg[k] = v
 	}
 	cfg["sandbox"] = sandbox
-	check, err := s.validateStore(ctx, pm.Method, cfg, product.SKU[pm.Method], token, product.IsSubscription)
+	check, err := s.validateStore(ctx, pm.Method, cfg, product.SKU[pm.Method], token, subscribedVia(product, pm.Method))
 	if err != nil {
 		return check, err
 	}
@@ -945,7 +945,7 @@ func (s *service) settleStore(ctx context.Context, p payment, product productVie
 	if check.Payload != "" && check.Payload != p.ID {
 		return nil, conflict("DEVELOPER_PAYLOAD_MISMATCH", "the purchase does not belong to this payment")
 	}
-	if check.Payload == "" && !product.IsSubscription && !s.payloadOptional(ctx, p.Method) {
+	if check.Payload == "" && !subscribedVia(product, p.Method) && !s.payloadOptional(ctx, p.Method) {
 		return nil, conflict("DEVELOPER_PAYLOAD_MISMATCH", "the purchase has no developer payload")
 	}
 	return s.finishStore(ctx, p, product, token, check)
@@ -956,7 +956,7 @@ func (s *service) finishStore(ctx context.Context, p payment, product productVie
 	if check.StoreKey != "" {
 		key = check.StoreKey
 	}
-	if product.IsSubscription {
+	if subscribedVia(product, p.Method) {
 		if check.ValidUntil == nil {
 			return nil, conflict("TOKEN_NOT_VERIFIED", "the store did not return the subscription period")
 		}

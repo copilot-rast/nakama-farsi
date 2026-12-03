@@ -53,6 +53,7 @@ func TestProductShape(t *testing.T) {
 		{PaymentMethods: []string{"bazaar", "myket"}, SKU: map[string]string{"bazaar": "a.b", "myket": "c"}},
 		{PaymentMethods: []string{"zibal"}, PriceToman: price(1000), DiscountPercent: 100},
 		{PaymentMethods: []string{"bazaar"}, SKU: map[string]string{"bazaar": "vip"}, IsSubscription: true},
+		{PaymentMethods: []string{"bazaar", "myket"}, SKU: map[string]string{"bazaar": "vip", "myket": "vip"}, IsSubscription: true},
 	}
 	for i := range ok {
 		if err := validateProductShape(&ok[i]); err != nil {
@@ -65,7 +66,6 @@ func TestProductShape(t *testing.T) {
 		"SKU_REQUIRED":               {PaymentMethods: []string{"myket"}, SKU: map[string]string{"bazaar": "x"}},
 		"INVALID_PAYMENT_METHOD":     {PaymentMethods: []string{"paypal"}},
 		"INVALID_DISCOUNT":           {DiscountPercent: 101},
-		"SUBSCRIPTION_NOT_SUPPORTED": {PaymentMethods: []string{"myket"}, SKU: map[string]string{"myket": "v"}, IsSubscription: true},
 		"PRICE_TOO_LOW":              {PaymentMethods: []string{"zibal"}, PriceToman: price(150), DiscountPercent: 50},
 		"INVALID_PRICE":              {CoinPrice: &coinPrice{CurrencyKey: "coin", Amount: 0}},
 	}
@@ -134,5 +134,21 @@ func TestI18nAndMisc(t *testing.T) {
 	}
 	if ext, ok := sniffImage(append([]byte("\x89PNG\r\n\x1a\n"), make([]byte, 20)...)); !ok || ext != "png" {
 		t.Fatal("png refused")
+	}
+}
+
+func TestSubscribedViaOnlyStoresWithSubscriptions(t *testing.T) {
+	sub := productView{IsSubscription: true}
+	for m, want := range map[string]bool{"bazaar": true, "google_play": true, "apple": true, "myket": false, "zarinpal": false, "in_app": false} {
+		if got := subscribedVia(sub, m); got != want {
+			t.Fatalf("%s: got %v", m, got)
+		}
+	}
+	if subscribedVia(productView{}, "bazaar") {
+		t.Fatal("plain product treated as subscription")
+	}
+	got := subscriptionMethods(sub, []string{"zarinpal", "bazaar", "myket", "in_app"})
+	if len(got) != 1 || got[0] != "bazaar" {
+		t.Fatalf("subscriptionMethods = %v", got)
 	}
 }

@@ -315,3 +315,19 @@ func checkMethodConfig(method string, cfg methodConfig) error {
 	}
 	return nil
 }
+
+var subscriptionStores = map[string]bool{"bazaar": true, "google_play": true, "apple": true}
+
+func subscribedVia(p productView, method string) bool {
+	return p.IsSubscription && subscriptionStores[method]
+}
+
+func subscriptionMethods(p productView, methods []string) []string {
+	out := []string{}
+	for _, m := range methods {
+		if subscribedVia(p, m) {
+			out = append(out, m)
+		}
+	}
+	return out
+}
