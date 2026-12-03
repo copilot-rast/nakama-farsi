@@ -10,6 +10,7 @@ var PS_SECTIONS = [
   { id: 'login', label: 'tab.login', icon: 'lock', acl: 'SETTINGS', render: function (box) { loginSettingsPage(box); } },
   { id: 'friends', label: 'tab.friends', icon: 'users', acl: 'SETTINGS', render: function (box, route, ctx) { return friendRulesPage(box, route.query, ctx); } },
   { id: 'otp', label: 'tab.otp', icon: 'phone', acl: 'NOTIFICATION', render: function (box, route, ctx) { return otpPage(box, route.query, ctx); } },
+  { id: 'shad', label: 'tab.shad', icon: 'shad', acl: 'NOTIFICATION', render: function (box, route) { shadPage(box, route.query || {}); } },
   { id: 'app-versions', label: 'tab.app-versions', icon: 'versions', acl: 'SETTINGS', render: function (box, route, ctx) { return appVersionsPage(box, route.query, ctx); } },
   { id: 'categories', label: 'nav.categories', icon: 'categories', acl: 'HIRO_ECONOMY', render: function (box, route, ctx) { return listPage(box, 'categories', route.query, ctx); } },
   { id: 'tags', label: 'nav.tags', icon: 'tags', acl: 'HIRO_ECONOMY', render: function (box, route, ctx) { return listPage(box, 'tags', route.query, ctx); } },
@@ -29,7 +30,7 @@ var PS_SECTIONS = [
 ];
 var PS_GROUPS = [
   ['general', ['brand', 'setup', 'modules', 'languages', 'datetime', 'countries']],
-  ['account', ['accounts', 'login', 'friends', 'otp', 'app-versions']],
+  ['account', ['accounts', 'login', 'friends', 'otp', 'shad', 'app-versions']],
   ['catalog', ['categories', 'tags']],
   ['messaging', ['sms', 'email', 'push']],
   ['payment', ['payment-methods']],

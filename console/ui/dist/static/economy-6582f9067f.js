@@ -1561,6 +1561,77 @@ var MESSAGES = {
     'code.LIMIT_REQUIRED': 'دست‌کم یک سقف بگذارید.',
     'tab.accounts': 'قوانین حساب',
     'tab.otp': 'ورود با پیامک',
+    'tab.shad': "ورود با شاد",
+    'desc.shad': "بازیکن از داخل اپ شاد وارد بازی می‌شود. حساب مرچنت، نقش‌های مجاز، لینک‌ها و گزارش‌های سامانهٔ سکو.",
+    'shad.tab.settings': "تنظیمات",
+    'shad.tab.reports': "گزارش‌ها",
+    'f.shad.enabled': "ورود با شاد روشن است",
+    'f.shad.enabled.hint': "تا خاموش است، بازی هیچ درخواستی به شاد نمی‌فرستد و بازیکن خطای SSO_DISABLED می‌گیرد.",
+    'shad.merchant': "حساب مرچنت",
+    'f.shad.baseUrl': "نشانی سرویس",
+    'f.shad.baseUrl.hint': "پیش‌فرض: https://sso-api.noyanet.com",
+    'f.shad.username': "نام کاربری مرچنت",
+    'f.shad.username.hint': "همان نامی که سکو داده است، مثلاً rakhtkan.",
+    'f.shad.password': "رمز مرچنت",
+    'f.shad.password.hint': "رمز رمزنگاری‌شده ذخیره می‌شود و دیگر نمایش داده نمی‌شود.",
+    'f.shad.password.set': "رمز ذخیره شده است. خالی بگذارید تا عوض نشود.",
+    'shad.password.keep': "رمز فعلی ({hint})",
+    'shad.password.none': "هنوز رمزی ثبت نشده",
+    'f.shad.timeout': "مهلت پاسخ شاد (ثانیه)",
+    'f.shad.timeout.hint': "بین ۲ تا ۶۰ ثانیه. پیش‌فرض ۱۰.",
+    'shad.access': "چه کسانی وارد شوند",
+    'f.shad.roles': "نقش‌های مجاز",
+    'f.shad.roles.hint': "نقشی که تیک نخورده باشد خطای SSO_ROLE_NOT_ALLOWED می‌گیرد.",
+    'shad.role.manager': "مدیر",
+    'shad.role.teacher': "معلم",
+    'shad.role.student': "دانش‌آموز",
+    'shad.role.user': "کاربر اصلی شاد",
+    'f.shad.linkIds': "شناسهٔ لینک‌های مجاز",
+    'f.shad.linkIds.hint': "هر شناسه در یک خط. خالی یعنی هر لینکی از این مرچنت پذیرفته می‌شود.",
+    'shad.linkIds.bad': "این شناسه UUID نیست: {id}",
+    'shad.accounts': "حساب بازی",
+    'f.shad.identity': "حساب بازی بر اساس",
+    'f.shad.identity.hint': "با uuid هر نفر در شاد یک حساب بازی دارد، با هر نقشی که بیاید. با userHash هر نقش حساب جدا می‌گیرد.",
+    'shad.identity.uuid': "هر نفر یک حساب (uuid)",
+    'shad.identity.userHash': "هر نقش یک حساب (userHash)",
+    'f.shad.nameEveryLogin': "نام نمایشی در هر ورود از شاد به‌روز شود",
+    'f.shad.nameEveryLogin.hint': "خاموش: نام و نام خانوادگی شاد فقط موقع ساختن حساب نوشته می‌شود و بازیکن می‌تواند آن را عوض کند.",
+    'shad.notice.off': "ورود با شاد خاموش است.",
+    'shad.notice.noPassword': "برای روشن کردن، رمز مرچنت را وارد کنید.",
+    'shad.notice.on': "ورود با شاد روشن است. {n} حساب وصل‌شده، {d} ورود در ۲۴ ساعت گذشته.",
+    'shad.test': "آزمایش اتصال",
+    'shad.testing': "در حال آزمایش…",
+    'shad.test.hint': "فقط ورود مرچنت را امتحان می‌کند. اطلاعات هیچ بازیکنی خوانده نمی‌شود.",
+    'shad.test.ok': "اتصال برقرار است ({ms} میلی‌ثانیه).",
+    'shad.range': "{n} روز",
+    'shad.range.label': "بازهٔ زمانی",
+    'shad.series.label': "تفکیک",
+    'shad.series.daily': "روزانه",
+    'shad.series.weekly': "هفتگی",
+    'shad.series.monthly': "ماهانه",
+    'shad.series.title.daily': "ورود روزانه",
+    'shad.series.title.weekly': "ورود هفتگی",
+    'shad.series.title.monthly': "ورود ماهانه",
+    'shad.link.all': "همهٔ لینک‌ها",
+    'shad.link.label': "لینک",
+    'shad.metric.visits': "بازدید",
+    'shad.metric.successful_logins': "ورود موفق",
+    'shad.metric.unique_users': "کاربر یکتا",
+    'shad.col.period': "بازه",
+    'shad.col.link': "لینک",
+    'shad.links.title': "عملکرد هر لینک",
+    'shad.report.empty': "در این بازه داده‌ای نیست",
+    'shad.report.empty.hint': "بازهٔ بلندتری را انتخاب کنید.",
+    'shad.report.noCreds': "برای دیدن گزارش، اول نام کاربری و رمز مرچنت را در تنظیمات وارد کنید.",
+    'pc.shad': "شاد",
+    'pc.shad.last': "آخرین ورود: {date}",
+    'code.SSO_NOT_CONFIGURED': "نام کاربری و رمز مرچنت شاد کامل نیست.",
+    'code.SSO_MERCHANT_LOGIN_FAILED': "شاد نام کاربری یا رمز مرچنت را نپذیرفت.",
+    'code.SSO_PROVIDER_ERROR': "شاد جواب نمی‌دهد. کمی بعد دوباره امتحان کنید.",
+    'code.SSO_ROLES_REQUIRED': "دست‌کم یک نقش را مجاز کنید.",
+    'code.SSO_LINK_NOT_FOUND': "شاد این لینک را نمی‌شناسد.",
+    'code.SSO_REPORT_BAD_REQUEST': "شاد این بازه یا لینک را نپذیرفت.",
+    'code.INVALID_LINK_ID': "شناسهٔ لینک باید UUID باشد.",
     'tab.login': 'روش‌های ورود',
     'desc.login': 'روش‌هایی که بازیکن با آن‌ها وارد می‌شود، شناسه‌های گوگل، و کد ایمیل برای تغییر رمز و تأیید ایمیل.',
     'lg.methods': 'روش‌های مجاز',
@@ -8577,6 +8648,77 @@ var MESSAGES = {
     'code.LIMIT_REQUIRED': 'Set at least one limit.',
     'tab.accounts': 'Account rules',
     'tab.otp': 'SMS login',
+    'tab.shad': "Shad login",
+    'desc.shad': "Players come into the game from inside the Shad app. Merchant account, allowed roles, links and the Sakoo reports.",
+    'shad.tab.settings': "Settings",
+    'shad.tab.reports': "Reports",
+    'f.shad.enabled': "Shad login is on",
+    'f.shad.enabled.hint': "While off, the game sends nothing to Shad and players get SSO_DISABLED.",
+    'shad.merchant': "Merchant account",
+    'f.shad.baseUrl': "Service address",
+    'f.shad.baseUrl.hint': "Default: https://sso-api.noyanet.com",
+    'f.shad.username': "Merchant username",
+    'f.shad.username.hint': "The name Sakoo gave you, for example rakhtkan.",
+    'f.shad.password': "Merchant password",
+    'f.shad.password.hint': "Stored encrypted and never shown again.",
+    'f.shad.password.set': "A password is saved. Leave empty to keep it.",
+    'shad.password.keep': "Current password ({hint})",
+    'shad.password.none': "No password yet",
+    'f.shad.timeout': "Shad answer timeout (seconds)",
+    'f.shad.timeout.hint': "2 to 60 seconds. Default 10.",
+    'shad.access': "Who can sign in",
+    'f.shad.roles': "Allowed roles",
+    'f.shad.roles.hint': "A role that is not ticked gets SSO_ROLE_NOT_ALLOWED.",
+    'shad.role.manager': "Manager",
+    'shad.role.teacher': "Teacher",
+    'shad.role.student': "Student",
+    'shad.role.user': "Main Shad account",
+    'f.shad.linkIds': "Allowed link IDs",
+    'f.shad.linkIds.hint': "One ID per line. Empty means any link of this merchant.",
+    'shad.linkIds.bad': "Not a UUID: {id}",
+    'shad.accounts': "Game account",
+    'f.shad.identity': "Game account per",
+    'f.shad.identity.hint': "uuid: one game account per Shad person, whatever role they come with. userHash: each role gets its own account.",
+    'shad.identity.uuid': "Person (uuid)",
+    'shad.identity.userHash': "Role (userHash)",
+    'f.shad.nameEveryLogin': "Update the display name from Shad on every login",
+    'f.shad.nameEveryLogin.hint': "Off: the Shad first and last name is written only when the account is made, and the player can change it.",
+    'shad.notice.off': "Shad login is off.",
+    'shad.notice.noPassword': "Enter the merchant password to turn it on.",
+    'shad.notice.on': "Shad login is on. {n} linked accounts, {d} logins in the last 24 hours.",
+    'shad.test': "Test connection",
+    'shad.testing': "Testing…",
+    'shad.test.hint': "Only tries the merchant login. No player data is read.",
+    'shad.test.ok': "Connected ({ms} ms).",
+    'shad.range': "{n} days",
+    'shad.range.label': "Range",
+    'shad.series.label': "Group by",
+    'shad.series.daily': "Daily",
+    'shad.series.weekly': "Weekly",
+    'shad.series.monthly': "Monthly",
+    'shad.series.title.daily': "Daily logins",
+    'shad.series.title.weekly': "Weekly logins",
+    'shad.series.title.monthly': "Monthly logins",
+    'shad.link.all': "All links",
+    'shad.link.label': "Link",
+    'shad.metric.visits': "Visits",
+    'shad.metric.successful_logins': "Successful logins",
+    'shad.metric.unique_users': "Unique users",
+    'shad.col.period': "Period",
+    'shad.col.link': "Link",
+    'shad.links.title': "Per link",
+    'shad.report.empty': "No data in this range",
+    'shad.report.empty.hint': "Pick a longer range.",
+    'shad.report.noCreds': "Enter the merchant username and password in Settings to see reports.",
+    'pc.shad': "Shad",
+    'pc.shad.last': "Last login: {date}",
+    'code.SSO_NOT_CONFIGURED': "The Shad merchant username or password is missing.",
+    'code.SSO_MERCHANT_LOGIN_FAILED': "Shad refused the merchant username or password.",
+    'code.SSO_PROVIDER_ERROR': "Shad is not answering. Try again in a moment.",
+    'code.SSO_ROLES_REQUIRED': "Allow at least one role.",
+    'code.SSO_LINK_NOT_FOUND': "Shad does not know this link.",
+    'code.SSO_REPORT_BAD_REQUEST': "Shad refused this range or link.",
+    'code.INVALID_LINK_ID': "The link ID must be a UUID.",
     'tab.login': 'Login methods',
     'desc.login': 'How players sign in, the Google client IDs, and the email codes for password reset and email confirmation.',
     'lg.methods': 'Allowed methods',
@@ -20661,7 +20803,7 @@ function playerModCard() {
   if (PLAYER_CARD.id !== id) { PLAYER_CARD.id = id; PLAYER_CARD.data = null; PLAYER_CARD.err = null; PLAYER_CARD.at = 0; }
   if (!PLAYER_CARD.loading && Date.now() - PLAYER_CARD.at > 20000) loadPlayerCard(id);
   var p = PLAYER_CARD.data;
-  var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.tags, p.suspension, p.mute, p.banned, p.phone, (p.history || []).length]) : PLAYER_CARD.err ? 'err' : 'loading');
+  var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.tags, p.suspension, p.mute, p.banned, p.phone, p.shad, (p.history || []).length]) : PLAYER_CARD.err ? 'err' : 'loading');
   if (existing && existing.getAttribute('data-key') === key && existing.parentNode === grid && grid.firstChild === existing) return;
   if (existing) existing.remove();
   var body = h('div', { class: 'px-4 py-3' });
@@ -20699,6 +20841,7 @@ function playerModCard() {
     h('div', { class: 'min-w-0' },
       h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mb-1', text: t('pc.phone') }),
       p.phone ? h('span', { class: 'font-mono text-sm tabular-nums', dir: 'ltr', 'data-player-phone': p.phone, text: p.phone }) : h('span', { class: 'text-sm text-secondary-400', 'data-player-phone': '', text: t('pc.phone.none') })),
+    shadPlayerCell(p),
     h('div', { class: 'min-w-0' },
       h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mb-1', text: t('pc.history') }),
       h('div', { class: 'flex flex-wrap gap-3 text-sm' },
@@ -35432,6 +35575,7 @@ var PS_SECTIONS = [
   { id: 'login', label: 'tab.login', icon: 'lock', acl: 'SETTINGS', render: function (box) { loginSettingsPage(box); } },
   { id: 'friends', label: 'tab.friends', icon: 'users', acl: 'SETTINGS', render: function (box, route, ctx) { return friendRulesPage(box, route.query, ctx); } },
   { id: 'otp', label: 'tab.otp', icon: 'phone', acl: 'NOTIFICATION', render: function (box, route, ctx) { return otpPage(box, route.query, ctx); } },
+  { id: 'shad', label: 'tab.shad', icon: 'shad', acl: 'NOTIFICATION', render: function (box, route) { shadPage(box, route.query || {}); } },
   { id: 'app-versions', label: 'tab.app-versions', icon: 'versions', acl: 'SETTINGS', render: function (box, route, ctx) { return appVersionsPage(box, route.query, ctx); } },
   { id: 'categories', label: 'nav.categories', icon: 'categories', acl: 'HIRO_ECONOMY', render: function (box, route, ctx) { return listPage(box, 'categories', route.query, ctx); } },
   { id: 'tags', label: 'nav.tags', icon: 'tags', acl: 'HIRO_ECONOMY', render: function (box, route, ctx) { return listPage(box, 'tags', route.query, ctx); } },
@@ -35451,7 +35595,7 @@ var PS_SECTIONS = [
 ];
 var PS_GROUPS = [
   ['general', ['brand', 'setup', 'modules', 'languages', 'datetime', 'countries']],
-  ['account', ['accounts', 'login', 'friends', 'otp', 'app-versions']],
+  ['account', ['accounts', 'login', 'friends', 'otp', 'shad', 'app-versions']],
   ['catalog', ['categories', 'tags']],
   ['messaging', ['sms', 'email', 'push']],
   ['payment', ['payment-methods']],
@@ -35910,6 +36054,286 @@ function loginSettingsPage(container) {
   frame.content.appendChild(head);
   frame.content.appendChild(page.el);
   page.load();
+}
+
+var SHAD_ROLES = ['manager', 'teacher', 'student', 'user'];
+var SHAD_SERIES = ['daily', 'weekly', 'monthly'];
+var SHAD_RANGES = [7, 30, 90];
+var SHAD_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var SHAD_KNOWN_METRICS = ['visits', 'successful_logins', 'unique_users'];
+var SHAD_SKIP_KEYS = ['bucket_start', 'bucket_end', 'label', 'link_id', 'id'];
+
+ICONS.shad = '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>';
+
+function shadLinkLines(text) {
+  return String(text || '').split(/[\s,]+/).map(function (s) { return toLatinDigits(s).trim().toLowerCase(); }).filter(Boolean);
+}
+
+function shadLinkProblem(text) {
+  var bad = shadLinkLines(text).filter(function (s) { return !SHAD_UUID_RE.test(s); });
+  return bad.length ? t('shad.linkIds.bad', { id: bad[0] }) : null;
+}
+
+function shadPasswordInput(values, change) {
+  var input = h('input', { type: 'password', class: INPUT_MD + ' font-mono text-sm', dir: 'ltr', 'data-ltr': '', autocomplete: 'new-password', spellcheck: 'false', 'aria-label': t('f.shad.password'),
+    placeholder: values.passwordSet ? t('shad.password.keep', { hint: values.passwordHint || '' }) : t('shad.password.none'), 'data-shad-password': '' });
+  input.addEventListener('input', function () { change(input.value); });
+  return input;
+}
+
+function shadFields(values) {
+  values.linkIdsText = (values.linkIds || []).join('\n');
+  values.password = '';
+  if (!values.roles) values.roles = SHAD_ROLES.slice();
+  return [
+    { name: 'isEnabled', type: 'bool', inline: true, label: 'f.shad.enabled', hint: 'f.shad.enabled.hint' },
+    { type: 'heading', label: 'shad.merchant' },
+    { name: 'baseUrl', type: 'text', ltr: true, label: 'f.shad.baseUrl', hint: 'f.shad.baseUrl.hint', required: true },
+    { type: 'row', fields: [
+      { name: 'username', type: 'text', ltr: true, label: 'f.shad.username', hint: 'f.shad.username.hint' },
+      { name: 'password', type: 'custom', label: 'f.shad.password', hint: values.passwordSet ? 'f.shad.password.set' : 'f.shad.password.hint', build: function (cur, change, vals) { return shadPasswordInput(vals, change); } }
+    ] },
+    { name: 'timeoutSeconds', type: 'number', label: 'f.shad.timeout', hint: 'f.shad.timeout.hint', required: true, min: 2, max: 60 },
+    { type: 'heading', label: 'shad.access' },
+    { name: 'roles', type: 'multi', label: 'f.shad.roles', hint: 'f.shad.roles.hint', required: true, options: function () { return SHAD_ROLES.map(function (r) { return { value: r, label: t('shad.role.' + r) }; }); } },
+    { name: 'linkIdsText', type: 'textarea', ltr: true, rows: 3, optional: true, label: 'f.shad.linkIds', hint: 'f.shad.linkIds.hint', check: function (v) { return shadLinkProblem(v); } },
+    { type: 'heading', label: 'shad.accounts' },
+    { name: 'identity', type: 'select', noPlaceholder: true, required: true, label: 'f.shad.identity', hint: 'f.shad.identity.hint', options: function () { return ['uuid', 'userHash'].map(function (v) { return { value: v, label: t('shad.identity.' + v) }; }); } },
+    { name: 'nameEveryLogin', type: 'bool', inline: true, label: 'f.shad.nameEveryLogin', hint: 'f.shad.nameEveryLogin.hint' }
+  ];
+}
+
+function shadPayload(p) {
+  var out = {
+    isEnabled: !!p.isEnabled,
+    baseUrl: String(p.baseUrl || '').trim(),
+    username: String(p.username || '').trim(),
+    roles: p.roles || [],
+    linkIds: shadLinkLines(p.linkIdsText),
+    identity: p.identity || 'uuid',
+    nameEveryLogin: !!p.nameEveryLogin,
+    timeoutSeconds: p.timeoutSeconds
+  };
+  if (p.password) out.password = p.password;
+  return out;
+}
+
+function shadNotices(v, meta) {
+  var box = h('div', { class: 'flex flex-col gap-2 mb-4', 'data-shad-notices': '' });
+  if (!v.isEnabled) box.appendChild(notice('secondary', t('shad.notice.off')));
+  else if (!meta.passwordSet && !v.password) box.appendChild(notice('warning', t('shad.notice.noPassword')));
+  else box.appendChild(notice('success', t('shad.notice.on', { n: fmtNum(meta.accounts || 0), d: fmtNum(meta.last24h || 0) })));
+  return box;
+}
+
+function shadTestBox(getValues) {
+  var out = h('div', { class: 'mt-2', 'data-shad-test-result': '', 'aria-live': 'polite' });
+  var btn = button({ variant: 'ghost', size: 'sm', icon: 'send', label: t('shad.test'), onclick: function () {
+    var v = getValues() || {};
+    var body = { baseUrl: String(v.baseUrl || '').trim(), username: String(v.username || '').trim(), timeoutSeconds: v.timeoutSeconds };
+    if (v.password) body.password = v.password;
+    setBusy(btn, true, t('shad.testing'));
+    clear(out);
+    pubApi('POST', '/shad/test', body).then(function (res) {
+      setBusy(btn, false);
+      clear(out).appendChild(notice('success', t('shad.test.ok', { ms: fmtNum(res.ms || 0) })));
+    }, function (err) {
+      setBusy(btn, false);
+      clear(out).appendChild(notice('error', errorText(err)));
+    });
+  } });
+  btn.setAttribute('data-shad-test', '');
+  return h('div', { class: 'mb-5' },
+    h('div', { class: 'flex flex-wrap items-center gap-3' }, btn, h('span', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('shad.test.hint') })),
+    out);
+}
+
+function shadSettingsPane(box) {
+  var meta = {};
+  var last = {};
+  var head = h('div', {});
+  var tester = shadTestBox(function () { return last; });
+  var page = apiPage(pubApi, '/shad/settings', null, function (values) {
+    meta = { passwordSet: values.passwordSet, accounts: values.accounts, last24h: values.last24h };
+    return shadFields(values);
+  }, {
+    id: 'shad',
+    onchange: function (v, extra) {
+      last = v;
+      clear(head).appendChild(shadNotices(v, meta));
+      if (extra && tester.parentNode !== extra) extra.appendChild(tester);
+    },
+    fixPayload: function (p) { return shadPayload(p); }
+  });
+  box.appendChild(head);
+  box.appendChild(page.el);
+  page.load();
+}
+
+function shadDay(d) {
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+function shadRange(days, now) {
+  var end = now ? new Date(now) : new Date();
+  var start = new Date(end.getTime());
+  start.setDate(start.getDate() - (days - 1));
+  return { from: shadDay(start), to: shadDay(end) };
+}
+
+function shadRows(data) {
+  if (Array.isArray(data)) return data.filter(function (r) { return r && typeof r === 'object'; });
+  if (data && typeof data === 'object') {
+    var keys = Object.keys(data);
+    for (var i = 0; i < keys.length; i++) if (Array.isArray(data[keys[i]])) return shadRows(data[keys[i]]);
+  }
+  return [];
+}
+
+function shadMetrics(rows) {
+  var seen = {};
+  var out = [];
+  rows.forEach(function (r) {
+    Object.keys(r).forEach(function (k) {
+      if (seen[k] || SHAD_SKIP_KEYS.indexOf(k) !== -1) return;
+      if (typeof r[k] === 'number') { seen[k] = true; out.push(k); }
+    });
+  });
+  out.sort(function (a, b) {
+    var ia = SHAD_KNOWN_METRICS.indexOf(a), ib = SHAD_KNOWN_METRICS.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+  return out;
+}
+
+function shadSummaryTiles(data) {
+  var src = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  if (src.totals && typeof src.totals === 'object') src = src.totals;
+  return shadMetrics([src]).map(function (k) { return { key: k, value: src[k] }; });
+}
+
+function shadMetricLabel(k) {
+  return has('shad.metric.' + k) ? t('shad.metric.' + k) : k.replace(/_/g, ' ');
+}
+
+function shadPeriodLabel(r) {
+  if (lang() === 'fa' && r.label) return String(r.label);
+  return String(r.bucket_start || r.label || '').slice(0, 10);
+}
+
+function shadReportSkeleton() {
+  return h('div', { 'data-shad-skeleton': '' },
+    h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4' }, [0, 1, 2].map(function () {
+      return h('div', { class: 'rounded-md border border-secondary-200 dark:border-secondary-700 px-3 py-2' }, bar('50%', 'h-3 mb-2'), bar('35%', 'h-6'));
+    })),
+    card(h('div', { class: 'p-4' }, bar('30%', 'h-4 mb-3'), bar('100%', 'h-40'))),
+    h('div', { class: 'mt-4' }, card(h('div', { class: 'p-4 flex flex-col gap-2' }, bar('90%'), bar('80%'), bar('85%'), bar('70%')))));
+}
+
+function shadSeriesTable(rows, metrics, firstLabel) {
+  var cols = [{ label: firstLabel }].concat(metrics.map(function (m) { return { label: shadMetricLabel(m), align: 'end' }; }));
+  return table(cols, rows.map(function (r) {
+    return { item: r, cells: [h('span', { class: 'whitespace-nowrap', text: r.link_id ? String(r.name || r.title || r.link_id) : shadPeriodLabel(r) })].concat(metrics.map(function (m) {
+      return h('span', { class: 'tabular-nums', text: fmtNum(r[m] || 0) });
+    })) };
+  }));
+}
+
+function shadReportsPane(box, settings) {
+  var st = { days: 30, series: 'daily', link: '' };
+  var body = h('div', { 'data-shad-reports': '' });
+  var links = (settings && settings.linkIds) || [];
+  var controls = h('div', { class: 'flex flex-wrap items-center gap-3 mb-4' },
+    segmented(SHAD_RANGES.map(function (d) { return { value: String(d), label: t('shad.range', { n: fmtNum(d) }) }; }), String(st.days), function (v) { st.days = Number(v); load(); }, t('shad.range.label')),
+    segmented(SHAD_SERIES.map(function (s) { return { value: s, label: t('shad.series.' + s) }; }), st.series, function (v) { st.series = v; load(); }, t('shad.series.label')),
+    links.length ? selectInput('', [{ value: '', label: t('shad.link.all') }].concat(links.map(function (l) { return { value: l, label: l }; })), function (v) { st.link = v || ''; load(); }, { label: t('shad.link.label'), placeholder: false }) : null,
+    refreshButton(function () { load(); }));
+  box.appendChild(controls);
+  box.appendChild(body);
+  var seq = 0;
+  function q(extra) {
+    var r = shadRange(st.days);
+    var p = { from: r.from, to: r.to };
+    if (st.link) p.linkId = st.link;
+    return qs(Object.assign(p, extra || {}));
+  }
+  function load() {
+    var my = ++seq;
+    clear(body).appendChild(shadReportSkeleton());
+    Promise.all([pubApi('GET', '/shad/reports/summary' + q()), pubApi('GET', '/shad/reports/' + st.series + q()), pubApi('GET', '/shad/reports/links' + q())]).then(function (all) {
+      if (my !== seq || !body.isConnected) return;
+      paint(all[0], all[1], all[2]);
+    }, function (err) {
+      if (my !== seq) return;
+      clear(body).appendChild(errorBlock(err, load));
+    });
+  }
+  function paint(sum, series, perLink) {
+    clear(body);
+    var tiles = shadSummaryTiles(sum && sum.data);
+    body.appendChild(h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4', 'data-shad-summary': '' }, tiles.length ? tiles.map(function (x) {
+      var tile = statTile(shadMetricLabel(x.key), x.value);
+      tile.setAttribute('data-shad-metric', x.key);
+      return tile;
+    }) : [h('p', { class: 'text-sm text-secondary-500', text: t('shad.report.empty') })]));
+    var rows = shadRows(series && series.data);
+    var metrics = shadMetrics(rows);
+    var chartCard = h('div', { class: 'p-4', 'data-shad-series': st.series },
+      h('h3', { class: 'font-medium mb-3', text: t('shad.series.title.' + st.series) }));
+    if (!rows.length || !metrics.length) chartCard.appendChild(emptyBlock(t('shad.report.empty'), t('shad.report.empty.hint')));
+    else chartCard.appendChild(inLineChart({ name: 'shad-' + st.series, title: t('shad.series.title.' + st.series), labels: rows.map(shadPeriodLabel), series: metrics.map(function (m) { return { key: m, name: shadMetricLabel(m), values: rows.map(function (r) { return Number(r[m] || 0); }) }; }) }));
+    body.appendChild(card(chartCard));
+    if (rows.length && metrics.length) body.appendChild(h('div', { class: 'mt-4', 'data-shad-table': '' }, card(shadSeriesTable(rows, metrics, t('shad.col.period')))));
+    var lrows = shadRows(perLink && perLink.data);
+    var lmetrics = shadMetrics(lrows);
+    if (lrows.length && lmetrics.length) {
+      body.appendChild(h('h3', { class: 'font-medium mt-6 mb-2', text: t('shad.links.title') }));
+      body.appendChild(h('div', { 'data-shad-links': '' }, card(shadSeriesTable(lrows, lmetrics, t('shad.col.link')))));
+    }
+  }
+  load();
+}
+
+function shadPage(container, query) {
+  var tab = query && query.tab === 'reports' ? 'reports' : 'settings';
+  var frame = tabFrame(t('desc.shad'));
+  clear(container).appendChild(frame.el);
+  var pane = h('div', {});
+  var settings = null;
+  var tabs = segmented([{ value: 'settings', label: t('shad.tab.settings') }, { value: 'reports', label: t('shad.tab.reports') }], tab, function (v) {
+    tab = v;
+    replaceHash(hashFor('shad', null, v === 'reports' ? { tab: 'reports' } : {}));
+    paint();
+  }, t('tab.shad'), 'md');
+  tabs.setAttribute('data-shad-tabs', '');
+  frame.content.appendChild(h('div', { class: 'mb-4' }, tabs));
+  frame.content.appendChild(pane);
+  function paint() {
+    clear(pane);
+    if (tab === 'settings') { shadSettingsPane(pane); return; }
+    if (settings) { shadReportsPane(pane, settings); return; }
+    pane.appendChild(shadReportSkeleton());
+    pubApi('GET', '/shad/settings').then(function (res) {
+      settings = res || {};
+      if (tab !== 'reports') return;
+      clear(pane);
+      if (!settings.passwordSet || !settings.username) pane.appendChild(notice('warning', t('shad.report.noCreds')));
+      else shadReportsPane(pane, settings);
+    }, function (err) { clear(pane).appendChild(errorBlock(err, paint)); });
+  }
+  paint();
+}
+
+function shadPlayerCell(p) {
+  if (!p || !p.shad) return null;
+  var name = [p.shad.firstName, p.shad.lastName].filter(Boolean).join(' ');
+  return h('div', { class: 'min-w-0', 'data-player-shad': p.shad.role || '' },
+    h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400 mb-1', text: t('pc.shad') }),
+    h('div', { class: 'flex flex-wrap items-center gap-2 text-sm' },
+      tag(has('shad.role.' + p.shad.role) ? t('shad.role.' + p.shad.role) : String(p.shad.role || ''), 'secondary'),
+      name ? h('span', { class: 'truncate', text: name }) : null),
+    p.shad.lastLoginAt ? h('p', { class: 'text-xs text-secondary-500 mt-1', text: t('pc.shad.last', { date: fmtDate(p.shad.lastLoginAt, true) }) }) : null);
 }
 
 PH_ICONS['shop-tool'] = '<path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/>';
