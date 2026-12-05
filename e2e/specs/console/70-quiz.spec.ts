@@ -85,6 +85,32 @@ test.describe('quiz console', () => {
     F.pack = pk;
   });
 
+  test('questions open on category cards; a card opens its questions and a new question keeps the category', async ({ page }) => {
+    const cat = 'e2e_' + k + '_cat';
+    sql(`INSERT INTO quiz_category (id, key, name, color, sort, is_active, duel) VALUES (gen_random_uuid(), '${cat}', '{"fa":"دستهٔ آزمون ${k}","en":"Test category"}', '#22AA66', -9999, true, false)`);
+    await qz.post('/questions', { type: 'text', question: { fa: 'پایتخت ایران؟' }, answers: { fa: ['تهران'] }, category: cat, isActive: true });
+    await qz.post('/questions', { type: 'text', question: { fa: 'سوال خاموش' }, answers: { fa: ['نه'] }, category: cat, isActive: false });
+    await openQuiz(page, 'questions');
+    const grid = root(page).locator('[data-quiz-list="question-categories"]');
+    await expect(grid.locator('[data-quiz-category="*"]')).toBeVisible();
+    const tile = grid.locator(`[data-quiz-category="${cat}"]`);
+    await expect(tile).toContainText('دستهٔ آزمون ' + k);
+    await expect(tile).toContainText('۲ سوال، ۱ فعال');
+    await expect(root(page).locator('[data-quiz-list="questions"]')).toHaveCount(0);
+    await tile.click();
+    await expect(page).toHaveURL(new RegExp('category=' + cat));
+    const rows = root(page).locator('[data-quiz-list="questions"] [data-quiz-row]');
+    await expect(rows).toHaveCount(2);
+    await expect(root(page).locator('select[name="category"]')).toHaveValue(cat);
+    await root(page).locator('[data-quiz-action="new-question"]').click();
+    await expect(panel(page).locator('input[name="category"]')).toHaveValue(cat);
+    await page.keyboard.press('Escape');
+    await root(page).locator('[data-quiz-action="categories"]').click();
+    await expect(grid.locator(`[data-quiz-category="${cat}"]`)).toBeVisible();
+    await page.goBack();
+    await expect(rows).toHaveCount(2);
+  });
+
   test('questions editor: options in fa and en, a right option is required, hints after saving', async ({ page }) => {
     await openQuiz(page, 'questions?packId=' + F.pack.id);
     await root(page).locator('[data-quiz-action="new-question"]').click();

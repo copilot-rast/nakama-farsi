@@ -65,3 +65,13 @@
 .qz-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem 1rem}
 .qz-dl dt{color:rgb(var(--secondary-color-500))}
 .qz-dl dd{margin:0;overflow-wrap:anywhere}
+.qz-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.75rem}
+.qz-cat-card{display:block;padding:1rem;border:1px solid transparent;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.qz-cat-card:hover{border-color:rgb(var(--primary-color-300))}
+.qz-cat-card:focus-visible{outline:2px solid rgb(var(--primary-color-500));outline-offset:2px}
+.dark .qz-cat-card:hover{border-color:rgb(var(--primary-color-600))}
+.qz-cat-card .qz-cat-icon,.qz-cat-swatch,.qz-cat-all{width:2.5rem;height:2.5rem;border-radius:.5rem;flex-shrink:0}
+.qz-cat-swatch{background:rgb(var(--secondary-color-300))}
+.qz-cat-all{background:rgb(var(--primary-color-100));border:2px dashed rgb(var(--primary-color-400))}
+.dark .qz-cat-all{background:rgb(var(--primary-color-900))}
+@media (prefers-reduced-motion:reduce){.qz-cat-card{transition:none}}

@@ -41,6 +41,7 @@ func (s *service) registerConsoleHTTP(initializer runtime.Initializer) error {
 		{p + "/packs/{id}", http.MethodPut, s.packSave},
 		{p + "/packs/{id}", http.MethodDelete, s.packDelete},
 		{p + "/questions", http.MethodGet, s.questionList},
+		{p + "/question-categories", http.MethodGet, s.questionCategories},
 		{p + "/questions", http.MethodPost, s.questionSave},
 		{p + "/questions/{id}", http.MethodGet, s.questionGet},
 		{p + "/questions/{id}", http.MethodPut, s.questionSave},
@@ -658,6 +659,10 @@ func (s *service) questionList(w http.ResponseWriter, r *http.Request) {
 	}
 	for _, f := range []string{"category", "type"} {
 		if v := strings.TrimSpace(q.Get(f)); v != "" {
+			if f == "category" && v == "none" {
+				where = append(where, `q.category=''`)
+				continue
+			}
 			where = append(where, `q.`+f+`=`+args.Add(v))
 		}
 	}
@@ -1481,4 +1486,44 @@ func (s *service) playerReset(w http.ResponseWriter, r *http.Request) {
 	}
 	activity.Safe(ctx, s.db, s.logger, activity.Entry{UserID: userID, Kind: activity.KindConfig, Action: "quiz_reset", RefID: packID, Actor: pluginkit.ConsoleUser(r), Data: map[string]any{"rewards": full}})
 	pluginkit.WriteJSON(w, http.StatusOK, map[string]any{"reset": true, "rewards": full})
+}
+
+func (s *service) questionCategories(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	rows, err := s.db.QueryContext(ctx, `WITH counts AS (
+			SELECT category AS key, count(*) AS total, count(*) FILTER (WHERE is_active) AS active,
+				count(*) FILTER (WHERE EXISTS (SELECT 1 FROM quiz_question_report r WHERE r.question_id=q.id AND r.status='open')) AS reported
+			FROM quiz_question q GROUP BY category)
+		SELECT coalesce(c.key, n.key), coalesce(c.name, '{}'::jsonb), coalesce(c.icon_url, ''), coalesce(c.color, ''), coalesce(c.sort, 2147483647), coalesce(c.is_active, true), c.key IS NOT NULL,
+			coalesce(n.total, 0), coalesce(n.active, 0), coalesce(n.reported, 0)
+		FROM quiz_category c FULL OUTER JOIN counts n ON n.key = c.key
+		ORDER BY coalesce(c.key, n.key) = '', 5, 1`)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	defer rows.Close()
+	items := []map[string]any{}
+	all, active := 0, 0
+	for rows.Next() {
+		var key, icon, color string
+		var name []byte
+		var sort, total, act, reported int
+		var isActive, defined bool
+		if err := rows.Scan(&key, &name, &icon, &color, &sort, &isActive, &defined, &total, &act, &reported); err != nil {
+			s.fail(w, err)
+			return
+		}
+		all += total
+		active += act
+		n := map[string]string{}
+		unmarshal(name, &n)
+		items = append(items, map[string]any{"key": key, "name": n, "iconUrl": icon, "color": color, "isActive": isActive, "defined": defined,
+			"questions": total, "active": act, "reported": reported})
+	}
+	if err := rows.Err(); err != nil {
+		s.fail(w, err)
+		return
+	}
+	pluginkit.WriteJSON(w, http.StatusOK, map[string]any{"items": items, "total": all, "active": active})
 }

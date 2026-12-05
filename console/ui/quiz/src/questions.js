@@ -1,16 +1,18 @@
 function questionsPage(root) {
   var q = hashQuery();
-  var state = { page: 1, limit: 50, total: 0, packId: q.packId || '', type: '', category: '', q: '', reported: q.reported || '', active: '' };
+  if (!q.category && !q.view && !q.packId && !q.reported && !q.q) { questionCategoriesView(root); return; }
+  var state = { page: 1, limit: 50, total: 0, packId: q.packId || '', type: '', category: q.category || '', q: q.q || '', reported: q.reported || '', active: '' };
   var packs = [];
   var frame = pageFrame('questions', t('desc.questions'), [
-    button({ label: t('qs.new'), variant: 'primary', data: { 'quiz-action': 'new-question' }, onclick: function () { questionEditor(null, packs, reload, state.packId); } })]);
+    h('a', { class: QZ_BTN + ' qz-btn', href: '#/quiz/questions', 'data-quiz-action': 'categories', text: t('qc.back') }),
+    button({ label: t('qs.new'), variant: 'primary', data: { 'quiz-action': 'new-question' }, onclick: function () { questionEditor(null, packs, reload, state.packId, state.category); } })]);
   clear(root).appendChild(frame.el);
   var packSel = h('select', { class: QZ_INPUT + ' eco-select', name: 'packId', 'aria-label': t('f.pack') });
   var typeSel = select('', [{ value: '', label: t('all') }, { value: 'options', label: t('qs.type.options') }, { value: 'text', label: t('qs.type.text') }], { name: 'type', label: t('qs.type') });
   var catSel = h('select', { class: QZ_INPUT + ' eco-select', name: 'category', 'aria-label': t('f.category') });
   var activeSel = select('', [{ value: '', label: t('all') }, { value: 'true', label: t('active') }, { value: 'false', label: t('inactive') }], { name: 'active', label: t('f.active') });
   var reported = check(state.reported === 'true', t('qs.reportedOnly'), 'reported');
-  var search = input('', { name: 'q', placeholder: t('search') });
+  var search = input(state.q, { name: 'q', placeholder: t('search') });
   var listBox = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx qz-filters' }, field(t('f.pack'), packSel), field(t('qs.type'), typeSel), field(t('f.category'), catSel),
     field(t('f.active'), activeSel), field(t('search'), search), reported));
@@ -35,7 +37,9 @@ function questionsPage(root) {
         packSel.appendChild(opt);
       });
       clear(catSel);
-      [{ value: '', label: t('all') }].concat((qzRefs.categories || []).map(function (c) { return { value: c.key, label: c.key }; })).forEach(function (o) {
+      var cats = [{ value: '', label: t('all') }, { value: 'none', label: t('qc.none') }].concat((qzRefs.categories || []).map(function (c) { return { value: c.key, label: c.key }; }));
+      if (state.category && !cats.some(function (o) { return o.value === state.category; })) cats.push({ value: state.category, label: state.category });
+      cats.forEach(function (o) {
         var opt = h('option', { value: o.value, text: o.label });
         if (o.value === state.category) opt.selected = true;
         catSel.appendChild(opt);
@@ -136,10 +140,11 @@ function answerEditor(value) {
   return box;
 }
 
-function questionEditor(x, packs, done, packId) {
+function questionEditor(x, packs, done, packId, categoryKey) {
   var creating = !x;
   var show = function (stats) {
     x = x || { type: 'options', question: {}, explanation: {}, isActive: true, reward: {}, tags: [], packId: packId && packId !== 'none' ? packId : '', metadata: {},
+      category: categoryKey && categoryKey !== 'none' ? categoryKey : '',
       options: [{ id: 0, text: {}, correct: true }, { id: 1, text: {} }, { id: 2, text: {} }, { id: 3, text: {} }] };
     var key = input(x.key || '', { name: 'key', ltr: true, mono: true });
     var pack = select(x.packId || '', [{ value: '', label: t('qs.bank') }].concat(packs.map(function (p) { return { value: p.id, label: textOf(p.name, p.key) }; })), { name: 'packId', label: t('f.pack') });
@@ -239,4 +244,41 @@ function hintForm(questionId, hn, box) {
           function (err) { msg.appendChild(notice('error', qzErrText(err))); });
       } })));
   clear(box).appendChild(section(t('hn.title'), form, 'hints'));
+}
+
+function questionCategoriesView(root) {
+  var frame = pageFrame('questions', t('desc.questions'), [
+    button({ label: t('qs.new'), variant: 'primary', data: { 'quiz-action': 'new-question' }, onclick: function () {
+      api('GET', '/quiz/packs?limit=200').then(function (d) { questionEditor(null, d.items || [], reload); }, function (err) { toast('error', qzErrText(err)); });
+    } })]);
+  clear(root).appendChild(frame.el);
+  var box = h('div', { class: 'flex flex-col gap-3' });
+  frame.content.appendChild(box);
+  function tile(href, key, title, icon, lines, tags) {
+    return h('a', { class: 'qz-cat-card bg-white dark:bg-secondary-800 rounded-md shadow', href: href, 'data-quiz-category': key },
+      h('div', { class: 'flex items-center gap-3' }, icon, h('div', { class: 'flex flex-col min-w-0' }, h('span', { class: 'font-medium truncate', dir: 'auto', text: title }), lines)),
+      tags.length ? h('div', { class: 'flex flex-wrap gap-1 mt-3' }, tags) : null);
+  }
+  function reload() {
+    clear(box).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    api('GET', '/quiz/question-categories').then(function (d) {
+      var items = d.items || [];
+      var cards = [tile('#/quiz/questions?view=all', '*', t('qc.all'), h('span', { class: 'qz-cat-all', 'aria-hidden': 'true' }),
+        h('span', { class: 'text-xs text-secondary-500', text: t('qc.count', { n: fmtNum(d.total || 0), a: fmtNum(d.active || 0) }) }), [])];
+      items.forEach(function (c) {
+        var none = c.key === '';
+        var tags = [];
+        if (c.reported) tags.push(tag(t('qs.reports', { n: fmtNum(c.reported) }), 'error'));
+        if (!c.isActive) tags.push(tag(t('inactive'), 'warning'));
+        if (!none && !c.defined) tags.push(tag(t('qc.undefined'), 'secondary'));
+        if (!c.questions) tags.push(tag(t('qc.empty'), 'secondary'));
+        var icon = c.iconUrl ? h('img', { src: c.iconUrl, alt: '', class: 'qz-cat-icon' }) : h('span', { class: 'qz-cat-swatch', style: c.color ? 'background:' + c.color : '', 'aria-hidden': 'true' });
+        cards.push(tile('#/quiz/questions?category=' + (none ? 'none' : encodeURIComponent(c.key)), none ? '' : c.key, none ? t('qc.none') : textOf(c.name, c.key), icon,
+          h('span', { class: 'text-xs text-secondary-500', text: t('qc.count', { n: fmtNum(c.questions), a: fmtNum(c.active) }) }), tags));
+      });
+      clear(box).appendChild(h('div', { class: 'qz-cat-grid', 'data-quiz-list': 'question-categories' }, cards));
+      if (!items.length) box.appendChild(card(h('p', { class: 'p-4 text-sm text-secondary-500', text: t('qc.noneYet') })));
+    }, function (err) { clear(box).appendChild(notice('error', qzErrText(err))); });
+  }
+  reload();
 }
