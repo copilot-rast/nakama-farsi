@@ -61,18 +61,27 @@
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white:nth-child(odd)::before {
-    display: none;
+    gap: 8px;
   }
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white > .px-4.py-3 {
-    padding: 12px 14px;
+    padding: 14px;
+  }
+
+  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi > .pl-kpi-ic {
+    grid-row: auto;
+    width: 36px;
+    height: 36px;
+    margin: 0 0 8px;
   }
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between + div {
-    font-size: 26px;
+    font-size: 22px;
   }
 
   html.pl :is(#main, [data-economy]) .eco-stat-grid {

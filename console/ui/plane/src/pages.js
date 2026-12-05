@@ -112,10 +112,10 @@ function countKpis() {
 }
 
 var KPI_ICONS = [
-  [/CCU|نشست|session/i, 'users', 'info'],
-  [/حضور|presence/i, 'radio', 'teal'],
+  [/CCU|نشست|session/i, 'users', 'violet'],
+  [/حضور|presence/i, 'radio', 'ok'],
   [/پارتی|part(y|ies)/i, 'group', 'warn'],
-  [/مسابقه|match/i, 'gamepad', 'violet'],
+  [/مسابقه|match/i, 'gamepad', 'info'],
   [/گوروتین|goroutine/i, 'cpu', 'mute']
 ];
 

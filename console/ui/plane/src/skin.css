@@ -515,32 +515,32 @@ html.pl :is(#main, [data-economy]) .x-container {
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 {
-  gap: 0;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-window);
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-}
-
-html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white {
-  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
 
-html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white + .rounded-md.shadow.bg-white::before {
-  content: "";
-  position: absolute;
-  inset-block: 20px;
-  inset-inline-start: 0;
-  border-inline-start: 1px solid var(--line-2);
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white {
+  position: relative;
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px oklch(0 0 0 / .05);
+  transition: border-color var(--d1) var(--ease), box-shadow var(--d1) var(--ease);
+}
+
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white:hover {
+  border-color: var(--line-2);
+  box-shadow: 0 4px 12px -2px oklch(0 0 0 / .08);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white > .px-4.py-3 {
-  padding: 16px 20px 18px;
+  padding: 20px;
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between {
@@ -549,16 +549,26 @@ html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-cente
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between + div {
-  margin-top: 6px;
-  font-size: 32px;
-  line-height: 1.25;
-  font-weight: 500;
+  margin-top: 4px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
   color: var(--ink-1);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .x-input-footer {
   font-size: 12px;
   color: var(--ink-3);
+}
+
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi-ic {
+  border-radius: 10px;
+}
+
+html.pl[data-pl-route="dashboard"] #main :is(.grid.md\:grid-cols-2 > .rounded-md, .rounded-md.shadow.bg-white:has(> table), .rounded-md.shadow.bg-white:has(table)) {
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px oklch(0 0 0 / .05);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.md\:grid-cols-2 .h-60 {

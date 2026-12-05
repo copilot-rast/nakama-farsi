@@ -1555,32 +1555,32 @@ html.pl :is(#main, [data-economy]) .x-container {
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 {
-  gap: 0;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-window);
-  background: var(--glass);
-  box-shadow: var(--glass-shadow);
-}
-
-html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white {
-  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
 
-html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white + .rounded-md.shadow.bg-white::before {
-  content: "";
-  position: absolute;
-  inset-block: 20px;
-  inset-inline-start: 0;
-  border-inline-start: 1px solid var(--line-2);
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white {
+  position: relative;
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px oklch(0 0 0 / .05);
+  transition: border-color var(--d1) var(--ease), box-shadow var(--d1) var(--ease);
+}
+
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white:hover {
+  border-color: var(--line-2);
+  box-shadow: 0 4px 12px -2px oklch(0 0 0 / .08);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white > .px-4.py-3 {
-  padding: 16px 20px 18px;
+  padding: 20px;
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between {
@@ -1589,16 +1589,26 @@ html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-cente
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between + div {
-  margin-top: 6px;
-  font-size: 32px;
-  line-height: 1.25;
-  font-weight: 500;
+  margin-top: 4px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
   color: var(--ink-1);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .x-input-footer {
   font-size: 12px;
   color: var(--ink-3);
+}
+
+html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi-ic {
+  border-radius: 10px;
+}
+
+html.pl[data-pl-route="dashboard"] #main :is(.grid.md\:grid-cols-2 > .rounded-md, .rounded-md.shadow.bg-white:has(> table), .rounded-md.shadow.bg-white:has(table)) {
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px oklch(0 0 0 / .05);
 }
 
 html.pl[data-pl-route="dashboard"] #main .grid.md\:grid-cols-2 .h-60 {
@@ -3325,18 +3335,27 @@ html.pl .ps-group:first-child {
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white:nth-child(odd)::before {
-    display: none;
+    gap: 8px;
   }
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 > .rounded-md.shadow.bg-white > .px-4.py-3 {
-    padding: 12px 14px;
+    padding: 14px;
+  }
+
+  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .pl-kpi > .pl-kpi-ic {
+    grid-row: auto;
+    width: 36px;
+    height: 36px;
+    margin: 0 0 8px;
   }
 
   html.pl[data-pl-route="dashboard"] #main .grid.xl\:grid-cols-5 .flex.items-center.justify-between + div {
-    font-size: 26px;
+    font-size: 22px;
   }
 
   html.pl :is(#main, [data-economy]) .eco-stat-grid {
@@ -4277,34 +4296,43 @@ html.pl .brand-signin-theme:focus-visible {
 
 .pl-attn {
   margin-block: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
   color: var(--ink-1);
+  overflow: hidden;
 }
 
 .pl-attn-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
+  padding: 14px 16px;
+}
+
+.pl-attn-head .pl-kpi-ic {
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 1px var(--accent-line);
 }
 
 .pl-attn-head h2 {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   margin: 0;
 }
 
 .pl-attn-count {
   font-size: 12px;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .pl-attn-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+  padding: 0 12px 12px;
 }
 
 .pl-attn-row {
@@ -4312,15 +4340,26 @@ html.pl .brand-signin-theme:focus-visible {
   align-items: center;
   gap: 12px;
   min-height: 64px;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--line);
-  border-inline-end: 1px solid var(--line);
+  padding: 10px 14px;
+  border: 1px solid var(--line-1);
+  border-radius: 10px;
+  background: var(--surface);
   color: var(--ink-1);
-  transition: background-color var(--d1) var(--ease);
+  transition: border-color var(--d1) var(--ease), background-color var(--d1) var(--ease);
 }
 
 .pl-attn-row:hover {
-  background: var(--well);
+  border-color: var(--accent-line);
+  background: var(--surface-2);
+}
+
+.pl-attn-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pl-attn-row .pl-kpi-ic {
+  border-radius: 10px;
 }
 
 .pl-attn-txt {
