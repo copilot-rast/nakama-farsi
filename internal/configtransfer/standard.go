@@ -43,6 +43,7 @@ func BaseAreas() []Area {
 			{Name: "base_server_rules", Key: []string{"id"}, Refs: []Ref{jtags("value", "maintenance.allowTagIds[]")}},
 			{Name: "base_console_settings", Key: []string{"id"}},
 			{Name: "base_console_modules", Key: []string{"id"}},
+			{Name: "base_console_home", Key: []string{"id"}},
 		}},
 		{Key: "login", Owner: "base", Order: 240, Title: t2("روش‌های ورود، گوگل و ایمیل", "Login methods, Google and email"), Tables: []Table{
 			{Name: "base_login_settings", Key: []string{"id"}},

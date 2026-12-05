@@ -118,6 +118,7 @@ const NATIVE_PHONE = ['#/', '#/players', '#/players/00000000-0000-0000-0000-0000
 test.describe('native console at 390px with the plane shell', () => {
   for (const hash of NATIVE_PHONE) {
     test(`${hash} fits the phone, tables become labelled cards`, async ({ page }) => {
+      if (hash === '#/') await page.addInitScript(() => localStorage.setItem('nakama.plane.server', 'open'));
       await page.goto('/' + hash);
       await page.locator('.pl-menu').waitFor();
       await page.waitForFunction(() => !document.querySelector('#main .animate-pulse'));

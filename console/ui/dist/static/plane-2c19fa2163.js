@@ -17,6 +17,32 @@ var PL_MESSAGES = {
     'attn.title': 'نیاز به رسیدگی',
     'attn.count': '{n} مورد',
     'attn.none': 'کار منتظری نیست.',
+    'home.title': 'امروز در بازی',
+    'home.online': 'آنلاین الان',
+    'home.newPlayers': 'بازیکن تازه',
+    'home.activePlayers': 'بازیکنان امروز',
+    'home.payments': 'خرید امروز',
+    'home.revenue': 'درآمد امروز',
+    'home.toman': 'تومان',
+    'home.now': 'همین حالا',
+    'home.yesterday': 'دیروز {n}',
+    'home.trend': 'روند ۱۴ روز اخیر',
+    'home.settings': 'تنظیم داشبورد',
+    'home.cards': 'کارت‌های بالای صفحه',
+    'home.server': 'بخش وضعیت سرور',
+    'home.server.collapsed': 'بسته باشد، با دکمه باز شود',
+    'home.server.open': 'همیشه باز باشد',
+    'home.server.hidden': 'نمایش داده نشود',
+    'home.save': 'ذخیره',
+    'home.cancel': 'انصراف',
+    'home.saveError': 'ذخیره نشد. دوباره امتحان کنید.',
+    'home.error': 'آمار امروز بار نشد.',
+    'home.retry': 'دوباره',
+    'home.none': 'همهٔ کارت‌ها خاموش‌اند. از دکمهٔ تنظیم روشنشان کنید.',
+    'srv.title': 'وضعیت سرور',
+    'srv.hint': 'اتصال‌ها، پارتی‌ها، مسابقه‌ها و نمودارهای فنی',
+    'srv.show': 'نمایش',
+    'srv.hide': 'بستن',
     'group.economy': 'اقتصاد',
     'group.publication': 'انتشار',
     'group.moderation': 'بازیکنان و گفتگو',
@@ -76,6 +102,32 @@ var PL_MESSAGES = {
     'attn.title': 'Needs attention',
     'attn.count': '{n} items',
     'attn.none': 'Nothing is waiting.',
+    'home.title': 'Today in the game',
+    'home.online': 'Online now',
+    'home.newPlayers': 'New players',
+    'home.activePlayers': 'Players today',
+    'home.payments': 'Purchases today',
+    'home.revenue': 'Revenue today',
+    'home.toman': 'toman',
+    'home.now': 'Right now',
+    'home.yesterday': 'Yesterday {n}',
+    'home.trend': 'Last 14 days',
+    'home.settings': 'Dashboard settings',
+    'home.cards': 'Cards at the top',
+    'home.server': 'Server status section',
+    'home.server.collapsed': 'Closed, open with a button',
+    'home.server.open': 'Always open',
+    'home.server.hidden': 'Hidden',
+    'home.save': 'Save',
+    'home.cancel': 'Cancel',
+    'home.saveError': 'Could not save. Try again.',
+    'home.error': 'Could not load today\'s numbers.',
+    'home.retry': 'Retry',
+    'home.none': 'Every card is off. Turn them on from the settings button.',
+    'srv.title': 'Server status',
+    'srv.hint': 'Connections, parties, matches and technical charts',
+    'srv.show': 'Show',
+    'srv.hide': 'Close',
     'group.economy': 'Economy',
     'group.publication': 'Publishing',
     'group.moderation': 'Players & chat',
@@ -1755,6 +1807,268 @@ function iconEcoKpis() {
   }
 }
 
+var HOME = { data: null, online: null, at: 0, loading: false, failed: false, menu: null, saving: false };
+var HOME_SRV_KEY = 'nakama.plane.server';
+var HOME_CARDS = {
+  online: { icon: 'radio', tint: 'violet' },
+  newPlayers: { icon: 'user', tint: 'ok', field: 'newPlayers', href: '#/players' },
+  activePlayers: { icon: 'users', tint: 'info', field: 'activePlayers', href: '#/players' },
+  payments: { icon: 'cart', tint: 'warn', field: 'payments', pay: true },
+  revenue: { icon: 'wallet', tint: 'teal', field: 'revenue', pay: true, money: true }
+};
+
+function plToken() {
+  var stores = [];
+  try { stores.push(window.sessionStorage); } catch (e) { stores.push(null); }
+  try { stores.push(window.localStorage); } catch (e) { stores.push(null); }
+  for (var i = 0; i < stores.length; i++) {
+    try {
+      var raw = stores[i] && stores[i].getItem('SESSION_TOKENS');
+      var j = raw && JSON.parse(raw);
+      if (j && j.accessToken) return j.accessToken;
+    } catch (e) { continue; }
+  }
+  return null;
+}
+
+function plApi(method, path, body) {
+  var tk = plToken();
+  if (!tk) return Promise.reject(new Error('no session'));
+  var headers = { Accept: 'application/json', Authorization: 'Bearer ' + tk };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  return fetch(path, { method: method, headers: headers, credentials: 'same-origin', body: body === undefined ? undefined : JSON.stringify(body) }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  });
+}
+
+function homeLoad(force) {
+  if (HOME.loading || (!force && Date.now() - HOME.at < 30000)) return;
+  HOME.loading = true;
+  var status = plApi('GET', '/v2/console/status').then(function (s) {
+    return (s && s.nodes || []).reduce(function (n, x) { return n + Number(x.session_count || x.sessionCount || 0); }, 0);
+  }, function () { return null; });
+  Promise.all([plApi('GET', '/v2/console/base/console-home'), status]).then(function (r) {
+    HOME.data = r[0];
+    HOME.online = r[1];
+    HOME.failed = false;
+  }, function () {
+    HOME.failed = true;
+  }).then(function () {
+    HOME.loading = false;
+    HOME.at = Date.now();
+    schedule();
+  });
+}
+
+function homeRemember(mode) {
+  try {
+    localStorage.setItem(HOME_SRV_KEY, mode);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function homeForget() {
+  try {
+    localStorage.removeItem(HOME_SRV_KEY);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function homeServerMode() {
+  var set = HOME.data && HOME.data.settings && HOME.data.settings.server || 'collapsed';
+  if (set === 'hidden') return 'hidden';
+  try {
+    var mine = localStorage.getItem(HOME_SRV_KEY);
+    if (mine === 'open' || mine === 'collapsed') return mine;
+  } catch (e) { return set; }
+  return set;
+}
+
+function homeCardKeys() {
+  var d = HOME.data;
+  var keys = d && d.settings && Array.isArray(d.settings.cards) ? d.settings.cards : Object.keys(HOME_CARDS);
+  return keys.filter(function (k) { return HOME_CARDS[k] && (!HOME_CARDS[k].pay || d.hasPayments); });
+}
+
+function homeFmt(n) {
+  return new Intl.NumberFormat(plLang() === 'fa' ? 'fa-IR' : 'en-US', { maximumFractionDigits: 0 }).format(Number(n) || 0);
+}
+
+function homeSpark(values) {
+  var max = Math.max.apply(null, values.concat([1]));
+  var w = 120, h = 32, step = w / Math.max(1, values.length - 1);
+  var pts = values.map(function (v, i) { return (i * step).toFixed(1) + ',' + (h - 2 - (v / max) * (h - 6)).toFixed(1); });
+  return '<svg class="pl-hk-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+}
+
+function payHref() {
+  var m = rail.model || railModel();
+  var hit = null;
+  if (m) m.groups.forEach(function (g) { g.links.forEach(function (l) { if (!hit && /\/payments(\?|$)/.test(l.href || '')) hit = l.href; }); });
+  return hit;
+}
+
+function homeCard(key) {
+  var c = HOME_CARDS[key];
+  var days = HOME.data && HOME.data.days || [];
+  var href = c.pay ? payHref() : c.href;
+  var box = el(href ? 'a' : 'div', { class: 'pl-hk', href: href || null, 'data-pl-home-card': key });
+  box.appendChild(el('span', { class: 'pl-kpi-ic pl-tint-' + c.tint, 'aria-hidden': 'true', html: plIconD(c.icon) }));
+  var body = el('div', { class: 'pl-hk-body' });
+  body.appendChild(el('span', { class: 'pl-hk-label', text: pst('home.' + key) }));
+  if (key === 'online') {
+    body.appendChild(el('b', { class: 'pl-hk-value', text: HOME.online === null ? '–' : homeFmt(HOME.online) }));
+    body.appendChild(el('span', { class: 'pl-hk-foot' }, el('span', { class: 'pl-hk-live', 'aria-hidden': 'true' }), el('span', { text: pst('home.now') })));
+    box.appendChild(body);
+    return box;
+  }
+  var today = days.length ? Number(days[days.length - 1][c.field]) || 0 : 0;
+  var prev = days.length > 1 ? Number(days[days.length - 2][c.field]) || 0 : 0;
+  var value = el('b', { class: 'pl-hk-value', text: homeFmt(today) });
+  if (c.money) value.appendChild(el('small', { text: pst('home.toman') }));
+  body.appendChild(value);
+  var dir = today > prev ? 'up' : today < prev ? 'down' : 'same';
+  body.appendChild(el('span', { class: 'pl-hk-foot pl-hk-' + dir }, el('span', { text: pst('home.yesterday', { n: homeFmt(prev) }) })));
+  box.appendChild(body);
+  var series = days.map(function (d) { return Number(d[c.field]) || 0; });
+  if (series.some(function (v) { return v > 0; })) box.appendChild(el('span', { class: 'pl-hk-trend', title: pst('home.trend'), html: homeSpark(series) }));
+  return box;
+}
+
+function homeMenuClose() {
+  if (!HOME.menu) return;
+  HOME.menu.remove();
+  HOME.menu = null;
+  document.removeEventListener('mousedown', homeMenuOutside, true);
+  document.removeEventListener('keydown', homeMenuKey, true);
+}
+
+function homeMenuOutside(e) {
+  if (HOME.menu && !HOME.menu.contains(e.target) && !e.target.closest('[data-pl-home-gear]')) homeMenuClose();
+}
+
+function homeMenuKey(e) {
+  if (e.key === 'Escape') {
+    homeMenuClose();
+    var g = document.querySelector('[data-pl-home-gear]');
+    if (g) g.focus();
+  }
+}
+
+function homeMenuOpen(btn) {
+  if (HOME.menu) { homeMenuClose(); return; }
+  var d = HOME.data || {};
+  var set = d.settings || { cards: Object.keys(HOME_CARDS), server: 'collapsed' };
+  var menu = el('form', { class: 'pl-home-menu', role: 'dialog', 'aria-label': pst('home.settings'), 'data-l10n-skip': '' });
+  menu.appendChild(el('p', { class: 'pl-home-menu-h', text: pst('home.cards') }));
+  (d.cardKeys || Object.keys(HOME_CARDS)).forEach(function (k) {
+    if (!HOME_CARDS[k]) return;
+    var off = HOME_CARDS[k].pay && !d.hasPayments;
+    menu.appendChild(el('label', { class: 'pl-home-opt' + (off ? ' pl-home-off' : '') }, el('input', { type: 'checkbox', name: 'card', value: k, checked: set.cards.indexOf(k) !== -1 }), el('span', { text: pst('home.' + k) })));
+  });
+  menu.appendChild(el('p', { class: 'pl-home-menu-h', text: pst('home.server') }));
+  ['collapsed', 'open', 'hidden'].forEach(function (m) {
+    menu.appendChild(el('label', { class: 'pl-home-opt' }, el('input', { type: 'radio', name: 'server', value: m, checked: set.server === m }), el('span', { text: pst('home.server.' + m) })));
+  });
+  var msg = el('p', { class: 'pl-home-menu-err', role: 'alert' });
+  menu.appendChild(msg);
+  var save = el('button', { type: 'submit', class: 'pl-home-save', text: pst('home.save') });
+  menu.appendChild(el('div', { class: 'pl-home-menu-foot' }, el('button', { type: 'button', class: 'pl-home-cancel', text: pst('home.cancel'), onclick: homeMenuClose }), save));
+  menu.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (HOME.saving) return;
+    var cards = Array.prototype.filter.call(menu.querySelectorAll('input[name=card]'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+    var srv = menu.querySelector('input[name=server]:checked');
+    HOME.saving = true;
+    save.disabled = true;
+    msg.textContent = '';
+    plApi('PUT', '/v2/console/base/console-home', { cards: cards, server: srv ? srv.value : 'collapsed' }).then(function (res) {
+      HOME.data = res;
+      homeForget();
+      homeMenuClose();
+      schedule();
+    }, function () {
+      msg.textContent = pst('home.saveError');
+    }).then(function () {
+      HOME.saving = false;
+      save.disabled = false;
+    });
+  });
+  document.body.appendChild(menu);
+  var r = btn.getBoundingClientRect();
+  var w = menu.offsetWidth;
+  var left = isRtl() ? r.left : r.right - w;
+  menu.style.top = Math.round(r.bottom + 6) + 'px';
+  menu.style.left = Math.round(Math.max(8, Math.min(left, window.innerWidth - w - 8))) + 'px';
+  HOME.menu = menu;
+  document.addEventListener('mousedown', homeMenuOutside, true);
+  document.addEventListener('keydown', homeMenuKey, true);
+  var first = menu.querySelector('input');
+  if (first) first.focus();
+}
+
+function homeDashboard() {
+  if (root.getAttribute('data-pl-route') !== 'dashboard') {
+    homeMenuClose();
+    root.removeAttribute('data-pl-server');
+    return;
+  }
+  var main = document.querySelector('#main > main');
+  var flow = main && main.querySelector('div.text-3xl > number-flow-vue');
+  var strip = flow && flow.closest('.rounded-md.shadow.bg-white');
+  var host = strip && strip.parentElement && strip.parentElement.parentElement;
+  if (!host) return;
+  host.classList.add('pl-home-host');
+  homeLoad(false);
+  var mode = HOME.data ? homeServerMode() : 'collapsed';
+  root.setAttribute('data-pl-server', mode);
+  var keys = HOME.data ? homeCardKeys() : Object.keys(HOME_CARDS).slice(0, 4);
+  var key = [plLang(), HOME.failed, HOME.online, mode, JSON.stringify(HOME.data), payHref()].join('|');
+  var box = host.querySelector(':scope > .pl-home');
+  var bar = host.querySelector(':scope > .pl-srv-bar');
+  if (box && box.getAttribute('data-key') === key && bar) return;
+  if (!box) {
+    box = el('section', { class: 'pl-home', 'data-l10n-skip': '', 'aria-labelledby': 'pl-home-h' });
+    host.insertBefore(box, host.firstChild);
+  }
+  box.setAttribute('data-key', key);
+  box.innerHTML = '';
+  var gear = el('button', { type: 'button', class: 'pl-home-gear', 'data-pl-home-gear': '', 'aria-haspopup': 'dialog', 'aria-label': pst('home.settings'), title: pst('home.settings'), html: plIcon('sliders'), onclick: function () { homeMenuOpen(gear); } });
+  if (!HOME.data) gear.disabled = true;
+  box.appendChild(el('div', { class: 'pl-home-head' }, el('h2', { id: 'pl-home-h', text: pst('home.title') }), gear));
+  if (HOME.failed && !HOME.data) {
+    box.appendChild(el('p', { class: 'pl-home-err' }, el('span', { text: pst('home.error') }), el('button', { type: 'button', text: pst('home.retry'), onclick: function () { homeLoad(true); } })));
+  } else if (!HOME.data) {
+    var sk = el('div', { class: 'pl-home-grid', 'aria-busy': 'true' });
+    keys.forEach(function () { sk.appendChild(el('div', { class: 'pl-hk pl-hk-sk' }, el('span', { class: 'pl-kpi-ic' }), el('div', { class: 'pl-hk-body' }, el('span', { class: 'pl-sk-line' }), el('span', { class: 'pl-sk-line pl-sk-big' })))); });
+    box.appendChild(sk);
+  } else if (!keys.length) {
+    box.appendChild(el('p', { class: 'pl-home-empty', text: pst('home.none') }));
+  } else {
+    var grid = el('div', { class: 'pl-home-grid' });
+    keys.forEach(function (k) { grid.appendChild(homeCard(k)); });
+    box.appendChild(grid);
+  }
+  if (!bar) {
+    bar = el('button', { type: 'button', class: 'pl-srv-bar', 'data-l10n-skip': '', onclick: function () {
+      var next = homeServerMode() === 'open' ? 'collapsed' : 'open';
+      if (homeRemember(next)) schedule();
+    } });
+    host.appendChild(bar);
+  }
+  bar.setAttribute('aria-expanded', mode === 'open' ? 'true' : 'false');
+  bar.innerHTML = '';
+  bar.appendChild(el('span', { class: 'pl-kpi-ic pl-tint-mute', 'aria-hidden': 'true', html: plIconD('server') }));
+  bar.appendChild(el('span', { class: 'pl-srv-txt' }, el('b', { text: pst('srv.title') }), el('span', { text: pst('srv.hint') })));
+  bar.appendChild(el('span', { class: 'pl-srv-act', text: pst(mode === 'open' ? 'srv.hide' : 'srv.show') }));
+  bar.insertAdjacentHTML('beforeend', plIcon('down', 'pl-ic pl-srv-chev'));
+}
+
 function pageKey(path) {
   var seg = String(path || '/').split('?')[0].split('/').filter(Boolean);
   if (!seg.length) return '/';
@@ -1845,6 +2159,7 @@ function tick() {
     paintNativeTabs();
     countKpis();
     iconKpis();
+    homeDashboard();
     attentionCard();
     iconEcoKpis();
   }

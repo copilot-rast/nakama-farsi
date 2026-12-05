@@ -1,5 +1,6 @@
 import { expect, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
+import { base } from '../../lib/api';
 
 async function visit(page: Page, hash: string) {
   await page.goto('/' + hash);
@@ -52,11 +53,57 @@ test.describe('plane shell: look', () => {
     await expect(page.locator('html')).toHaveClass(/\bpl\b/);
   });
 
-  test('the dashboard has icon tiles on every KPI and a needs-attention card', async ({ page }) => {
+  test('the dashboard leads with game cards and a needs-attention card; server numbers open on demand', async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem('nakama.plane.server'));
     await visit(page, '#/');
+    const home = page.locator('#main .pl-home');
+    await expect(home.locator('h2')).toHaveText('امروز در بازی');
+    await expect(home.locator('.pl-hk:not(.pl-hk-sk)').first()).toBeVisible();
+    for (const key of ['online', 'newPlayers', 'activePlayers']) await expect(home.locator(`[data-pl-home-card="${key}"] .pl-kpi-ic svg.pl-duo`)).toBeVisible();
+    await expect(home.locator('[data-pl-home-card="online"] .pl-hk-label')).toHaveText('آنلاین الان');
+    await expect(page.locator('#main .pl-attn h2')).toHaveText('نیاز به رسیدگی');
+    const bar = page.locator('#main .pl-srv-bar');
+    await expect(bar).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#main .pl-kpi').first()).toBeHidden();
+    const order = await page.evaluate(() => ['.pl-home', '.pl-attn', '.pl-srv-bar'].map((s) => document.querySelector('#main ' + s)!.getBoundingClientRect().top));
+    expect(order[0]).toBeLessThan(order[1]);
+    expect(order[1]).toBeLessThan(order[2]);
+    await bar.click();
+    await expect(bar).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#main .pl-kpi .pl-kpi-ic svg.pl-duo').first()).toBeVisible();
     expect(await page.locator('#main .pl-kpi .pl-kpi-ic').count()).toBeGreaterThanOrEqual(4);
-    await expect(page.locator('#main .pl-attn h2')).toHaveText('نیاز به رسیدگی');
+    const kpiTop = await page.locator('#main .pl-kpi').first().evaluate((e) => e.getBoundingClientRect().top);
+    expect(kpiTop).toBeGreaterThan(order[2]);
+    await bar.click();
+    await expect(page.locator('#main .pl-kpi').first()).toBeHidden();
+  });
+
+  test('dashboard settings choose the cards and the server section, saved for every admin', async ({ page }) => {
+    const before = await base.get('/console-home');
+    try {
+      await page.addInitScript(() => localStorage.removeItem('nakama.plane.server'));
+      await visit(page, '#/');
+      const home = page.locator('#main .pl-home');
+      await home.locator('.pl-hk:not(.pl-hk-sk)').first().waitFor();
+      await home.locator('[data-pl-home-gear]').click();
+      const menu = page.locator('.pl-home-menu');
+      await expect(menu).toBeVisible();
+      await menu.locator('input[name=card][value=newPlayers]').uncheck();
+      await menu.locator('input[name=server][value=hidden]').check();
+      await menu.locator('.pl-home-save').click();
+      await expect(menu).toHaveCount(0);
+      await expect(home.locator('[data-pl-home-card="newPlayers"]')).toHaveCount(0);
+      await expect(home.locator('[data-pl-home-card="online"]')).toBeVisible();
+      await expect(page.locator('#main .pl-srv-bar')).toBeHidden();
+      const saved = await base.get('/console-home');
+      expect(saved.settings.server).toBe('hidden');
+      expect(saved.settings.cards).not.toContain('newPlayers');
+      await home.locator('[data-pl-home-gear]').click();
+      await page.keyboard.press('Escape');
+      await expect(menu).toHaveCount(0);
+    } finally {
+      await base.put('/console-home', before.settings);
+    }
   });
 });
 

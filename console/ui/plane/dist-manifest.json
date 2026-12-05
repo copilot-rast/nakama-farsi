@@ -1,10 +1,10 @@
 {
   "note": "Files generated in console/ui/dist by scripts/build.mjs.",
   "files": [
-    "static/plane-93da776b1c.css",
-    "static/plane-93da776b1c.css.gz",
-    "static/plane-c81ee9cede.js",
-    "static/plane-c81ee9cede.js.gz",
+    "static/plane-2c19fa2163.js",
+    "static/plane-2c19fa2163.js.gz",
+    "static/plane-b0de590166.css",
+    "static/plane-b0de590166.css.gz",
     "static/yekanbakh-bold.woff2",
     "static/yekanbakh-regular.woff2",
     "static/yekanbakh-semibold.woff2"

@@ -20,6 +20,7 @@ function tick() {
     paintNativeTabs();
     countKpis();
     iconKpis();
+    homeDashboard();
     attentionCard();
     iconEcoKpis();
   }

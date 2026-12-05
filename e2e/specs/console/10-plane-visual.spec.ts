@@ -146,10 +146,11 @@ test.describe('plane visual: native pages', () => {
   });
 
   test('dashboard KPI strip and charts: one window, four SVG charts themed by tokens', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('nakama.plane.server', 'open'));
     await show(page, '#/', '[_echarts_instance_] svg');
     const strip = page.locator('#main .grid.xl\\:grid-cols-5');
     await expect(strip.locator(':scope > .rounded-md.shadow.bg-white')).toHaveCount(5);
-    expect(await strip.evaluate((e) => getComputedStyle(e).borderRadius)).toBe('8px');
+    expect(await strip.locator(':scope > .rounded-md.shadow.bg-white').first().evaluate((e) => getComputedStyle(e).borderRadius)).toBe('12px');
     await expect(page.locator('#main [_echarts_instance_] svg')).toHaveCount(4);
     const fill = await page.locator('#main [_echarts_instance_] text').first().evaluate((e) => getComputedStyle(e).fill);
     const ink3 = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ink-3').trim());
