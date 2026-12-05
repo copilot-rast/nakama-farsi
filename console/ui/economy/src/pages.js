@@ -34,7 +34,7 @@ var LEGACY_HUBS = {
   insights: { section: 'system', tabs: [['insights-overview', ''], ['insights-sessions', 'sessions'], ['heatmaps', 'heatmaps'], ['insights-settings', 'settings']] }
 };
 var AREA_MODES = [
-  { id: 'game', icon: 'home', order: ['#/', 'people', '#/groups', '#/matches', 'storage'] },
+  { id: 'game', icon: 'home', order: ['#/', 'people'] },
   { id: 'economy', icon: 'coins' },
   { id: 'compete', icon: 'trophy' },
   { id: 'publication', icon: 'megaphone' },
@@ -49,9 +49,6 @@ var AREA_DEFS = [
     { id: 'manage', lists: [['players', 'manage']] },
     { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
     { id: 'activity', lists: [['activity', 'activity']] }] },
-  { id: 'storage', mode: 'game', icon: 'database', tabs: [
-    { id: 'objects', icon: 'database', lists: [['#/storage']] },
-    { id: 'indexes', icon: 'list', lists: [['#/storage-indexes']] }] },
   { id: 'overview', mode: 'economy', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', lists: [['overview', '']] }] },
   { id: 'shop', mode: 'economy', section: 'economy', icon: 'shopping', tabs: SHOP_TABS },
   { id: 'progress', mode: 'economy', section: 'economy', icon: 'chart', tabs: [
@@ -144,7 +141,10 @@ var AREA_DEFS = [
   { id: 'dev', mode: 'system', icon: 'terminal', tabs: [
     { id: 'explorer', icon: 'terminal', lists: [['#/api-explorer']] },
     { id: 'runtime', icon: 'cpu', lists: [['#/runtime']] },
-    { id: 'devkit', icon: 'code', lists: [['#/devkit/errors'], ['#/devkit/api-keys'], ['#/devkit/rpc-schema']] }] }
+    { id: 'devkit', icon: 'code', lists: [['#/devkit/errors'], ['#/devkit/api-keys'], ['#/devkit/rpc-schema']] }] },
+  { id: 'storage', mode: 'system', icon: 'database', tabs: [
+    { id: 'objects', icon: 'database', lists: [['#/storage']] },
+    { id: 'indexes', icon: 'list', lists: [['#/storage-indexes']] }] }
 ];
 var HUBS = {};
 var HUB_OF = {};

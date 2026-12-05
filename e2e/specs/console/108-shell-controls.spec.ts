@@ -135,6 +135,7 @@ test.describe('shell controls', () => {
   for (const [locale, mode] of [['fa-IR', 'light'], ['en', 'dark']] as const) {
     test(`charts use the console font and text colour (${locale}, ${mode})`, async ({ spawn }) => {
       const page = await spawn({ signedIn: true, mode, locale });
+      await page.addInitScript(() => localStorage.setItem('nakama.plane.server', 'open'));
       await visit(page);
       const chart = page.locator('#main [_echarts_instance_]').first();
       await expect(chart.locator('text').first()).toBeAttached();

@@ -1,3 +1,4 @@
+var TECH_NATIVE = ['/groups', '/matches'];
 var DIRECT = ['/', '/players', '/groups', '/storage', '/storage-indexes', '/matches', '/leaderboards', '/notifications', '/payments', '/chat'];
 var NATIVE_LABEL = { '/payments': 'nav.purchases', '/chat': 'nav.chat' };
 var HREF_ICON = { '': 'dashboard', players: 'user', groups: 'users', storage: 'database', 'storage-indexes': 'list', matches: 'gamepad', leaderboards: 'trophy', notifications: 'bell', payments: 'card', chat: 'message', apiexplorer: 'terminal', 'api-explorer': 'terminal', modules: 'cpu', runtime: 'cpu', overview: 'dashboard', shop: 'shopping', currencies: 'coins', metas: 'chart', prizes: 'gift', products: 'shopping', offers: 'tag', 'entry-offers': 'clock', 'offer-preview': 'eye', 'offer-report': 'chart', 'offer-settings': 'sliders', 'tag-discounts': 'tag', 'tag-discount-preview': 'eye', 'tag-discount-settings': 'sliders', 'friend-gifts': 'handHeart', 'friend-gift-rules': 'shield', 'friend-gift-settings': 'sliders', 'friend-gift-report': 'chart', gifts: 'ticket', 'event-types': 'zap', 'event-rules': 'trophy', 'meta-rules': 'sliders', 'meta-relations': 'share', 'level-tables': 'ladder', streaks: 'flame', tasks: 'checklist', 'task-groups': 'layers', items: 'backpack', achievements: 'medal', 'chance-games': 'dice', 'prize-groups': 'package', events: 'zap', games: 'puzzle', updates: 'gitMerge', 'event-log': 'list', referrals: 'share', faqs: 'help', news: 'newspaper', banners: 'flagBanner', 'banner-lists': 'slideshow', sponsors: 'handshake', 'auto-rules': 'zap', 'notify-categories': 'tag', comments: 'message', 'remote-config': 'sliders', reports: 'flag', 'player-reports': 'user', restrictions: 'micoff', 'chat-words': 'type', 'chat-quota': 'message', 'chat-quota-settings': 'sliders', 'chat-quota-report': 'chart', activity: 'activity', tickets: 'ticket', 'live-chat': 'headset', users: 'users', general: 'toggle', config: 'fileCode', 'data-management': 'database', 'audit-log': 'list', 'project-settings': 'settings', content: 'cloudDown', 'content-packs': 'cloudDown', 'content-settings': 'sliders', insights: 'chart', 'insights-overview': 'chart', 'insights-sessions': 'activity', heatmaps: 'flame', 'insights-settings': 'sliders' };
@@ -109,7 +110,7 @@ function applyAreas(model) {
   var rest = { game: [] };
   var used = {};
   function keep(mode, l) { (rest[mode] = rest[mode] || []).push(l); }
-  model.direct.forEach(function (l) { if (!owner(l.href)) keep('game', l); });
+  model.direct.forEach(function (l) { if (!owner(l.href)) keep(TECH_NATIVE.indexOf(routePath(l.href)) !== -1 ? 'system' : 'game', l); });
   var extra = [];
   model.groups.forEach(function (g) {
     var mode = am.groupMode[g.id] || null;
@@ -136,6 +137,14 @@ function applyAreas(model) {
     if (links.length) modes.push({ id: m.id, label: m.label, icon: m.icon, links: links });
   });
   var game = modes.filter(function (m) { return m.id === 'game'; })[0];
+  if (game) {
+    modes.forEach(function (m) {
+      if (m.id === 'game') return;
+      var first = m.links.filter(function (l) { return !l.external; })[0];
+      if (!first) return;
+      game.links.push({ href: first.href, label: m.label, icon: m.icon, badge: m.links.reduce(function (n, l) { return n + (l.badge || 0); }, 0), hub: m.id, group: '', groupLabel: '' });
+    });
+  }
   model.direct = game ? game.links : [];
   model.gameLabel = game ? game.label : null;
   model.groups = modes.filter(function (m) { return m.id !== 'game'; }).concat(extra);
@@ -148,6 +157,7 @@ function groupActive(g, hash) {
 }
 
 function linkActive(l, hash) {
+  if (l.hub) return false;
   if (l.ps) return /^#\/project-settings(\/|$)/.test(hash || currentHash());
   if (/^#\/project-settings/.test(hash || currentHash())) return false;
   if (l.match) return l.match.some(function (p) { return hrefActive(p, hash); });
@@ -168,7 +178,7 @@ function allPages() {
   var m = railModel() || rail.model;
   if (!m) return [];
   var out = [];
-  m.direct.forEach(function (l) { out.push({ label: l.label, href: l.href, icon: l.icon, group: '' }); });
+  m.direct.forEach(function (l) { if (!l.hub) out.push({ label: l.label, href: l.href, icon: l.icon, group: '' }); });
   m.groups.forEach(function (g) {
     g.links.forEach(function (l) {
       out.push({ label: l.label, href: l.href, icon: l.icon, group: l.groupLabel ? g.label + ' · ' + l.groupLabel : g.label });
@@ -345,12 +355,13 @@ function buildSide(model, mode) {
   p.appendChild(search);
   var scroll = el('div', { class: 'pl-side-scroll' });
   scroll.appendChild(el('div', { class: 'pl-side-label', text: mode.label }));
-  sideLinks(scroll, mode);
+  var noHubs = function (g) { return mqMobile.matches ? { id: g.id, label: g.label, icon: g.icon, links: g.links.filter(function (l) { return !l.hub; }) } : g; };
+  sideLinks(scroll, noHubs(mode));
   if (mqMobile.matches) {
     modesOf(model).concat(model.settings ? [model.settings] : []).forEach(function (g) {
       if (g === mode) return;
       scroll.appendChild(el('div', { class: 'pl-side-label', text: g.label }));
-      sideLinks(scroll, g);
+      sideLinks(scroll, noHubs(g));
     });
   }
   p.appendChild(scroll);
