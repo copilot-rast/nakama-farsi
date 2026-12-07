@@ -77,6 +77,10 @@ func NewSocketWsAcceptor(logger *zap.Logger, config Config, sessionRegistry Sess
 			http.Error(w, "Missing or invalid token", http.StatusUnauthorized)
 			return
 		}
+		if !sessionUserAllowed(r.Context(), logger, userID) {
+			http.Error(w, sessionUserMissingMessage, http.StatusUnauthorized)
+			return
+		}
 
 		// Extract lang query parameter. Use a default if empty or not present.
 		lang := "en"

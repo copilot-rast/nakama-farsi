@@ -11,6 +11,7 @@ import (
 	"github.com/heroiclabs/nakama-common/api"
 	"github.com/heroiclabs/nakama-common/runtime"
 	"github.com/heroiclabs/nakama/v3/internal/rpcgate"
+	"github.com/heroiclabs/nakama/v3/internal/sessionuser"
 	"google.golang.org/grpc/codes"
 )
 
@@ -196,5 +197,31 @@ func TestServerRulesAccountDelete(t *testing.T) {
 	h.rules(map[string]any{"accountDelete": map[string]any{"enabled": false, "mode": "grace", "graceDays": 14}})
 	if code := h.rpcCode(w, "base_account_delete", map[string]any{"confirm": true}); code != CodeAccountDeleteOff {
 		t.Fatalf("off: %s", code)
+	}
+}
+
+func TestServerRulesRejectMissingUser(t *testing.T) {
+	h := newHarness(t)
+	resetServerRules(h)
+	ctx := context.Background()
+	if !h.s.rejectMissingUser(ctx) {
+		t.Fatal("refusing sessions of missing users is on by default")
+	}
+	out := h.rules(nil)
+	if s, _ := out["session"].(map[string]any); s["rejectMissingUser"] != true {
+		t.Fatalf("a save without the field keeps the default: %v", out["session"])
+	}
+	out = h.rules(map[string]any{"session": map[string]any{"rejectMissingUser": false}})
+	if s, _ := out["session"].(map[string]any); s["rejectMissingUser"] != false {
+		t.Fatalf("turned off: %v", out["session"])
+	}
+	sessionuser.SetPolicy(h.s.rejectMissingUser)
+	defer sessionuser.SetPolicy(nil)
+	if sessionuser.Enabled(ctx) {
+		t.Fatal("the core follows the admin setting")
+	}
+	h.rules(map[string]any{"session": map[string]any{"rejectMissingUser": true}})
+	if !sessionuser.Enabled(ctx) {
+		t.Fatal("turned back on")
 	}
 }

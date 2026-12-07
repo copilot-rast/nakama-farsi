@@ -48,6 +48,9 @@ func (s *service) chanceRPC(fn clientRPC) func(context.Context, runtime.Logger, 
 		}
 		out, err := fn(ctx, userID, payload)
 		if err != nil {
+			if s.callerGone(ctx, userID, err) {
+				return "", runtime.NewError(chanceErrorMessage(fail(401, "UNAUTHENTICATED", "", "")), int(codes.Unauthenticated))
+			}
 			if app, ok := asApp(err); ok {
 				return "", runtime.NewError(chanceErrorMessage(app), int(grpcCode(app.Status)))
 			}

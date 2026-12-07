@@ -16,6 +16,7 @@ import (
 	"github.com/heroiclabs/nakama/v3/internal/handoffkit"
 	"github.com/heroiclabs/nakama/v3/internal/localized"
 	"github.com/heroiclabs/nakama/v3/internal/rpcgate"
+	"github.com/heroiclabs/nakama/v3/internal/sessionuser"
 	"github.com/heroiclabs/nakama/v3/internal/settingsrow"
 	"google.golang.org/grpc/codes"
 )
@@ -50,10 +51,15 @@ type deleteRules struct {
 	GraceDays int    `json:"graceDays"`
 }
 
+type sessionRules struct {
+	RejectMissingUser bool `json:"rejectMissingUser"`
+}
+
 type serverRules struct {
 	Maintenance   maintenanceRules    `json:"maintenance"`
 	Storage       storageRules        `json:"storage"`
 	AccountDelete deleteRules         `json:"accountDelete"`
+	Session       sessionRules        `json:"session"`
 	Docs          apidocs.Settings    `json:"docs"`
 	Handoff       handoffkit.Settings `json:"handoff"`
 }
@@ -63,6 +69,7 @@ func defaultServerRules() serverRules {
 		Maintenance:   maintenanceRules{Message: localized.Text{}, AllowRpcs: []string{}, AllowTags: []string{}},
 		Storage:       storageRules{AllowCollections: []string{}},
 		AccountDelete: deleteRules{Enabled: true, Mode: "grace", GraceDays: 14},
+		Session:       sessionRules{RejectMissingUser: true},
 		Docs:          apidocs.DefaultSettings(),
 		Handoff:       handoffkit.DefaultSettings(),
 	}
@@ -388,8 +395,14 @@ func (s *service) serverRulesPut(w http.ResponseWriter, r *http.Request) {
 	s.serverRulesGet(w, r)
 }
 
+func (s *service) rejectMissingUser(ctx context.Context) bool {
+	r, _ := serverRulesStore.Load(ctx, s.db)
+	return r.Session.RejectMissingUser
+}
+
 func registerServerRules(s *service, initializer runtime.Initializer) error {
 	rpcgate.Set(s.maintenanceGate)
+	sessionuser.SetPolicy(s.rejectMissingUser)
 	if err := initializer.RegisterBeforeWriteStorageObjects(s.beforeStorageWrite); err != nil {
 		return err
 	}

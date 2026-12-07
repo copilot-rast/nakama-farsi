@@ -106,6 +106,7 @@ func (s *ConsoleServer) DeleteAllData(ctx context.Context, in *emptypb.Empty) (*
 		logger.Debug("Could not cleanup data.", zap.Error(err))
 		return nil, status.Error(codes.Internal, "An error occurred while trying to truncate tables.")
 	}
+	sessionUsers.Clear()
 	// Setup System user
 	query = `INSERT INTO users (id, username)
     VALUES ('00000000-0000-0000-0000-000000000000', '')

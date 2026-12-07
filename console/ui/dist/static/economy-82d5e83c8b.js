@@ -4843,6 +4843,9 @@ var MESSAGES = {
     'sr.ad.immediate': "فوری",
     'f.sr.ad.days': "مهلت پشیمانی (روز)",
     'sr.ad.pending': "{n} حساب در صف حذف است.",
+    'sr.h.session': "نشست بازیکن",
+    'f.sr.ss.missing': "رد نشست بازیکنی که حسابش دیگر نیست",
+    'f.sr.ss.missing.hint': "اگر توکن درست است ولی بازیکنش در پایگاه داده نیست، سرور با کد ۴۰۱ جواب می‌دهد تا بازی توکن را دور بریزد و دوباره وارد شود. سوکت هم وصل نمی‌شود.",
     'sr.h.docs': "مستندات API",
     'f.sr.docs.enabled': "مستندات API روشن باشد",
     'f.sr.docs.enabled.hint': "صفحهٔ ‎/docs‎ و فایل ‎/docs/openapi.json‎ روی آدرس API سرور. تیم فرانت مدل‌ها و تابع‌ها را با Orval از همین فایل می‌سازد.",
@@ -11955,6 +11958,9 @@ var MESSAGES = {
     'sr.ad.immediate': "Right away",
     'f.sr.ad.days': "Grace period (days)",
     'sr.ad.pending': "{n} accounts are waiting to be deleted.",
+    'sr.h.session': "Player sessions",
+    'f.sr.ss.missing': "Refuse sessions of players who no longer exist",
+    'f.sr.ss.missing.hint': "If the token is valid but its player is not in the database, the server answers 401 so the game drops the token and logs in again. The socket does not connect either.",
     'sr.h.docs': "API docs",
     'f.sr.docs.enabled': "API docs on",
     'f.sr.docs.enabled.hint': "The /docs page and /docs/openapi.json on the server API address. The front team builds models and functions from this file with Orval.",
@@ -31365,6 +31371,8 @@ var SR_FIELDS = [
     { name: 'accountDelete.mode', type: 'select', label: 'f.sr.ad.mode', required: true, options: function () { return [{ value: 'grace', label: t('sr.ad.grace') }, { value: 'immediate', label: t('sr.ad.immediate') }]; } },
     { name: 'accountDelete.graceDays', type: 'number', label: 'f.sr.ad.days', min: 1, max: 365, required: true, when: function (v) { return (v.accountDelete || {}).mode !== 'immediate'; } }
   ] },
+  { type: 'heading', label: 'sr.h.session' },
+  { name: 'session.rejectMissingUser', type: 'bool', inline: true, label: 'f.sr.ss.missing', hint: 'f.sr.ss.missing.hint' },
   { type: 'heading', label: 'sr.h.docs' },
   { type: 'row', fields: [
     { name: 'docs.enabled', type: 'bool', inline: true, label: 'f.sr.docs.enabled', hint: 'f.sr.docs.enabled.hint' },
@@ -31389,6 +31397,7 @@ function srCall(method, path, body) {
     v.storage = Object.assign({ blockWrites: false, blockDeletes: false, allowCollections: [] }, v.storage || {});
     v.storage.allowCollections = (v.storage.allowCollections || []).map(function (x) { return { v: x }; });
     v.accountDelete = Object.assign({ enabled: true, mode: 'grace', graceDays: 14 }, v.accountDelete || {});
+    v.session = Object.assign({ rejectMissingUser: true }, v.session || {});
     v.docs = Object.assign({ enabled: true, consoleLogin: false }, v.docs || {});
     v.handoff = Object.assign({ enabled: true, audience: 'all', showServerKey: true }, v.handoff || {});
     if (method === 'PUT') handoffLoad(true).catch(function () { return null; });

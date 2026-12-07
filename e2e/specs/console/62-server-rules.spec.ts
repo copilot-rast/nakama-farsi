@@ -2,6 +2,7 @@ import { expect, test } from '../../lib/fixtures';
 import { fillTranslated, noHorizontalScroll, open, root } from '../../lib/console';
 import { base, deleteUser, devicePlayer, rpc, type Player } from '../../lib/api';
 import { sql } from '../../lib/db';
+import http from 'node:http';
 import { API_URL } from '../../lib/env';
 
 const DEFAULTS = {
@@ -21,6 +22,17 @@ async function storageWrite(p: Player, collection: string) {
     body: JSON.stringify({ objects: [{ collection, key: 'k', value: '{"a":1}' }] }),
   });
   return { status: r.status, data: await r.json().catch(() => null) };
+}
+
+function socketStatus(token: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const req = http.get(API_URL + '/ws?token=' + encodeURIComponent(token), {
+      headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Version': '13', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==' },
+    });
+    req.on('upgrade', (_res, socket) => { socket.destroy(); resolve(101); });
+    req.on('response', (res) => { res.resume(); resolve(res.statusCode || 0); });
+    req.on('error', reject);
+  });
 }
 
 test.describe.configure({ mode: 'serial' });
@@ -79,6 +91,25 @@ test.describe('server rules: maintenance, storage lock, account deletion', () =>
     await expect(root(page).locator('.eco-notice').filter({ hasText: 'در صف حذف است' })).toBeVisible();
     expect((await rpc(p, 'base_account_delete_cancel', {})).status).toBe(200);
     expect(errCode(await rpc(p, 'base_account_delete_cancel', {}))).toBe('NO_PENDING_DELETION');
+  });
+
+  test('a valid session of a player who is gone gets 401 on rpc and socket; the switch turns the check off', async ({ page }) => {
+    const p = await devicePlayer('e2e-sr-gone-' + Date.now());
+    sql(`DELETE FROM users WHERE id = '${p.id}'`);
+    const refused = await rpc(p, 'base_account_get', {});
+    expect(refused.status).toBe(401);
+    expect(refused.data).toMatchObject({ code: 16, message: 'User account not found.' });
+    expect(await socketStatus(p.token)).toBe(401);
+    await open(page, '#/system/tools/rules');
+    const form = page.locator('[data-settings-form="server-rules"]');
+    await expect(form).toBeVisible();
+    await form.getByText('رد نشست بازیکنی که حسابش دیگر نیست').click();
+    await form.locator('[data-settings-save]').click();
+    await expect.poll(async () => (await base.get('/server-rules')).session.rejectMissingUser).toBe(false);
+    await expect.poll(() => socketStatus(p.token), { timeout: 15_000 }).toBe(101);
+    await base.put('/server-rules', DEFAULTS);
+    expect((await base.get('/server-rules')).session.rejectMissingUser).toBe(true);
+    await expect.poll(() => socketStatus(p.token), { timeout: 15_000 }).toBe(401);
   });
 
   test('English, dark, 390px', async ({ spawn }) => {

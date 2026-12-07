@@ -96,6 +96,14 @@ func (s *ApiServer) RpcFuncHttp(w http.ResponseWriter, r *http.Request) {
 				}
 				return
 			}
+			if !sessionUserAllowed(requestCtx, logger, userID) {
+				w.Header().Set("content-type", "application/json")
+				w.WriteHeader(http.StatusUnauthorized)
+				if _, err := w.Write(sessionUserMissingBytes); err != nil {
+					logger.Debug("Error writing response to client", zap.Error(err))
+				}
+				return
+			}
 		}
 	} else {
 		// No authentication present.
