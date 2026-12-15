@@ -498,6 +498,162 @@ html.pl .sg :is(.sg-btn, .sg-eye, .sg-link, .sg-seg-btn, .sg-tool):focus-visible
   outline-offset: 2px;
 }
 
+html.pl .sg-caps {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+html.pl .sg-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+html.pl .sg-brand .brand-signin-mark {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+html.pl .sg-brand .brand-signin-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg-brand .brand-signin-initial {
+  font-size: 14px;
+}
+
+html.pl .sg-brand-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-1);
+}
+
+html.pl .sg-v-a {
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+}
+
+html.pl .sg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  animation: sg-fade 480ms var(--ease, ease-out) both;
+}
+
+html.pl .sg-v-a .sg-main {
+  padding: 24px 24px 88px;
+}
+
+html.pl .sg-v-a .sg-box {
+  max-width: 360px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.pl .sg-v-a .sg-head {
+  justify-items: start;
+  gap: 8px;
+  margin-bottom: 32px;
+  text-align: start;
+}
+
+html.pl .sg-v-a .sg-head .brand-signin-mark {
+  display: none;
+}
+
+html.pl .sg-v-a .sg-title {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -.01em;
+}
+
+html.pl .sg-v-a .sg-title:lang(fa) {
+  letter-spacing: 0;
+}
+
+html.pl .sg-v-a .sg-sub {
+  max-width: none;
+  text-wrap: pretty;
+}
+
+html.pl .sg-v-b {
+  isolation: isolate;
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%),
+    var(--base);
+}
+
+html.pl.dark .sg-v-b {
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    var(--base);
+}
+
+html.pl .sg-v-b::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink-1) 9%, transparent) 1px, transparent 0);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 42%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 50% at 50% 42%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+html.pl .sg-v-b .sg-box {
+  border: 0;
+  box-shadow:
+    0 0 0 1px var(--line-1),
+    0 1px 2px rgb(0 0 0 / .04),
+    0 16px 40px -16px rgb(0 0 0 / .16);
+}
+
+html.pl.dark .sg-v-b .sg-box {
+  box-shadow:
+    0 0 0 1px var(--line-1),
+    inset 0 1px 0 rgb(255 255 255 / .05),
+    0 20px 48px -16px rgb(0 0 0 / .7);
+}
+
+html.pl .sg-v-b .sg-head .brand-signin-mark[data-empty] {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(0 0 0 / .12);
+}
+
+html.pl .sg-v-b .sg-foot {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 20px;
+}
+
+html.pl .sg-foot-name {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-3);
+}
+
 html.pl::view-transition-old(root),
 html.pl::view-transition-new(root) {
   animation-duration: 240ms;
@@ -553,6 +709,26 @@ html.pl::view-transition-new(root) {
 
   html.pl .sg .sg-code {
     font-size: 18px;
+  }
+  html.pl .sg-top {
+    padding: 16px 20px;
+  }
+
+  html.pl .sg-v-a .sg-main {
+    padding: 32px 20px 48px;
+  }
+
+  html.pl .sg-v-b .sg-foot {
+    padding: 16px 20px;
+  }
+
+  html.pl .sg-v-b .sg-box,
+  html.pl.dark .sg-v-b .sg-box {
+    box-shadow: none;
+  }
+
+  html.pl .sg-v-b::before {
+    display: none;
   }
 }
 

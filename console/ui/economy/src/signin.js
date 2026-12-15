@@ -42,6 +42,12 @@ function signinHead() {
   SIGNIN.headKey = key;
   var head = SIGNIN.head;
   if (!head) return;
+  var label = localDigits(name || t('brand.neutral'));
+  if (SIGNIN.brand) {
+    clear(SIGNIN.brand);
+    append(SIGNIN.brand, [signinMark(b, name), h('span', { class: 'sg-brand-name', text: label })]);
+  }
+  if (SIGNIN.footName) SIGNIN.footName.textContent = label;
   clear(head);
   append(head, [
     signinMark(b, name),
@@ -68,6 +74,17 @@ function signinReveal(wrap, on, after) {
     wrap.hidden = true;
     if (after) after();
   }, signinCalm() ? 0 : 240);
+}
+
+function signinVariant() {
+  var key = 'nakama.console.signin-variant';
+  var ask = (new URLSearchParams(location.search).get('sg') || '').toLowerCase();
+  try {
+    if (ask === 'a' || ask === 'b') localStorage.setItem(key, ask);
+    var kept = localStorage.getItem(key);
+    if (kept === 'a' || kept === 'b') return kept;
+  } catch (e) {}
+  return ask === 'a' ? 'a' : 'b';
 }
 
 function signinField(opts) {
@@ -193,6 +210,16 @@ function signinMount() {
 
   back.addEventListener('click', function () { setStep(false); });
 
+  var capsWrap = h('div', { class: 'sg-reveal', hidden: true }, h('div', { class: 'sg-err-in' }, h('p', { class: 'sg-caps', id: 'sg-caps', text: t('signin.caps') })));
+  pass.row.appendChild(capsWrap);
+  function paintCaps(e) {
+    var on = !!(e && e.getModifierState && e.getModifierState('CapsLock'));
+    signinReveal(capsWrap, on && document.activeElement === pass.input);
+  }
+  pass.input.addEventListener('keydown', paintCaps);
+  pass.input.addEventListener('keyup', paintCaps);
+  pass.input.addEventListener('blur', function () { signinReveal(capsWrap, false); });
+
   [user, pass, code].forEach(function (f) {
     f.input.addEventListener('input', function () { f.error(''); });
   });
@@ -254,10 +281,18 @@ function signinMount() {
   paintTheme();
 
   var tools = h('div', { class: 'sg-tools' }, signinLangSwitch(), theme);
+  var variant = signinVariant();
+  SIGNIN.brand = h('div', { class: 'sg-brand' });
+  SIGNIN.footName = h('span', { class: 'sg-foot-name' });
+  SIGNIN.headKey = '';
+  signinHead();
+  var top = variant === 'a' ? h('header', { class: 'sg-top' }, SIGNIN.brand, tools) : null;
+  var foot = variant === 'a' ? null : h('footer', { class: 'sg-foot' }, SIGNIN.footName, tools);
 
-  SIGNIN.root = h('div', { class: 'sg', 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
+  SIGNIN.root = h('div', { class: 'sg sg-v-' + variant, 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
+    top,
     h('main', { class: 'sg-main' }, box),
-    h('footer', { class: 'sg-foot' }, tools));
+    foot);
   document.body.appendChild(SIGNIN.root);
   document.documentElement.classList.add('sg-on');
   setBusy(false);
@@ -293,5 +328,7 @@ function signinUnmount() {
   }
   SIGNIN.root = null;
   SIGNIN.head = null;
+  SIGNIN.brand = null;
+  SIGNIN.footName = null;
   document.documentElement.classList.remove('sg-on');
 }
