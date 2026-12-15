@@ -9,6 +9,14 @@
     display: inline-grid;
   }
 
+  html.pl .pl-round,
+  html.pl #main > div.sticky:first-child .economy-ps,
+  html.pl #main > div.sticky:first-child .justify-end > .x-popover > button.x-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
   html.pl #main > div.sticky:first-child {
     padding-inline: 8px;
     min-height: var(--topbar-h);

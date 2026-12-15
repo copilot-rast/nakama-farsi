@@ -421,8 +421,14 @@ function paintTopbar() {
   var cb = tb.start.querySelector('.pl-crumbs');
   cb.setAttribute('aria-label', pst('crumb.label'));
   if (tb.key !== key) {
+    var fresh = !!tb.key;
     tb.key = key;
     paintCrumbs(cb, crumbs);
+    if (fresh && !reduced()) {
+      cb.classList.remove('pl-crumbs-in');
+      void cb.offsetWidth;
+      cb.classList.add('pl-crumbs-in');
+    }
   }
   paintTabs(tb.start.querySelector('.pl-tabs'), info);
   paintTheme();

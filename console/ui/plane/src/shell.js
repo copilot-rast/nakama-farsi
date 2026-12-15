@@ -275,10 +275,11 @@ function modeItem(g, on) {
 
 function sideLink(l) {
   var on = linkActive(l);
-  var a = el('a', { class: 'pl-nav', href: l.href, 'aria-current': on ? 'page' : null, 'data-pl-href': l.href, target: l.external ? '_blank' : null, rel: l.external ? 'noopener' : null });
+  var a = el('a', { class: 'pl-nav' + (l.hub ? ' pl-nav--hub' : ''), href: l.href, 'aria-current': on ? 'page' : null, 'data-pl-href': l.href, target: l.external ? '_blank' : null, rel: l.external ? 'noopener' : null });
   a.innerHTML = plIcon(l.icon || (l.external ? 'external' : 'page'));
   a.appendChild(el('span', { class: 'pl-nav-label', text: l.label }));
   if (l.badge) a.appendChild(el('span', { class: 'pl-badge', text: plNum(l.badge) }));
+  if (l.hub) a.insertAdjacentHTML('beforeend', plIcon('chevron', 'pl-ic pl-nav-go'));
   if (l.ps) { a.addEventListener('click', psClick); a.setAttribute('data-ps-entry', 'rail'); }
   else a.addEventListener('click', function () { closeSheet(); });
   return a;
@@ -291,7 +292,9 @@ function sideGroupOpen(mode, id) {
 
 function sideLinks(box, mode) {
   var cur = null;
+  var hubs = false;
   mode.links.forEach(function (l) {
+    if (l.hub && !hubs) { hubs = true; box.appendChild(el('div', { class: 'pl-side-label pl-side-sub', text: pst('rail.sections') })); }
     if (!l.group) { cur = null; box.appendChild(sideLink(l)); return; }
     if (!cur || cur.id !== l.group) {
       var open = sideGroupOpen(mode, l.group);
@@ -328,6 +331,7 @@ function buildRail(model, mode) {
   if (mark) nav.appendChild(mark);
   modesOf(model).forEach(function (g) { nav.appendChild(modeItem(g, g === mode)); });
   nav.appendChild(el('div', { class: 'pl-grow' }));
+  rail.railBuild = true;
   if (model.help) {
     var h = el('button', { type: 'button', class: 'pl-mode', 'aria-label': model.help.label, 'data-pl-tip': model.help.label, 'aria-current': mode === model.help ? 'true' : null, html: plIconD('help') });
     h.addEventListener('click', function () { rail.view = rail.view === 'help' ? null : 'help'; rail.viewHash = currentHash(); rail.key = ''; renderRail(true); });
@@ -338,6 +342,7 @@ function buildRail(model, mode) {
     st.addEventListener('click', function () { rail.view = rail.view === 'settings' ? null : 'settings'; rail.viewHash = currentHash(); rail.key = ''; renderRail(true); });
     nav.appendChild(st);
   }
+  placeInd(nav, nav.querySelector('.pl-mode[aria-current]'), 'rail', true);
 }
 
 function buildSide(model, mode) {
@@ -366,7 +371,43 @@ function buildSide(model, mode) {
   }
   p.appendChild(scroll);
   if (mqMobile.matches) p.appendChild(sideTools());
+  Array.prototype.forEach.call(scroll.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 12)); });
+  var swapped = rail.sideMode !== mode.id;
+  rail.sideMode = mode.id;
+  if (swapped && rail.sideSeen && !reduced()) {
+    scroll.classList.add('pl-swap');
+    setTimeout(function () { scroll.classList.remove('pl-swap'); }, 520);
+  }
+  rail.sideSeen = true;
+  placeInd(scroll, scroll.querySelector('.pl-nav[aria-current]'), 'side', !swapped);
+}
 
+function placeInd(box, on, slot, slide) {
+  var ind = el('span', { class: 'pl-ind pl-ind--' + slot, 'aria-hidden': 'true' });
+  box.insertBefore(ind, box.firstChild);
+  var last = rail['ind_' + slot];
+  if (!on) { ind.style.opacity = '0'; rail['ind_' + slot] = null; return; }
+  requestAnimationFrame(function () {
+    if (!on.isConnected) return;
+    var y = on.offsetTop;
+    var hgt = on.offsetHeight;
+    var go = function () { ind.style.transform = 'translateY(' + y + 'px)'; ind.style.height = hgt + 'px'; ind.style.opacity = '1'; };
+    if (slide && last && !reduced()) {
+      ind.classList.add('pl-ind-still');
+      ind.style.transform = 'translateY(' + last.y + 'px)';
+      ind.style.height = last.h + 'px';
+      ind.style.opacity = '1';
+      void ind.offsetWidth;
+      ind.classList.remove('pl-ind-still');
+      go();
+    } else {
+      ind.classList.add('pl-ind-still');
+      go();
+      if (!slide && !reduced()) ind.classList.add('pl-ind-pop');
+      requestAnimationFrame(function () { ind.classList.remove('pl-ind-still'); });
+    }
+    rail['ind_' + slot] = { y: y, h: hgt };
+  });
 }
 
 function sideTools() {
