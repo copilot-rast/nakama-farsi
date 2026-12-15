@@ -1757,6 +1757,90 @@ html.pl #main .monaco-editor,
 html.pl #main .monaco-editor .overflow-guard {
   border-radius: var(--r-card);
 }
+
+html.pl #main .x-tab-group:has(.space-x-1) > .x-scroll {
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line-1);
+}
+
+html.pl #main .x-tab-group .space-x-1 {
+  gap: 2px;
+}
+
+html.pl #main .x-tab-group .space-x-1 > * + * {
+  margin-inline: 0;
+}
+
+html.pl #main .x-tab-group .space-x-1 .x-tab {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+html.pl #main .x-tab-group:has(.space-x-1) .pointer-events-none.absolute.rounded-md.h-full {
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-1), 0 1px 2px rgb(0 0 0 / .08);
+  transition: all 240ms cubic-bezier(.22, .9, .26, 1);
+}
+
+html.pl #main :is(.flex.gap-2.py-4.items-center.justify-end, .flex.items-center.gap-2.justify-end.shrink-0) :is(button.x-button) {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  border: 1px solid var(--line-1);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: none;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+html.pl #main :is(.flex.gap-2.py-4.items-center.justify-end, .flex.items-center.gap-2.justify-end.shrink-0) button.x-button:hover:not(:disabled) {
+  border-color: var(--line-2);
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl #main :is(.flex.gap-2.py-4.items-center.justify-end, .flex.items-center.gap-2.justify-end.shrink-0) button.x-button:disabled {
+  opacity: .45;
+}
+
+html.pl #main :is(.flex.gap-2.py-4.items-center.justify-end, .flex.items-center.gap-2.justify-end.shrink-0) button.x-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+html.pl #main td > .border-dashed.border-2.rounded-md {
+  border: 0;
+  background: none;
+  padding: 40px 24px;
+}
+
+html.pl #main .x-popover > .flex.items-center.text-secondary-500.py-0\.5 {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px dashed var(--line-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+html.pl #main .x-popover > .flex.items-center.text-secondary-500.py-0\.5:hover {
+  border-color: var(--ink-3);
+  background: var(--hover);
+}
 html.pl body > div > div.fixed.inset-0.bg-secondary-900,
 html.pl div.fixed.inset-0.bg-secondary-900.opacity-60 {
   background: var(--scrim) !important;

@@ -356,6 +356,22 @@
         "#/players/00000000-0000-0000-0000-000000000000"
       ],
       "min": 1
+    },
+    {
+      "id": "native-list-parts",
+      "what": "native list parts restyled as kit: pill sub-tabs and their indicator, pager buttons, dashed empty cell, filter chips",
+      "selector": "#main .x-tab-group .space-x-1, #main td > .border-dashed.border-2.rounded-md",
+      "classes": [
+        "border-2",
+        "h-full",
+        "py-0.5",
+        "py-4",
+        "space-x-1"
+      ],
+      "routes": [
+        "#/players/00000000-0000-0000-0000-000000000000/payments"
+      ],
+      "min": 1
     }
   ]
 }
