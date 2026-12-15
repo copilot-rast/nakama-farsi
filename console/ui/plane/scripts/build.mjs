@@ -13,7 +13,7 @@ export const SELECTORS = path.join(ROOT, 'selectors.json');
 export const START = '<!-- nakama-plane:start -->';
 export const END = '<!-- nakama-plane:end -->';
 export const JS_SOURCES = ['i18n.js', 'core.js', 'sky.js', 'shell.js', 'topbar.js', 'pages.js', 'motion.js', 'boot.js'];
-export const CSS_SOURCES = ['tokens.css', 'base.css', 'shell.css', 'skin.css', 'overlays.css', 'eco.css', 'mobile.css', 'motion.css', 'plane.css', 'signin.css'];
+export const CSS_SOURCES = ['tokens.css', 'base.css', 'shell.css', 'skin.css', 'overlays.css', 'eco.css', 'mobile.css', 'motion.css', 'plane.css', 'kit.css', 'signin.css'];
 
 function hash(content) {
   return crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);

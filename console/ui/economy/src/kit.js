@@ -1,0 +1,317 @@
+var K_SVG = {
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="19" r="1.75"/></svg>',
+  spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg>'
+};
+
+function kIcon(name) {
+  if (K_SVG[name]) return h('span', { class: 'k-ic', html: K_SVG[name] });
+  var span = h('span', { class: 'k-ic' });
+  span.appendChild(icon(name, 'k-svg'));
+  return span;
+}
+
+function kLabel(text) {
+  return h('span', { class: 'k-label', text: text });
+}
+
+function kButton(o) {
+  o = o || {};
+  var b = h('button', {
+    type: o.type || 'button',
+    class: 'k-btn k-btn--' + (o.variant || 'secondary') + ' k-btn--' + (o.size || 'md') + (o.label ? '' : ' k-btn--icon') + (o.block ? ' k-btn--block' : '') + (o.class ? ' ' + o.class : ''),
+    disabled: !!o.disabled,
+    title: o.label ? o.title : (o.title || null),
+    'aria-label': o.label ? null : o.title,
+    onclick: o.onclick
+  });
+  var spin = h('span', { class: 'k-ic k-btn-spin', html: K_SVG.spin, hidden: true });
+  b.appendChild(spin);
+  if (o.icon) b.appendChild(kIcon(o.icon));
+  if (o.label) b.appendChild(kLabel(o.label));
+  if (o.trail) b.appendChild(kIcon(o.trail));
+  b.busy = function (on, text) {
+    b.disabled = !!on;
+    b.classList.toggle('k-busy', !!on);
+    b.setAttribute('aria-busy', on ? 'true' : 'false');
+    spin.hidden = !on;
+    var lab = b.querySelector('.k-label');
+    if (lab && on && text) { b.dataset.label = lab.textContent; lab.textContent = text; }
+    if (lab && !on && b.dataset.label) { lab.textContent = b.dataset.label; delete b.dataset.label; }
+  };
+  return b;
+}
+
+function kInput(attrs) {
+  return h('input', Object.assign({ class: 'k-input', type: 'text', autocomplete: 'off', spellcheck: 'false' }, attrs || {}));
+}
+
+function kTextarea(attrs) {
+  return h('textarea', Object.assign({ class: 'k-input k-textarea', rows: 3 }, attrs || {}));
+}
+
+function kSelect(options, value, onchange, attrs) {
+  var sel = h('select', Object.assign({ class: 'k-input k-select-input', onchange: function () { if (onchange) onchange(sel.value); } }, attrs || {}));
+  options.forEach(function (o) {
+    var opt = h('option', { value: o.value, text: o.label });
+    if (String(o.value) === String(value)) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  var wrap = h('span', { class: 'k-select' }, sel, h('span', { class: 'k-ic k-select-ic', html: K_SVG.chevron }));
+  wrap.input = sel;
+  return wrap;
+}
+
+function kSearch(o) {
+  o = o || {};
+  var input = kInput({ type: 'search', value: o.value || '', placeholder: o.placeholder, 'aria-label': o.placeholder, dir: 'auto' });
+  if (o.oninput) input.addEventListener('input', o.oninput);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; input.dispatchEvent(new Event('input')); }
+  });
+  var wrap = h('label', { class: 'k-search' }, kIcon('search'), input);
+  wrap.input = input;
+  return wrap;
+}
+
+var kFieldSeq = 0;
+function kField(o) {
+  o = o || {};
+  kFieldSeq += 1;
+  var id = 'k-f' + kFieldSeq;
+  var input = o.control && o.control.matches && o.control.matches('input,select,textarea') ? o.control : o.control && o.control.querySelector ? o.control.querySelector('input,select,textarea') : null;
+  if (input && !input.id) input.id = id;
+  var err = h('p', { class: 'k-field-err', id: id + '-err' });
+  var errWrap = h('div', { class: 'k-reveal', hidden: true }, h('div', {}, err));
+  var label = h('label', { class: 'k-field-label', for: input ? input.id : null }, kLabel(o.label || ''), o.optional ? h('span', { class: 'k-field-opt', text: o.optional }) : null);
+  var wrap = h('div', { class: 'k-field' }, label, o.control, o.hint ? h('p', { class: 'k-field-hint', text: o.hint }) : null, errWrap);
+  if (input) input.setAttribute('aria-describedby', id + '-err');
+  wrap.setError = function (msg) {
+    if (input) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    if (msg) err.textContent = msg;
+    kReveal(errWrap, !!msg, function () { err.textContent = ''; });
+  };
+  if (o.error) wrap.setError(o.error);
+  return wrap;
+}
+
+function kCalm() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function kReveal(wrap, on, after) {
+  clearTimeout(wrap.kTimer);
+  if (on) { wrap.hidden = false; void wrap.offsetHeight; wrap.classList.add('k-open'); return; }
+  if (wrap.hidden) return;
+  wrap.classList.remove('k-open');
+  wrap.kTimer = setTimeout(function () { wrap.hidden = true; if (after) after(); }, kCalm() ? 0 : 240);
+}
+
+function kSwitch(on, label, onchange) {
+  var b = h('button', { type: 'button', role: 'switch', class: 'k-switch', 'aria-checked': on ? 'true' : 'false' },
+    h('span', { class: 'k-switch-track' }, h('span', { class: 'k-switch-knob' })),
+    label ? kLabel(label) : null);
+  b.addEventListener('click', function () {
+    if (b.disabled) return;
+    on = !on;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    if (onchange) onchange(on);
+  });
+  b.set = function (v) { on = !!v; b.setAttribute('aria-checked', on ? 'true' : 'false'); };
+  return b;
+}
+
+function kCheck(on, label, onchange) {
+  var input = h('input', { type: 'checkbox', class: 'k-check-box' });
+  input.checked = !!on;
+  input.addEventListener('change', function () { if (onchange) onchange(input.checked); });
+  var wrap = h('label', { class: 'k-check' }, input, label ? kLabel(label) : null);
+  wrap.input = input;
+  return wrap;
+}
+
+function kSeg(options, value, onchange, label) {
+  var wrap = h('div', { class: 'k-seg', role: 'radiogroup', 'aria-label': label || null });
+  var btns = options.map(function (o) {
+    var b = h('button', { type: 'button', role: 'radio', class: 'k-seg-btn', 'data-value': o.value }, o.icon ? kIcon(o.icon) : null, kLabel(o.label));
+    b.addEventListener('click', function () { if (String(value) === String(o.value)) return; pick(o.value); if (onchange) onchange(o.value); });
+    wrap.appendChild(b);
+    return b;
+  });
+  function pick(v) {
+    value = v;
+    btns.forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-value') === String(v) ? 'true' : 'false'); });
+  }
+  pick(value);
+  wrap.set = pick;
+  return wrap;
+}
+
+function kTag(text, tone, dot) {
+  return h('span', { class: 'k-tag k-tag--' + (tone || 'mute') }, dot ? h('span', { class: 'k-tag-dot' }) : null, kLabel(text));
+}
+
+function kNotice(o) {
+  var tone = o.tone || 'info';
+  var ic = tone === 'ok' ? 'ok' : tone === 'warn' ? 'warn' : tone === 'bad' ? 'bad' : 'info';
+  return h('div', { class: 'k-notice k-notice--' + tone, role: tone === 'bad' ? 'alert' : 'status' },
+    kIcon(ic),
+    h('div', { class: 'k-notice-body' },
+      o.title ? h('p', { class: 'k-notice-title k-label', text: o.title }) : null,
+      o.text ? h('p', { class: 'k-notice-text', text: o.text }) : null),
+    o.action || null);
+}
+
+function kEmpty(o) {
+  return h('div', { class: 'k-empty' },
+    h('span', { class: 'k-empty-ic' }, kIcon(o.icon || 'empty')),
+    h('p', { class: 'k-empty-title', text: o.title }),
+    o.hint ? h('p', { class: 'k-empty-hint', text: o.hint }) : null,
+    o.action ? h('div', { class: 'k-empty-action' }, o.action) : null);
+}
+
+function kCard(o) {
+  o = o || {};
+  var head = o.title || o.actions ? h('header', { class: 'k-card-head' },
+    h('div', { class: 'k-card-heading' },
+      o.title ? h('h2', { class: 'k-card-title', text: o.title }) : null,
+      o.desc ? h('p', { class: 'k-card-desc', text: o.desc }) : null),
+    o.actions ? h('div', { class: 'k-card-actions' }, o.actions) : null) : null;
+  var body = h('div', { class: 'k-card-body' + (o.flush ? ' k-card-body--flush' : '') }, o.body || null);
+  var card = h('section', { class: 'k-card' }, head, body, o.foot ? h('footer', { class: 'k-card-foot' }, o.foot) : null);
+  card.body = body;
+  return card;
+}
+
+function kPageHead(o) {
+  return h('header', { class: 'k-page-head' },
+    h('div', { class: 'k-page-heading' },
+      h('h1', { class: 'k-page-title', text: o.title }),
+      o.desc ? h('p', { class: 'k-page-desc', text: o.desc }) : null),
+    o.actions ? h('div', { class: 'k-page-actions' }, o.actions) : null);
+}
+
+function kTabs(items, current, onpick) {
+  var nav = h('div', { class: 'k-tabs', role: 'tablist' });
+  var ind = h('span', { class: 'k-tabs-ind', 'aria-hidden': 'true' });
+  var btns = items.map(function (it) {
+    var b = h('button', { type: 'button', role: 'tab', class: 'k-tab', 'data-tab': it.id },
+      it.icon ? kIcon(it.icon) : null, kLabel(it.label),
+      it.count != null ? h('span', { class: 'k-tab-count', text: localDigits(String(it.count)) }) : null);
+    b.addEventListener('click', function () { pick(it.id); if (onpick) onpick(it.id); });
+    nav.appendChild(b);
+    return b;
+  });
+  nav.appendChild(ind);
+  function place() {
+    var on = btns.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
+    if (!on || !on.offsetWidth) return;
+    ind.style.width = on.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + (on.offsetLeft) + 'px)';
+  }
+  function pick(id) {
+    btns.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false'); b.tabIndex = b.getAttribute('data-tab') === id ? 0 : -1; });
+    requestAnimationFrame(place);
+  }
+  pick(current);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(nav);
+  nav.set = pick;
+  return nav;
+}
+
+function kToolbar(o) {
+  return h('div', { class: 'k-toolbar', role: 'search' },
+    o.search || null,
+    o.filters && o.filters.length ? h('div', { class: 'k-toolbar-filters' }, o.filters) : null,
+    h('div', { class: 'k-toolbar-end' }, o.end || null));
+}
+
+function kKpi(o) {
+  var delta = null;
+  if (o.delta) {
+    var dir = o.delta.dir || 'flat';
+    delta = h('span', { class: 'k-kpi-delta k-kpi-delta--' + dir }, dir === 'up' || dir === 'down' ? kIcon(dir) : null, kLabel(o.delta.text));
+    delta.lastChild.setAttribute('dir', 'ltr');
+  }
+  return h('div', { class: 'k-kpi' },
+    h('div', { class: 'k-kpi-top' }, h('span', { class: 'k-kpi-label k-label', text: o.label }), o.icon ? h('span', { class: 'k-kpi-ic' }, kIcon(o.icon)) : null),
+    h('div', { class: 'k-kpi-value' }, h('span', { class: 'k-kpi-num', text: o.value }), o.unit ? h('span', { class: 'k-kpi-unit', text: o.unit }) : null),
+    h('div', { class: 'k-kpi-foot' }, delta, o.hint ? h('span', { class: 'k-kpi-hint', text: o.hint }) : null));
+}
+
+function kTable(o) {
+  var cols = o.columns;
+  var head = h('tr', {}, cols.map(function (c) {
+    return h('th', { scope: 'col', class: 'k-th' + (c.align === 'end' ? ' k-end' : '') + (c.num ? ' k-num' : ''), style: c.width ? 'width:' + c.width : null }, c.label ? kLabel(c.label) : null);
+  }));
+  if (o.actions) head.appendChild(h('th', { class: 'k-th k-th-act', 'aria-label': o.actionsLabel || '' }));
+  var body = h('tbody', {});
+  if (!o.rows.length && o.empty) body.appendChild(h('tr', {}, h('td', { class: 'k-td-empty', colspan: String(cols.length + (o.actions ? 1 : 0)) }, o.empty)));
+  o.rows.forEach(function (row) {
+    var tr = h('tr', { class: 'k-tr' + (o.onrow ? ' k-tr--link' : '') });
+    cols.forEach(function (c) {
+      var v = row[c.key];
+      var cell = v && v.nodeType ? v : h('span', { class: c.mono ? 'k-mono' : null, dir: c.mono ? 'ltr' : null, text: v == null || v === '' ? '—' : String(v) });
+      tr.appendChild(h('td', { class: 'k-td' + (c.align === 'end' ? ' k-end' : '') + (c.num ? ' k-num' : '') + (c.main ? ' k-td-main' : ''), 'data-label': c.label || '' }, cell));
+    });
+    if (o.actions) tr.appendChild(h('td', { class: 'k-td k-td-act' }, kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: o.actionsLabel, onclick: function (e) { e.stopPropagation(); o.actions(row, e.currentTarget); } })));
+    if (o.onrow) {
+      tr.tabIndex = 0;
+      tr.addEventListener('click', function (e) { if (!e.target.closest('a,button,input,label,select')) o.onrow(row); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === tr) o.onrow(row); });
+    }
+    body.appendChild(tr);
+  });
+  return h('div', { class: 'k-table-wrap' }, h('table', { class: 'k-table' }, h('thead', {}, head), body));
+}
+
+function kPager(o) {
+  var nav = h('nav', { class: 'k-pager', 'aria-label': o.label || null });
+  nav.appendChild(h('span', { class: 'k-pager-range', text: o.range }));
+  var ctl = h('div', { class: 'k-pager-ctl' },
+    kButton({ variant: 'secondary', size: 'sm', icon: 'prev', title: o.prevLabel, disabled: o.page <= 1, class: 'k-flip', onclick: function () { o.onpage(o.page - 1); } }),
+    h('span', { class: 'k-pager-page', text: o.pageText }),
+    kButton({ variant: 'secondary', size: 'sm', icon: 'next', title: o.nextLabel, disabled: o.page >= o.pages, class: 'k-flip', onclick: function () { o.onpage(o.page + 1); } }));
+  nav.appendChild(ctl);
+  return nav;
+}
+
+function kSkeleton(width, height) {
+  return h('span', { class: 'k-skel', style: 'width:' + width + (height ? ';height:' + height : '') });
+}
+
+function kDialog(o) {
+  return new Promise(function (resolve) {
+    var done = false;
+    var back = h('div', { class: 'k-scrim' });
+    var ok = kButton({ variant: o.danger ? 'danger' : 'primary', label: o.ok, onclick: function () { close(true); } });
+    var box = h('div', { class: 'k-dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'k-dialog-title' },
+      h('div', { class: 'k-dialog-body' },
+        h('h2', { class: 'k-dialog-title', id: 'k-dialog-title', text: o.title }),
+        o.text ? h('p', { class: 'k-dialog-text', text: o.text }) : null,
+        o.body || null),
+      h('div', { class: 'k-dialog-foot' }, kButton({ variant: 'secondary', label: o.cancel, onclick: function () { close(false); } }), ok));
+    var root = h('div', { class: 'k-layer', 'data-economy': 'dialog', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, back, h('div', { class: 'k-dialog-holder' }, box));
+    function esc(e) { if (e.key === 'Escape') { e.preventDefault(); close(false); } }
+    function close(v) {
+      if (done) return;
+      done = true;
+      document.removeEventListener('keydown', esc, true);
+      root.classList.add('k-leave');
+      setTimeout(function () { root.remove(); }, kCalm() ? 0 : 160);
+      resolve(v);
+    }
+    root.addEventListener('mousedown', function (e) { if (e.target === back || e.target.classList.contains('k-dialog-holder')) close(false); });
+    document.addEventListener('keydown', esc, true);
+    document.body.appendChild(root);
+    ok.focus();
+  });
+}

@@ -34,7 +34,7 @@ html.pl :is(#main, [data-economy]) div.max-w-\[1600px\] > div.mb-4 .text-2xl {
 }
 
 html.pl :is(#main, [data-economy], .ps-window, .x-modal) .x-button,
-html.pl :is(#main, [data-economy]) button:not(.eco-tr-tab):not(.eco-seg-btn) {
+html.pl :is(#main, [data-economy]) button:not(.eco-tr-tab):not(.eco-seg-btn):where(:not(.k-btn, .k-switch, .k-seg-btn, .k-tab)) {
   box-shadow: none;
 }
 

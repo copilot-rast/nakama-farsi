@@ -1651,7 +1651,7 @@ function labelTables() {
   var tables = document.querySelectorAll('#main table, [data-economy] table, .ps-window table');
   for (var i = 0; i < tables.length; i++) {
     var t = tables[i];
-    if (t.classList.contains('eco-table')) continue;
+    if (t.classList.contains('eco-table') || t.classList.contains('k-table')) continue;
     var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
     if (!heads.length) continue;
     var rows = t.tBodies.length ? t.tBodies[0].rows : [];
