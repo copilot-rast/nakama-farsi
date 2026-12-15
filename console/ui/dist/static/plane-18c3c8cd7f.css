@@ -5786,8 +5786,8 @@ html.pl .k-notice > .k-ic {
 }
 
 html.pl .k-notice--info {
-  --k-tone: var(--accent);
-  --k-tint: var(--tint-info-bg);
+  --k-tone: var(--ink-2);
+  --k-tint: var(--well);
 }
 
 html.pl .k-notice--ok {
