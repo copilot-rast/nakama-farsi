@@ -148,9 +148,53 @@ var MESSAGES = {
     'nav.data.area': "داده و محتوای بازی",
     'nav.dev.area': "توسعه",
     'hub.tab.people.accounts': "حساب‌ها",
-    'hub.tab.people.manage': "مدیریت",
+    'hub.tab.people.manage': "همهٔ بازیکنان",
     'hub.tab.people.restrictions': "تعلیق و سکوت",
     'hub.tab.people.activity': "فعالیت",
+    'hub.tab.people.overview': "نمای کلی",
+    'nav.players-overview': "نمای کلی بازیکنان",
+    'desc.players-overview': "بازیکنان بازی در یک نگاه: ورود، تازه\u200cواردها، پلتفرم\u200cها و ایمنی.",
+    'po.unknown': "نامشخص",
+    'po.today': "امروز",
+    'po.kpi.players': "کل بازیکنان",
+    'po.kpi.players.hint': "{n} فعال در ۳۰ روز",
+    'po.kpi.new': "تازه\u200cواردهای امروز",
+    'po.kpi.active': "فعال امروز",
+    'po.kpi.yesterday': "دیروز {n}",
+    'po.kpi.online': "آنلاین الان",
+    'po.kpi.online.hint': "همین حالا",
+    'po.chart.title': "۳۰ روز اخیر",
+    'po.chart.desc': "هر ستون یک روز است؛ روی ستون بروید تا عددش را ببینید.",
+    'po.chart.activePlayers': "فعال",
+    'po.chart.newPlayers': "تازه\u200cوارد",
+    'po.reach.title': "بازیکنان فعال",
+    'po.reach.desc': "بازیکن\u200cهایی که وارد بازی شده\u200cاند.",
+    'po.reach.today': "امروز",
+    'po.reach.week': "۷ روز اخیر",
+    'po.reach.month': "۳۰ روز اخیر",
+    'po.reach.stick': "ماندگاری روزانه",
+    'po.reach.new30': "تازه\u200cوارد در ۳۰ روز",
+    'po.platforms.title': "پلتفرم\u200cها",
+    'po.countries.title': "کشورها",
+    'po.shares.desc': "بازیکنان فعال ۳۰ روز اخیر",
+    'po.shares.empty': "هنوز ورودی ثبت نشده",
+    'po.shares.emptyHint': "با اولین ورود بازیکن\u200cها اینجا پر می\u200cشود.",
+    'po.safety.title': "ایمنی",
+    'po.safety.desc': "محدودیت\u200cهای فعال و کارهای منتظر.",
+    'po.safety.suspended': "معلق",
+    'po.safety.muted': "بی\u200cصدا",
+    'po.safety.warned30': "اخطار در ۳۰ روز",
+    'po.safety.openReports': "گزارش باز",
+    'po.safety.pendingDeletions': "در صف حذف حساب",
+    'po.recent.title': "تازه\u200cترین بازیکنان",
+    'po.recent.all': "همهٔ بازیکنان",
+    'po.recent.empty': "هنوز بازیکنی ثبت\u200cنام نکرده",
+    'po.platform.android': "اندروید",
+    'po.platform.ios': "iOS",
+    'po.platform.web': "وب",
+    'po.platform.windows': "ویندوز",
+    'po.platform.mac': "مک",
+    'po.platform.linux': "لینوکس",
     'hub.tab.storage.objects': "داده‌ها",
     'hub.tab.storage.indexes': "نمایه‌ها",
     'hub.tab.progress.currencies': "ارزها",
@@ -222,6 +266,8 @@ var MESSAGES = {
     'hub.tab.dev.explorer': "کاوشگر API",
     'hub.tab.dev.runtime': "ماژول‌ها",
     'hub.tab.dev.devkit': "ابزار توسعه",
+    'hub.list.people.players': "بازیکنان",
+    'hub.list.people.x-players': "حساب‌ها",
     'hub.list.metas': "متاها",
     'hub.list.meta-rules': "قانون‌ها",
     'hub.list.meta-relations': "رابطه‌ها",
@@ -2052,6 +2098,23 @@ var MESSAGES = {
     'pl.suspendedUntil': 'معلق تا {date}',
     'pl.mutedUntil': 'بی‌صدا تا {date}',
     'pl.ok': 'بدون محدودیت',
+    'pl.menu': "کارهای {name}",
+    'pl.menu.open': "باز کردن صفحهٔ بازیکن",
+    'pl.menu.copy': "کپی شناسه",
+    'pl.menu.copied': "شناسه کپی شد.",
+    'pl.menu.ban': "مسدود کردن",
+    'pl.menu.unban': "برداشتن مسدودی",
+    'pl.menu.delete': "حذف حساب",
+    'pl.ban.title': "{name} مسدود شود؟",
+    'pl.ban.text': "بازیکن دیگر نمی‌تواند وارد بازی شود تا وقتی مسدودی را بردارید.",
+    'pl.ban.done': "{name} مسدود شد.",
+    'pl.unban.title': "مسدودی {name} برداشته شود؟",
+    'pl.unban.text': "بازیکن دوباره می‌تواند وارد بازی شود.",
+    'pl.unban.done': "مسدودی {name} برداشته شد.",
+    'pl.delete.title': "حساب {name} حذف شود؟",
+    'pl.delete.text': "همهٔ داده‌های این بازیکن پاک می‌شود و برگشت ندارد.",
+    'pl.delete.record': "شناسه در فهرست حذف‌شده‌ها ثبت شود",
+    'pl.delete.done': "حساب {name} حذف شد.",
     'pl.status.suspended': 'معلق',
     'pl.status.muted': 'بی‌صدا',
     'pl.status.banned': 'مسدود دائمی',
@@ -7281,9 +7344,53 @@ var MESSAGES = {
     'nav.data.area': "Game data",
     'nav.dev.area': "Developer",
     'hub.tab.people.accounts': "Accounts",
-    'hub.tab.people.manage': "Manage",
+    'hub.tab.people.manage': "All players",
     'hub.tab.people.restrictions': "Bans and mutes",
     'hub.tab.people.activity': "Activity",
+    'hub.tab.people.overview': "Overview",
+    'nav.players-overview': "Players overview",
+    'desc.players-overview': "Your players at a glance: sign-ins, new players, platforms and safety.",
+    'po.unknown': "Unknown",
+    'po.today': "Today",
+    'po.kpi.players': "All players",
+    'po.kpi.players.hint': "{n} active in 30 days",
+    'po.kpi.new': "New today",
+    'po.kpi.active': "Active today",
+    'po.kpi.yesterday': "Yesterday {n}",
+    'po.kpi.online': "Online now",
+    'po.kpi.online.hint': "Right now",
+    'po.chart.title': "Last 30 days",
+    'po.chart.desc': "Each bar is one day; hover a bar to see its number.",
+    'po.chart.activePlayers': "Active",
+    'po.chart.newPlayers': "New",
+    'po.reach.title': "Active players",
+    'po.reach.desc': "Players who signed in.",
+    'po.reach.today': "Today",
+    'po.reach.week': "Last 7 days",
+    'po.reach.month': "Last 30 days",
+    'po.reach.stick': "Daily stickiness",
+    'po.reach.new30': "New in 30 days",
+    'po.platforms.title': "Platforms",
+    'po.countries.title': "Countries",
+    'po.shares.desc': "Active players in the last 30 days",
+    'po.shares.empty': "No sign-ins yet",
+    'po.shares.emptyHint': "Fills up with the first player sign-ins.",
+    'po.safety.title': "Safety",
+    'po.safety.desc': "Active restrictions and waiting work.",
+    'po.safety.suspended': "Suspended",
+    'po.safety.muted': "Muted",
+    'po.safety.warned30': "Warnings in 30 days",
+    'po.safety.openReports': "Open reports",
+    'po.safety.pendingDeletions': "Waiting for deletion",
+    'po.recent.title': "Newest players",
+    'po.recent.all': "All players",
+    'po.recent.empty': "No player has signed up yet",
+    'po.platform.android': "Android",
+    'po.platform.ios': "iOS",
+    'po.platform.web': "Web",
+    'po.platform.windows': "Windows",
+    'po.platform.mac': "macOS",
+    'po.platform.linux': "Linux",
     'hub.tab.storage.objects': "Objects",
     'hub.tab.storage.indexes': "Indexes",
     'hub.tab.progress.currencies': "Currencies",
@@ -7355,6 +7462,8 @@ var MESSAGES = {
     'hub.tab.dev.explorer': "API explorer",
     'hub.tab.dev.runtime': "Modules",
     'hub.tab.dev.devkit': "Dev kit",
+    'hub.list.people.players': "Players",
+    'hub.list.people.x-players': "Accounts",
     'hub.list.metas': "Metas",
     'hub.list.meta-rules': "Rules",
     'hub.list.meta-relations': "Relations",
@@ -9185,6 +9294,23 @@ var MESSAGES = {
     'pl.suspendedUntil': 'Suspended until {date}',
     'pl.mutedUntil': 'Muted until {date}',
     'pl.ok': 'No restrictions',
+    'pl.menu': "Actions for {name}",
+    'pl.menu.open': "Open player page",
+    'pl.menu.copy': "Copy ID",
+    'pl.menu.copied': "ID copied.",
+    'pl.menu.ban': "Ban",
+    'pl.menu.unban': "Lift ban",
+    'pl.menu.delete': "Delete account",
+    'pl.ban.title': "Ban {name}?",
+    'pl.ban.text': "The player cannot sign in until you lift the ban.",
+    'pl.ban.done': "{name} is banned.",
+    'pl.unban.title': "Lift the ban on {name}?",
+    'pl.unban.text': "The player can sign in again.",
+    'pl.unban.done': "The ban on {name} is lifted.",
+    'pl.delete.title': "Delete the account of {name}?",
+    'pl.delete.text': "All of this player’s data is erased. This cannot be undone.",
+    'pl.delete.record': "Record the ID in the deleted list",
+    'pl.delete.done': "The account of {name} is deleted.",
     'pl.status.suspended': 'Suspended',
     'pl.status.muted': 'Muted',
     'pl.status.banned': 'Banned',
@@ -16997,13 +17123,13 @@ var RESOURCES = {
 var SECTIONS = {
   economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
   publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
-  moderation: ['players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
+  moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
   system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
-var PAGE_ACL = { 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
+var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
 var SECTION_ACL = { economy: 'HIRO_ECONOMY', publication: 'NOTIFICATION', system: 'SETTINGS' };
 var SHOP_TABS = [
   { id: 'products', lists: [['products', 'products']] },
@@ -17041,8 +17167,8 @@ var AREA_MODES = [
 var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'economy', insights: 'analytics' };
 var AREA_DEFS = [
   { id: 'people', mode: 'game', section: 'moderation', icon: 'user', tabs: [
-    { id: 'accounts', icon: 'user', lists: [['#/players']] },
-    { id: 'manage', lists: [['players', 'manage']] },
+    { id: 'overview', icon: 'dashboard', lists: [['players-overview', '']] },
+    { id: 'manage', icon: 'users', lists: [['players', 'manage'], ['#/players']] },
     { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
     { id: 'activity', lists: [['activity', 'activity']] }] },
   { id: 'overview', mode: 'economy', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', lists: [['overview', '']] }] },
@@ -19953,8 +20079,18 @@ function playerTags(tags, max) {
 function playerStatus(it) {
   var box = h('div', { class: 'flex flex-col items-start gap-1', 'data-player-status': '' });
   if (it.banned) box.appendChild(tag(t('pl.banned'), 'error'));
-  if (it.suspension) box.appendChild(h('span', { class: 'eco-tag eco-tag--error inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'suspended', title: untilText(it.suspension.endsAt), text: t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }) }));
-  if (it.mute) box.appendChild(h('span', { class: 'eco-tag eco-tag--warning inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'muted', title: untilText(it.mute.endsAt), text: t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }) }));
+  if (it.suspension) {
+    var sus = tag(t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }), 'error');
+    sus.setAttribute('data-status', 'suspended');
+    sus.setAttribute('title', untilText(it.suspension.endsAt));
+    box.appendChild(sus);
+  }
+  if (it.mute) {
+    var mut = tag(t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }), 'warning');
+    mut.setAttribute('data-status', 'muted');
+    mut.setAttribute('title', untilText(it.mute.endsAt));
+    box.appendChild(mut);
+  }
   if (!box.childNodes.length) box.appendChild(tag(t('pl.ok'), 'success'));
   return box;
 }
@@ -20190,9 +20326,58 @@ LISTS.players = {
     }, skeleton: '50%' },
     { label: 'col.tags', render: function (it) { return playerTags(it.tags, 4); }, skeleton: '40%' },
     { label: 'col.status', render: playerStatus, width: 220 },
-    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 }
+    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 },
+    { label: 'col.actions', render: playerRowMenu, width: 56 }
   ]
 };
+
+var playerListReload = null;
+
+function playerRowMenu(it) {
+  var b = kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: t('pl.menu', { name: it.displayName || it.username }), onclick: function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var items = [
+      { icon: 'external', label: t('pl.menu.open'), onclick: function () { location.hash = '#/players/' + encodeURIComponent(it.id); } },
+      { icon: 'copy', label: t('pl.menu.copy'), onclick: function () { copyText(it.id).then(function () { toast('success', t('pl.menu.copied')); }, function () { toast('error', t('err.generic')); }); } }
+    ];
+    if (aclCan('ACCOUNT', 1)) {
+      items.push('sep');
+      items.push(it.banned
+        ? { icon: 'undo', label: t('pl.menu.unban'), onclick: function () { playerBan(it, false); } }
+        : { icon: 'ban', label: t('pl.menu.ban'), onclick: function () { playerBan(it, true); } });
+    }
+    if (aclCan('ACCOUNT', 2)) items.push({ icon: 'trash', label: t('pl.menu.delete'), danger: true, onclick: function () { playerDelete(it); } });
+    kMenu(b, items);
+  } });
+  b.classList.add('eco-row-menu');
+  b.setAttribute('data-player-menu', it.id);
+  return b;
+}
+
+function playerBan(it, on) {
+  var name = it.displayName || it.username;
+  confirmModal({ title: t(on ? 'pl.ban.title' : 'pl.unban.title', { name: name }), text: t(on ? 'pl.ban.text' : 'pl.unban.text'), ok: t(on ? 'pl.menu.ban' : 'pl.menu.unban'), danger: on }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('POST', '/account/' + encodeURIComponent(it.id) + (on ? '/ban' : '/unban')).then(function () {
+      toast('success', t(on ? 'pl.ban.done' : 'pl.unban.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
+
+function playerDelete(it) {
+  var name = it.displayName || it.username;
+  var keep = kCheck(true, t('pl.delete.record'));
+  keep.setAttribute('data-delete-record', '');
+  confirmModal({ title: t('pl.delete.title', { name: name }), text: t('pl.delete.text'), body: keep, ok: t('pl.menu.delete'), danger: true }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('DELETE', '/account/' + encodeURIComponent(it.id) + (keep.input.checked ? '?record_deletion=true' : '')).then(function () {
+      toast('success', t('pl.delete.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
 
 function playerCreatePanel() {
   var values = { kind: 'phone', phone: '', email: '', password: '', username: '', displayName: '' };
@@ -20239,6 +20424,7 @@ function playersPage(container, query, ctx) {
   playerSel.ids = {};
   playerSel.page = [];
   var list = listPage(container, 'players', query, ctx);
+  playerListReload = list.reload;
   var bar = bulkTagBar(function () { list.reload(); });
   if (list.selSlot) list.selSlot.appendChild(bar);
   return list;
@@ -20912,6 +21098,244 @@ function liftButton(rid, kind, p, after) {
   b.setAttribute('data-lift-kind', kind);
   return b;
 }
+
+var PO_PLATFORM_ICON = { android: 'game', ios: 'game', web: 'globe', windows: 'grid', mac: 'grid', linux: 'grid' };
+
+function poNum(n) {
+  return fmtNum(Number(n) || 0, { maximumFractionDigits: 0 });
+}
+
+function poDelta(today, prev) {
+  today = Number(today) || 0;
+  prev = Number(prev) || 0;
+  if (!prev) return null;
+  var pct = Math.round((today - prev) / prev * 100);
+  return { dir: pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat', text: (pct > 0 ? '+' : pct < 0 ? '−' : '') + fmtNum(Math.abs(pct)) + '%' };
+}
+
+function poCountry(code) {
+  if (!code) return t('po.unknown');
+  try {
+    return new Intl.DisplayNames([locale()], { type: 'region' }).of(code.toUpperCase()) || code;
+  } catch (e) {
+    return code;
+  }
+}
+
+function poPlatform(key) {
+  if (!key) return t('po.unknown');
+  return has('po.platform.' + key) ? t('po.platform.' + key) : key;
+}
+
+function poDayLabel(day) {
+  var d = new Date(day + 'T12:00:00');
+  if (isNaN(d.getTime())) return day;
+  return new Intl.DateTimeFormat(locale(), dateOpts({ day: 'numeric', month: 'long' })).format(d);
+}
+
+function poChart(days, field) {
+  var max = Math.max.apply(null, days.map(function (d) { return Number(d[field]) || 0; }).concat([1]));
+  var nice = poNice(max);
+  var box = h('div', { class: 'k-po-chart', 'data-po-chart': field });
+  var grid = h('div', { class: 'k-po-chart-grid', 'aria-hidden': 'true' });
+  [1, 0.5, 0].forEach(function (k) {
+    grid.appendChild(h('div', { class: 'k-po-chart-line' }, h('span', { class: 'k-po-chart-tick', text: poNum(nice * k) })));
+  });
+  box.appendChild(grid);
+  var bars = h('div', { class: 'k-po-chart-bars', role: 'img', 'aria-label': t('po.chart.' + field) });
+  var tip = h('div', { class: 'k-po-chart-tip', hidden: true });
+  days.forEach(function (d, i) {
+    var v = Number(d[field]) || 0;
+    var col = h('div', { class: 'k-po-chart-col' + (i === days.length - 1 ? ' k-po-chart-col--today' : ''), style: '--v:' + (v / nice).toFixed(4) + ';--i:' + i, 'data-day': d.day },
+      h('span', { class: 'k-po-chart-bar' }));
+    col.addEventListener('mouseenter', function () {
+      tip.hidden = false;
+      clear(tip).appendChild(h('span', { class: 'k-po-chart-tip-day', text: poDayLabel(d.day) }));
+      tip.appendChild(h('b', { text: poNum(v) }));
+      var r = col.getBoundingClientRect();
+      var br = bars.getBoundingClientRect();
+      tip.style.insetInlineStart = (document.documentElement.dir === 'rtl' ? br.right - r.right : r.left - br.left) + r.width / 2 + 'px';
+    });
+    bars.appendChild(col);
+  });
+  bars.addEventListener('mouseleave', function () { tip.hidden = true; });
+  box.appendChild(bars);
+  box.appendChild(tip);
+  var axis = h('div', { class: 'k-po-chart-axis', 'aria-hidden': 'true' });
+  [0, Math.floor(days.length / 2), days.length - 1].forEach(function (i) {
+    if (days[i]) axis.appendChild(h('span', { text: i === days.length - 1 ? t('po.today') : poDayLabel(days[i].day) }));
+  });
+  box.appendChild(axis);
+  return box;
+}
+
+function poNice(max) {
+  if (max <= 4) return 4;
+  var p = Math.pow(10, Math.floor(Math.log10(max)));
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++) if (steps[i] * p >= max) return steps[i] * p;
+  return 10 * p;
+}
+
+function poShares(list, label, icon) {
+  if (!list.length) return kEmpty({ icon: 'chart', title: t('po.shares.empty'), hint: t('po.shares.emptyHint') });
+  var total = list.reduce(function (a, x) { return a + (Number(x.players) || 0); }, 0) || 1;
+  var max = Math.max.apply(null, list.map(function (x) { return Number(x.players) || 0; }).concat([1]));
+  var box = h('ul', { class: 'k-po-shares' });
+  list.forEach(function (x, i) {
+    var n = Number(x.players) || 0;
+    box.appendChild(h('li', { class: 'k-po-share', style: '--w:' + (n / max).toFixed(4) + ';--i:' + i },
+      h('div', { class: 'k-po-share-row' },
+        h('span', { class: 'k-po-share-name' }, icon ? kIcon(icon(x.key)) : null, kLabel(label(x.key))),
+        h('span', { class: 'k-po-share-num' }, h('b', { text: poNum(n) }), h('span', { text: fmtNum(Math.round(n / total * 100)) + '%' }))),
+      h('span', { class: 'k-po-share-track' }, h('span', { class: 'k-po-share-fill' }))));
+  });
+  return box;
+}
+
+function poSafety(tt) {
+  var rows = [
+    { key: 'suspended', icon: 'ban', tone: 'bad', n: tt.suspended, href: hashFor('restrictions', null, { kind: 'suspend', status: 'active' }) },
+    { key: 'muted', icon: 'lock', tone: 'warn', n: tt.muted, href: hashFor('restrictions', null, { kind: 'mute', status: 'active' }) },
+    { key: 'warned30', icon: 'warn', tone: 'mute', n: tt.warned30, href: hashFor('restrictions', null, { kind: 'warn' }) },
+    { key: 'openReports', icon: 'flag', tone: 'info', n: tt.openReports, href: pageAllowed('player-reports') ? hashFor('player-reports') : null },
+    { key: 'pendingDeletions', icon: 'trash', tone: 'mute', n: tt.pendingDeletions, href: null }
+  ];
+  var box = h('ul', { class: 'k-po-list' });
+  rows.forEach(function (r) {
+    var inner = [h('span', { class: 'k-po-list-ic k-po-tone--' + r.tone }, kIcon(r.icon)), kLabel(t('po.safety.' + r.key), 'k-po-list-label'), h('b', { class: 'k-po-list-num', text: poNum(r.n) })];
+    if (r.href) inner.push(h('i', { class: 'k-ic k-po-list-go k-flip', html: kSvg('next') }));
+    box.appendChild(h('li', {}, r.href ? h('a', { class: 'k-po-list-row', href: r.href, 'data-po-safety': r.key }, inner) : h('div', { class: 'k-po-list-row', 'data-po-safety': r.key }, inner)));
+  });
+  return box;
+}
+
+function poAgo(iso) {
+  var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 3600) return t('up.ago.min', { n: Math.max(1, Math.round(s / 60)) });
+  if (s < 86400) return t('up.ago.hour', { n: Math.round(s / 3600) });
+  if (s < 86400 * 30) return t('up.ago.day', { n: Math.round(s / 86400) });
+  return fmtDate(iso, false);
+}
+
+function poRecent(list) {
+  if (!list.length) return kEmpty({ icon: 'users', title: t('po.recent.empty') });
+  var box = h('ul', { class: 'k-po-list' });
+  list.forEach(function (p) {
+    var name = p.displayName || p.username || String(p.id).slice(0, 8);
+    box.appendChild(h('li', {}, h('a', { class: 'k-po-list-row', href: '#/players/' + encodeURIComponent(p.id), 'data-po-recent': p.id },
+      h('span', { class: 'k-po-avatar', 'aria-hidden': 'true', text: name.charAt(0).toUpperCase() }),
+      h('span', { class: 'k-po-list-text' }, kLabel(name, 'k-po-list-label'), p.displayName && p.username ? h('span', { class: 'k-po-list-sub', dir: 'ltr', text: p.username }) : null),
+      h('span', { class: 'k-po-list-time', text: poAgo(p.createdAt) }))));
+  });
+  return box;
+}
+
+function peopleOverviewPage(container) {
+  var frame = pageFrame(t('nav.people.area'), t('desc.players-overview'));
+  clear(container).appendChild(frame.el);
+  var body = h('div', { class: 'k-po', 'data-players-overview': '' });
+  frame.content.appendChild(body);
+  var state = { data: null, online: null, field: 'activePlayers', first: true };
+
+  function skeleton() {
+    clear(body).setAttribute('aria-busy', 'true');
+    var kpis = h('div', { class: 'k-po-kpis' });
+    for (var i = 0; i < 4; i++) kpis.appendChild(h('div', { class: 'k-kpi k-po-skel-kpi' },
+      h('div', { class: 'k-kpi-top' }, kSkeleton('96px', '14px'), kSkeleton('32px', '32px')),
+      h('div', { class: 'k-kpi-value' }, kSkeleton('72px', '28px')),
+      h('div', { class: 'k-kpi-foot' }, kSkeleton('120px', '12px'))));
+    body.appendChild(kpis);
+    var chart = h('div', { class: 'k-po-chart k-po-chart--skel' }, h('div', { class: 'k-po-chart-bars' }, Array.apply(null, Array(30)).map(function (_, i) {
+      return h('div', { class: 'k-po-chart-col', style: '--v:' + (0.25 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(3) }, h('span', { class: 'k-po-chart-bar k-skel' }));
+    })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('po.chart.title'), body: chart }),
+      kCard({ title: t('po.reach.title'), body: h('div', { class: 'k-po-reach' }, [0, 1, 2].map(function () { return h('div', { class: 'k-po-reach-item' }, kSkeleton('64px', '12px'), kSkeleton('48px', '24px')); })) })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--three' }, [0, 1, 2].map(function () {
+      return kCard({ title: ' ', body: h('div', { class: 'k-po-skel-list' }, [0, 1, 2, 3].map(function () { return h('div', { class: 'k-po-skel-row' }, kSkeleton('24px', '24px'), kSkeleton('45%', '12px'), kSkeleton('32px', '12px')); })) });
+    })));
+  }
+
+  function render() {
+    var d = state.data;
+    var tt = d.totals || {};
+    var days = d.days || [];
+    clear(body).removeAttribute('aria-busy');
+    if (state.first) body.classList.add('k-po-in');
+    var kpis = h('div', { class: 'k-po-kpis', 'data-po-kpis': '' });
+    kpis.appendChild(poKpiLink(kKpi({ label: t('po.kpi.players'), value: poNum(tt.players), icon: 'users', hint: t('po.kpi.players.hint', { n: poNum(tt.active30) }) }), hashFor('players'), 'players'));
+    kpis.appendChild(poKpiLink(kKpi({ label: t('po.kpi.new'), value: poNum(tt.newToday), icon: 'user', delta: poDelta(tt.newToday, tt.newYesterday), hint: t('po.kpi.yesterday', { n: poNum(tt.newYesterday) }) }), null, 'new'));
+    kpis.appendChild(poKpiLink(kKpi({ label: t('po.kpi.active'), value: poNum(tt.activeToday), icon: 'activity', delta: poDelta(tt.activeToday, tt.activeYesterday), hint: t('po.kpi.yesterday', { n: poNum(tt.activeYesterday) }) }), hashFor('activity', null, { kind: 'signin' }), 'active'));
+    var online = kKpi({ label: t('po.kpi.online'), value: state.online === null ? '–' : poNum(state.online), icon: 'globe', hint: t('po.kpi.online.hint') });
+    online.querySelector('.k-kpi-foot').insertBefore(h('span', { class: 'k-po-live', 'aria-hidden': 'true' }), online.querySelector('.k-kpi-foot').firstChild);
+    kpis.appendChild(poKpiLink(online, null, 'online'));
+    body.appendChild(kpis);
+
+    var chartHost = h('div', { class: 'k-po-chart-host' }, poChart(days, state.field));
+    var seg = kSeg([{ value: 'activePlayers', label: t('po.chart.activePlayers') }, { value: 'newPlayers', label: t('po.chart.newPlayers') }], state.field, function (v) {
+      state.field = v;
+      clear(chartHost).appendChild(poChart(days, v));
+    }, t('po.chart.title'));
+    seg.classList.add('k-seg--sm');
+    seg.setAttribute('data-po-metric', '');
+    var sum = days.reduce(function (a, x) { return a + (Number(x.newPlayers) || 0); }, 0);
+    var dau = Number(tt.activeToday) || 0;
+    var mau = Number(tt.active30) || 0;
+    var reach = h('div', { class: 'k-po-reach' },
+      poReach(t('po.reach.today'), tt.activeToday),
+      poReach(t('po.reach.week'), tt.active7),
+      poReach(t('po.reach.month'), tt.active30),
+      h('div', { class: 'k-po-reach-foot' },
+        h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.stick')), h('b', { text: mau ? fmtNum(Math.round(dau / mau * 100)) + '%' : '–' })),
+        h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.new30')), h('b', { text: poNum(sum) }))));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('po.chart.title'), desc: t('po.chart.desc'), actions: seg, body: chartHost }),
+      kCard({ title: t('po.reach.title'), desc: t('po.reach.desc'), body: reach })));
+
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--three' },
+      kCard({ title: t('po.platforms.title'), desc: t('po.shares.desc'), body: poShares(d.platforms || [], poPlatform, function (k) { return PO_PLATFORM_ICON[k] || 'grid'; }) }),
+      kCard({ title: t('po.countries.title'), desc: t('po.shares.desc'), body: poShares(d.countries || [], poCountry, null) }),
+      kCard({ title: t('po.safety.title'), desc: t('po.safety.desc'), body: poSafety(tt), flush: true })));
+
+    body.appendChild(kCard({ title: t('po.recent.title'), actions: kButton({ variant: 'ghost', size: 'sm', label: t('po.recent.all'), onclick: function () { go('players'); } }), body: poRecent(d.recent || []), flush: true }));
+    if (state.first) {
+      state.first = false;
+      setTimeout(function () { body.classList.remove('k-po-in'); }, 900);
+    }
+  }
+
+  function load() {
+    var status = consoleApi('GET', '/status').then(function (s) {
+      return (s && s.nodes || []).reduce(function (n, x) { return n + Number(x.session_count || x.sessionCount || 0); }, 0);
+    }, function () { return null; });
+    Promise.all([baseApi('GET', '/players-overview'), status]).then(function (r) {
+      state.data = r[0];
+      state.online = r[1];
+      render();
+    }, function (err) {
+      clear(body).removeAttribute('aria-busy');
+      body.appendChild(errorBlock(err, function () { skeleton(); load(); }));
+    });
+  }
+
+  skeleton();
+  load();
+}
+
+function poReach(label, n) {
+  return h('div', { class: 'k-po-reach-item' }, kLabel(label, 'k-po-reach-label'), h('b', { class: 'k-po-reach-num', text: poNum(n) }));
+}
+
+function poKpiLink(kpi, href, key) {
+  kpi.setAttribute('data-po-kpi', key);
+  if (!href) return kpi;
+  var a = h('a', { class: 'k-po-kpi-link', href: href, 'data-po-kpi-link': key });
+  a.appendChild(kpi);
+  return a;
+}
+
+CUSTOM_PAGES['players-overview'] = function (root) { peopleOverviewPage(root); };
 
 ICONS['event-types'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>';
 ICONS['event-rules'] = '<circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/>';

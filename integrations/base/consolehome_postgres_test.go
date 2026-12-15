@@ -87,3 +87,65 @@ func TestConsoleHomeRoundTrip(t *testing.T) {
 	h.expectError(http.StatusBadRequest, "INVALID_SERVER_MODE", http.MethodPut, "/console-home", map[string]any{"server": "x"})
 	h.expectError(http.StatusBadRequest, "INVALID_JSON", http.MethodPut, "/console-home", map[string]any{"cards": "online"})
 }
+
+func TestPlayersOverview(t *testing.T) {
+	h := newHarness(t)
+	day := func(out map[string]any, back int) map[string]any {
+		days, _ := out["days"].([]any)
+		if len(days) != playersOverviewDays {
+			t.Fatalf("want %d days, got %d", playersOverviewDays, len(days))
+		}
+		return days[len(days)-1-back].(map[string]any)
+	}
+	num := func(m map[string]any, k string) float64 { return m[k].(float64) }
+	before := h.mustAPI(http.StatusOK, http.MethodGet, "/players-overview", nil)
+	bt := before["totals"].(map[string]any)
+
+	a, b, c := h.user("fa"), h.user("fa"), h.user("en")
+	for _, q := range []struct {
+		user, action, platform, country string
+	}{{a, "device", "android", "IR"}, {a, "device", "android", "IR"}, {b, "phone", "ios", "DE"}, {c, "created_by_admin", "", ""}} {
+		if _, err := h.s.db.ExecContext(h.ctx, `INSERT INTO base_activity (user_id, kind, action, platform, country) VALUES ($1,'signin',$2,$3,$4)`, q.user, q.action, q.platform, q.country); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := h.s.db.ExecContext(h.ctx, `INSERT INTO base_restriction (id, user_id, kind, status, starts_at, ends_at) VALUES (gen_random_uuid(), $1, 'suspend', 'active', now(), now() + interval '1 day'), (gen_random_uuid(), $2, 'mute', 'active', now(), now() + interval '1 day'), (gen_random_uuid(), $2, 'mute', 'expired', now() - interval '2 days', now() - interval '1 day')`, a, b); err != nil {
+		t.Fatal(err)
+	}
+	got := h.mustAPI(http.StatusOK, http.MethodGet, "/players-overview", nil)
+	gt := got["totals"].(map[string]any)
+	if d := num(gt, "players") - num(bt, "players"); d != 3 {
+		t.Fatalf("three players were added, got %v", d)
+	}
+	if d := num(day(got, 0), "newPlayers") - num(day(before, 0), "newPlayers"); d != 3 {
+		t.Fatalf("three new players today, got %v", d)
+	}
+	if d := num(gt, "activeToday") - num(bt, "activeToday"); d != 2 {
+		t.Fatalf("two distinct players signed in today; an admin-made account is not a sign-in, got %v", d)
+	}
+	if num(gt, "active7") < 2 || num(gt, "active30") < num(gt, "active7") {
+		t.Fatalf("wider windows hold at least as many players: %v", gt)
+	}
+	if d := num(gt, "suspended") - num(bt, "suspended"); d != 1 {
+		t.Fatalf("one active suspension, got %v", d)
+	}
+	if d := num(gt, "muted") - num(bt, "muted"); d != 1 {
+		t.Fatalf("one active mute; an expired one does not count, got %v", d)
+	}
+	share := func(list string, key string) float64 {
+		for _, x := range got[list].([]any) {
+			m := x.(map[string]any)
+			if m["key"] == key {
+				return num(m, "players")
+			}
+		}
+		return 0
+	}
+	if share("platforms", "android") < 1 || share("platforms", "ios") < 1 || share("countries", "IR") < 1 {
+		t.Fatalf("platform and country shares count distinct players: %v %v", got["platforms"], got["countries"])
+	}
+	recent := got["recent"].([]any)
+	if len(recent) == 0 || len(recent) > 6 {
+		t.Fatalf("recent shows up to six players, got %d", len(recent))
+	}
+}

@@ -18,8 +18,8 @@ const SIDE: Record<string, string[]> = {
 };
 
 const AREAS: { hash: string; title: string; tabs: string[]; current: string; lists?: string[]; tools?: string[] }[] = [
-  { hash: '#/players', title: '', tabs: ['حساب‌ها', 'مدیریت', 'تعلیق و سکوت', 'فعالیت'], current: 'حساب‌ها' },
-  { hash: '#/moderation/people/restrictions', title: 'بازیکنان', tabs: ['حساب‌ها', 'مدیریت', 'تعلیق و سکوت', 'فعالیت'], current: 'تعلیق و سکوت' },
+  { hash: '#/players', title: '', tabs: ['نمای کلی', 'همهٔ بازیکنان', 'تعلیق و سکوت', 'فعالیت'], current: 'همهٔ بازیکنان', lists: ['بازیکنان', 'حساب‌ها'] },
+  { hash: '#/moderation/people/restrictions', title: 'بازیکنان', tabs: ['نمای کلی', 'همهٔ بازیکنان', 'تعلیق و سکوت', 'فعالیت'], current: 'تعلیق و سکوت' },
   { hash: '#/storage', title: '', tabs: ['داده‌ها', 'نمایه‌ها'], current: 'داده‌ها' },
   { hash: '#/economy/progress/metas/rules', title: 'پیشرفت', tabs: ['ارزها', 'متاها', 'تسک‌ها', 'دستاوردها', 'روزهای پیاپی'], current: 'متاها', lists: ['متاها', 'قانون‌ها', 'رابطه‌ها', 'جدول سطح‌ها'] },
   { hash: '#/economy/rewards/groups', title: 'جایزه‌ها', tabs: ['جایزه‌ها', 'گروه‌های جایزه'], current: 'گروه‌های جایزه' },
@@ -188,7 +188,7 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
     await hashGo(page, '#/payments');
     await checkStrip(page, { title: '', tabs: ['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت'], current: 'پرداخت', lists: ['پرداخت‌ها', 'خرید درون‌برنامه'] });
     await hashGo(page, '#/players');
-    await page.locator('.eco-hub a.eco-tab[data-hub-tab="manage"]').click();
+    await page.locator('.eco-hub [data-hub-list="players"]').click();
     await expect(page).toHaveURL(exact('#/moderation/people/manage'));
     await settle(page);
     await expect(page.locator('[data-hub-foreign]')).toHaveCount(0);

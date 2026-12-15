@@ -56,8 +56,18 @@ function playerTags(tags, max) {
 function playerStatus(it) {
   var box = h('div', { class: 'flex flex-col items-start gap-1', 'data-player-status': '' });
   if (it.banned) box.appendChild(tag(t('pl.banned'), 'error'));
-  if (it.suspension) box.appendChild(h('span', { class: 'eco-tag eco-tag--error inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'suspended', title: untilText(it.suspension.endsAt), text: t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }) }));
-  if (it.mute) box.appendChild(h('span', { class: 'eco-tag eco-tag--warning inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'muted', title: untilText(it.mute.endsAt), text: t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }) }));
+  if (it.suspension) {
+    var sus = tag(t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }), 'error');
+    sus.setAttribute('data-status', 'suspended');
+    sus.setAttribute('title', untilText(it.suspension.endsAt));
+    box.appendChild(sus);
+  }
+  if (it.mute) {
+    var mut = tag(t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }), 'warning');
+    mut.setAttribute('data-status', 'muted');
+    mut.setAttribute('title', untilText(it.mute.endsAt));
+    box.appendChild(mut);
+  }
   if (!box.childNodes.length) box.appendChild(tag(t('pl.ok'), 'success'));
   return box;
 }
@@ -293,9 +303,58 @@ LISTS.players = {
     }, skeleton: '50%' },
     { label: 'col.tags', render: function (it) { return playerTags(it.tags, 4); }, skeleton: '40%' },
     { label: 'col.status', render: playerStatus, width: 220 },
-    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 }
+    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 },
+    { label: 'col.actions', render: playerRowMenu, width: 56 }
   ]
 };
+
+var playerListReload = null;
+
+function playerRowMenu(it) {
+  var b = kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: t('pl.menu', { name: it.displayName || it.username }), onclick: function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var items = [
+      { icon: 'external', label: t('pl.menu.open'), onclick: function () { location.hash = '#/players/' + encodeURIComponent(it.id); } },
+      { icon: 'copy', label: t('pl.menu.copy'), onclick: function () { copyText(it.id).then(function () { toast('success', t('pl.menu.copied')); }, function () { toast('error', t('err.generic')); }); } }
+    ];
+    if (aclCan('ACCOUNT', 1)) {
+      items.push('sep');
+      items.push(it.banned
+        ? { icon: 'undo', label: t('pl.menu.unban'), onclick: function () { playerBan(it, false); } }
+        : { icon: 'ban', label: t('pl.menu.ban'), onclick: function () { playerBan(it, true); } });
+    }
+    if (aclCan('ACCOUNT', 2)) items.push({ icon: 'trash', label: t('pl.menu.delete'), danger: true, onclick: function () { playerDelete(it); } });
+    kMenu(b, items);
+  } });
+  b.classList.add('eco-row-menu');
+  b.setAttribute('data-player-menu', it.id);
+  return b;
+}
+
+function playerBan(it, on) {
+  var name = it.displayName || it.username;
+  confirmModal({ title: t(on ? 'pl.ban.title' : 'pl.unban.title', { name: name }), text: t(on ? 'pl.ban.text' : 'pl.unban.text'), ok: t(on ? 'pl.menu.ban' : 'pl.menu.unban'), danger: on }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('POST', '/account/' + encodeURIComponent(it.id) + (on ? '/ban' : '/unban')).then(function () {
+      toast('success', t(on ? 'pl.ban.done' : 'pl.unban.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
+
+function playerDelete(it) {
+  var name = it.displayName || it.username;
+  var keep = kCheck(true, t('pl.delete.record'));
+  keep.setAttribute('data-delete-record', '');
+  confirmModal({ title: t('pl.delete.title', { name: name }), text: t('pl.delete.text'), body: keep, ok: t('pl.menu.delete'), danger: true }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('DELETE', '/account/' + encodeURIComponent(it.id) + (keep.input.checked ? '?record_deletion=true' : '')).then(function () {
+      toast('success', t('pl.delete.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
 
 function playerCreatePanel() {
   var values = { kind: 'phone', phone: '', email: '', password: '', username: '', displayName: '' };
@@ -342,6 +401,7 @@ function playersPage(container, query, ctx) {
   playerSel.ids = {};
   playerSel.page = [];
   var list = listPage(container, 'players', query, ctx);
+  playerListReload = list.reload;
   var bar = bulkTagBar(function () { list.reload(); });
   if (list.selSlot) list.selSlot.appendChild(bar);
   return list;

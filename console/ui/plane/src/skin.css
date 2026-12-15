@@ -35,6 +35,19 @@ html.pl :is(#main, [data-economy]) div.max-w-\[1600px\][data-pl-list] > div.mb-4
   margin-block: 0 16px;
 }
 
+html.pl #economy-root div.max-w-\[1600px\][data-pl-list] {
+  margin-block: 0;
+  padding: 0 16px 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.pl #economy-root div.max-w-\[1600px\][data-pl-list] > div.mb-4.relative {
+  margin-block: 12px 20px;
+}
+
 html.pl :is(#main, [data-economy]) div[data-pl-list] :is(.rounded-md.shadow.bg-white, .bg-white.shadow.rounded-md) {
   border: 0;
   border-radius: 0;
