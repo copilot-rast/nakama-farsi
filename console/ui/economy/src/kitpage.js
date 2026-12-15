@@ -17,10 +17,10 @@ function kitPage(root) {
   }));
 
   page.appendChild(h('div', { class: 'k-grid k-grid--4' },
-    kKpi({ label: T('آنلاین الان', 'Online now'), value: localDigits('128'), icon: 'users', delta: { dir: 'up', text: localDigits('+12') }, hint: T('نسبت به یک ساعت پیش', 'vs an hour ago') }),
-    kKpi({ label: T('بازیکن تازه', 'New players'), value: localDigits('0'), icon: 'players', delta: { dir: 'flat', text: localDigits('0') }, hint: T('دیروز', 'yesterday') }),
-    kKpi({ label: T('خرید امروز', 'Purchases today'), value: localDigits('1,204'), icon: 'payments', delta: { dir: 'down', text: localDigits('-3%') }, hint: T('نسبت به دیروز', 'vs yesterday') }),
-    kKpi({ label: T('درآمد امروز', 'Revenue today'), value: localDigits('42.8'), unit: T('میلیون تومان', 'M toman'), icon: 'currencies', delta: { dir: 'up', text: localDigits('+8%') }, hint: T('نسبت به دیروز', 'vs yesterday') })));
+    kKpi({ label: T('آنلاین الان', 'Online now'), value: fmtNum(128), icon: 'users', delta: { dir: 'up', text: fmtNum(12, { signDisplay: 'exceptZero' }) }, hint: T('نسبت به یک ساعت پیش', 'vs an hour ago') }),
+    kKpi({ label: T('بازیکن تازه', 'New players'), value: fmtNum(0), icon: 'players', delta: { dir: 'flat', text: fmtNum(0) }, hint: T('دیروز', 'yesterday') }),
+    kKpi({ label: T('خرید امروز', 'Purchases today'), value: fmtNum(1204), icon: 'payments', delta: { dir: 'down', text: fmtNum(-0.03, { style: 'percent', signDisplay: 'exceptZero' }) }, hint: T('نسبت به دیروز', 'vs yesterday') }),
+    kKpi({ label: T('درآمد امروز', 'Revenue today'), value: fmtNum(42.8), unit: T('میلیون تومان', 'M toman'), icon: 'cash', delta: { dir: 'up', text: fmtNum(0.08, { style: 'percent', signDisplay: 'exceptZero' }) }, hint: T('نسبت به دیروز', 'vs yesterday') })));
 
   var busy = kButton({ variant: 'primary', icon: 'check', label: T('ذخیره', 'Save') });
   busy.busy(true, T('در حال ذخیره…', 'Saving…'));
@@ -51,7 +51,7 @@ function kitPage(root) {
     h('div', { class: 'k-grid k-grid--2' },
       name,
       mail,
-      kField({ label: T('نقش', 'Role'), control: kSelect([{ value: 'p', label: T('بازیکن', 'Player') }, { value: 'm', label: T('ناظر', 'Moderator') }], 'p') }),
+      kField({ label: T('نقش', 'Role'), control: kSelect([{ value: 'p', label: T('بازیکن', 'Player') }, { value: 'm', label: T('ناظر', 'Moderator') }, { value: 'a', label: T('مدیر', 'Admin') }, { value: 's', label: T('پشتیبان', 'Support') }], 'p') }),
       kField({ label: T('شناسه', 'ID'), optional: T('اختیاری', 'optional'), control: kInput({ value: '1d294bfe-575b-42b7', dir: 'ltr', class: 'k-input k-mono', disabled: true }) })),
     kField({ label: T('یادداشت', 'Note'), control: kTextarea({ placeholder: T('چیزی که بقیهٔ ناظرها باید بدانند', 'Something other moderators should know') }) }),
     h('div', { class: 'k-row k-row--wide' },
@@ -87,10 +87,10 @@ function kitPage(root) {
     })));
 
   var rows = [
-    { id: '03e8fea8-7fac-41ec', user: 'PPHtbdMMEd', name: T('سارا', 'Sara'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: localDigits('7 آبان'), coins: localDigits('12,400') },
-    { id: '0fee58ff-58a8-4a9e', user: 'iGPywCogcE', name: '', status: kTag(T('در انتظار', 'Pending'), 'warn', true), seen: localDigits('20 آبان'), coins: localDigits('0') },
-    { id: '1563601c-4bda-4c95', user: 'mltestdevicemfa', name: T('محمد', 'Mohammad'), status: kTag(T('مسدود', 'Banned'), 'bad', true), seen: localDigits('19 آبان'), coins: localDigits('380') },
-    { id: '1d294bfe-575b-42b7', user: 'csYzYgcydH', name: T('نیلوفر', 'Niloufar'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: localDigits('9 آبان'), coins: localDigits('5,020') }
+    { id: '03e8fea8-7fac-41ec', user: 'PPHtbdMMEd', name: T('سارا', 'Sara'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: T(localDigits('7 آبان'), 'Oct 29'), coins: fmtNum(12400) },
+    { id: '0fee58ff-58a8-4a9e', user: 'iGPywCogcE', name: '', status: kTag(T('در انتظار', 'Pending'), 'warn', true), seen: T(localDigits('20 آبان'), 'Nov 11'), coins: fmtNum(0) },
+    { id: '1563601c-4bda-4c95', user: 'mltestdevicemfa', name: T('محمد', 'Mohammad'), status: kTag(T('مسدود', 'Banned'), 'bad', true), seen: T(localDigits('19 آبان'), 'Nov 10'), coins: fmtNum(380) },
+    { id: '1d294bfe-575b-42b7', user: 'csYzYgcydH', name: T('نیلوفر', 'Niloufar'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: T(localDigits('9 آبان'), 'Oct 31'), coins: fmtNum(5020) }
   ];
   var cols = [
     { key: 'user', label: T('نام کاربری', 'Username'), main: true },
@@ -108,10 +108,10 @@ function kitPage(root) {
       h('div', { class: 'k-card-pad' },
         kToolbar({
           search: kSearch({ placeholder: T('جستجو با نام کاربری، شناسه یا ایمیل', 'Search by username, ID or email') }),
-          filters: [kSelect([{ value: '', label: T('همهٔ وضعیت‌ها', 'Any status') }, { value: 'a', label: T('فعال', 'Active') }], ''), kSwitch(false, T('حذف‌شده‌ها', 'Deleted'))],
+          filters: [kSelect([{ value: '', label: T('همهٔ وضعیت‌ها', 'Any status') }, { value: 'a', label: T('فعال', 'Active') }, { value: 'w', label: T('در انتظار', 'Pending') }, { value: 'b', label: T('مسدود', 'Banned') }], '', null, { 'aria-label': T('وضعیت', 'Status') }), kSwitch(false, T('حذف‌شده‌ها', 'Deleted'))],
           end: [kButton({ variant: 'ghost', icon: 'refresh', title: T('تازه‌سازی', 'Refresh') })]
         })),
-      kTable({ columns: cols, rows: rows, onrow: function () {}, actions: function () {}, actionsLabel: T('کارها', 'Actions') })),
+      kTable({ columns: cols, rows: rows, onrow: function () {}, actions: function (row, btn) { kMenu(btn, [{ icon: 'edit', label: T('ویرایش', 'Edit') }, { icon: 'copy', label: T('کپی شناسه', 'Copy ID') }, 'sep', { icon: 'ban', label: T('مسدود کردن', 'Ban'), danger: true }]); }, actionsLabel: T('کارها', 'Actions') })),
     foot: kPager({ page: 1, pages: 3, range: localDigits(T('1 تا 20 از 45', '1–20 of 45')), pageText: localDigits(T('صفحهٔ 1 از 3', 'Page 1 of 3')), prevLabel: T('قبلی', 'Previous'), nextLabel: T('بعدی', 'Next'), onpage: function () {} })
   });
   page.appendChild(h('div', { class: 'k-stack' },

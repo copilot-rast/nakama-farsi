@@ -1,26 +1,21 @@
-var K_SVG = {
-  dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="19" r="1.75"/></svg>',
-  spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>',
-  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
-  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
-  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
-  bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
-  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg>'
-};
+function kSvg(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + K_ICON[name] + '</svg>';
+}
 
 function kIcon(name) {
-  if (K_SVG[name]) return h('span', { class: 'k-ic', html: K_SVG[name] });
+  if (K_ICON[name]) return h('span', { class: 'k-ic', html: kSvg(name) });
   var span = h('span', { class: 'k-ic' });
   span.appendChild(icon(name, 'k-svg'));
   return span;
 }
 
-function kLabel(text) {
-  return h('span', { class: 'k-label', text: text });
+var K_FA = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC\u06C0]/;
+function kFa(text) {
+  return K_FA.test(String(text == null ? '' : text));
+}
+
+function kLabel(text, cls) {
+  return h('span', { class: 'k-label' + (kFa(text) ? ' k-fa' : '') + (cls ? ' ' + cls : ''), text: text });
 }
 
 function kButton(o) {
@@ -33,7 +28,7 @@ function kButton(o) {
     'aria-label': o.label ? null : o.title,
     onclick: o.onclick
   });
-  var spin = h('span', { class: 'k-ic k-btn-spin', html: K_SVG.spin, hidden: true });
+  var spin = h('span', { class: 'k-ic k-btn-spin', html: kSvg('spin'), hidden: true });
   b.appendChild(spin);
   if (o.icon) b.appendChild(kIcon(o.icon));
   if (o.label) b.appendChild(kLabel(o.label));
@@ -58,16 +53,154 @@ function kTextarea(attrs) {
   return h('textarea', Object.assign({ class: 'k-input k-textarea', rows: 3 }, attrs || {}));
 }
 
-function kSelect(options, value, onchange, attrs) {
-  var sel = h('select', Object.assign({ class: 'k-input k-select-input', onchange: function () { if (onchange) onchange(sel.value); } }, attrs || {}));
-  options.forEach(function (o) {
-    var opt = h('option', { value: o.value, text: o.label });
-    if (String(o.value) === String(value)) opt.selected = true;
-    sel.appendChild(opt);
+var kPopOpen = null;
+var kPopSeq = 0;
+function kPop(anchor, panel, o) {
+  o = o || {};
+  if (kPopOpen) kPopOpen.close();
+  var dir = document.documentElement.getAttribute('dir') || 'ltr';
+  var layer = h('div', { class: 'k-pop-layer', 'data-l10n-skip': '', dir: dir }, panel);
+  var done = false;
+  panel.classList.add('k-pop');
+  if (o.match) panel.style.minWidth = anchor.getBoundingClientRect().width + 'px';
+  document.body.appendChild(layer);
+  function place() {
+    var r = anchor.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { close(); return; }
+    panel.style.maxHeight = '';
+    var below = innerHeight - r.bottom - 12;
+    var above = r.top - 12;
+    var ph = panel.offsetHeight;
+    var up = ph > below && above > below;
+    if (ph > (up ? above : below)) { panel.style.maxHeight = Math.max(120, up ? above : below) + 'px'; ph = panel.offsetHeight; }
+    var pw = panel.offsetWidth;
+    var x = dir === 'rtl' ? r.right - pw : r.left;
+    x = Math.min(Math.max(8, x), innerWidth - pw - 8);
+    panel.style.top = (up ? r.top - 4 - ph : r.bottom + 4) + 'px';
+    panel.style.left = x + 'px';
+    panel.setAttribute('data-side', up ? 'top' : 'bottom');
+  }
+  function outside(e) { if (!panel.contains(e.target) && !anchor.contains(e.target)) close(); }
+  function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (e.key === 'Tab') close(); }
+  function scroll(e) { if (!panel.contains(e.target)) place(); }
+  function resize() { close(); }
+  function close(refocus) {
+    if (done) return;
+    done = true;
+    if (kPopOpen === api) kPopOpen = null;
+    document.removeEventListener('mousedown', outside, true);
+    document.removeEventListener('keydown', key, true);
+    window.removeEventListener('scroll', scroll, true);
+    window.removeEventListener('resize', resize);
+    anchor.setAttribute('aria-expanded', 'false');
+    panel.classList.add('k-out');
+    setTimeout(function () { layer.remove(); }, kCalm() ? 0 : 120);
+    if (refocus) anchor.focus();
+    if (o.onclose) o.onclose();
+  }
+  var api = { close: close, place: place, panel: panel };
+  kPopOpen = api;
+  anchor.setAttribute('aria-expanded', 'true');
+  place();
+  document.addEventListener('mousedown', outside, true);
+  document.addEventListener('keydown', key, true);
+  window.addEventListener('scroll', scroll, true);
+  window.addEventListener('resize', resize);
+  return api;
+}
+
+function kRoving(panel, items, onpick, start) {
+  var at = -1;
+  function mark(i) {
+    if (!items.length) return;
+    at = (i + items.length) % items.length;
+    items.forEach(function (el, k) { if (k === at) el.setAttribute('data-active', ''); else el.removeAttribute('data-active'); });
+    panel.setAttribute('aria-activedescendant', items[at].id);
+    items[at].scrollIntoView({ block: 'nearest' });
+  }
+  var typed = '';
+  var typedTimer = 0;
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+    else if (e.key === 'End') { e.preventDefault(); mark(items.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (at >= 0) onpick(at); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      clearTimeout(typedTimer);
+      typed += e.key.toLowerCase();
+      typedTimer = setTimeout(function () { typed = ''; }, 600);
+      for (var k = 0; k < items.length; k++) { if (items[k].textContent.trim().toLowerCase().indexOf(typed) === 0) { mark(k); break; } }
+    }
   });
-  var wrap = h('span', { class: 'k-select' }, sel, h('span', { class: 'k-ic k-select-ic', html: K_SVG.chevron }));
-  wrap.input = sel;
+  items.forEach(function (el, k) {
+    el.addEventListener('mousemove', function () { if (at !== k) mark(k); });
+    el.addEventListener('click', function (e) { e.preventDefault(); onpick(k); });
+  });
+  mark(start || 0);
+}
+
+function kSelect(options, value, onchange, attrs) {
+  attrs = attrs || {};
+  var cur = value;
+  var label = kLabel('');
+  var btn = h('button', Object.assign({ type: 'button', class: 'k-input k-select-btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, attrs), label, h('span', { class: 'k-ic k-select-ic', html: kSvg('chevron') }));
+  var wrap = h('span', { class: 'k-select' }, btn);
+  function paint() {
+    var o = options.filter(function (x) { return String(x.value) === String(cur); })[0] || options[0];
+    label.textContent = o ? o.label : '';
+    label.classList.toggle('k-fa', !!o && kFa(o.label));
+    btn.value = o ? String(o.value) : '';
+  }
+  function open() {
+    if (btn.disabled) return;
+    kPopSeq += 1;
+    var base = 'k-pop' + kPopSeq;
+    var list = h('div', { class: 'k-list', role: 'listbox', tabindex: '-1', id: base, 'aria-label': btn.getAttribute('aria-label') || label.textContent });
+    var rows = options.map(function (o, k) {
+      var on = String(o.value) === String(cur);
+      var row = h('div', { class: 'k-opt', role: 'option', id: base + '-' + k, 'aria-selected': on ? 'true' : 'false' }, kLabel(o.label), h('span', { class: 'k-ic k-opt-check', html: kSvg('check') }));
+      list.appendChild(row);
+      return row;
+    });
+    var pop = kPop(btn, list, { match: true });
+    var start = Math.max(0, options.findIndex(function (o) { return String(o.value) === String(cur); }));
+    kRoving(list, rows, function (k) {
+      var v = options[k].value;
+      pop.close(true);
+      if (String(v) === String(cur)) return;
+      cur = v;
+      paint();
+      if (onchange) onchange(v);
+    }, start);
+    list.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') === 'true') { if (kPopOpen) kPopOpen.close(true); } else open(); });
+  btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  paint();
+  wrap.input = btn;
+  wrap.set = function (v) { cur = v; paint(); };
+  Object.defineProperty(wrap, 'value', { get: function () { return cur; } });
   return wrap;
+}
+
+function kMenu(anchor, items) {
+  kPopSeq += 1;
+  var base = 'k-pop' + kPopSeq;
+  var menu = h('div', { class: 'k-list k-menu', role: 'menu', tabindex: '-1', id: base });
+  var rows = [];
+  items.forEach(function (it, k) {
+    if (it === 'sep') { menu.appendChild(h('div', { class: 'k-pop-sep', role: 'separator' })); return; }
+    var row = h('div', { class: 'k-opt' + (it.danger ? ' k-opt--danger' : ''), role: 'menuitem', id: base + '-' + k }, it.icon ? kIcon(it.icon) : null, kLabel(it.label));
+    row.kItem = it;
+    menu.appendChild(row);
+    rows.push(row);
+  });
+  anchor.setAttribute('aria-haspopup', 'menu');
+  var pop = kPop(anchor, menu, {});
+  kRoving(menu, rows, function (k) { pop.close(true); if (rows[k].kItem.onclick) rows[k].kItem.onclick(); }, 0);
+  menu.focus({ preventScroll: true });
+  return pop;
 }
 
 function kSearch(o) {
@@ -87,7 +220,7 @@ function kField(o) {
   o = o || {};
   kFieldSeq += 1;
   var id = 'k-f' + kFieldSeq;
-  var input = o.control && o.control.matches && o.control.matches('input,select,textarea') ? o.control : o.control && o.control.querySelector ? o.control.querySelector('input,select,textarea') : null;
+  var input = o.control && o.control.matches && o.control.matches('input,select,textarea,.k-select-btn') ? o.control : o.control && o.control.querySelector ? o.control.querySelector('input,select,textarea,.k-select-btn') : null;
   if (input && !input.id) input.id = id;
   var err = h('p', { class: 'k-field-err', id: id + '-err' });
   var errWrap = h('div', { class: 'k-reveal', hidden: true }, h('div', {}, err));
@@ -165,7 +298,7 @@ function kNotice(o) {
   return h('div', { class: 'k-notice k-notice--' + tone, role: tone === 'bad' ? 'alert' : 'status' },
     kIcon(ic),
     h('div', { class: 'k-notice-body' },
-      o.title ? h('p', { class: 'k-notice-title k-label', text: o.title }) : null,
+      o.title ? h('p', { class: 'k-notice-title' }, kLabel(o.title)) : null,
       o.text ? h('p', { class: 'k-notice-text', text: o.text }) : null),
     o.action || null);
 }
@@ -238,11 +371,11 @@ function kKpi(o) {
   var delta = null;
   if (o.delta) {
     var dir = o.delta.dir || 'flat';
-    delta = h('span', { class: 'k-kpi-delta k-kpi-delta--' + dir }, dir === 'up' || dir === 'down' ? kIcon(dir) : null, kLabel(o.delta.text));
+    delta = h('span', { class: 'k-kpi-delta k-kpi-delta--' + dir }, dir === 'up' ? kIcon('rise') : dir === 'down' ? kIcon('fall') : null, kLabel(o.delta.text));
     delta.lastChild.setAttribute('dir', 'ltr');
   }
   return h('div', { class: 'k-kpi' },
-    h('div', { class: 'k-kpi-top' }, h('span', { class: 'k-kpi-label k-label', text: o.label }), o.icon ? h('span', { class: 'k-kpi-ic' }, kIcon(o.icon)) : null),
+    h('div', { class: 'k-kpi-top' }, kLabel(o.label, 'k-kpi-label'), o.icon ? h('span', { class: 'k-kpi-ic' }, kIcon(o.icon)) : null),
     h('div', { class: 'k-kpi-value' }, h('span', { class: 'k-kpi-num', text: o.value }), o.unit ? h('span', { class: 'k-kpi-unit', text: o.unit }) : null),
     h('div', { class: 'k-kpi-foot' }, delta, o.hint ? h('span', { class: 'k-kpi-hint', text: o.hint }) : null));
 }
@@ -259,7 +392,7 @@ function kTable(o) {
     var tr = h('tr', { class: 'k-tr' + (o.onrow ? ' k-tr--link' : '') });
     cols.forEach(function (c) {
       var v = row[c.key];
-      var cell = v && v.nodeType ? v : h('span', { class: c.mono ? 'k-mono' : null, dir: c.mono ? 'ltr' : null, text: v == null || v === '' ? '—' : String(v) });
+      var cell = v && v.nodeType ? v : c.mono ? h('span', { class: 'k-mono', dir: 'ltr', text: v == null || v === '' ? '—' : String(v) }) : kLabel(v == null || v === '' ? '—' : String(v), 'k-cell');
       tr.appendChild(h('td', { class: 'k-td' + (c.align === 'end' ? ' k-end' : '') + (c.num ? ' k-num' : '') + (c.main ? ' k-td-main' : ''), 'data-label': c.label || '' }, cell));
     });
     if (o.actions) tr.appendChild(h('td', { class: 'k-td k-td-act' }, kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: o.actionsLabel, onclick: function (e) { e.stopPropagation(); o.actions(row, e.currentTarget); } })));
@@ -275,10 +408,10 @@ function kTable(o) {
 
 function kPager(o) {
   var nav = h('nav', { class: 'k-pager', 'aria-label': o.label || null });
-  nav.appendChild(h('span', { class: 'k-pager-range', text: o.range }));
+  nav.appendChild(kLabel(o.range, 'k-pager-range'));
   var ctl = h('div', { class: 'k-pager-ctl' },
     kButton({ variant: 'secondary', size: 'sm', icon: 'prev', title: o.prevLabel, disabled: o.page <= 1, class: 'k-flip', onclick: function () { o.onpage(o.page - 1); } }),
-    h('span', { class: 'k-pager-page', text: o.pageText }),
+    kLabel(o.pageText, 'k-pager-page'),
     kButton({ variant: 'secondary', size: 'sm', icon: 'next', title: o.nextLabel, disabled: o.page >= o.pages, class: 'k-flip', onclick: function () { o.onpage(o.page + 1); } }));
   nav.appendChild(ctl);
   return nav;

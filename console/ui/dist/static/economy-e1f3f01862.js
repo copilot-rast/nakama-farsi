@@ -37307,29 +37307,113 @@ function nativeTweaks() {
   playerGameStatsCard();
 }
 
-var K_SVG = {
-  dots: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="12" cy="19" r="1.75"/></svg>',
-  spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>',
-  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
-  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
-  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.2a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
-  bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
-  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg>'
+var K_ICON = {
+  dots: "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>",
+  more: "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>",
+  chevron: "<path d=\"m6 9 6 6 6-6\"/>",
+  up: "<path d=\"m18 15-6-6-6 6\"/>",
+  prev: "<path d=\"m15 18-6-6 6-6\"/>",
+  next: "<path d=\"m9 18 6-6-6-6\"/>",
+  check: "<path d=\"M20 6 9 17l-5-5\"/>",
+  close: "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+  plus: "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
+  minus: "<path d=\"M5 12h14\"/>",
+  trash: "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>",
+  refresh: "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>",
+  upload: "<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>",
+  download: "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>",
+  search: "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>",
+  users: "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>",
+  players: "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>",
+  user: "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>",
+  payments: "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/><path d=\"M6 14h2\"/>",
+  currencies: "<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>",
+  wallet: "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>",
+  info: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
+  ok: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>",
+  warn: "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>",
+  bad: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>",
+  empty: "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>",
+  eye: "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>",
+  settings: "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  filter: "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\"/>",
+  calendar: "<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>",
+  copy: "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>",
+  external: "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
+  edit: "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>",
+  home: "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
+  grid: "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>",
+  game: "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59q-.008.077-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>",
+  trophy: "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>",
+  shop: "<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>",
+  bell: "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>",
+  logout: "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>",
+  sun: "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>",
+  moon: "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>",
+  language: "<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>",
+  shield: "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
+  key: "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+  database: "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>",
+  server: "<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"/><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"/>",
+  activity: "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>",
+  chart: "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>",
+  list: "<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>",
+  sliders: "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>",
+  sort: "<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>",
+  clock: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>",
+  gift: "<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>",
+  store: "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>",
+  box: "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>",
+  mail: "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>",
+  chat: "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>",
+  flag: "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>",
+  ban: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>",
+  lock: "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>",
+  link: "<path d=\"m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>",
+  file: "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>",
+  archive: "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>",
+  undo: "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>",
+  save: "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>",
+  play: "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>",
+  pause: "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>",
+  folder: "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>",
+  image: "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>",
+  globe: "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>",
+  bolt: "<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\"/>",
+  star: "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>",
+  tag: "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+  receipt: "<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>",
+  cash: "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>",
+  hash: "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>",
+  back: "<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>",
+  forward: "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
+  send: "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>",
+  terminal: "<path d=\"m7 11 2-2-2-2\"/><path d=\"M11 13h4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/>",
+  code: "<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>",
+  rise: "<path d=\"M12 7.5 17.5 15h-11z\" fill=\"currentColor\"/>",
+  fall: "<path d=\"M12 16.5 6.5 9h11z\" fill=\"currentColor\"/>",
+  spin: "<path d=\"M21 12a9 9 0 1 1-6.22-8.56\"/>"
 };
 
+function kSvg(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + K_ICON[name] + '</svg>';
+}
+
 function kIcon(name) {
-  if (K_SVG[name]) return h('span', { class: 'k-ic', html: K_SVG[name] });
+  if (K_ICON[name]) return h('span', { class: 'k-ic', html: kSvg(name) });
   var span = h('span', { class: 'k-ic' });
   span.appendChild(icon(name, 'k-svg'));
   return span;
 }
 
-function kLabel(text) {
-  return h('span', { class: 'k-label', text: text });
+var K_FA = /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC\u06C0]/;
+function kFa(text) {
+  return K_FA.test(String(text == null ? '' : text));
+}
+
+function kLabel(text, cls) {
+  return h('span', { class: 'k-label' + (kFa(text) ? ' k-fa' : '') + (cls ? ' ' + cls : ''), text: text });
 }
 
 function kButton(o) {
@@ -37342,7 +37426,7 @@ function kButton(o) {
     'aria-label': o.label ? null : o.title,
     onclick: o.onclick
   });
-  var spin = h('span', { class: 'k-ic k-btn-spin', html: K_SVG.spin, hidden: true });
+  var spin = h('span', { class: 'k-ic k-btn-spin', html: kSvg('spin'), hidden: true });
   b.appendChild(spin);
   if (o.icon) b.appendChild(kIcon(o.icon));
   if (o.label) b.appendChild(kLabel(o.label));
@@ -37367,16 +37451,154 @@ function kTextarea(attrs) {
   return h('textarea', Object.assign({ class: 'k-input k-textarea', rows: 3 }, attrs || {}));
 }
 
-function kSelect(options, value, onchange, attrs) {
-  var sel = h('select', Object.assign({ class: 'k-input k-select-input', onchange: function () { if (onchange) onchange(sel.value); } }, attrs || {}));
-  options.forEach(function (o) {
-    var opt = h('option', { value: o.value, text: o.label });
-    if (String(o.value) === String(value)) opt.selected = true;
-    sel.appendChild(opt);
+var kPopOpen = null;
+var kPopSeq = 0;
+function kPop(anchor, panel, o) {
+  o = o || {};
+  if (kPopOpen) kPopOpen.close();
+  var dir = document.documentElement.getAttribute('dir') || 'ltr';
+  var layer = h('div', { class: 'k-pop-layer', 'data-l10n-skip': '', dir: dir }, panel);
+  var done = false;
+  panel.classList.add('k-pop');
+  if (o.match) panel.style.minWidth = anchor.getBoundingClientRect().width + 'px';
+  document.body.appendChild(layer);
+  function place() {
+    var r = anchor.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { close(); return; }
+    panel.style.maxHeight = '';
+    var below = innerHeight - r.bottom - 12;
+    var above = r.top - 12;
+    var ph = panel.offsetHeight;
+    var up = ph > below && above > below;
+    if (ph > (up ? above : below)) { panel.style.maxHeight = Math.max(120, up ? above : below) + 'px'; ph = panel.offsetHeight; }
+    var pw = panel.offsetWidth;
+    var x = dir === 'rtl' ? r.right - pw : r.left;
+    x = Math.min(Math.max(8, x), innerWidth - pw - 8);
+    panel.style.top = (up ? r.top - 4 - ph : r.bottom + 4) + 'px';
+    panel.style.left = x + 'px';
+    panel.setAttribute('data-side', up ? 'top' : 'bottom');
+  }
+  function outside(e) { if (!panel.contains(e.target) && !anchor.contains(e.target)) close(); }
+  function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } else if (e.key === 'Tab') close(); }
+  function scroll(e) { if (!panel.contains(e.target)) place(); }
+  function resize() { close(); }
+  function close(refocus) {
+    if (done) return;
+    done = true;
+    if (kPopOpen === api) kPopOpen = null;
+    document.removeEventListener('mousedown', outside, true);
+    document.removeEventListener('keydown', key, true);
+    window.removeEventListener('scroll', scroll, true);
+    window.removeEventListener('resize', resize);
+    anchor.setAttribute('aria-expanded', 'false');
+    panel.classList.add('k-out');
+    setTimeout(function () { layer.remove(); }, kCalm() ? 0 : 120);
+    if (refocus) anchor.focus();
+    if (o.onclose) o.onclose();
+  }
+  var api = { close: close, place: place, panel: panel };
+  kPopOpen = api;
+  anchor.setAttribute('aria-expanded', 'true');
+  place();
+  document.addEventListener('mousedown', outside, true);
+  document.addEventListener('keydown', key, true);
+  window.addEventListener('scroll', scroll, true);
+  window.addEventListener('resize', resize);
+  return api;
+}
+
+function kRoving(panel, items, onpick, start) {
+  var at = -1;
+  function mark(i) {
+    if (!items.length) return;
+    at = (i + items.length) % items.length;
+    items.forEach(function (el, k) { if (k === at) el.setAttribute('data-active', ''); else el.removeAttribute('data-active'); });
+    panel.setAttribute('aria-activedescendant', items[at].id);
+    items[at].scrollIntoView({ block: 'nearest' });
+  }
+  var typed = '';
+  var typedTimer = 0;
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+    else if (e.key === 'End') { e.preventDefault(); mark(items.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (at >= 0) onpick(at); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      clearTimeout(typedTimer);
+      typed += e.key.toLowerCase();
+      typedTimer = setTimeout(function () { typed = ''; }, 600);
+      for (var k = 0; k < items.length; k++) { if (items[k].textContent.trim().toLowerCase().indexOf(typed) === 0) { mark(k); break; } }
+    }
   });
-  var wrap = h('span', { class: 'k-select' }, sel, h('span', { class: 'k-ic k-select-ic', html: K_SVG.chevron }));
-  wrap.input = sel;
+  items.forEach(function (el, k) {
+    el.addEventListener('mousemove', function () { if (at !== k) mark(k); });
+    el.addEventListener('click', function (e) { e.preventDefault(); onpick(k); });
+  });
+  mark(start || 0);
+}
+
+function kSelect(options, value, onchange, attrs) {
+  attrs = attrs || {};
+  var cur = value;
+  var label = kLabel('');
+  var btn = h('button', Object.assign({ type: 'button', class: 'k-input k-select-btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, attrs), label, h('span', { class: 'k-ic k-select-ic', html: kSvg('chevron') }));
+  var wrap = h('span', { class: 'k-select' }, btn);
+  function paint() {
+    var o = options.filter(function (x) { return String(x.value) === String(cur); })[0] || options[0];
+    label.textContent = o ? o.label : '';
+    label.classList.toggle('k-fa', !!o && kFa(o.label));
+    btn.value = o ? String(o.value) : '';
+  }
+  function open() {
+    if (btn.disabled) return;
+    kPopSeq += 1;
+    var base = 'k-pop' + kPopSeq;
+    var list = h('div', { class: 'k-list', role: 'listbox', tabindex: '-1', id: base, 'aria-label': btn.getAttribute('aria-label') || label.textContent });
+    var rows = options.map(function (o, k) {
+      var on = String(o.value) === String(cur);
+      var row = h('div', { class: 'k-opt', role: 'option', id: base + '-' + k, 'aria-selected': on ? 'true' : 'false' }, kLabel(o.label), h('span', { class: 'k-ic k-opt-check', html: kSvg('check') }));
+      list.appendChild(row);
+      return row;
+    });
+    var pop = kPop(btn, list, { match: true });
+    var start = Math.max(0, options.findIndex(function (o) { return String(o.value) === String(cur); }));
+    kRoving(list, rows, function (k) {
+      var v = options[k].value;
+      pop.close(true);
+      if (String(v) === String(cur)) return;
+      cur = v;
+      paint();
+      if (onchange) onchange(v);
+    }, start);
+    list.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') === 'true') { if (kPopOpen) kPopOpen.close(true); } else open(); });
+  btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  paint();
+  wrap.input = btn;
+  wrap.set = function (v) { cur = v; paint(); };
+  Object.defineProperty(wrap, 'value', { get: function () { return cur; } });
   return wrap;
+}
+
+function kMenu(anchor, items) {
+  kPopSeq += 1;
+  var base = 'k-pop' + kPopSeq;
+  var menu = h('div', { class: 'k-list k-menu', role: 'menu', tabindex: '-1', id: base });
+  var rows = [];
+  items.forEach(function (it, k) {
+    if (it === 'sep') { menu.appendChild(h('div', { class: 'k-pop-sep', role: 'separator' })); return; }
+    var row = h('div', { class: 'k-opt' + (it.danger ? ' k-opt--danger' : ''), role: 'menuitem', id: base + '-' + k }, it.icon ? kIcon(it.icon) : null, kLabel(it.label));
+    row.kItem = it;
+    menu.appendChild(row);
+    rows.push(row);
+  });
+  anchor.setAttribute('aria-haspopup', 'menu');
+  var pop = kPop(anchor, menu, {});
+  kRoving(menu, rows, function (k) { pop.close(true); if (rows[k].kItem.onclick) rows[k].kItem.onclick(); }, 0);
+  menu.focus({ preventScroll: true });
+  return pop;
 }
 
 function kSearch(o) {
@@ -37396,7 +37618,7 @@ function kField(o) {
   o = o || {};
   kFieldSeq += 1;
   var id = 'k-f' + kFieldSeq;
-  var input = o.control && o.control.matches && o.control.matches('input,select,textarea') ? o.control : o.control && o.control.querySelector ? o.control.querySelector('input,select,textarea') : null;
+  var input = o.control && o.control.matches && o.control.matches('input,select,textarea,.k-select-btn') ? o.control : o.control && o.control.querySelector ? o.control.querySelector('input,select,textarea,.k-select-btn') : null;
   if (input && !input.id) input.id = id;
   var err = h('p', { class: 'k-field-err', id: id + '-err' });
   var errWrap = h('div', { class: 'k-reveal', hidden: true }, h('div', {}, err));
@@ -37474,7 +37696,7 @@ function kNotice(o) {
   return h('div', { class: 'k-notice k-notice--' + tone, role: tone === 'bad' ? 'alert' : 'status' },
     kIcon(ic),
     h('div', { class: 'k-notice-body' },
-      o.title ? h('p', { class: 'k-notice-title k-label', text: o.title }) : null,
+      o.title ? h('p', { class: 'k-notice-title' }, kLabel(o.title)) : null,
       o.text ? h('p', { class: 'k-notice-text', text: o.text }) : null),
     o.action || null);
 }
@@ -37547,11 +37769,11 @@ function kKpi(o) {
   var delta = null;
   if (o.delta) {
     var dir = o.delta.dir || 'flat';
-    delta = h('span', { class: 'k-kpi-delta k-kpi-delta--' + dir }, dir === 'up' || dir === 'down' ? kIcon(dir) : null, kLabel(o.delta.text));
+    delta = h('span', { class: 'k-kpi-delta k-kpi-delta--' + dir }, dir === 'up' ? kIcon('rise') : dir === 'down' ? kIcon('fall') : null, kLabel(o.delta.text));
     delta.lastChild.setAttribute('dir', 'ltr');
   }
   return h('div', { class: 'k-kpi' },
-    h('div', { class: 'k-kpi-top' }, h('span', { class: 'k-kpi-label k-label', text: o.label }), o.icon ? h('span', { class: 'k-kpi-ic' }, kIcon(o.icon)) : null),
+    h('div', { class: 'k-kpi-top' }, kLabel(o.label, 'k-kpi-label'), o.icon ? h('span', { class: 'k-kpi-ic' }, kIcon(o.icon)) : null),
     h('div', { class: 'k-kpi-value' }, h('span', { class: 'k-kpi-num', text: o.value }), o.unit ? h('span', { class: 'k-kpi-unit', text: o.unit }) : null),
     h('div', { class: 'k-kpi-foot' }, delta, o.hint ? h('span', { class: 'k-kpi-hint', text: o.hint }) : null));
 }
@@ -37568,7 +37790,7 @@ function kTable(o) {
     var tr = h('tr', { class: 'k-tr' + (o.onrow ? ' k-tr--link' : '') });
     cols.forEach(function (c) {
       var v = row[c.key];
-      var cell = v && v.nodeType ? v : h('span', { class: c.mono ? 'k-mono' : null, dir: c.mono ? 'ltr' : null, text: v == null || v === '' ? '—' : String(v) });
+      var cell = v && v.nodeType ? v : c.mono ? h('span', { class: 'k-mono', dir: 'ltr', text: v == null || v === '' ? '—' : String(v) }) : kLabel(v == null || v === '' ? '—' : String(v), 'k-cell');
       tr.appendChild(h('td', { class: 'k-td' + (c.align === 'end' ? ' k-end' : '') + (c.num ? ' k-num' : '') + (c.main ? ' k-td-main' : ''), 'data-label': c.label || '' }, cell));
     });
     if (o.actions) tr.appendChild(h('td', { class: 'k-td k-td-act' }, kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: o.actionsLabel, onclick: function (e) { e.stopPropagation(); o.actions(row, e.currentTarget); } })));
@@ -37584,10 +37806,10 @@ function kTable(o) {
 
 function kPager(o) {
   var nav = h('nav', { class: 'k-pager', 'aria-label': o.label || null });
-  nav.appendChild(h('span', { class: 'k-pager-range', text: o.range }));
+  nav.appendChild(kLabel(o.range, 'k-pager-range'));
   var ctl = h('div', { class: 'k-pager-ctl' },
     kButton({ variant: 'secondary', size: 'sm', icon: 'prev', title: o.prevLabel, disabled: o.page <= 1, class: 'k-flip', onclick: function () { o.onpage(o.page - 1); } }),
-    h('span', { class: 'k-pager-page', text: o.pageText }),
+    kLabel(o.pageText, 'k-pager-page'),
     kButton({ variant: 'secondary', size: 'sm', icon: 'next', title: o.nextLabel, disabled: o.page >= o.pages, class: 'k-flip', onclick: function () { o.onpage(o.page + 1); } }));
   nav.appendChild(ctl);
   return nav;
@@ -37644,10 +37866,10 @@ function kitPage(root) {
   }));
 
   page.appendChild(h('div', { class: 'k-grid k-grid--4' },
-    kKpi({ label: T('آنلاین الان', 'Online now'), value: localDigits('128'), icon: 'users', delta: { dir: 'up', text: localDigits('+12') }, hint: T('نسبت به یک ساعت پیش', 'vs an hour ago') }),
-    kKpi({ label: T('بازیکن تازه', 'New players'), value: localDigits('0'), icon: 'players', delta: { dir: 'flat', text: localDigits('0') }, hint: T('دیروز', 'yesterday') }),
-    kKpi({ label: T('خرید امروز', 'Purchases today'), value: localDigits('1,204'), icon: 'payments', delta: { dir: 'down', text: localDigits('-3%') }, hint: T('نسبت به دیروز', 'vs yesterday') }),
-    kKpi({ label: T('درآمد امروز', 'Revenue today'), value: localDigits('42.8'), unit: T('میلیون تومان', 'M toman'), icon: 'currencies', delta: { dir: 'up', text: localDigits('+8%') }, hint: T('نسبت به دیروز', 'vs yesterday') })));
+    kKpi({ label: T('آنلاین الان', 'Online now'), value: fmtNum(128), icon: 'users', delta: { dir: 'up', text: fmtNum(12, { signDisplay: 'exceptZero' }) }, hint: T('نسبت به یک ساعت پیش', 'vs an hour ago') }),
+    kKpi({ label: T('بازیکن تازه', 'New players'), value: fmtNum(0), icon: 'players', delta: { dir: 'flat', text: fmtNum(0) }, hint: T('دیروز', 'yesterday') }),
+    kKpi({ label: T('خرید امروز', 'Purchases today'), value: fmtNum(1204), icon: 'payments', delta: { dir: 'down', text: fmtNum(-0.03, { style: 'percent', signDisplay: 'exceptZero' }) }, hint: T('نسبت به دیروز', 'vs yesterday') }),
+    kKpi({ label: T('درآمد امروز', 'Revenue today'), value: fmtNum(42.8), unit: T('میلیون تومان', 'M toman'), icon: 'cash', delta: { dir: 'up', text: fmtNum(0.08, { style: 'percent', signDisplay: 'exceptZero' }) }, hint: T('نسبت به دیروز', 'vs yesterday') })));
 
   var busy = kButton({ variant: 'primary', icon: 'check', label: T('ذخیره', 'Save') });
   busy.busy(true, T('در حال ذخیره…', 'Saving…'));
@@ -37678,7 +37900,7 @@ function kitPage(root) {
     h('div', { class: 'k-grid k-grid--2' },
       name,
       mail,
-      kField({ label: T('نقش', 'Role'), control: kSelect([{ value: 'p', label: T('بازیکن', 'Player') }, { value: 'm', label: T('ناظر', 'Moderator') }], 'p') }),
+      kField({ label: T('نقش', 'Role'), control: kSelect([{ value: 'p', label: T('بازیکن', 'Player') }, { value: 'm', label: T('ناظر', 'Moderator') }, { value: 'a', label: T('مدیر', 'Admin') }, { value: 's', label: T('پشتیبان', 'Support') }], 'p') }),
       kField({ label: T('شناسه', 'ID'), optional: T('اختیاری', 'optional'), control: kInput({ value: '1d294bfe-575b-42b7', dir: 'ltr', class: 'k-input k-mono', disabled: true }) })),
     kField({ label: T('یادداشت', 'Note'), control: kTextarea({ placeholder: T('چیزی که بقیهٔ ناظرها باید بدانند', 'Something other moderators should know') }) }),
     h('div', { class: 'k-row k-row--wide' },
@@ -37714,10 +37936,10 @@ function kitPage(root) {
     })));
 
   var rows = [
-    { id: '03e8fea8-7fac-41ec', user: 'PPHtbdMMEd', name: T('سارا', 'Sara'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: localDigits('7 آبان'), coins: localDigits('12,400') },
-    { id: '0fee58ff-58a8-4a9e', user: 'iGPywCogcE', name: '', status: kTag(T('در انتظار', 'Pending'), 'warn', true), seen: localDigits('20 آبان'), coins: localDigits('0') },
-    { id: '1563601c-4bda-4c95', user: 'mltestdevicemfa', name: T('محمد', 'Mohammad'), status: kTag(T('مسدود', 'Banned'), 'bad', true), seen: localDigits('19 آبان'), coins: localDigits('380') },
-    { id: '1d294bfe-575b-42b7', user: 'csYzYgcydH', name: T('نیلوفر', 'Niloufar'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: localDigits('9 آبان'), coins: localDigits('5,020') }
+    { id: '03e8fea8-7fac-41ec', user: 'PPHtbdMMEd', name: T('سارا', 'Sara'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: T(localDigits('7 آبان'), 'Oct 29'), coins: fmtNum(12400) },
+    { id: '0fee58ff-58a8-4a9e', user: 'iGPywCogcE', name: '', status: kTag(T('در انتظار', 'Pending'), 'warn', true), seen: T(localDigits('20 آبان'), 'Nov 11'), coins: fmtNum(0) },
+    { id: '1563601c-4bda-4c95', user: 'mltestdevicemfa', name: T('محمد', 'Mohammad'), status: kTag(T('مسدود', 'Banned'), 'bad', true), seen: T(localDigits('19 آبان'), 'Nov 10'), coins: fmtNum(380) },
+    { id: '1d294bfe-575b-42b7', user: 'csYzYgcydH', name: T('نیلوفر', 'Niloufar'), status: kTag(T('فعال', 'Active'), 'ok', true), seen: T(localDigits('9 آبان'), 'Oct 31'), coins: fmtNum(5020) }
   ];
   var cols = [
     { key: 'user', label: T('نام کاربری', 'Username'), main: true },
@@ -37735,10 +37957,10 @@ function kitPage(root) {
       h('div', { class: 'k-card-pad' },
         kToolbar({
           search: kSearch({ placeholder: T('جستجو با نام کاربری، شناسه یا ایمیل', 'Search by username, ID or email') }),
-          filters: [kSelect([{ value: '', label: T('همهٔ وضعیت‌ها', 'Any status') }, { value: 'a', label: T('فعال', 'Active') }], ''), kSwitch(false, T('حذف‌شده‌ها', 'Deleted'))],
+          filters: [kSelect([{ value: '', label: T('همهٔ وضعیت‌ها', 'Any status') }, { value: 'a', label: T('فعال', 'Active') }, { value: 'w', label: T('در انتظار', 'Pending') }, { value: 'b', label: T('مسدود', 'Banned') }], '', null, { 'aria-label': T('وضعیت', 'Status') }), kSwitch(false, T('حذف‌شده‌ها', 'Deleted'))],
           end: [kButton({ variant: 'ghost', icon: 'refresh', title: T('تازه‌سازی', 'Refresh') })]
         })),
-      kTable({ columns: cols, rows: rows, onrow: function () {}, actions: function () {}, actionsLabel: T('کارها', 'Actions') })),
+      kTable({ columns: cols, rows: rows, onrow: function () {}, actions: function (row, btn) { kMenu(btn, [{ icon: 'edit', label: T('ویرایش', 'Edit') }, { icon: 'copy', label: T('کپی شناسه', 'Copy ID') }, 'sep', { icon: 'ban', label: T('مسدود کردن', 'Ban'), danger: true }]); }, actionsLabel: T('کارها', 'Actions') })),
     foot: kPager({ page: 1, pages: 3, range: localDigits(T('1 تا 20 از 45', '1–20 of 45')), pageText: localDigits(T('صفحهٔ 1 از 3', 'Page 1 of 3')), prevLabel: T('قبلی', 'Previous'), nextLabel: T('بعدی', 'Next'), onpage: function () {} })
   });
   page.appendChild(h('div', { class: 'k-stack' },

@@ -5124,7 +5124,7 @@ html.pl .k-label {
   position: relative;
 }
 
-html.pl .k-label:lang(fa) {
+html.pl .k-fa {
   top: round(-0.14em, 1px);
 }
 
@@ -5442,7 +5442,7 @@ html.pl .k-input::placeholder {
   opacity: 1;
 }
 
-html.pl .k-input:hover:not(:disabled):not(:focus) {
+html.pl .k-input:hover:not(:disabled, :focus, [aria-expanded="true"]) {
   border-color: color-mix(in srgb, var(--ink-3) 45%, var(--line-2));
 }
 
@@ -5484,18 +5484,135 @@ html.pl .k-toolbar .k-select {
   width: auto;
 }
 
-html.pl .k-select-input {
-  padding-inline-end: 32px;
-  appearance: none;
+html.pl .k-select-btn {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 36px;
+  text-align: start;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+html.pl .k-select-btn .k-label {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+html.pl .k-select-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 html.pl .k-select-ic {
   position: absolute;
   inset-block-start: 10px;
-  inset-inline-end: 10px;
+  inset-inline-end: 12px;
   color: var(--ink-3);
   pointer-events: none;
+  transition: transform var(--k-quick, 140ms) var(--ease, ease);
+}
+
+html.pl .k-select-btn[aria-expanded="true"] .k-select-ic {
+  transform: rotate(180deg);
+}
+
+html.pl .k-pop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+html.pl .k-pop {
+  position: fixed;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: min(320px, calc(100vw - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  pointer-events: auto;
+  box-shadow: 0 0 0 1px var(--line-1), 0 2px 4px -1px rgb(0 0 0 / .06), 0 12px 28px -8px rgb(0 0 0 / .18);
+  transform-origin: top;
+  animation: k-pop-in 140ms var(--ease, ease-out);
+}
+
+html.pl.dark .k-pop {
+  background: var(--well);
+  box-shadow: 0 0 0 1px var(--line-2), inset 0 1px 0 rgb(255 255 255 / .05), 0 16px 32px -8px rgb(0 0 0 / .6);
+}
+
+html.pl .k-pop[data-side="top"] {
+  --k-pop-y: 4px;
+  transform-origin: bottom;
+}
+
+html.pl .k-pop.k-out {
+  animation: k-pop-out 100ms var(--ease-exit, ease-in) forwards;
+  pointer-events: none;
+}
+
+html.pl .k-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--ink-1);
+  cursor: pointer;
+  user-select: none;
+}
+
+html.pl .k-opt .k-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.pl .k-opt > .k-ic {
+  color: var(--ink-3);
+}
+
+html.pl .k-opt[data-active] {
+  background: var(--hover);
+}
+
+html.pl .k-opt[aria-selected="true"] {
+  font-weight: 500;
+}
+
+html.pl .k-opt-check {
+  visibility: hidden;
+}
+
+html.pl .k-opt[aria-selected="true"] > .k-opt-check {
+  visibility: visible;
+  color: var(--accent);
+}
+
+html.pl .k-opt--danger,
+html.pl .k-opt--danger > .k-ic {
+  color: var(--neg);
+}
+
+html.pl .k-opt--danger[data-active] {
+  background: var(--tint-bad-bg);
+}
+
+html.pl .k-pop-sep {
+  height: 1px;
+  margin: 4px -4px;
+  background: var(--line-1);
 }
 
 html.pl .k-search {
@@ -5970,10 +6087,6 @@ html.pl .k-kpi-delta--flat {
   color: var(--tint-mute-fg);
 }
 
-html.pl[dir="rtl"] .k-kpi-delta .k-ic {
-  transform: scaleX(-1);
-}
-
 html.pl .k-kpi-hint {
   color: var(--ink-3);
 }
@@ -6139,6 +6252,14 @@ html.pl .k-num {
   font-variant-numeric: tabular-nums;
 }
 
+html.pl[dir="rtl"] .k-num {
+  text-align: start;
+}
+
+html.pl[dir="ltr"] .k-num {
+  text-align: end;
+}
+
 html.pl .k-th-act,
 html.pl .k-td-act {
   width: 48px;
@@ -6254,6 +6375,20 @@ html.pl :is(.k-btn, .k-seg-btn):focus-visible {
   outline-offset: 2px;
 }
 
+@keyframes k-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--k-pop-y, -4px)) scale(.98);
+  }
+}
+
+@keyframes k-pop-out {
+  to {
+    opacity: 0;
+    transform: scale(.98);
+  }
+}
+
 @keyframes k-spin {
   to {
     transform: rotate(360deg);
@@ -6325,6 +6460,10 @@ html.pl :is(.k-btn, .k-seg-btn):focus-visible {
     max-width: none;
   }
 
+  html.pl .k-opt {
+    height: 40px;
+  }
+
   html.pl .k-table thead {
     display: none;
   }
@@ -6384,12 +6523,13 @@ html.pl :is(.k-btn, .k-seg-btn):focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html.pl .k-page,
-  html.pl .k-layer {
+  html.pl .k-layer,
+  html.pl .k-pop-layer {
     --k-quick: 1ms;
     --k-in: 1ms;
   }
 
-  html.pl :is(.k-page, .k-layer) * {
+  html.pl :is(.k-page, .k-layer, .k-pop-layer) * {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
   }
