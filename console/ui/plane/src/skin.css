@@ -103,7 +103,7 @@ html.pl :is(#main, [data-economy]) :is(.text-primary-500, .text-primary-600, .te
   color: var(--accent-ink);
 }
 
-html.pl :is(#main, [data-economy]) :is(.bg-secondary-50, .bg-secondary-100):not(.x-toggle *):not(.x-table-head) {
+html.pl :is(#main, [data-economy]) :is(.bg-secondary-50, .bg-secondary-100):not(.x-toggle:where(:not(.k-switch)) *):not(.x-table-head) {
   background-color: var(--well);
 }
 
@@ -229,7 +229,7 @@ html.pl :is(#main, [data-economy]) .overflow-x-scroll {
 }
 
 html.pl :is(#main, [data-economy]) :is(input.appearance-none, select.appearance-none, textarea.appearance-none),
-html.pl :is(#main, [data-economy]) .eco-select {
+html.pl :is(#main, [data-economy]) .eco-select:where(:not(.k-native)) {
   min-height: 40px;
   border-color: var(--line);
   border-radius: var(--r-control);
@@ -254,7 +254,7 @@ html.pl :is(#main, [data-economy]) :is(input.appearance-none, textarea.appearanc
 }
 
 html.pl :is(#main, [data-economy]) :is(input.appearance-none, textarea.appearance-none, select.appearance-none):focus,
-html.pl :is(#main, [data-economy]) .eco-select:focus {
+html.pl :is(#main, [data-economy]) .eco-select:where(:not(.k-native)):focus {
   background-color: var(--capsule-hi);
   border-color: var(--accent);
   outline-color: transparent;
@@ -337,7 +337,7 @@ html.pl .x-tag {
   font-weight: 500;
 }
 
-html.pl :is(.x-tag, .eco-tag) {
+html.pl :is(.x-tag, .eco-tag:where(:not(.k-tag))) {
   align-items: center;
 }
 
@@ -465,18 +465,18 @@ html.pl :is(#main, [data-economy]) .x-tab-group .x-tooltip {
   display: inline-flex;
 }
 
-html.pl :is(#main, [data-economy]) .x-toggle .rounded-full.border-\[3px\] {
+html.pl :is(#main, [data-economy]) .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\] {
   transition: background-color var(--d1) var(--ease), border-color var(--d1) var(--ease);
 }
 
-html.pl .x-toggle input:checked + .rounded-full,
-html.pl .x-toggle .bg-primary-500 {
+html.pl .x-toggle:where(:not(.k-switch)) input:checked + .rounded-full,
+html.pl .x-toggle:where(:not(.k-switch)) .bg-primary-500 {
   background-color: var(--accent);
   border-color: var(--accent);
 }
 
-html.pl .x-toggle .translate-x-full,
-html.pl .x-toggle .rounded-full > .rounded-full {
+html.pl .x-toggle:where(:not(.k-switch)) .translate-x-full,
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full > .rounded-full {
   transition: transform var(--d1) var(--ease);
 }
 

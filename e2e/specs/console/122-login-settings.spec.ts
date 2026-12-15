@@ -80,7 +80,7 @@ test.describe('project settings: login methods', () => {
   test('turning a method off reaches the public read and a wrong server key is refused', async ({ page }) => {
     await openSettings(page, 'login');
     const steam = form(page).locator('.eco-field').filter({ hasText: 'استیم' });
-    await steam.locator('label.x-toggle').first().click();
+    await steam.locator('.x-toggle').first().click();
     await expect(steam.locator('[role="switch"]').first()).toHaveAttribute('aria-checked', 'false');
     await save(page);
     await expect(toasts(page).last()).toBeVisible();

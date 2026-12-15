@@ -228,13 +228,18 @@ test.describe('audit fixes on a phone', () => {
     expect(over).toBe(0);
   });
 
-  test('economy rows are framed cards like native ones', async ({ page }) => {
+  test('economy rows stack inside one framed card', async ({ page }) => {
     await open(page, '#/economy/products');
     const tr = root(page).locator('table.eco-table tbody tr').first();
     await expect(tr).toBeVisible();
-    const style = await tr.evaluate((el) => ({ border: getComputedStyle(el).borderTopWidth, radius: getComputedStyle(el).borderTopLeftRadius }));
-    expect(style.border).toBe('1px');
+    const card = root(page).locator('.k-list').first();
+    const style = await card.evaluate((el) => ({ ring: getComputedStyle(el).boxShadow, radius: getComputedStyle(el).borderTopLeftRadius }));
+    expect(style.ring).toMatch(/0px 0px 0px 1px/);
     expect(parseFloat(style.radius)).toBeGreaterThan(4);
+    expect(await tr.evaluate((el) => getComputedStyle(el).display)).toBe('block');
+    const b = await tr.boundingBox();
+    expect(b!.x).toBeGreaterThanOrEqual(0);
+    expect(b!.x + b!.width).toBeLessThanOrEqual(390);
     await still(page);
   });
 });

@@ -96,9 +96,9 @@ export async function pickRef(scope: Locator, label: string | RegExp, search: st
 export async function savePanel(page: Page) {
   const p = panel(page);
   await p.locator('.x-form > div:last-child button.eco-btn').last().click();
-  const bad = p.locator('.eco-invalid p.text-error-600:not([hidden]), [role="alert"], .eco-row-invalid .eco-items-err:not([hidden])');
+  const bad = p.locator('.eco-invalid p.text-error-600:not([hidden]), [role="alert"]:not([hidden]), .eco-row-invalid .eco-items-err:not([hidden])');
   await expect.poll(async () => (await p.count()) === 0 || (await bad.count()) > 0, { timeout: 15_000 }).toBe(true);
-  if (await p.count()) throw new Error('form not saved: ' + (await bad.allInnerTexts()).join(' | '));
+  if (await p.count()) throw new Error('form not saved: ' + (await bad.evaluateAll((els) => els.map((e) => (e.textContent || '').trim() || e.outerHTML.slice(0, 240)))).join(' | '));
   await expect(toasts(page).last()).toBeVisible();
 }
 

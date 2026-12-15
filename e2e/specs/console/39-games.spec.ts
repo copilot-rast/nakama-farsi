@@ -126,7 +126,7 @@ test.describe('games: console', () => {
     const r0 = rooms.nth(0);
     await r0.locator('[data-col="feeCurrency"] button[aria-haspopup="listbox"]').click();
     await r0.locator('[data-col="feeCurrency"] .eco-pop input').fill('coin');
-    await r0.locator('[data-col="feeCurrency"] .eco-pop [role="option"]').filter({ has: page.locator('span.font-mono', { hasText: /^coin$/ }) }).first().click();
+    await r0.locator('[data-col="feeCurrency"] .eco-pop [role="option"]').filter({ has: page.locator('span:is(.k-ref-key, .k-label)', { hasText: /^coin$/ }) }).first().click();
     await r0.locator('[data-col="feeAmount"] input').fill('۵');
     await r0.locator('[data-col="prizeId"] button[aria-haspopup="listbox"]').click();
     await r0.locator('[data-col="prizeId"] .eco-pop input').fill(prizeName);

@@ -1,9 +1,9 @@
 {
   "note": "Files generated in console/ui/dist by scripts/build.mjs.",
   "files": [
+    "static/plane-35c61fdd00.css",
+    "static/plane-35c61fdd00.css.gz",
     "static/plane-595674d6be.js",
-    "static/plane-595674d6be.js.gz",
-    "static/plane-9ac96f5c52.css",
-    "static/plane-9ac96f5c52.css.gz"
+    "static/plane-595674d6be.js.gz"
   ]
 }

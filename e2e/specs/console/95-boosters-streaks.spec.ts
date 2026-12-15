@@ -24,7 +24,7 @@ async function pickIn(scope: Locator, text: string, exact?: RegExp) {
   const pop = scope.locator('.eco-pop').first();
   await expect(pop).toBeVisible();
   await pop.locator('input').fill(text);
-  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span.font-mono', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
+  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span:is(.k-ref-key, .k-label)', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
   await expect(opt).toBeVisible();
   await opt.click();
 }
@@ -113,7 +113,7 @@ test.describe('boosters and streak extras', () => {
     await extras.locator('[data-rows-add="extras"]').click();
     await extras.locator('[data-row="0"] [data-col="day"] input').fill('2');
     await pickIn(extras.locator('[data-row="0"] [data-col="prizeId"]'), 'ویژه ' + k);
-    await p.locator('label.x-toggle', { hasText: 'بعد از پایان چرخه، مرحلهٔ بی‌پایان' }).click();
+    await p.locator('.x-toggle', { hasText: 'بعد از پایان چرخه، مرحلهٔ بی‌پایان' }).click();
     await pickIn(field(p, /^ارز$/), 'coin', /^coin$/);
     await savePanel(page);
     const sk = await byKey('streaks', streakKey);

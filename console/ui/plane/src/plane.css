@@ -34,7 +34,7 @@ html.pl :is(#main, [data-economy]) div.max-w-\[1600px\] > div.mb-4 .text-2xl {
 }
 
 html.pl :is(#main, [data-economy], .ps-window, .x-modal) .x-button,
-html.pl :is(#main, [data-economy]) button:not(.eco-tr-tab):not(.eco-seg-btn):where(:not(.k-btn, .k-switch, .k-seg-btn, .k-tab)) {
+html.pl :is(#main, [data-economy]) button:not(.eco-tr-tab):not(.eco-seg-btn:where(:not(.k-seg-btn))):where(:not(.k-btn, .k-switch, .k-seg-btn, .k-tab, .k-input)) {
   box-shadow: none;
 }
 
@@ -726,13 +726,13 @@ html.pl .brand-signin-mark[data-empty="neutral"] {
 }
 
 @media (max-width: 767px) {
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr td {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr td {
     height: auto !important;
     min-height: 32px;
     padding: 4px 12px;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr {
     padding: 8px 0;
     background: var(--surface);
   }
@@ -787,17 +787,17 @@ html.pl div.fixed.inset-0.flex.justify-end > .x-form {
   height: 18px;
 }
 
-html.pl .x-toggle {
+html.pl .x-toggle:where(:not(.k-switch)) {
   position: relative;
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\]::after {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\]::after {
   content: "";
   position: absolute;
   inset: -12px -4px;
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\] {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\] {
   position: relative;
   display: block;
   width: 36px;
@@ -809,18 +809,18 @@ html.pl .x-toggle .rounded-full.border-\[3px\] {
   transition: background-color var(--d1) var(--ease);
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\].bg-\[color\:var\(--x-toggle-bg\)\],
-html.pl .x-toggle .rounded-full.border-\[3px\].bg-primary-500 {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\].bg-\[color\:var\(--x-toggle-bg\)\],
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\].bg-primary-500 {
   background-color: var(--accent);
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\] > .relative {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\] > .relative {
   position: static;
   width: 100% !important;
   height: 100%;
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\] > .relative > .rounded-full {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\] > .relative > .rounded-full {
   position: absolute;
   top: 2px;
   inset-inline-start: 2px;
@@ -834,58 +834,58 @@ html.pl .x-toggle .rounded-full.border-\[3px\] > .relative > .rounded-full {
   transition: transform var(--d1) var(--ease);
 }
 
-html.pl .x-toggle .rounded-full.border-\[3px\] > .relative > .rounded-full.translate-x-full {
+html.pl .x-toggle:where(:not(.k-switch)) .rounded-full.border-\[3px\] > .relative > .rounded-full.translate-x-full {
   transform: translateX(calc(var(--dir) * 16px));
 }
 
-html.pl .x-toggle:focus-visible {
+html.pl .x-toggle:where(:not(.k-switch)):focus-visible {
   outline: none;
 }
 
-html.pl .x-toggle:focus-visible .rounded-full.border-\[3px\] {
+html.pl .x-toggle:where(:not(.k-switch)):focus-visible .rounded-full.border-\[3px\] {
   outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
-html.pl .x-toggle:has(input:disabled),
-html.pl .x-toggle[aria-disabled="true"] {
+html.pl .x-toggle:where(:not(.k-switch)):has(input:disabled),
+html.pl .x-toggle:where(:not(.k-switch))[aria-disabled="true"] {
   opacity: .5;
   cursor: not-allowed;
 }
 
-html.pl .x-toggle > .flex {
+html.pl .x-toggle:where(:not(.k-switch)) > .flex {
   gap: 8px;
 }
 
-html.pl .x-toggle > .flex > span {
+html.pl .x-toggle:where(:not(.k-switch)) > .flex > span {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-1);
 }
 
-html.pl:not(.dark) .eco-tag--primary,
+html.pl:not(.dark) .eco-tag--primary:where(:not(.k-tag)),
 html.pl:not(.dark) .x-tag[style*="primary-color"] {
   color: color-mix(in srgb, var(--accent-ink) 78%, #000);
 }
 
-html.pl:not(.dark) .eco-tag--success,
+html.pl:not(.dark) .eco-tag--success:where(:not(.k-tag)),
 html.pl:not(.dark) .x-tag[style*="success-color"] {
   color: color-mix(in srgb, var(--pos) 85%, #000);
 }
 
-html.pl:not(.dark) .eco-tag--warning,
+html.pl:not(.dark) .eco-tag--warning:where(:not(.k-tag)),
 html.pl:not(.dark) .x-tag[style*="warning-color"] {
   color: color-mix(in srgb, var(--warn) 85%, #000);
 }
 
-html.pl:not(.dark) .eco-tag--error,
+html.pl:not(.dark) .eco-tag--error:where(:not(.k-tag)),
 html.pl:not(.dark) .x-tag[style*="error-color"] {
   color: color-mix(in srgb, var(--neg) 85%, #000);
 }
 
 html.pl.dark .x-tag[style*="secondary-color"],
-html.pl.dark .eco-tag--secondary {
+html.pl.dark .eco-tag--secondary:where(:not(.k-tag)) {
   color: var(--ink-1);
 }
 

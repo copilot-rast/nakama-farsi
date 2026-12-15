@@ -451,7 +451,7 @@ function configValueValid(type, v) {
 function ruleEditor(type, rule, onremove, onmove) {
   var errBox = h('p', { class: 'text-xs text-error-600 dark:text-error-400', hidden: true });
   var name = textInput(rule.name || '', { ltr: true, mono: true, label: t('cf.rule.name'), oninput: function (v) { rule.name = v.trim(); } });
-  var plats = h('div', { class: 'flex flex-wrap gap-3 eco-choices' }, PLATFORMS.map(function (p) {
+  var plats = h('div', { class: 'k-choices eco-choices' }, PLATFORMS.map(function (p) {
     return checkbox((rule.platforms || []).indexOf(p) !== -1, has('pf.' + p) ? t('pf.' + p) : p, function (on) {
       rule.platforms = (rule.platforms || []).filter(function (x) { return x !== p; });
       if (on) rule.platforms.push(p);

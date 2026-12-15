@@ -206,7 +206,7 @@
     min-height: 36px;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr {
     margin: 0 0 8px;
     padding: 6px 4px;
     border: 1px solid var(--line);
@@ -214,7 +214,7 @@
     background: var(--capsule);
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr td {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr td {
     align-items: center;
     min-height: 36px;
     padding: 6px 10px;
@@ -223,13 +223,13 @@
     overflow-wrap: anywhere;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr td::before {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr td::before {
     padding-top: 0;
     color: var(--ink-3);
     font-size: 12px;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr:hover td {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr:hover td {
     background: transparent;
   }
 

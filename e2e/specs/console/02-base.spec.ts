@@ -68,11 +68,11 @@ test.describe('base: languages', () => {
 
     await go(page, '#/project-settings/languages');
     await search(page, 'fa');
-    const fa = rows(page).filter({ has: page.locator('span.font-mono', { hasText: /^fa$/ }) });
+    const fa = rows(page).filter({ has: page.locator('span.k-mono', { hasText: /^fa$/ }) });
     await expect(fa).toContainText('پیش‌فرض');
     await fa.locator('.x-toggle').click();
     await expect(toasts(page).filter({ hasText: 'زبان پیش‌فرض حذف یا غیرفعال نمی‌شود' })).toBeVisible();
-    await expect(fa.locator('input[role="switch"]')).toHaveAttribute('aria-checked', 'true');
+    await expect(fa.locator('[role="switch"]')).toHaveAttribute('aria-checked', 'true');
     expect((await base.get('/languages/fa')).isActive).toBe(true);
 
     await search(page, code);

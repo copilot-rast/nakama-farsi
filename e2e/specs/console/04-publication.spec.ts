@@ -261,7 +261,7 @@ test.describe('publication', () => {
       const enText = 'Sandbox text ' + k;
       if (ch.key === 'email') await fillTranslated(field(root(page), /^عنوان$/), '', { fa: 'موضوع ' + k, en: 'Subject ' + k });
       else await expect(field(root(page), /^عنوان$/)).toBeHidden();
-      const bodyField = root(page).locator('.bg-white').filter({ has: page.locator('h2', { hasText: /^متن پیام$/ }) }).locator('.eco-field').filter({ has: page.locator('[role="tablist"]') }).last();
+      const bodyField = root(page).locator(':is(.bg-white, .k-card)').filter({ has: page.locator('h2', { hasText: /^متن پیام$/ }) }).locator('.eco-field').filter({ has: page.locator('[role="tablist"]') }).last();
       await fillTranslated(bodyField, '', { fa: faText, en: enText });
       await pickUser(page, withAddr.username);
       await pickUser(page, without.username);

@@ -46,7 +46,7 @@ test.describe('username change policy', () => {
     const form = page.locator('[data-settings-form="username-policy"]');
     await expect(form).toContainText('تغییر نام کاربری');
     await expect(form).toContainText('پله‌های قیمت');
-    await form.locator('label', { hasText: 'قانون تغییر نام روشن باشد' }).click();
+    await form.locator(':is(label, .x-toggle)', { hasText: 'قانون تغییر نام روشن باشد' }).click();
     await pickRef(form, 'ارز هزینه', cur);
     await field(form, 'پله‌های قیمت').locator('input').fill('۵، 10');
     await field(form, 'فاصله بین دو تغییر (ساعت)').locator('input').fill('0');

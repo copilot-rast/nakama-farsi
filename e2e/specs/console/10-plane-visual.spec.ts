@@ -234,7 +234,7 @@ test.describe('plane visual: our pages', () => {
     const before = await chip.getAttribute('aria-checked');
     await chip.click();
     await expect(chip).toHaveAttribute('aria-checked', before === 'true' ? 'false' : 'true');
-    expect(await chip.evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('6px');
+    expect(await chip.evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('8px');
   });
 
   test('setup wizard sits on the canvas with one centered window and a side stepper', async ({ page }, testInfo) => {

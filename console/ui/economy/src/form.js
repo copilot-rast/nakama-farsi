@@ -77,26 +77,26 @@ function refPicker(opts) {
   var call = opts.api || api;
   var value = opts.value == null ? '' : opts.value;
   var cacheKey = function (v) { return opts.resource + ':' + (opts.valueKey || 'id') + ':' + v; };
-  var boxLabel = h('span', { class: 'flex items-center gap-2 min-w-0 truncate' });
-  var box = h('button', { type: 'button', class: SELECT_MD + ' eco-start flex items-center gap-2 cursor-pointer', 'aria-haspopup': 'listbox', 'aria-label': opts.label });
+  var boxLabel = h('span', { class: 'k-ref-value' });
+  var box = h('button', { type: 'button', class: SELECT_MD + ' k-ref-btn eco-start', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': opts.label });
   box.appendChild(boxLabel);
-  var clearBtn = opts.required ? null : button({ variant: 'muted', size: 'icon', icon: 'close', iconClass: 'h-3 w-3', title: t('remove'), class: 'eco-ref-clear', onclick: function (e) { e.stopPropagation(); set('', null); } });
-  var list = h('div', { class: 'overflow-y-auto max-h-64', role: 'listbox' });
-  var search = h('input', { class: INPUT_SM, type: 'text', placeholder: t('search.short'), 'aria-label': t('search.short') });
-  var pop = h('div', { class: 'eco-pop absolute z-30 w-full mt-1 bg-white dark:bg-secondary-800 border border-secondary-200 dark:border-secondary-700 rounded-md shadow-lg p-1', hidden: true },
-    h('div', { class: 'p-1 mb-0.5' }, search), list);
-  var wrap = h('div', { class: 'relative eco-ref' }, box, clearBtn, pop);
+  var clearBtn = opts.required ? null : button({ variant: 'muted', size: 'icon', icon: 'close', title: t('remove'), class: 'eco-ref-clear k-ref-clear', onclick: function (e) { e.stopPropagation(); set('', null); } });
+  var list = h('div', { class: 'k-ref-list', role: 'listbox' });
+  var search = h('input', { class: INPUT_SM + ' k-ref-search', type: 'text', placeholder: t('search.short'), 'aria-label': t('search.short'), dir: 'auto', autocomplete: 'off', spellcheck: 'false' });
+  var pop = h('div', { class: 'eco-pop k-pop k-pop--inline', hidden: true },
+    h('label', { class: 'k-search k-ref-find' }, kIcon('search'), search), list);
+  var wrap = h('div', { class: 'k-ref eco-ref' }, box, clearBtn, pop);
   var seq = 0;
 
   function paint(item) {
     clear(boxLabel);
     if (!value) {
-      boxLabel.appendChild(h('span', { class: 'text-secondary-400', text: opts.placeholder || t('choose') }));
+      boxLabel.appendChild(kLabel(opts.placeholder || t('choose'), 'k-ref-ph'));
     } else if (item) {
-      boxLabel.appendChild(h('span', { text: refLabel(item) }));
-      if (item.key && refLabel(item) !== item.key) boxLabel.appendChild(h('span', { class: 'font-mono text-xs text-secondary-500', dir: 'ltr', text: item.key }));
+      boxLabel.appendChild(kLabel(refLabel(item)));
+      if (item.key && refLabel(item) !== item.key) boxLabel.appendChild(h('span', { class: 'k-mono k-ref-key', dir: 'ltr', text: item.key }));
     } else {
-      boxLabel.appendChild(h('span', { class: 'font-mono text-xs', dir: 'ltr', text: value }));
+      boxLabel.appendChild(h('span', { class: 'k-mono k-ref-key', dir: 'ltr', text: value }));
     }
     if (clearBtn) clearBtn.hidden = !value;
   }
@@ -111,7 +111,7 @@ function refPicker(opts) {
   function load(q) {
     var my = ++seq;
     clear(list);
-    for (var i = 0; i < 3; i++) list.appendChild(h('div', { class: 'px-2 py-2' }, bar(['60%', '40%', '50%'][i])));
+    for (var i = 0; i < 3; i++) list.appendChild(h('div', { class: 'k-ref-skel' }, bar(['60%', '40%', '50%'][i])));
     var filters = Array.isArray(opts.filter) ? opts.filter : [opts.filter || {}];
     Promise.all(filters.map(function (f) { return call('GET', '/' + opts.resource + qs(Object.assign({ q: q, page: 1, limit: 20 }, f))); })).then(function (all) {
       if (my !== seq) return;
@@ -119,15 +119,16 @@ function refPicker(opts) {
       var seen = {};
       var items = [];
       all.forEach(function (res) { ((res && res.items) || []).forEach(function (it) { var k = it[opts.valueKey || 'id']; if (!seen[k]) { seen[k] = 1; items.push(it); } }); });
-      if (!items.length) list.appendChild(h('div', { class: 'px-2 py-2 text-sm text-secondary-500', text: !q && opts.emptyText ? opts.emptyText : t('no.results') }));
+      if (!items.length) list.appendChild(h('div', { class: 'k-ref-empty', text: !q && opts.emptyText ? opts.emptyText : t('no.results') }));
       items.forEach(function (it) {
         var v = it[opts.valueKey || 'id'];
         refCache[cacheKey(v)] = it;
-        var row = h('button', { type: 'button', role: 'option', 'aria-selected': String(v) === String(value) ? 'true' : 'false',
-          class: 'w-full eco-start px-2 py-1.5 rounded-md hover:bg-secondary-100 dark:hover:bg-secondary-700 flex items-center justify-between gap-2 text-sm' + (String(v) === String(value) ? ' eco-selected font-medium' : ''),
-          onclick: function () { close(); set(v, it); } },
-          h('span', { class: 'truncate', text: refLabel(it) }),
-          it.key ? h('span', { class: 'font-mono text-xs text-secondary-500', dir: 'ltr', text: it.key }) : null);
+        var row = h('button', { type: 'button', role: 'option', tabindex: '-1', 'aria-selected': String(v) === String(value) ? 'true' : 'false',
+          class: 'k-opt k-ref-opt eco-start',
+          onclick: function () { close(); set(v, it); box.focus(); } },
+          kLabel(refLabel(it)),
+          it.key && it.key !== refLabel(it) ? h('span', { class: 'k-mono k-ref-key', dir: 'ltr', text: it.key }) : null,
+          h('i', { class: 'k-ic k-opt-check', html: kSvg('check') }));
         list.appendChild(row);
       });
     }, function (err) {
@@ -140,6 +141,7 @@ function refPicker(opts) {
   function outside(e) { if (!wrap.contains(e.target)) close(); }
   function open() {
     pop.hidden = false;
+    box.setAttribute('aria-expanded', 'true');
     search.value = '';
     load('');
     search.focus();
@@ -147,8 +149,29 @@ function refPicker(opts) {
   }
   function close() {
     pop.hidden = true;
+    box.setAttribute('aria-expanded', 'false');
     document.removeEventListener('mousedown', outside, true);
   }
+  function step(d) {
+    var rows = Array.prototype.slice.call(list.querySelectorAll('.k-ref-opt'));
+    if (!rows.length) return;
+    var at = rows.findIndex(function (r) { return r.hasAttribute('data-active'); });
+    rows.forEach(function (r) { r.removeAttribute('data-active'); });
+    at = at < 0 ? (d > 0 ? 0 : rows.length - 1) : (at + d + rows.length) % rows.length;
+    rows[at].setAttribute('data-active', '');
+    rows[at].scrollIntoView({ block: 'nearest' });
+  }
+  pop.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
+    else if (e.key === 'Enter') { var on = list.querySelector('.k-ref-opt[data-active]'); if (on) { e.preventDefault(); on.click(); } }
+  });
+  list.addEventListener('mousemove', function (e) {
+    var r = e.target.closest('.k-ref-opt');
+    if (!r || r.hasAttribute('data-active')) return;
+    list.querySelectorAll('.k-ref-opt[data-active]').forEach(function (x) { x.removeAttribute('data-active'); });
+    r.setAttribute('data-active', '');
+  });
   box.addEventListener('click', function () { if (pop.hidden) open(); else close(); });
   search.addEventListener('input', debounce(function () { load(toLatinDigits(search.value).trim()); }, 250));
   wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { e.stopPropagation(); close(); box.focus(); } });
@@ -1002,7 +1025,7 @@ function buildForm(fields, values, ctx) {
       if (f.required && (cur == null || cur === '')) { setPath(values, f.name, f.options()[0].value); }
     } else if (t2 === 'multi') {
       var set = (cur || []).slice();
-      control = h('div', { class: 'flex flex-wrap gap-4 eco-choices' });
+      control = h('div', { class: 'k-choices eco-choices' });
       f.options().forEach(function (o) {
         control.appendChild(checkbox(set.indexOf(o.value) !== -1, o.label, function (on) {
           set = set.filter(function (x) { return x !== o.value; });

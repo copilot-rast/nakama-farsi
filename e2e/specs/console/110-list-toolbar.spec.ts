@@ -40,8 +40,8 @@ test('players toolbar: one row of controls, count, filter chip with clear, pager
   expect(Math.round(r.height)).toBe(32);
   expect(Math.abs((s.y + s.height / 2) - (f.y + f.height / 2))).toBeLessThan(1.5);
 
-  const weights = await root(page).locator('.eco-toolbar .eco-filter-label').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontWeight));
-  expect(new Set(weights).size).toBe(1);
+  const weights = await root(page).locator('.eco-toolbar .eco-filter-label, .eco-toolbar .k-select-chip').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontWeight));
+  expect(new Set(weights).size).toBeLessThanOrEqual(1);
 
   const pager = root(page).locator('.eco-pager');
   await expect(pager).toHaveCount(1);

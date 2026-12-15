@@ -81,10 +81,10 @@ test.describe('game room entry requirements', () => {
     await expect(req.locator('[data-gm-req-panel]')).toBeVisible();
     await pickRef(req, 'آیتم‌های لازم', 'e2e_' + k + '_pass', passName);
     await expect(req.locator('[data-gm-req-summary]')).toHaveText('۱ آیتم (یکی کافی است)');
-    await req.locator('label.x-toggle', { hasText: 'آیتم با ورود مصرف شود (بلیت)' }).click();
+    await req.locator('.x-toggle', { hasText: 'آیتم با ورود مصرف شود (بلیت)' }).click();
     await expect(req.locator('[data-gm-req-summary]')).toContainText('بلیت مصرف می‌شود');
     await expect(field(req, 'بلیت وقتی بازیکن پیش از شروع برود یا بازی لغو شود')).toBeVisible();
-    await req.locator('label', { hasText: 'بازی با ربات' }).first().click();
+    await req.locator(':is(label, .x-toggle)', { hasText: 'بازی با ربات' }).first().click();
     await expect(req.locator('[data-gm-req-summary]')).toContainText('حریف‌یابی، اتاق دوستانه');
     await req.locator('[data-gm-req-toggle]').click();
     await expect(req.locator('[data-gm-req-panel]')).toBeHidden();

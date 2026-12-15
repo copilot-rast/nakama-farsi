@@ -212,7 +212,7 @@ html.pl .x-notifications > * > * {
   animation: pl-toast-in var(--d3) var(--ease) backwards;
 }
 
-html.pl .eco-pop:not([hidden]),
+html.pl .eco-pop:where(:not(.k-pop)):not([hidden]),
 html.pl .eco-qc-pop:not([hidden]) {
   border-color: var(--line);
   border-radius: var(--r-card);
@@ -224,12 +224,12 @@ html.pl .eco-qc-pop:not([hidden]) {
   transform-origin: top center;
 }
 
-html.pl .eco-pop [role="option"] {
+html.pl .eco-pop:where(:not(.k-pop)) [role="option"] {
   border-radius: 10px;
   color: var(--ink-1);
 }
 
-html.pl .eco-pop [role="option"]:hover,
-html.pl .eco-pop [role="option"][aria-selected="true"] {
+html.pl .eco-pop:where(:not(.k-pop)) [role="option"]:hover,
+html.pl .eco-pop:where(:not(.k-pop)) [role="option"][aria-selected="true"] {
   background: var(--capsule-hi);
 }

@@ -209,11 +209,12 @@ test.describe('plane switch', () => {
       const toggles = page.locator('.x-toggle:visible');
       await toggles.first().waitFor();
       const states = await toggles.evaluateAll((ts) => ts.map((t) => {
-        const track = t.querySelector('.rounded-full.border-\\[3px\\]')!;
-        const knob = track.querySelector('.relative > .rounded-full')!;
+        const kit = t.classList.contains('k-switch');
+        const track = kit ? t.querySelector('.k-switch-track')! : t.querySelector('.rounded-full.border-\\[3px\\]')!;
+        const knob = kit ? t.querySelector('.k-switch-knob')! : track.querySelector('.relative > .rounded-full')!;
         const a = track.getBoundingClientRect();
         const k = knob.getBoundingClientRect();
-        const on = (t.querySelector('input') as HTMLInputElement).getAttribute('aria-checked') === 'true';
+        const on = (kit ? t : t.querySelector('input')!).getAttribute('aria-checked') === 'true';
         const rtl = getComputedStyle(t).direction === 'rtl';
         const mid = k.left + k.width / 2 - a.left;
         const endSide = rtl ? mid < a.width / 2 : mid > a.width / 2;

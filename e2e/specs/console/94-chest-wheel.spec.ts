@@ -26,7 +26,7 @@ async function pickIn(scope: Locator, text: string, exact?: RegExp) {
   const pop = scope.locator('.eco-pop').first();
   await expect(pop).toBeVisible();
   await pop.locator('input').fill(text);
-  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span.font-mono', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
+  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span:is(.k-ref-key, .k-label)', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
   await expect(opt).toBeVisible();
   await opt.click();
 }
@@ -92,7 +92,7 @@ test.describe('chance games: chest slots, price ladder, pity and reveal', () => 
     await pickIn(field(p, 'ارز بلیت'), 'coin', /^coin$/);
     await field(p, 'قیمت بلیت').locator('input').fill('10');
     await field(p, 'پلکان قیمت بلیت در روز').locator('input').fill('10, 15, 20');
-    await p.locator('label.x-toggle', { hasText: 'نمایش نتیجه تا تأیید بازیکن' }).click();
+    await p.locator('.x-toggle', { hasText: 'نمایش نتیجه تا تأیید بازیکن' }).click();
     await savePanel(page);
     const wheel = await byKey('chance-games', wheelKey);
     expect(wheel).toMatchObject({ prizeType: 'prize', priceLadder: [10, 15, 20], pityThreshold: 40, revealAck: true, intervalTime: null, price: { currencyId: coinId, amount: 10 } });

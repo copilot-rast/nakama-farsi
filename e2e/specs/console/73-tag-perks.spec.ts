@@ -132,7 +132,7 @@ test.describe('tag perks: timed tag prizes, tag discounts and chests', () => {
     await field(p, 'شکل بازی').locator('select').selectOption('chest');
     await field(p, 'سقف هر روز برای هر بازیکن').locator('input').fill('۳');
     await field(p, 'سقف کل برای هر بازیکن').locator('input').fill('۱۰');
-    await p.locator('label.x-toggle', { hasText: 'شانس هر جایزه به بازیکن نشان داده شود' }).click();
+    await p.locator('.x-toggle', { hasText: 'شانس هر جایزه به بازیکن نشان داده شود' }).click();
     await p.locator('[data-col="prizeId"]').first().locator('button[aria-haspopup="listbox"]').first().click();
     const pop = p.locator('[data-col="prizeId"]').first().locator('.eco-pop').first();
     await pop.locator('input').fill(k + '_c5');

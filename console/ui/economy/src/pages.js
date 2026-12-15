@@ -267,11 +267,11 @@ function listPage(container, name, query, ctx) {
   paintClear();
   var toolbar = listToolbar({ search: search, filters: filters, clear: clearBtn, meta: countBox, refresh: refreshButton(function () { load(); }) });
   if (def.top) frame.content.appendChild(def.top());
-  frame.content.appendChild(h('div', { class: 'eco-list' },
-    toolbar,
+  frame.content.appendChild(h('div', { class: 'k-card k-list eco-list' },
+    h('div', { class: 'k-list-head' }, toolbar),
     h('div', { class: 'eco-list-sel' }),
     tableBox,
-    pagerBottom));
+    h('div', { class: 'k-list-foot' }, pagerBottom)));
   clear(container).appendChild(frame.el);
 
   function currentQuery() {
@@ -390,7 +390,7 @@ function openEditor(name, id, query, onSaved) {
   var footer = h('div', { class: 'flex gap-4 w-full items-center' });
   var back = function () { go(name, null, lastQuery[name] || {}); };
   var el = sidePanel(title, body, footer, back);
-  var esc = function (e) { if (e.key === 'Escape' && panelState && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden]), [data-economy="panel"] .eco-qc-pop:not([hidden])')) { e.preventDefault(); back(); } };
+  var esc = function (e) { if (e.key === 'Escape' && panelState && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden]), [data-economy="panel"] .eco-qc-pop:not([hidden]), .k-pop-layer, [data-economy="dialog"]')) { e.preventDefault(); back(); } };
   document.addEventListener('keydown', esc, true);
   panelState = { el: el, key: name + '/' + id, esc: esc };
   document.body.appendChild(el);

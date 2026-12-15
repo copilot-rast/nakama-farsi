@@ -170,13 +170,13 @@ test.describe('brand and setup wizard', () => {
     if (fresh) await expect(page.locator(`${W} [data-pv-new]`)).toContainText('ذخیره و ارسال آزمایشی');
 
     const sandbox = page.locator(`${W} [data-sandbox-box] [role="switch"]`).first();
-    await page.locator(`${W} [data-sandbox-box] label.x-toggle`).first().click();
+    await page.locator(`${W} [data-sandbox-box] .x-toggle`).first().click();
     const ask = page.locator('[data-economy="dialog"] [role="alertdialog"]');
     await ask.locator('button', { hasText: 'بله، خاموش شود' }).click();
     await expect(sandbox).toHaveAttribute('aria-checked', 'false');
     await expect(page.locator(`${W} [data-test-hint]`)).toHaveAttribute('data-test-hint', 'live');
     await expect(page.locator(`${W} button`, { hasText: 'ذخیره و ارسال واقعی' })).toBeEnabled();
-    await page.locator(`${W} [data-sandbox-box] label.x-toggle`).first().click();
+    await page.locator(`${W} [data-sandbox-box] .x-toggle`).first().click();
     await expect(sandbox).toHaveAttribute('aria-checked', 'true');
 
     await page.locator(`${W} [data-otp-fields="kavenegar"] input[aria-label="نام پترن کد ورود"]`).fill('e2e-wizard');

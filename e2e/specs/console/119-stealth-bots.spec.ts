@@ -13,7 +13,7 @@ test.describe.configure({ mode: 'serial' });
 async function toggleOn(scope: Locator, label: string) {
   const box = scope.locator('.eco-field', { hasText: label }).first();
   await box.getByText(label, { exact: true }).click();
-  await expect(box.locator('input[role="switch"]')).toHaveAttribute('aria-checked', 'true');
+  await expect(box.locator('[role="switch"]')).toHaveAttribute('aria-checked', 'true');
 }
 
 test.beforeAll(async () => {
