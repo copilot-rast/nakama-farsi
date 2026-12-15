@@ -151,7 +151,7 @@ test.describe('shell controls', () => {
         const texts = [...e.querySelectorAll('text')];
         return { body: getComputedStyle(document.body).fontFamily, axis: tone('--ink-3'), title: tone('--ink-2'), fonts: [...new Set(texts.map((t) => getComputedStyle(t).fontFamily))], fills: [...new Set(texts.map((t) => getComputedStyle(t).fill))] };
       });
-      expect(native.body).toContain('Yekan Bakh');
+      expect(native.body).toContain('Vazirmatn');
       expect(native.fonts).toEqual([native.body]);
       expect(native.fills).toContain(native.axis);
       expect(native.fills.filter((f) => f !== native.axis && f !== native.title)).toEqual([]);

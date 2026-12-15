@@ -1,29 +1,5 @@
-@font-face {
-  font-family: 'Yekan Bakh';
-  font-weight: 300 400;
-  font-style: normal;
-  font-display: swap;
-  src: url('/static/yekanbakh-regular.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Yekan Bakh';
-  font-weight: 500 600;
-  font-style: normal;
-  font-display: swap;
-  src: url('/static/yekanbakh-semibold.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Yekan Bakh';
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-  src: url('/static/yekanbakh-bold.woff2') format('woff2');
-}
-
 html.pl {
-  --font-family-sans: 'Yekan Bakh', 'Inter Variable', Tahoma, Arial, sans-serif !important;
+  --font-family-sans: 'Inter Variable', 'Vazirmatn', Tahoma, Arial, sans-serif !important;
   --dp-font-family: var(--font-family-sans) !important;
   --r-window: 8px;
   --r-editor: 12px;
@@ -4214,10 +4190,6 @@ html.pl.pl-auth #app .sm\:w-\[512px\] :is(input.appearance-none, input) {
   border-radius: 6px;
 }
 
-html.pl.pl-auth #app .sm\:w-\[512px\]:has([data-brand-signin]) {
-  padding-block: 32px 24px;
-}
-
 html.pl .brand-signin-mark {
   border-radius: 14px;
   background: var(--surface);
@@ -4234,64 +4206,6 @@ html.pl .brand-signin-mark[data-empty="neutral"] {
   background: var(--accent-soft);
   color: var(--accent-ink);
   box-shadow: 0 0 0 1px var(--accent-line);
-}
-
-html.pl.pl-auth #app .brand-signin .brand-signin-title {
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-sub {
-  font-size: var(--fs-base);
-  color: var(--ink-3);
-}
-
-html.pl .brand-signin-tools {
-  border-top-color: var(--line);
-}
-
-html.pl .brand-signin-langs {
-  border-color: var(--line);
-  border-radius: var(--r-pill);
-  background: var(--well);
-}
-
-html.pl .brand-signin-lang {
-  height: 28px;
-  border-radius: var(--r-control);
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-
-html.pl .brand-signin-lang:hover {
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-lang[aria-checked="true"] {
-  background: var(--capsule-hi);
-  color: var(--ink-1);
-  box-shadow: var(--seg-shadow);
-}
-
-html.pl .brand-signin-theme {
-  width: 34px;
-  height: 34px;
-  border-color: var(--line-1);
-  border-radius: var(--r-control);
-  color: var(--ink-2);
-}
-
-html.pl .brand-signin-theme:hover {
-  background: var(--hover);
-  border-color: var(--line-2);
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-lang:focus-visible,
-html.pl .brand-signin-theme:focus-visible {
-  outline-color: var(--accent-ink);
 }
 
 .pl-attn {
@@ -4640,6 +4554,11 @@ html.pl #main > div.sticky:first-child .justify-end > .x-popover > button.x-butt
     top: 1px;
   }
 
+  html.pl :is(.pl-status-label, .pl-sdk-label, .pl-up-label):lang(fa) {
+    position: relative;
+    top: -1px;
+  }
+
   html.pl .pl-crumb-current {
     overflow: clip visible;
   }
@@ -4833,39 +4752,6 @@ html.pl .pl-tb-start .pl-menu {
   html.pl .pl-up-label {
     display: none;
   }
-}
-
-html.pl .brand-signin-langs {
-  box-sizing: border-box;
-  height: var(--ctl-h);
-  padding: 3px;
-  border-color: var(--line-1);
-  border-radius: var(--ctl-r);
-}
-
-html.pl .brand-signin-lang {
-  height: calc(var(--ctl-h) - 8px);
-  min-width: 34px;
-  padding: 0 8px;
-  border-radius: calc(var(--ctl-r) - 2px);
-  font-size: var(--ctl-fs);
-  line-height: 1;
-}
-
-html.pl .brand-signin-lang[aria-checked="true"] {
-  background: var(--surface);
-}
-
-html.pl .brand-signin-theme {
-  box-sizing: border-box;
-  width: var(--ctl-h);
-  height: var(--ctl-h);
-  border-radius: var(--ctl-r);
-}
-
-html.pl .brand-signin-theme svg {
-  width: var(--ctl-ic);
-  height: var(--ctl-ic);
 }
 
 html.pl .pl-cal-menu {
@@ -5218,4 +5104,439 @@ a.pl-hk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-srv-chev, .pl-hk, .pl-srv-bar { transition: none; }
+}
+html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
+  visibility: hidden !important;
+}
+
+html.pl .sg {
+  --sg-h: 40px;
+  --sg-r: 8px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow-y: auto;
+  background: var(--base, #f4f4f5);
+  color: var(--ink-1, #18181b);
+  font-family: var(--font-family-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.pl .sg [hidden] {
+  display: none !important;
+}
+
+html.pl .sg-main {
+  display: grid;
+  place-items: center;
+  padding: 48px 16px 24px;
+}
+
+html.pl .sg-box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04);
+}
+
+html.pl .sg-head {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+html.pl .sg .brand-signin-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+
+html.pl .sg .brand-signin-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+html.pl .sg .brand-signin-initial {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html.pl .sg-title {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-1);
+}
+
+html.pl .sg-sub {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+html.pl .sg-form,
+html.pl .sg-step {
+  display: grid;
+  gap: 16px;
+}
+
+html.pl .sg-field {
+  display: grid;
+  gap: 8px;
+}
+
+html.pl .sg-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-1);
+}
+
+html.pl .sg-control {
+  position: relative;
+}
+
+html.pl .sg-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sg-h);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--sg-r);
+  background: var(--surface);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+  transition: border-color var(--d1, 150ms) var(--ease, ease), box-shadow var(--d1, 150ms) var(--ease, ease);
+}
+
+html.pl .sg-input::placeholder {
+  color: var(--ink-ph);
+  opacity: 1;
+}
+
+html.pl .sg-input:hover:not(:disabled):not(:focus) {
+  border-color: color-mix(in srgb, var(--ink-3) 45%, var(--line-2));
+}
+
+html.pl .sg-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html.pl .sg-input[aria-invalid="true"] {
+  border-color: var(--neg);
+}
+
+html.pl .sg-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px var(--tint-bad-bg);
+}
+
+html.pl .sg-input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+html.pl .sg[dir="ltr"] .sg-control:has(.sg-eye) .sg-input {
+  padding-inline-end: 44px;
+}
+
+html.pl .sg[dir="rtl"] .sg-control:has(.sg-eye) .sg-input {
+  padding-inline-start: 44px;
+}
+
+html.pl .sg-code {
+  font-size: 18px;
+  letter-spacing: .3em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+html.pl .sg-code::placeholder {
+  letter-spacing: .3em;
+}
+
+html.pl .sg-eye {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background-color var(--d1, 150ms), color var(--d1, 150ms);
+}
+
+html.pl .sg-eye:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg-eye svg,
+html.pl .sg-tool svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg-err {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--neg);
+}
+
+html.pl .sg-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+html.pl .sg-who {
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+html.pl .sg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--neg) 25%, transparent);
+  border-radius: var(--sg-r);
+  background: var(--tint-bad-bg);
+  color: var(--tint-bad-fg);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+html.pl .sg-alert-ic {
+  display: grid;
+  flex: none;
+  padding-top: 2px;
+}
+
+html.pl .sg-alert-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sg-h);
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--sg-r);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d1, 150ms) var(--ease, ease);
+}
+
+html.pl .sg-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+html.pl .sg-btn:disabled {
+  cursor: progress;
+  opacity: .85;
+}
+
+html.pl .sg-spin {
+  display: none;
+}
+
+html.pl .sg-busy .sg-spin {
+  display: grid;
+  animation: sg-spin .8s linear infinite;
+}
+
+html.pl .sg-spin svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+html.pl .sg-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+html.pl .sg-link:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg-link-ic {
+  display: grid;
+}
+
+html.pl .sg-link-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg[dir="rtl"] .sg-link-ic svg {
+  transform: scaleX(-1);
+}
+
+html.pl .sg-foot {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 24px;
+}
+
+html.pl .sg-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html.pl .sg-seg {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--sg-r);
+  background: var(--well);
+}
+
+html.pl .sg-seg-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+html.pl .sg-seg-btn:hover {
+  color: var(--ink-1);
+}
+
+html.pl .sg-seg-btn[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--ink-1);
+  box-shadow: 0 0 0 1px var(--line-1), 0 1px 2px rgb(0 0 0 / .06);
+  cursor: default;
+}
+
+html.pl .sg-tool {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-1);
+  border-radius: var(--sg-r);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+html.pl .sg-tool:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg :is(.sg-btn, .sg-eye, .sg-link, .sg-seg-btn, .sg-tool):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  html.pl .sg {
+    --sg-h: 44px;
+  }
+
+  html.pl .sg-main {
+    place-items: start center;
+    padding: 56px 20px 24px;
+  }
+
+  html.pl .sg-box {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html.pl .sg-input {
+    font-size: 16px;
+  }
+
+  html.pl .sg-eye {
+    inset-block-start: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.pl .sg-busy .sg-spin {
+    animation: none;
+  }
+
+  html.pl .sg-input,
+  html.pl .sg-btn,
+  html.pl .sg-eye {
+    transition: none;
+  }
 }

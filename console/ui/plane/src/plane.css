@@ -600,10 +600,6 @@ html.pl.pl-auth #app .sm\:w-\[512px\] :is(input.appearance-none, input) {
   border-radius: 6px;
 }
 
-html.pl.pl-auth #app .sm\:w-\[512px\]:has([data-brand-signin]) {
-  padding-block: 32px 24px;
-}
-
 html.pl .brand-signin-mark {
   border-radius: 14px;
   background: var(--surface);
@@ -620,64 +616,6 @@ html.pl .brand-signin-mark[data-empty="neutral"] {
   background: var(--accent-soft);
   color: var(--accent-ink);
   box-shadow: 0 0 0 1px var(--accent-line);
-}
-
-html.pl.pl-auth #app .brand-signin .brand-signin-title {
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-sub {
-  font-size: var(--fs-base);
-  color: var(--ink-3);
-}
-
-html.pl .brand-signin-tools {
-  border-top-color: var(--line);
-}
-
-html.pl .brand-signin-langs {
-  border-color: var(--line);
-  border-radius: var(--r-pill);
-  background: var(--well);
-}
-
-html.pl .brand-signin-lang {
-  height: 28px;
-  border-radius: var(--r-control);
-  color: var(--ink-2);
-  font-size: var(--fs-sm);
-}
-
-html.pl .brand-signin-lang:hover {
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-lang[aria-checked="true"] {
-  background: var(--capsule-hi);
-  color: var(--ink-1);
-  box-shadow: var(--seg-shadow);
-}
-
-html.pl .brand-signin-theme {
-  width: 34px;
-  height: 34px;
-  border-color: var(--line-1);
-  border-radius: var(--r-control);
-  color: var(--ink-2);
-}
-
-html.pl .brand-signin-theme:hover {
-  background: var(--hover);
-  border-color: var(--line-2);
-  color: var(--ink-1);
-}
-
-html.pl .brand-signin-lang:focus-visible,
-html.pl .brand-signin-theme:focus-visible {
-  outline-color: var(--accent-ink);
 }
 
 .pl-attn {
@@ -1026,6 +964,11 @@ html.pl #main > div.sticky:first-child .justify-end > .x-popover > button.x-butt
     top: 1px;
   }
 
+  html.pl :is(.pl-status-label, .pl-sdk-label, .pl-up-label):lang(fa) {
+    position: relative;
+    top: -1px;
+  }
+
   html.pl .pl-crumb-current {
     overflow: clip visible;
   }
@@ -1219,39 +1162,6 @@ html.pl .pl-tb-start .pl-menu {
   html.pl .pl-up-label {
     display: none;
   }
-}
-
-html.pl .brand-signin-langs {
-  box-sizing: border-box;
-  height: var(--ctl-h);
-  padding: 3px;
-  border-color: var(--line-1);
-  border-radius: var(--ctl-r);
-}
-
-html.pl .brand-signin-lang {
-  height: calc(var(--ctl-h) - 8px);
-  min-width: 34px;
-  padding: 0 8px;
-  border-radius: calc(var(--ctl-r) - 2px);
-  font-size: var(--ctl-fs);
-  line-height: 1;
-}
-
-html.pl .brand-signin-lang[aria-checked="true"] {
-  background: var(--surface);
-}
-
-html.pl .brand-signin-theme {
-  box-sizing: border-box;
-  width: var(--ctl-h);
-  height: var(--ctl-h);
-  border-radius: var(--ctl-r);
-}
-
-html.pl .brand-signin-theme svg {
-  width: var(--ctl-ic);
-  height: var(--ctl-ic);
 }
 
 html.pl .pl-cal-menu {

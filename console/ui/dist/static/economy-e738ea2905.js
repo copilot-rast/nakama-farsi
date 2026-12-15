@@ -1367,6 +1367,26 @@ var MESSAGES = {
     'brand.signIn': 'برای ادامه به داشبورد {name} وارد شوید',
     'brand.signInShort': 'برای ادامه وارد شوید',
     'brand.signInLang': 'زبان',
+    'signin.sub': 'برای ادامه وارد حساب کنسول شوید.',
+    'signin.username': 'نام کاربری',
+    'signin.password': 'رمز عبور',
+    'signin.show': 'نمایش رمز',
+    'signin.hide': 'پنهان کردن رمز',
+    'signin.submit': 'ورود',
+    'signin.verify': 'تأیید و ورود',
+    'signin.wait': 'لطفاً صبر کنید…',
+    'signin.back': 'ورود با حساب دیگر',
+    'signin.code': 'کد ورود دومرحله‌ای',
+    'signin.codeFor': 'کد شش‌رقمی برنامهٔ احراز هویت را برای این حساب بنویسید:',
+    'signin.err.username': 'نام کاربری را بنویسید.',
+    'signin.err.password': 'رمز عبور را بنویسید.',
+    'signin.err.codeFormat': 'کد باید ۶ تا ۸ رقم باشد.',
+    'signin.err.code': 'این کد درست نیست. کد تازه را از برنامه بخوانید.',
+    'signin.err.credentials': 'نام کاربری یا رمز عبور درست نیست.',
+    'signin.err.rate': 'تعداد تلاش‌ها زیاد شد. چند دقیقه بعد دوباره امتحان کنید.',
+    'signin.err.server': 'سرور خطا داد. کمی بعد دوباره امتحان کنید.',
+    'signin.err.network': 'به سرور وصل نشد. اینترنت یا آدرس سرور را بررسی کنید.',
+    'signin.err.app': 'کنسول هنوز کامل بارگذاری نشده. صفحه را دوباره باز کنید.',
     'brand.neutral': 'کنسول مدیریت',
     'brand.f.name': 'نام پروژه',
     'brand.f.name.hint': 'در نوار کناری، صفحهٔ ورود و عنوان مرورگر دیده می‌شود.',
@@ -8479,6 +8499,26 @@ var MESSAGES = {
     'brand.signIn': 'Sign in to continue to the {name} dashboard',
     'brand.signInShort': 'Sign in to continue',
     'brand.signInLang': 'Language',
+    'signin.sub': 'Sign in to your console account to continue.',
+    'signin.username': 'Username',
+    'signin.password': 'Password',
+    'signin.show': 'Show password',
+    'signin.hide': 'Hide password',
+    'signin.submit': 'Sign in',
+    'signin.verify': 'Verify and sign in',
+    'signin.wait': 'Please wait…',
+    'signin.back': 'Use another account',
+    'signin.code': 'Two-step sign-in code',
+    'signin.codeFor': 'Enter the 6-digit code from your authenticator app for',
+    'signin.err.username': 'Enter your username.',
+    'signin.err.password': 'Enter your password.',
+    'signin.err.codeFormat': 'The code must be 6 to 8 digits.',
+    'signin.err.code': 'That code is not right. Read a fresh code from the app.',
+    'signin.err.credentials': 'The username or password is not right.',
+    'signin.err.rate': 'Too many tries. Wait a few minutes and try again.',
+    'signin.err.server': 'The server returned an error. Try again in a moment.',
+    'signin.err.network': 'Could not reach the server. Check the connection or the server address.',
+    'signin.err.app': 'The console has not finished loading. Open the page again.',
     'brand.neutral': 'Admin console',
     'brand.f.name': 'Project name',
     'brand.f.name.hint': 'Shown in the sidebar, on the sign-in page and in the browser tab.',
@@ -33862,82 +33902,6 @@ function signinMark(b, name) {
   return box;
 }
 
-function signinThemeButton() {
-  var btn = h('button', { type: 'button', class: 'brand-signin-tool brand-signin-theme', 'data-signin-theme': '' });
-  function paint() {
-    var dark = isDarkTheme();
-    var label = t(dark ? 'theme.toLight' : 'theme.toDark');
-    btn.innerHTML = dark ? THEME_ICONS.sun : THEME_ICONS.moon;
-    btn.setAttribute('title', label);
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-  btn.addEventListener('click', function () { toggleTheme(); paint(); });
-  paint();
-  return btn;
-}
-
-function signinLangs() {
-  var L = window.NakamaL10n;
-  if (!L || !L.locales || Object.keys(L.locales).length < 2) return null;
-  var seg = h('div', { class: 'brand-signin-langs', role: 'radiogroup', 'aria-label': t('brand.signInLang'), 'data-signin-langs': '' });
-  Object.keys(L.locales).forEach(function (code) {
-    var info = L.locales[code] || {};
-    var on = L.locale === code;
-    seg.appendChild(h('button', {
-      type: 'button', role: 'radio', class: 'brand-signin-lang', lang: info.lang || code,
-      'aria-checked': on ? 'true' : 'false', 'aria-label': info.name || code, 'data-locale': code, text: info.short || code,
-      onclick: function () { if (!on && L.setLocale) L.setLocale(code); }
-    }));
-  });
-  return seg;
-}
-
-function applyLogin(b) {
-  var input = document.querySelector('form input[name="username"]');
-  var native = null;
-  if (input) {
-    var box = input.closest('form');
-    for (var k = 0; k < 4 && box && !native; k++) {
-      box = box.parentElement;
-      native = box && box.querySelector('h1:not([data-brand-signin] h1)');
-    }
-  }
-  var ours = document.querySelector('[data-brand-signin]');
-  var tools = document.querySelector('[data-signin-tools]');
-  var heads = document.querySelectorAll('h1[data-brand-hidden]');
-  if (!native) {
-    if (ours) ours.remove();
-    if (tools) tools.remove();
-    for (var i = 0; i < heads.length; i++) { heads[i].style.display = ''; heads[i].removeAttribute('data-brand-hidden'); }
-    document.documentElement.classList.remove('brand-signin-on');
-    return;
-  }
-  b = b || {};
-  var name = brandText(b.name) || b.shortName || '';
-  var welcome = brandText(b.welcome);
-  var card = native.parentElement;
-  var key = lang() + '|' + JSON.stringify([b.name, b.shortName, b.logoUrl, b.logoDarkUrl, b.markUrl, b.welcome]);
-  if (!ours || ours.getAttribute('data-key') !== key || ours.nextElementSibling !== native) {
-    var built = h('div', { 'data-brand-signin': '', 'data-l10n-skip': '', 'data-key': key, class: 'brand-signin', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      signinMark(b, name),
-      h('div', { class: 'brand-signin-text' },
-        h('h1', { class: 'brand-signin-title', text: localDigits(name || t('brand.neutral')) }),
-        h('p', { class: 'brand-signin-sub' + (welcome ? ' brand-welcome' : ''), text: localDigits(welcome || t('brand.signInShort')) })));
-    if (ours) ours.remove();
-    native.before(built);
-  }
-  if (native.style.display !== 'none') native.style.display = 'none';
-  native.setAttribute('data-brand-hidden', '');
-  var tkey = lang() + '|' + (window.NakamaL10n ? window.NakamaL10n.locale : '');
-  if (!tools || tools.getAttribute('data-key') !== tkey || tools.parentElement !== card || tools.nextElementSibling) {
-    var row = h('div', { class: 'brand-signin-tools', 'data-signin-tools': '', 'data-l10n-skip': '', 'data-key': tkey }, signinLangs(), signinThemeButton());
-    if (tools) tools.remove();
-    card.appendChild(row);
-  }
-  document.documentElement.classList.add('brand-signin-on');
-}
-
 function applyBrand() {
   var b = BRAND.data;
   var key = lang() + '|' + JSON.stringify(b);
@@ -33947,7 +33911,7 @@ function applyBrand() {
     refreshTitle();
   }
   applyLogos(b);
-  applyLogin(b);
+  signinHead();
   startNeutralNative();
 }
 
@@ -37341,6 +37305,235 @@ function nativeTweaks() {
   playerGameStatsCard();
 }
 
+var SIGNIN_ICONS = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7C3.42 8.1 7.36 5 12 5s8.58 3.1 9.94 6.65a1 1 0 0 1 0 .7C20.58 15.9 16.64 19 12 19s-8.58-3.1-9.94-6.65z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c4.64 0 8.58 3.1 9.94 6.65a1 1 0 0 1 0 .7 10.8 10.8 0 0 1-1.44 2.49"/><path d="M14.08 14.16a3 3 0 0 1-4.24-4.24"/><path d="M17.48 17.5A10.7 10.7 0 0 1 12 19c-4.64 0-8.58-3.1-9.94-6.65a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 4.45-5.14"/><path d="m2 2 20 20"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  spin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>'
+};
+
+var SIGNIN = { root: null, app: null, router: null, head: null, headKey: '' };
+
+var SigninPage = {
+  name: 'NakamaSignin',
+  render: function () { return null; },
+  mounted: function () { signinMount(); },
+  unmounted: function () { signinUnmount(); }
+};
+
+function installSignin(app, r) {
+  SIGNIN.app = app;
+  SIGNIN.router = r;
+  var rec = r.getRoutes().filter(function (x) { return x.name === 'login'; })[0];
+  if (!rec || rec.components && rec.components.default === SigninPage) return;
+  r.addRoute({ path: rec.path, name: 'login', component: SigninPage, meta: rec.meta });
+  r.isReady().then(function () {
+    var cur = r.currentRoute.value;
+    var stale = cur.name === 'login' && cur.matched.every(function (m) { return m.components.default !== SigninPage; });
+    if (stale) r.replace({ path: cur.path, query: cur.query, hash: cur.hash, force: true });
+  });
+}
+
+function signinStore() {
+  var pinia = SIGNIN.app && SIGNIN.app.config.globalProperties.$pinia;
+  return pinia && pinia._s && pinia._s.get('auth');
+}
+
+function signinHead() {
+  var b = BRAND.data || {};
+  var name = brandText(b.name) || b.shortName || '';
+  var welcome = brandText(b.welcome);
+  var key = lang() + '|' + JSON.stringify([b.name, b.shortName, b.logoUrl, b.logoDarkUrl, b.markUrl, b.welcome]);
+  if (SIGNIN.head && SIGNIN.headKey === key) return;
+  SIGNIN.headKey = key;
+  var head = SIGNIN.head;
+  if (!head) return;
+  clear(head);
+  append(head, [
+    signinMark(b, name),
+    h('h1', { class: 'sg-title', id: 'sg-title', text: localDigits(name || t('brand.neutral')) }),
+    h('p', { class: 'sg-sub', text: localDigits(welcome || t('signin.sub')) })
+  ]);
+}
+
+function signinField(opts) {
+  var id = 'sg-' + opts.name;
+  var input = h('input', Object.assign({ id: id, name: opts.name, class: 'sg-input', 'aria-describedby': id + '-err', spellcheck: 'false', autocapitalize: 'none' }, opts.attrs));
+  var err = h('p', { class: 'sg-err', id: id + '-err', hidden: true });
+  var control = h('div', { class: 'sg-control' }, input, opts.after || null);
+  var row = h('div', { class: 'sg-field' }, h('label', { class: 'sg-label', for: id, text: opts.label }), control, err);
+  return {
+    row: row,
+    input: input,
+    error: function (msg) {
+      err.textContent = msg || '';
+      err.hidden = !msg;
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  };
+}
+
+function signinMount() {
+  signinUnmount();
+  var state = { busy: false, mfa: false };
+  var alertText = h('span');
+  var alertBox = h('div', { class: 'sg-alert', role: 'alert', hidden: true }, h('span', { class: 'sg-alert-ic', html: SIGNIN_ICONS.alert }), alertText);
+  var eye = h('button', { type: 'button', class: 'sg-eye', 'aria-controls': 'sg-password' });
+  var user = signinField({ name: 'username', label: t('signin.username'), attrs: { type: 'text', autocomplete: 'username', dir: 'auto', required: true } });
+  var pass = signinField({ name: 'password', label: t('signin.password'), attrs: { type: 'password', autocomplete: 'current-password', dir: 'ltr', required: true }, after: eye });
+  var code = signinField({ name: 'mfa', label: t('signin.code'), attrs: { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '8', dir: 'ltr', class: 'sg-input sg-code', placeholder: '000000' } });
+  var codeNote = h('p', { class: 'sg-note' });
+  var credBox = h('div', { class: 'sg-step' }, user.row, pass.row);
+  var codeBox = h('div', { class: 'sg-step', hidden: true }, codeNote, code.row);
+  var label = h('span', { class: 'sg-btn-label' });
+  var submit = h('button', { type: 'submit', class: 'sg-btn' }, h('span', { class: 'sg-spin', html: SIGNIN_ICONS.spin, 'aria-hidden': 'true' }), label);
+  var back = h('button', { type: 'button', class: 'sg-link', hidden: true }, h('span', { class: 'sg-link-ic', html: SIGNIN_ICONS.back }), h('span', { text: t('signin.back') }));
+  var form = h('form', { class: 'sg-form', novalidate: true, 'aria-labelledby': 'sg-title' }, alertBox, credBox, codeBox, submit, back);
+  SIGNIN.head = h('div', { class: 'sg-head' });
+  SIGNIN.headKey = '';
+  signinHead();
+
+  function paintEye() {
+    var shown = pass.input.type === 'text';
+    eye.innerHTML = shown ? SIGNIN_ICONS.eyeOff : SIGNIN_ICONS.eye;
+    var tip = t(shown ? 'signin.hide' : 'signin.show');
+    eye.setAttribute('aria-label', tip);
+    eye.setAttribute('title', tip);
+    eye.setAttribute('aria-pressed', shown ? 'true' : 'false');
+  }
+  eye.addEventListener('click', function () {
+    pass.input.type = pass.input.type === 'password' ? 'text' : 'password';
+    paintEye();
+    pass.input.focus();
+  });
+  paintEye();
+
+  function showAlert(msg) {
+    alertText.textContent = msg || '';
+    alertBox.hidden = !msg;
+  }
+
+  function setBusy(on) {
+    state.busy = on;
+    submit.disabled = on;
+    submit.classList.toggle('sg-busy', on);
+    submit.setAttribute('aria-busy', on ? 'true' : 'false');
+    label.textContent = on ? t('signin.wait') : t(state.mfa ? 'signin.verify' : 'signin.submit');
+    [user.input, pass.input, code.input, eye, back].forEach(function (el) { el.disabled = on; });
+  }
+
+  function setStep(mfa) {
+    state.mfa = mfa;
+    credBox.hidden = mfa;
+    codeBox.hidden = !mfa;
+    back.hidden = !mfa;
+    codeNote.textContent = '';
+    if (mfa) append(codeNote, [t('signin.codeFor') + ' ', h('bdi', { class: 'sg-who', text: user.input.value.trim() })]);
+    code.input.value = '';
+    code.error('');
+    showAlert('');
+    setBusy(false);
+    (mfa ? code.input : pass.input).focus();
+  }
+
+  back.addEventListener('click', function () { setStep(false); });
+
+  [user, pass, code].forEach(function (f) {
+    f.input.addEventListener('input', function () { f.error(''); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    showAlert('');
+    var name = user.input.value.trim();
+    var pw = pass.input.value;
+    var mfa = toLatinDigits(code.input.value).replace(/\s+/g, '');
+    if (state.mfa) {
+      if (!/^\d{6,8}$/.test(mfa)) { code.error(t('signin.err.codeFormat')); code.input.focus(); return; }
+    } else {
+      var miss = false;
+      if (!name) { user.error(t('signin.err.username')); miss = true; }
+      if (!pw) { pass.error(t('signin.err.password')); miss = true; }
+      if (miss) { (name ? pass.input : user.input).focus(); return; }
+    }
+    var store = signinStore();
+    if (!store || typeof store.login !== 'function') { showAlert(t('signin.err.app')); return; }
+    setBusy(true);
+    Promise.resolve(store.login(name, pw, state.mfa ? mfa : '')).then(function (res) {
+      if (res && res.mfa_code) {
+        try { sessionStorage.setItem('reset-mfa-refreshToken', res.token); } catch (err) {}
+        return SIGNIN.router.push({ name: 'reset-mfa', query: { token: res.mfa_code } });
+      }
+    }).catch(function (err) {
+      var r = err && err.response;
+      var status = r ? r.status : 0;
+      var c = r && r.data ? r.data.code : null;
+      setBusy(false);
+      if (status === 403 && c === 7) { setStep(true); return; }
+      if (state.mfa && ((status === 400 && c === 3) || (status === 401 && c === 16))) {
+        code.error(t(c === 3 ? 'signin.err.codeFormat' : 'signin.err.code'));
+        code.input.select();
+        return;
+      }
+      if ((status === 401 || status === 404) && (c === 16 || c === 5)) {
+        showAlert(t('signin.err.credentials'));
+        pass.input.select();
+        return;
+      }
+      if (status === 429) { showAlert(t('signin.err.rate')); return; }
+      showAlert(t(r ? 'signin.err.server' : 'signin.err.network'));
+    });
+  });
+
+  var theme = h('button', { type: 'button', class: 'sg-tool', 'data-signin-theme': '' });
+  function paintTheme() {
+    var dark = isDarkTheme();
+    var tip = t(dark ? 'theme.toLight' : 'theme.toDark');
+    theme.innerHTML = dark ? THEME_ICONS.sun : THEME_ICONS.moon;
+    theme.setAttribute('aria-label', tip);
+    theme.setAttribute('title', tip);
+    theme.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  theme.addEventListener('click', function () { toggleTheme(); paintTheme(); });
+  paintTheme();
+
+  var tools = h('div', { class: 'sg-tools' }, signinLangSwitch(), theme);
+
+  SIGNIN.root = h('div', { class: 'sg', 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
+    h('main', { class: 'sg-main' }, h('div', { class: 'sg-box' }, SIGNIN.head, form)),
+    h('footer', { class: 'sg-foot' }, tools));
+  document.body.appendChild(SIGNIN.root);
+  document.documentElement.classList.add('sg-on');
+  setBusy(false);
+  setTimeout(function () { user.input.focus(); }, 0);
+}
+
+function signinLangSwitch() {
+  var L = window.NakamaL10n;
+  if (!L || !L.locales || Object.keys(L.locales).length < 2) return null;
+  var seg = h('div', { class: 'sg-seg', role: 'radiogroup', 'aria-label': t('brand.signInLang') });
+  Object.keys(L.locales).forEach(function (code) {
+    var info = L.locales[code] || {};
+    var on = L.locale === code;
+    seg.appendChild(h('button', {
+      type: 'button', role: 'radio', class: 'sg-seg-btn', lang: info.lang || code, 'data-locale': code,
+      'aria-checked': on ? 'true' : 'false', text: info.name || info.short || code,
+      onclick: function () { if (!on && L.setLocale) L.setLocale(code); }
+    }));
+  });
+  return seg;
+}
+
+function signinUnmount() {
+  if (SIGNIN.root) SIGNIN.root.remove();
+  SIGNIN.root = null;
+  SIGNIN.head = null;
+  document.documentElement.classList.remove('sg-on');
+}
+
 var ROOT_ID = 'economy-root';
 var NAV_LINK = 'h-[37px] px-3 py-2 flex items-center gap-2 text-secondary-800 hover:text-primary-700 dark:text-[#afbccb] dark:hover:text-primary-300 hover:bg-secondary-100 dark:hover:bg-secondary-800 rounded-md border-l-[2px] border-transparent dark:border-transparent';
 var NAV_ACTIVE = '!text-primary-700 dark:!text-primary-300 !bg-secondary-50 dark:!bg-secondary-800 !border-primary-700';
@@ -37354,6 +37547,7 @@ function captureRouter(app) {
   try {
     var r = app && app.config && app.config.globalProperties && app.config.globalProperties.$router;
     if (!r || typeof r.addRoute !== 'function') return;
+    installSignin(app, r);
     var layout = r.resolve('/').matched[0];
     if (!layout || !layout.components) return;
     SECTION_ORDER.forEach(function (sec) {

@@ -20,15 +20,16 @@ const MODES: [string, string, string][] = [
 ];
 
 test.describe('plane shell: look', () => {
-  test('flat canvas, white sidebar, Yekan Bakh, and the dark toggle swaps tokens without a reload', async ({ page }) => {
+  test('flat canvas, white sidebar, Inter + Vazirmatn, and the dark toggle swaps tokens without a reload', async ({ page }) => {
     await visit(page, '#/players');
     await expect(page.locator('html')).toHaveClass(/\bpl\b/);
     await expect(page.locator('.pl-rail')).toBeVisible();
     await expect(page.locator('.pl-side')).toBeVisible();
     const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
-    expect(font).toContain('Yekan Bakh');
+    expect(font).toContain('Inter Variable');
+    expect(font).toContain('Vazirmatn');
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.fonts.check('14px "Yekan Bakh"'))).toBe(true);
+    expect(await page.evaluate(() => document.fonts.check('14px Vazirmatn', 'سلام') && document.fonts.check('14px "Inter Variable"', 'Players'))).toBe(true);
     const shadow = await page.locator('.pl-side').evaluate((e) => getComputedStyle(e).boxShadow);
     expect(shadow).toBe('none');
     const light = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--base').trim());

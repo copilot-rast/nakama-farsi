@@ -11,6 +11,7 @@ function captureRouter(app) {
   try {
     var r = app && app.config && app.config.globalProperties && app.config.globalProperties.$router;
     if (!r || typeof r.addRoute !== 'function') return;
+    installSignin(app, r);
     var layout = r.resolve('/').matched[0];
     if (!layout || !layout.components) return;
     SECTION_ORDER.forEach(function (sec) {
