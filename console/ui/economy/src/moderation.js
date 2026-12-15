@@ -1001,6 +1001,50 @@ function editPlayerTags(p) {
   });
 }
 
+var PLAYER_HEAD = { id: null, data: null, loading: false, at: 0 };
+
+function playerHeadRoute() {
+  var m = /^#\/players\/([0-9a-f-]{36})(?:[/?].*)?$/.exec(location.hash || '');
+  return m ? m[1] : null;
+}
+
+function playerHead() {
+  var id = playerHeadRoute();
+  var host = id ? document.querySelector('#main > main div.mb-4.relative > div.flex > div.flex.items-center.gap-1 > div.flex.gap-4.items-center') : null;
+  var mine = document.querySelector('[data-player-head]');
+  if (!host) { if (mine) mine.remove(); return; }
+  if (PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; }
+  if (PLAYER_CARD.id === id && PLAYER_CARD.data) PLAYER_HEAD.data = PLAYER_CARD.data;
+  if (!PLAYER_HEAD.data && !PLAYER_HEAD.loading && Date.now() - PLAYER_HEAD.at > 20000 && aclCan('ACCOUNT', 0)) {
+    PLAYER_HEAD.loading = true;
+    baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
+      if (PLAYER_HEAD.id === id) PLAYER_HEAD.data = res;
+    }, function () { return null; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); });
+  }
+  var p = PLAYER_HEAD.data;
+  var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.username, p.displayName, p.banned, p.suspension && p.suspension.endsAt, p.mute && p.mute.endsAt, p.createTime]) : '');
+  if (mine && mine.getAttribute('data-key') === key && host.contains(mine)) return;
+  if (mine) mine.remove();
+  var name = p ? (p.displayName || p.username) : '';
+  var idBtn = h('button', { type: 'button', class: 'k-ph-id', dir: 'ltr', title: t('pl.menu.copy'), 'data-player-head-id': '' }, h('span', { text: id.slice(0, 8) }), kIcon('copy'));
+  idBtn.addEventListener('click', function () { copyText(id).then(function () { toast('success', t('pl.menu.copied')); }, function () { toast('error', t('err.generic')); }); });
+  var status = h('span', { class: 'k-ph-tags' });
+  if (p && p.banned) status.appendChild(kTag(t('pl.banned'), 'bad', true));
+  if (p && p.suspension) status.appendChild(kTag(t('pl.suspended'), 'bad', true));
+  if (p && p.mute) status.appendChild(kTag(t('pl.muted'), 'warn', true));
+  var head = h('div', { class: 'k-ph', 'data-player-head': '', 'data-key': key, 'data-l10n-skip': '' },
+    h('span', { class: 'k-ph-avatar', 'aria-hidden': 'true', text: name ? name.charAt(0).toUpperCase() : '' }, name ? null : kIcon('user')),
+    h('div', { class: 'k-ph-text' },
+      h('div', { class: 'k-ph-line' }, p ? kLabel(name, 'k-ph-name') : kSkeleton('160px', '20px'), status),
+      h('div', { class: 'k-ph-sub' },
+        p && p.displayName ? h('span', { class: 'k-ph-user', dir: 'ltr', text: '@' + p.username }) : null,
+        idBtn,
+        p && p.createTime ? kLabel(t('pl.head.since', { date: fmtDate(p.createTime, false) }), 'k-ph-since') : null)));
+  var col = host.querySelector(':scope > div:not(.h-12)') || host;
+  col.insertBefore(head, col.firstChild);
+  host.setAttribute('data-player-head-host', '');
+}
+
 function playerModCard() {
   var id = playerCardRoute();
   var existing = document.querySelector('[data-player-mod]');
@@ -1030,10 +1074,10 @@ function playerModCard() {
   var actions = h('div', { class: 'flex flex-wrap items-center gap-2' });
   if (write) {
     if (p.suspension) actions.appendChild(liftButton(p.suspension.id, 'suspend', p, after));
-    else actions.appendChild(actionButton('suspend', 'dangerSolid', function () { restrictDialog(p, 'suspend').then(after); }));
+    else actions.appendChild(actionButton('suspend', 'secondary', function () { restrictDialog(p, 'suspend').then(after); }));
     if (p.mute) actions.appendChild(liftButton(p.mute.id, 'mute', p, after));
-    else actions.appendChild(actionButton('mute', 'ghost', function () { restrictDialog(p, 'mute').then(after); }));
-    actions.appendChild(actionButton('warn', 'ghost', function () { restrictDialog(p, 'warn').then(after); }));
+    else actions.appendChild(actionButton('mute', 'secondary', function () { restrictDialog(p, 'mute').then(after); }));
+    actions.appendChild(actionButton('warn', 'secondary', function () { restrictDialog(p, 'warn').then(after); }));
   }
   var editTags = write ? button({ variant: 'link', size: 'sm', icon: 'tags', label: t('pc.tags.edit'), onclick: function () { editPlayerTags(p).then(after); } }) : null;
   if (editTags) editTags.setAttribute('data-player-tags-edit', '');

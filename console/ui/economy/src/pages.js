@@ -242,6 +242,20 @@ function listPage(container, name, query, ctx) {
       resets.push(function () { var x = picker.querySelector('.eco-ref-clear'); if (x && !x.hidden) x.click(); });
       return box;
     }
+    if (f.type === 'range' && window.NakamaDate) {
+      var rangeVal = state.filters[f.name] || state.filters[f.to] ? { from: state.filters[f.name] || null, to: state.filters[f.to] || null } : null;
+      var rangeIn = window.NakamaDate.input({ mode: 'range', zoneLine: false, value: rangeVal, label: t(f.label), placeholder: t('all'), className: 'k-filter-range', onchange: function (v) {
+        state.filters[f.name] = v && v.from ? v.from : '';
+        state.filters[f.to] = v && v.to ? v.to : '';
+        rb.mark(!!(v && (v.from || v.to)));
+        changed();
+      } });
+      var rb = filterBox(t(f.label), rangeIn, !!rangeVal);
+      rb.classList.add('k-filter--range');
+      rb.setAttribute('data-filter', f.name);
+      resets.push(function () { if (rangeIn.set) rangeIn.set(null); else { var c = rangeIn.querySelector('[data-nd-clear]'); if (c && !c.hidden) c.click(); } rb.mark(''); });
+      return rb;
+    }
     if (f.type === 'text') {
       var tb = filterText(t(f.label), state.filters[f.name], function (v) { state.filters[f.name] = v; changed(); });
       tb.setAttribute('data-filter', f.name);

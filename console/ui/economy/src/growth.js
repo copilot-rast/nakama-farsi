@@ -66,8 +66,7 @@ LISTS.activity = {
     { name: 'userId', label: 'filter.playerId', type: 'text' },
     { name: 'platform', label: 'filter.platform', options: function () { return PLATFORMS.map(function (p) { return { value: p, label: has('pf.' + p) ? t('pf.' + p) : p }; }); } },
     { name: 'country', label: 'filter.country', type: 'text' },
-    { name: 'from', label: 'filter.from', type: 'text' },
-    { name: 'to', label: 'filter.to', type: 'text' }
+    { name: 'from', to: 'to', label: 'filter.period', type: 'range' }
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 160 },

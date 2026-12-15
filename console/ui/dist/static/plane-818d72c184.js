@@ -1003,6 +1003,8 @@ function nativeCrumbs(bar) {
 function crumbsFor(bar) {
   var info = pageInfo();
   var nat = nativeCrumbs(bar);
+  var who = document.querySelector('[data-player-head] .k-ph-name');
+  if (who && who.textContent) nat.forEach(function (c) { if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(c.label)) c.label = who.textContent; });
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];
   if (info && info.group && info.group.id !== 'settings') out.push({ label: info.group.label, href: null });
@@ -1590,7 +1592,7 @@ function isAuthPage() {
 }
 
 function activeTab(bar) {
-  return bar.querySelector('.x-tab.router-link-exact-active') || bar.querySelector('.x-tab[aria-current="page"], .x-tab[aria-selected="true"], .x-tab.eco-tab-on') || bar.querySelector('.x-tab.router-link-active');
+  return bar.querySelector('.x-tab.router-link-exact-active') || bar.querySelector('.x-tab[aria-current="page"], .x-tab[aria-selected="true"], .x-tab.eco-tab-on') || bar.querySelector('.x-tab.router-link-active') || bar.querySelector('a.x-link.router-link-exact-active');
 }
 
 function paintNativeTabs() {
@@ -2036,6 +2038,23 @@ function homeDashboard() {
   bar.insertAdjacentHTML('beforeend', plIcon('down', 'pl-ic pl-srv-chev'));
 }
 
+function playerSkeleton() {
+  if (root.getAttribute('data-pl-route') !== 'players-detail') return;
+  var loader = document.querySelector('#main > main > div.flex.flex-col.flex-1 > div.flex.h-full > div.justify-center.py-10');
+  if (!loader || loader.querySelector('.pl-ps')) return;
+  var bar = function (w, hgt) { return el('span', { class: 'k-skel', style: 'width:' + w + ';height:' + hgt }); };
+  var card = function (rows) {
+    var c = el('div', { class: 'pl-ps-card' }, el('div', { class: 'pl-ps-row' }, bar('160px', '16px'), bar('96px', '32px')));
+    for (var i = 0; i < rows; i++) c.appendChild(el('div', { class: 'pl-ps-row' }, bar((40 + (i * 17) % 35) + '%', '12px'), bar('64px', '12px')));
+    return c;
+  };
+  loader.classList.add('pl-ps-host');
+  loader.appendChild(el('div', { class: 'pl-ps', 'aria-busy': 'true', 'aria-hidden': 'true' },
+    el('div', { class: 'pl-ps-head' }, el('span', { class: 'k-skel pl-ps-avatar' }), el('div', { class: 'pl-ps-lines' }, bar('180px', '20px'), bar('240px', '12px'))),
+    el('div', { class: 'pl-ps-tabs' }, bar('48px', '12px'), bar('56px', '12px'), bar('64px', '12px'), bar('48px', '12px'), bar('56px', '12px')),
+    card(3), card(4)));
+}
+
 function pageKey(path) {
   var seg = String(path || '/').split('?')[0].split('/').filter(Boolean);
   if (!seg.length) return '/';
@@ -2128,6 +2147,7 @@ function tick() {
     iconKpis();
     homeDashboard();
     attentionCard();
+    playerSkeleton();
     iconEcoKpis();
   }
 }

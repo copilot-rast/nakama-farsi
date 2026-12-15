@@ -22,6 +22,7 @@ function tick() {
     iconKpis();
     homeDashboard();
     attentionCard();
+    playerSkeleton();
     iconEcoKpis();
   }
 }

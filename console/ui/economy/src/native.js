@@ -385,6 +385,7 @@ function nativeTweaks() {
   dashboardSetup();
   auditLogSources();
   satoriRoutes();
+  playerHead();
   playerModCard();
   playerProgressCard();
   playerActivityCard();

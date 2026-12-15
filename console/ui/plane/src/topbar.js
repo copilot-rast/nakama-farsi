@@ -20,6 +20,8 @@ function nativeCrumbs(bar) {
 function crumbsFor(bar) {
   var info = pageInfo();
   var nat = nativeCrumbs(bar);
+  var who = document.querySelector('[data-player-head] .k-ph-name');
+  if (who && who.textContent) nat.forEach(function (c) { if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(c.label)) c.label = who.textContent; });
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];
   if (info && info.group && info.group.id !== 'settings') out.push({ label: info.group.label, href: null });
