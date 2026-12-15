@@ -1377,7 +1377,7 @@ var MESSAGES = {
     'signin.wait': 'لطفاً صبر کنید…',
     'signin.back': 'ورود با حساب دیگر',
     'signin.code': 'کد ورود دومرحله‌ای',
-    'signin.codeFor': 'کد شش‌رقمی برنامهٔ احراز هویت را برای این حساب بنویسید:',
+    'signin.codeFor': 'کد شش‌رقمی برنامهٔ احراز هویت را برای حساب {who} بنویسید.',
     'signin.err.username': 'نام کاربری را بنویسید.',
     'signin.err.password': 'رمز عبور را بنویسید.',
     'signin.err.codeFormat': 'کد باید ۶ تا ۸ رقم باشد.',
@@ -8509,7 +8509,7 @@ var MESSAGES = {
     'signin.wait': 'Please wait…',
     'signin.back': 'Use another account',
     'signin.code': 'Two-step sign-in code',
-    'signin.codeFor': 'Enter the 6-digit code from your authenticator app for',
+    'signin.codeFor': 'Enter the 6-digit code from your authenticator app for {who}.',
     'signin.err.username': 'Enter your username.',
     'signin.err.password': 'Enter your password.',
     'signin.err.codeFormat': 'The code must be 6 to 8 digits.',
@@ -37357,42 +37357,84 @@ function signinHead() {
   ]);
 }
 
+function signinCalm() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function signinReveal(wrap, on, after) {
+  clearTimeout(wrap.sgTimer);
+  if (on) {
+    wrap.hidden = false;
+    void wrap.offsetHeight;
+    wrap.classList.add('sg-open');
+    return;
+  }
+  if (wrap.hidden) return;
+  wrap.classList.remove('sg-open');
+  wrap.sgTimer = setTimeout(function () {
+    wrap.hidden = true;
+    if (after) after();
+  }, signinCalm() ? 0 : 240);
+}
+
 function signinField(opts) {
   var id = 'sg-' + opts.name;
   var input = h('input', Object.assign({ id: id, name: opts.name, class: 'sg-input', 'aria-describedby': id + '-err', spellcheck: 'false', autocapitalize: 'none' }, opts.attrs));
-  var err = h('p', { class: 'sg-err', id: id + '-err', hidden: true });
+  var err = h('p', { class: 'sg-err', id: id + '-err' });
+  var wrap = h('div', { class: 'sg-reveal', hidden: true }, h('div', { class: 'sg-err-in' }, err));
   var control = h('div', { class: 'sg-control' }, input, opts.after || null);
-  var row = h('div', { class: 'sg-field' }, h('label', { class: 'sg-label', for: id, text: opts.label }), control, err);
+  var row = h('div', { class: 'sg-field' }, h('label', { class: 'sg-label', for: id, text: opts.label }), control, wrap);
   return {
     row: row,
     input: input,
     error: function (msg) {
-      err.textContent = msg || '';
-      err.hidden = !msg;
-      if (msg) input.setAttribute('aria-invalid', 'true');
-      else input.removeAttribute('aria-invalid');
+      if (msg) {
+        err.textContent = msg;
+        input.setAttribute('aria-invalid', 'true');
+        signinReveal(wrap, true);
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      signinReveal(wrap, false, function () { err.textContent = ''; });
     }
   };
 }
 
+function signinSlide(box, change, forward) {
+  if (signinCalm() || !box.animate) { change(); return null; }
+  var from = box.offsetHeight;
+  change();
+  var to = box.offsetHeight;
+  if (from !== to) box.animate([{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], { duration: 240, easing: 'cubic-bezier(.2, 0, 0, 1)' });
+  return function (el) {
+    var rtl = (box.closest('[dir]') || document.documentElement).getAttribute('dir') === 'rtl';
+    var dx = (forward ? 16 : -16) * (rtl ? -1 : 1);
+    el.animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0, 0, .2, 1)' });
+  };
+}
+
 function signinMount() {
+  if (SIGNIN.root) SIGNIN.root.remove();
+  SIGNIN.root = null;
   signinUnmount();
   var state = { busy: false, mfa: false };
   var alertText = h('span');
-  var alertBox = h('div', { class: 'sg-alert', role: 'alert', hidden: true }, h('span', { class: 'sg-alert-ic', html: SIGNIN_ICONS.alert }), alertText);
+  var alertBox = h('div', { class: 'sg-alert', role: 'alert' }, h('span', { class: 'sg-alert-ic', html: SIGNIN_ICONS.alert }), alertText);
+  var alertWrap = h('div', { class: 'sg-reveal sg-alert-wrap', hidden: true }, h('div', { class: 'sg-alert-in' }, alertBox));
   var eye = h('button', { type: 'button', class: 'sg-eye', 'aria-controls': 'sg-password' });
-  var user = signinField({ name: 'username', label: t('signin.username'), attrs: { type: 'text', autocomplete: 'username', dir: 'auto', required: true } });
+  var user = signinField({ name: 'username', label: t('signin.username'), attrs: { type: 'text', autocomplete: 'username', dir: 'ltr', required: true } });
   var pass = signinField({ name: 'password', label: t('signin.password'), attrs: { type: 'password', autocomplete: 'current-password', dir: 'ltr', required: true }, after: eye });
-  var code = signinField({ name: 'mfa', label: t('signin.code'), attrs: { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '8', dir: 'ltr', class: 'sg-input sg-code', placeholder: '000000' } });
+  var code = signinField({ name: 'mfa', label: t('signin.code'), attrs: { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '8', dir: 'ltr', class: 'sg-input sg-code', placeholder: ' ' } });
   var codeNote = h('p', { class: 'sg-note' });
   var credBox = h('div', { class: 'sg-step' }, user.row, pass.row);
   var codeBox = h('div', { class: 'sg-step', hidden: true }, codeNote, code.row);
   var label = h('span', { class: 'sg-btn-label' });
   var submit = h('button', { type: 'submit', class: 'sg-btn' }, h('span', { class: 'sg-spin', html: SIGNIN_ICONS.spin, 'aria-hidden': 'true' }), label);
   var back = h('button', { type: 'button', class: 'sg-link', hidden: true }, h('span', { class: 'sg-link-ic', html: SIGNIN_ICONS.back }), h('span', { text: t('signin.back') }));
-  var form = h('form', { class: 'sg-form', novalidate: true, 'aria-labelledby': 'sg-title' }, alertBox, credBox, codeBox, submit, back);
+  var form = h('form', { class: 'sg-form', novalidate: true, 'aria-labelledby': 'sg-title' }, alertWrap, credBox, codeBox, submit, back);
   SIGNIN.head = h('div', { class: 'sg-head' });
   SIGNIN.headKey = '';
+  var box = h('div', { class: 'sg-box' }, SIGNIN.head, form);
   signinHead();
 
   function paintEye() {
@@ -37411,8 +37453,20 @@ function signinMount() {
   paintEye();
 
   function showAlert(msg) {
-    alertText.textContent = msg || '';
-    alertBox.hidden = !msg;
+    if (msg) {
+      alertText.textContent = msg;
+      signinReveal(alertWrap, true);
+      return;
+    }
+    signinReveal(alertWrap, false, function () { alertText.textContent = ''; });
+  }
+
+  function paintLabel(text) {
+    if (label.textContent === text) return;
+    label.textContent = text;
+    label.classList.remove('sg-swap');
+    void label.offsetWidth;
+    label.classList.add('sg-swap');
   }
 
   function setBusy(on) {
@@ -37420,22 +37474,28 @@ function signinMount() {
     submit.disabled = on;
     submit.classList.toggle('sg-busy', on);
     submit.setAttribute('aria-busy', on ? 'true' : 'false');
-    label.textContent = on ? t('signin.wait') : t(state.mfa ? 'signin.verify' : 'signin.submit');
+    paintLabel(on ? t('signin.wait') : t(state.mfa ? 'signin.verify' : 'signin.submit'));
     [user.input, pass.input, code.input, eye, back].forEach(function (el) { el.disabled = on; });
   }
 
   function setStep(mfa) {
     state.mfa = mfa;
-    credBox.hidden = mfa;
-    codeBox.hidden = !mfa;
-    back.hidden = !mfa;
-    codeNote.textContent = '';
-    if (mfa) append(codeNote, [t('signin.codeFor') + ' ', h('bdi', { class: 'sg-who', text: user.input.value.trim() })]);
-    code.input.value = '';
-    code.error('');
-    showAlert('');
-    setBusy(false);
-    (mfa ? code.input : pass.input).focus();
+    var enter = signinSlide(box, function () {
+      credBox.hidden = mfa;
+      codeBox.hidden = !mfa;
+      back.hidden = !mfa;
+      codeNote.textContent = '';
+      if (mfa) {
+        var parts = t('signin.codeFor').split('{who}');
+        append(codeNote, [parts[0], h('bdi', { class: 'sg-who', text: user.input.value.trim() }), parts[1] || '']);
+      }
+      code.input.value = '';
+      code.error('');
+      showAlert('');
+      setBusy(false);
+    }, mfa);
+    if (enter) { enter(mfa ? codeBox : credBox); enter(back); }
+    (mfa ? code.input : pass.input).focus({ preventScroll: true });
   }
 
   back.addEventListener('click', function () { setStep(false); });
@@ -37497,13 +37557,13 @@ function signinMount() {
     theme.setAttribute('title', tip);
     theme.setAttribute('aria-pressed', dark ? 'true' : 'false');
   }
-  theme.addEventListener('click', function () { toggleTheme(); paintTheme(); });
+  theme.addEventListener('click', function () { toggleTheme(paintTheme); });
   paintTheme();
 
   var tools = h('div', { class: 'sg-tools' }, signinLangSwitch(), theme);
 
   SIGNIN.root = h('div', { class: 'sg', 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-    h('main', { class: 'sg-main' }, h('div', { class: 'sg-box' }, SIGNIN.head, form)),
+    h('main', { class: 'sg-main' }, box),
     h('footer', { class: 'sg-foot' }, tools));
   document.body.appendChild(SIGNIN.root);
   document.documentElement.classList.add('sg-on');
@@ -37521,14 +37581,23 @@ function signinLangSwitch() {
     seg.appendChild(h('button', {
       type: 'button', role: 'radio', class: 'sg-seg-btn', lang: info.lang || code, 'data-locale': code,
       'aria-checked': on ? 'true' : 'false', text: info.name || info.short || code,
-      onclick: function () { if (!on && L.setLocale) L.setLocale(code); }
+      onclick: function () {
+        if (on || !L.setLocale) return;
+        if (SIGNIN.root) SIGNIN.root.classList.add('sg-leave');
+        setTimeout(function () { L.setLocale(code); }, signinCalm() ? 0 : 140);
+      }
     }));
   });
   return seg;
 }
 
 function signinUnmount() {
-  if (SIGNIN.root) SIGNIN.root.remove();
+  var root = SIGNIN.root;
+  if (root) {
+    root.classList.add('sg-leave');
+    root.removeAttribute('data-signin');
+    setTimeout(function () { root.remove(); }, signinCalm() ? 0 : 160);
+  }
   SIGNIN.root = null;
   SIGNIN.head = null;
   document.documentElement.classList.remove('sg-on');
@@ -38014,11 +38083,17 @@ function paintThemeButton() {
   themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
 }
 
-function toggleTheme() {
+function toggleTheme(after) {
   var next = isDarkTheme() ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-  document.documentElement.classList.toggle('dark', next === 'dark');
-  paintThemeButton();
+  function run() {
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    paintThemeButton();
+    if (typeof after === 'function') after();
+  }
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !calm) document.startViewTransition(run);
+  else run();
 }
 
 function dockTheme() {
@@ -38161,7 +38236,7 @@ window.NakamaConsole = {
     var b = BRAND.data || {};
     return signinMark(b, brandText(b.name) || b.shortName || '');
   },
-  toggleTheme: function () { toggleTheme(); },
+  toggleTheme: function (after) { toggleTheme(after); },
   isDark: function () { return isDarkTheme(); },
   modules: modulesApi(),
   handoff: {

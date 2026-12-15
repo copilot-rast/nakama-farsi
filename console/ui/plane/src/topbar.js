@@ -222,12 +222,10 @@ function buildCalSeg() {
 
 function themeClick() {
   var api = nc();
-  if (api && api.toggleTheme) api.toggleTheme();
-  else {
-    var next = !root.classList.contains('dark');
-    root.classList.toggle('dark', next);
-    try { localStorage.setItem('color-mode', next ? 'dark' : 'light'); } catch (e) { next = !!next; }
-  }
+  if (api && api.toggleTheme) { api.toggleTheme(paintTheme); return; }
+  var next = !root.classList.contains('dark');
+  root.classList.toggle('dark', next);
+  try { localStorage.setItem('color-mode', next ? 'dark' : 'light'); } catch (e) { next = !!next; }
   paintTheme();
 }
 

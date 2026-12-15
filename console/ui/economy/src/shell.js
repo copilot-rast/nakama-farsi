@@ -478,11 +478,17 @@ function paintThemeButton() {
   themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
 }
 
-function toggleTheme() {
+function toggleTheme(after) {
   var next = isDarkTheme() ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-  document.documentElement.classList.toggle('dark', next === 'dark');
-  paintThemeButton();
+  function run() {
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    paintThemeButton();
+    if (typeof after === 'function') after();
+  }
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !calm) document.startViewTransition(run);
+  else run();
 }
 
 function dockTheme() {
@@ -625,7 +631,7 @@ window.NakamaConsole = {
     var b = BRAND.data || {};
     return signinMark(b, brandText(b.name) || b.shortName || '');
   },
-  toggleTheme: function () { toggleTheme(); },
+  toggleTheme: function (after) { toggleTheme(after); },
   isDark: function () { return isDarkTheme(); },
   modules: modulesApi(),
   handoff: {

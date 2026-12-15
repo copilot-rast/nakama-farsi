@@ -80,6 +80,15 @@ test.describe('sign-in page', () => {
     await page.locator('.sg-eye').click();
     await expect(page.locator('#sg-password')).toHaveAttribute('type', 'text');
     await expect(page.locator('.sg-eye')).toHaveAttribute('aria-pressed', 'true');
+    const fit = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      const pw = document.querySelector('#sg-password') as HTMLInputElement;
+      const cs = getComputedStyle(pw);
+      const eye = box('.sg-eye'), field = box('#sg-password');
+      const textLeft = field.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
+      return { pw: cs.direction, user: getComputedStyle(document.querySelector('#sg-username')!).direction, clear: eye.right <= textLeft };
+    });
+    expect(fit).toEqual({ pw: 'ltr', user: 'ltr', clear: true });
     await page.locator('.sg-btn').click();
     await expect(page.locator('.sg-alert')).toHaveText('نام کاربری یا رمز عبور درست نیست.');
     await expect(page).toHaveURL(/#\/login/);
