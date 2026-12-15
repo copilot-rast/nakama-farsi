@@ -169,7 +169,7 @@ test.describe('sign-in page', () => {
     await expect(page.locator('.sg-sub')).toHaveText('Sign in to your console account to continue.');
     await expect(page.locator('.sg [data-locale="en"]')).toHaveAttribute('aria-checked', 'true');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const h = await page.locator('#sg-username').evaluate((e) => e.getBoundingClientRect().height);
+    const h = await page.locator('#sg-username').evaluate((e) => (e as HTMLElement).offsetHeight);
     expect(h).toBeGreaterThanOrEqual(44);
     await page.locator('#sg-username').fill(ADMIN.user);
     await page.locator('#sg-password').fill(ADMIN.pass);
