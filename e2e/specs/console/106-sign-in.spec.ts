@@ -5,6 +5,7 @@ import { base } from '../../lib/api';
 import { restoreConfig } from '../../lib/db';
 import { ADMIN } from '../../lib/console';
 import { CONSOLE_URL, FIXTURES } from '../../lib/env';
+import { bandOffsets } from '../../lib/ink';
 import type { Page } from '@playwright/test';
 
 const MARK = 'https://e2e-login.invalid/mark.svg';
@@ -93,6 +94,38 @@ test.describe('sign-in page', () => {
     await expect(page.locator('.sg-alert')).toHaveText('نام کاربری یا رمز عبور درست نیست.');
     await expect(page).toHaveURL(/#\/login/);
     await expect(page.locator('.sg-btn')).toBeEnabled();
+  });
+
+  test('labels sit on the optical middle of the button and the alert, next to their icons, in fa and en', async ({ spawn }) => {
+    const page = await spawn({ signedIn: false, scale: 2 });
+    await page.route('**/v2/console/authenticate', (r) => r.fulfill({ status: 401, contentType: 'application/json', body: '{"code":16,"message":"x"}' }));
+    await signInPage(page);
+    for (const fa of [true, false]) {
+      await page.locator('#sg-username').fill('admin');
+      await page.locator('#sg-password').fill('x');
+      await page.locator('.sg-btn').click();
+      await expect(page.locator('.sg-alert')).toBeVisible();
+      await page.locator('.sg-btn').evaluate((b) => b.classList.add('sg-busy'));
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(500);
+      const ink = await bandOffsets(page, [
+        { name: 'button', text: '.sg-btn-label', icon: '.sg-spin svg', box: '.sg-btn' },
+        { name: 'alert', text: '.sg-alert-text', icon: '.sg-alert-ic svg', box: '.sg-alert-text' }
+      ], fa);
+      const label = fa ? 'fa' : 'en';
+      console.log(label, JSON.stringify(ink));
+      for (const i of ink) {
+        if (i.name === 'button') expect(Math.abs(i.box), `${label} ${i.name} ink vs box`).toBeLessThanOrEqual(0.75);
+        expect(Math.abs(i.icon!), `${label} ${i.name} ink vs icon`).toBeLessThanOrEqual(0.75);
+      }
+      const size = await page.evaluate(() => ({ alert: getComputedStyle(document.querySelector('.sg-alert')!).fontSize, button: getComputedStyle(document.querySelector('.sg-btn')!).fontSize }));
+      expect(size, label).toEqual({ alert: '14px', button: '14px' });
+      if (!fa) break;
+      await page.locator('.sg [data-locale="en"]').click();
+      await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+      await page.locator('.sg .sg-form').waitFor();
+    }
+    await page.evaluate(() => localStorage.setItem('nakama.console.locale', 'fa-IR'));
   });
 
   test('two-step code: the server asks for a code, Persian digits are sent as Latin, a wrong code stays on the step, back returns', async ({ spawn }) => {

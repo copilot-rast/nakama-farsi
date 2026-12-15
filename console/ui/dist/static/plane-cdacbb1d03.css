@@ -5130,6 +5130,15 @@ html.pl .sg {
   transition: opacity var(--sg-quick) var(--ease-exit, ease-in);
 }
 
+html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label) {
+  position: relative;
+  line-height: 20px;
+}
+
+html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label):lang(fa) {
+  top: round(-0.19em, .5px);
+}
+
 html.pl .sg.sg-leave {
   opacity: 0;
   pointer-events: none;
@@ -5222,7 +5231,7 @@ html.pl .sg-label {
   margin-bottom: 8px;
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 20px;
   color: var(--ink-1);
 }
 
@@ -5371,7 +5380,7 @@ html.pl .sg-err-in {
 html.pl .sg-err {
   margin: 0;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 20px;
   color: var(--neg);
 }
 
@@ -5386,7 +5395,7 @@ html.pl .sg-alert-in {
 html.pl .sg-note {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 24px;
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -5405,14 +5414,15 @@ html.pl .sg-alert {
   border-radius: var(--sg-r);
   background: var(--tint-bad-bg);
   color: var(--tint-bad-fg);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 20px;
 }
 
 html.pl .sg-alert-ic {
   display: grid;
+  place-items: center;
   flex: none;
-  padding-top: 2px;
+  height: 20px;
 }
 
 html.pl .sg-alert-ic svg {
@@ -5544,6 +5554,8 @@ html.pl .sg-seg {
 }
 
 html.pl .sg-seg-btn {
+  display: inline-flex;
+  align-items: center;
   height: 26px;
   padding: 0 10px;
   border: 0;

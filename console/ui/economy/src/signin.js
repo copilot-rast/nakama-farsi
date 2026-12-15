@@ -111,7 +111,7 @@ function signinMount() {
   SIGNIN.root = null;
   signinUnmount();
   var state = { busy: false, mfa: false };
-  var alertText = h('span');
+  var alertText = h('span', { class: 'sg-alert-text' });
   var alertBox = h('div', { class: 'sg-alert', role: 'alert' }, h('span', { class: 'sg-alert-ic', html: SIGNIN_ICONS.alert }), alertText);
   var alertWrap = h('div', { class: 'sg-reveal sg-alert-wrap', hidden: true }, h('div', { class: 'sg-alert-in' }, alertBox));
   var eye = h('button', { type: 'button', class: 'sg-eye', 'aria-controls': 'sg-password' });
@@ -123,7 +123,7 @@ function signinMount() {
   var codeBox = h('div', { class: 'sg-step', hidden: true }, codeNote, code.row);
   var label = h('span', { class: 'sg-btn-label' });
   var submit = h('button', { type: 'submit', class: 'sg-btn' }, h('span', { class: 'sg-spin', html: SIGNIN_ICONS.spin, 'aria-hidden': 'true' }), label);
-  var back = h('button', { type: 'button', class: 'sg-link', hidden: true }, h('span', { class: 'sg-link-ic', html: SIGNIN_ICONS.back }), h('span', { text: t('signin.back') }));
+  var back = h('button', { type: 'button', class: 'sg-link', hidden: true }, h('span', { class: 'sg-link-ic', html: SIGNIN_ICONS.back }), h('span', { class: 'sg-link-label', text: t('signin.back') }));
   var form = h('form', { class: 'sg-form', novalidate: true, 'aria-labelledby': 'sg-title' }, alertWrap, credBox, codeBox, submit, back);
   SIGNIN.head = h('div', { class: 'sg-head' });
   SIGNIN.headKey = '';
@@ -273,13 +273,13 @@ function signinLangSwitch() {
     var on = L.locale === code;
     seg.appendChild(h('button', {
       type: 'button', role: 'radio', class: 'sg-seg-btn', lang: info.lang || code, 'data-locale': code,
-      'aria-checked': on ? 'true' : 'false', text: info.name || info.short || code,
+      'aria-checked': on ? 'true' : 'false',
       onclick: function () {
         if (on || !L.setLocale) return;
         if (SIGNIN.root) SIGNIN.root.classList.add('sg-leave');
         setTimeout(function () { L.setLocale(code); }, signinCalm() ? 0 : 140);
       }
-    }));
+    }, h('span', { class: 'sg-seg-label', text: info.name || info.short || code })));
   });
   return seg;
 }

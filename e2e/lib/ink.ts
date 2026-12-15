@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 export type Ink = { name: string; text: string; box: number; dot: number | null };
 
-async function inkY(page: Page, it: { x: number; w: number; top: number; height: number }): Promise<number> {
+export async function inkY(page: Page, it: { x: number; w: number; top: number; height: number }): Promise<number> {
   const png = await page.screenshot({ clip: { x: Math.floor(it.x), y: it.top, width: Math.ceil(it.w), height: it.height } });
   const rows = await page.evaluate(async (b64) => {
     const img = new Image();
@@ -102,6 +102,26 @@ export async function tagOffsets(page: Page, sel: string): Promise<Ink[]> {
   for (const it of items) {
     const ink = await inkY(page, it);
     out.push({ name: it.name, text: it.text, box: +(ink - it.mid).toFixed(2), dot: it.dot === null ? null : +(ink - it.dot).toFixed(2) });
+  }
+  return out;
+}
+
+export const BAND = { fa: 'ســـمـــســـ', en: 'HHHH' };
+
+export async function bandOffsets(page: Page, pairs: { name: string; text: string; icon?: string; box: string }[], fa: boolean): Promise<{ name: string; box: number; icon: number | null }[]> {
+  const out: { name: string; box: number; icon: number | null }[] = [];
+  for (const p of pairs) {
+    const it = await page.evaluate(([p, band]) => {
+      const t = document.querySelector<HTMLElement>(p.text)!;
+      t.textContent = band;
+      const r = t.getBoundingClientRect();
+      const b = document.querySelector(p.box)!.getBoundingClientRect();
+      const ic = p.icon ? document.querySelector(p.icon) : null;
+      const ir = ic ? ic.getBoundingClientRect() : null;
+      return { x: r.left, w: r.width, top: Math.max(b.top + 2, r.top - 4), height: Math.min(b.bottom - 2, r.bottom + 4) - Math.max(b.top + 2, r.top - 4), mid: b.top + b.height / 2, icon: ir ? ir.top + ir.height / 2 : null };
+    }, [p, fa ? BAND.fa : BAND.en] as const);
+    const ink = await inkY(page, it);
+    out.push({ name: p.name, box: +(ink - it.mid).toFixed(2), icon: it.icon === null ? null : +(ink - it.icon).toFixed(2) });
   }
   return out;
 }
