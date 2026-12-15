@@ -5136,7 +5136,7 @@ html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label) {
 }
 
 html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label):lang(fa) {
-  top: round(-0.19em, .5px);
+  top: round(-0.14em, 1px);
 }
 
 html.pl .sg.sg-leave {

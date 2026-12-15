@@ -106,22 +106,50 @@ export async function tagOffsets(page: Page, sel: string): Promise<Ink[]> {
   return out;
 }
 
-export const BAND = { fa: 'ســـمـــســـ', en: 'HHHH' };
+async function inkCentroid(page: Page, it: { x: number; w: number; top: number; height: number }): Promise<number> {
+  const png = await page.screenshot({ clip: { x: Math.floor(it.x), y: it.top, width: Math.ceil(it.w), height: it.height } });
+  const r = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + b64;
+    await img.decode();
+    const cv = document.createElement('canvas');
+    cv.width = img.width;
+    cv.height = img.height;
+    const g = cv.getContext('2d')!;
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, cv.width, cv.height).data;
+    const count = new Map<number, number>();
+    for (let k = 0; k < d.length; k += 4) {
+      const c = (d[k] << 16) | (d[k + 1] << 8) | d[k + 2];
+      count.set(c, (count.get(c) || 0) + 1);
+    }
+    const bg = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const br = bg >> 16, bgG = (bg >> 8) & 255, bb = bg & 255;
+    let sum = 0;
+    let n = 0;
+    for (let y = 0; y < cv.height; y++) {
+      for (let x = 0; x < cv.width; x++) {
+        const k = (y * cv.width + x) * 4;
+        const v = Math.abs(d[k] - br) + Math.abs(d[k + 1] - bgG) + Math.abs(d[k + 2] - bb);
+        if (v > 90) { sum += (y + 0.5) * v; n += v; }
+      }
+    }
+    return { y: n ? sum / n : -1, scale: cv.height };
+  }, png.toString('base64'));
+  return it.top + r.y * (it.height / r.scale);
+}
 
-export async function bandOffsets(page: Page, pairs: { name: string; text: string; icon?: string; box: string }[], fa: boolean): Promise<{ name: string; box: number; icon: number | null }[]> {
-  const out: { name: string; box: number; icon: number | null }[] = [];
+export async function textOffsets(page: Page, pairs: { name: string; text: string; icon: string; box: string }[]): Promise<{ name: string; icon: number }[]> {
+  const out: { name: string; icon: number }[] = [];
   for (const p of pairs) {
-    const it = await page.evaluate(([p, band]) => {
-      const t = document.querySelector<HTMLElement>(p.text)!;
-      t.textContent = band;
-      const r = t.getBoundingClientRect();
+    const it = await page.evaluate((p) => {
+      const r = document.querySelector(p.text)!.getBoundingClientRect();
       const b = document.querySelector(p.box)!.getBoundingClientRect();
-      const ic = p.icon ? document.querySelector(p.icon) : null;
-      const ir = ic ? ic.getBoundingClientRect() : null;
-      return { x: r.left, w: r.width, top: Math.max(b.top + 2, r.top - 4), height: Math.min(b.bottom - 2, r.bottom + 4) - Math.max(b.top + 2, r.top - 4), mid: b.top + b.height / 2, icon: ir ? ir.top + ir.height / 2 : null };
-    }, [p, fa ? BAND.fa : BAND.en] as const);
-    const ink = await inkY(page, it);
-    out.push({ name: p.name, box: +(ink - it.mid).toFixed(2), icon: it.icon === null ? null : +(ink - it.icon).toFixed(2) });
+      const ir = document.querySelector(p.icon)!.getBoundingClientRect();
+      const top = Math.ceil(b.top + 2);
+      return { x: r.left, w: r.width, top, height: Math.floor(b.bottom - 2) - top, icon: ir.top + ir.height / 2 };
+    }, p);
+    out.push({ name: p.name, icon: +((await inkCentroid(page, it)) - it.icon).toFixed(2) });
   }
   return out;
 }
