@@ -37352,10 +37352,6 @@ function signinHead() {
   var head = SIGNIN.head;
   if (!head) return;
   var label = localDigits(name || t('brand.neutral'));
-  if (SIGNIN.brand) {
-    clear(SIGNIN.brand);
-    append(SIGNIN.brand, [signinMark(b, name), h('span', { class: 'sg-brand-name', text: label })]);
-  }
   if (SIGNIN.footName) SIGNIN.footName.textContent = label;
   clear(head);
   append(head, [
@@ -37383,17 +37379,6 @@ function signinReveal(wrap, on, after) {
     wrap.hidden = true;
     if (after) after();
   }, signinCalm() ? 0 : 240);
-}
-
-function signinVariant() {
-  var key = 'nakama.console.signin-variant';
-  var ask = (new URLSearchParams(location.search).get('sg') || '').toLowerCase();
-  try {
-    if (ask === 'a' || ask === 'b') localStorage.setItem(key, ask);
-    var kept = localStorage.getItem(key);
-    if (kept === 'a' || kept === 'b') return kept;
-  } catch (e) {}
-  return ask === 'a' ? 'a' : 'b';
 }
 
 function signinField(opts) {
@@ -37590,18 +37575,13 @@ function signinMount() {
   paintTheme();
 
   var tools = h('div', { class: 'sg-tools' }, signinLangSwitch(), theme);
-  var variant = signinVariant();
-  SIGNIN.brand = h('div', { class: 'sg-brand' });
   SIGNIN.footName = h('span', { class: 'sg-foot-name' });
   SIGNIN.headKey = '';
   signinHead();
-  var top = variant === 'a' ? h('header', { class: 'sg-top' }, SIGNIN.brand, tools) : null;
-  var foot = variant === 'a' ? null : h('footer', { class: 'sg-foot' }, SIGNIN.footName, tools);
 
-  SIGNIN.root = h('div', { class: 'sg sg-v-' + variant, 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-    top,
+  SIGNIN.root = h('div', { class: 'sg', 'data-signin': '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
     h('main', { class: 'sg-main' }, box),
-    foot);
+    h('footer', { class: 'sg-foot' }, SIGNIN.footName, tools));
   document.body.appendChild(SIGNIN.root);
   document.documentElement.classList.add('sg-on');
   setBusy(false);
@@ -37637,7 +37617,6 @@ function signinUnmount() {
   }
   SIGNIN.root = null;
   SIGNIN.head = null;
-  SIGNIN.brand = null;
   SIGNIN.footName = null;
   document.documentElement.classList.remove('sg-on');
 }
