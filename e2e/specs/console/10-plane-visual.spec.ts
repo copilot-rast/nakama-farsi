@@ -201,12 +201,13 @@ test.describe('plane visual: our pages', () => {
     }
   }
 
-  test('list pages put their header inside one window; overview is a KPI row, catalog groups and payments', async ({ page }) => {
+  test('list pages sit on the canvas with the list as the only card; overview is a KPI row, catalog groups and payments', async ({ page }) => {
     await show(page, '#/economy/products', '#economy-root table');
     const win = page.locator('#economy-root div.max-w-\\[1600px\\][data-pl-list]');
     await expect(win).toHaveCount(1);
     await expect(win.locator('h1')).toHaveText('فروشگاه');
-    expect(await win.evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('8px');
+    expect(await win.evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe('0px');
+    expect(await win.locator('.k-list').first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('12px');
     await show(page, '#/economy/overview', '#economy-root [data-ov-kpis]');
     await expect(page.locator('#economy-root [data-ov-kpis] > .eco-ov-kpi')).toHaveCount(4);
     await expect(page.locator('#economy-root [data-ov-group]')).toHaveCount(5);
