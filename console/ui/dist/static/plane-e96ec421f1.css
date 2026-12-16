@@ -2430,7 +2430,7 @@ html.pl .x-checkbox:where(:not(.k-check))[style*="primary-color"] {
   --x-checkbox-dark-border: var(--accent) !important;
 }
 
-html.pl .x-checkbox:where(:not(.k-check)) > div > div:first-child {
+html.pl .x-checkbox:where(:not(.k-check)) > div:not(.x-input-footer) > div:first-child {
   width: 18px;
   height: 18px;
   border-radius: 6px;
@@ -10415,6 +10415,25 @@ html.pl.dark .ik-detail-side {
   html.pl .ik-savebar-btns > * {
     flex: 1;
   }
+}
+
+html.pl .x-form label.x-checkbox:has(.x-input-footer p) {
+  display: block;
+  width: 100%;
+}
+
+html.pl .x-form label.x-checkbox .x-input-footer {
+  padding-inline-start: 24px;
+}
+
+html.pl .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+html.pl.dark :is(#main, [data-economy]) .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
+  color: var(--ink-2);
 }
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;

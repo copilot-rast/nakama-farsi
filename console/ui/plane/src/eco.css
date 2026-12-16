@@ -331,7 +331,7 @@ html.pl .x-checkbox:where(:not(.k-check))[style*="primary-color"] {
   --x-checkbox-dark-border: var(--accent) !important;
 }
 
-html.pl .x-checkbox:where(:not(.k-check)) > div > div:first-child {
+html.pl .x-checkbox:where(:not(.k-check)) > div:not(.x-input-footer) > div:first-child {
   width: 18px;
   height: 18px;
   border-radius: 6px;

@@ -4800,3 +4800,23 @@ html.pl.dark .ik-detail-side {
     flex: 1;
   }
 }
+
+html.pl .x-form label.x-checkbox:has(.x-input-footer p) {
+  display: block;
+  width: 100%;
+}
+
+html.pl .x-form label.x-checkbox .x-input-footer {
+  padding-inline-start: 24px;
+}
+
+html.pl .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+
+html.pl.dark :is(#main, [data-economy]) .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
+  color: var(--ink-2);
+}
+
