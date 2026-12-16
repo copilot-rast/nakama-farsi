@@ -3960,3 +3960,21 @@ html.pl div.fixed.inset-0 div.flex.gap-4.p-4.justify-end > button.x-button:not([
 html.pl .k-pt-preview[hidden] {
   display: none;
 }
+
+html.pl .x-tag:is([style*="#16a34a"], [style*="#22c55e"], [style*="#15803d"]) {
+  background: var(--tint-ok-bg) !important;
+  color: var(--tint-ok-fg) !important;
+  border-color: transparent !important;
+}
+
+html.pl .x-tag:is([style*="#dc2626"], [style*="#ef4444"], [style*="#b91c1c"]) {
+  background: var(--tint-bad-bg) !important;
+  color: var(--tint-bad-fg) !important;
+  border-color: transparent !important;
+}
+
+html.pl .x-tag:is([style*="#ca8a04"], [style*="#eab308"], [style*="#d97706"], [style*="#f59e0b"]) {
+  background: var(--tint-warn-bg) !important;
+  color: var(--tint-warn-fg) !important;
+  border-color: transparent !important;
+}
