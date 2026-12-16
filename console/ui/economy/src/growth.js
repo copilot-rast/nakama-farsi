@@ -23,11 +23,12 @@ function activityText(it) {
 }
 
 function activityWhat(it) {
-  return h('div', { class: 'flex items-start gap-2 min-w-0', 'data-activity': it.kind + ':' + it.action },
+  var link = activityLink(it);
+  return h('div', { class: 'k-act', 'data-activity': it.kind + ':' + it.action },
     h('span', { class: 'eco-act-icon eco-act-icon--' + it.kind }, icon(ACTIVITY_ICON[it.kind] || 'activity', 'h-4 w-4')),
-    h('div', { class: 'min-w-0' },
-      h('div', { class: 'flex items-center gap-2 flex-wrap' }, tag(t('act.' + it.kind), ACTIVITY_COLOR[it.kind]), activityLink(it)),
-      h('div', { class: 'text-sm', dir: 'auto', text: activityText(it) })));
+    h('div', { class: 'k-act-text' },
+      h('div', { class: 'k-act-main', dir: 'auto', text: activityText(it) }),
+      h('div', { class: 'k-act-sub' }, h('span', { 'data-activity-kind': it.kind, text: t('act.' + it.kind) }), link)));
 }
 
 function activityLink(it) {
@@ -41,7 +42,7 @@ function activityLink(it) {
 
 function activityWhere(it) {
   var parts = [];
-  if (it.country) parts.push(h('span', { class: 'font-mono text-xs', dir: 'ltr', text: it.country }));
+  if (it.country) parts.push(h('span', { class: 'k-act-country', title: it.country, text: typeof poCountry === 'function' ? poCountry(it.country) : it.country }));
   if (it.platform) parts.push(tag(has('pf.' + it.platform) ? t('pf.' + it.platform) : it.platform, 'secondary'));
   if (it.ip) parts.push(mono(it.ip));
   if (!parts.length) return h('span', { class: 'text-secondary-400', text: '—' });

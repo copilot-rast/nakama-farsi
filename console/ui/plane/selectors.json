@@ -394,7 +394,8 @@
       "classes": [
         "inset-y-0",
         "x-table",
-        "x-menu-item"
+        "x-menu-item",
+        "x-popover-container"
       ],
       "routes": [
         "#/players/00000000-0000-0000-0000-000000000000/storage"

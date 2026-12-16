@@ -149,7 +149,7 @@ var MESSAGES = {
     'nav.dev.area': "توسعه",
     'hub.tab.people.accounts': "حساب‌ها",
     'hub.tab.people.manage': "همهٔ بازیکنان",
-    'hub.tab.people.restrictions': "تعلیق و سکوت",
+    'hub.tab.people.restrictions': "تعلیق و بی‌صدا",
     'hub.tab.people.activity': "فعالیت",
     'hub.tab.people.overview': "نمای کلی",
     'nav.players-overview': "نمای کلی بازیکنان",
@@ -167,12 +167,13 @@ var MESSAGES = {
     'po.chart.desc': "هر ستون یک روز است؛ روی ستون بروید تا عددش را ببینید.",
     'po.chart.activePlayers': "فعال",
     'po.chart.newPlayers': "تازه\u200cوارد",
+    'po.chart.none.activePlayers': "در ۳۰ روز اخیر هیچ بازیکنی وارد بازی نشده.",
+    'po.chart.none.newPlayers': "در ۳۰ روز اخیر بازیکن تازه‌ای نیامده.",
     'po.reach.title': "بازیکنان فعال",
     'po.reach.desc': "بازیکن\u200cهایی که وارد بازی شده\u200cاند.",
     'po.reach.today': "امروز",
     'po.reach.week': "۷ روز اخیر",
     'po.reach.month': "۳۰ روز اخیر",
-    'po.reach.stick': "ماندگاری روزانه",
     'po.reach.new30': "تازه\u200cوارد در ۳۰ روز",
     'po.platforms.title': "پلتفرم\u200cها",
     'po.countries.title': "کشورها",
@@ -1993,16 +1994,16 @@ var MESSAGES = {
     'prp.action.warn.hint': 'بازیکن اخطار می‌گیرد و متن آن را در بازی می‌بیند.',
     'prp.action.mute.hint': 'بازیکن تا پایان مدت نمی‌تواند در گفتگو پیام بفرستد.',
     'prp.action.suspend.hint': 'بازیکن تا پایان مدت نمی‌تواند وارد بازی شود و همین حالا بیرون می‌رود.',
-    'pc.playerReportsN': '{n} گزارش بازیکن علیه او',
+    'pc.playerReportsN': 'گزارش‌های بازیکنان علیه او ({n})',
     'code.TEXT_REQUIRED': 'متنی بنویسید.',
     'code.INVALID_REPORT_STATUS': 'این وضعیت را این‌جا نمی‌شود گذاشت.',
     'code.TOO_MANY_NOTES': 'هر گزارش حداکثر پنجاه یادداشت دارد.',
     'nav.reports': 'گزارش‌ها',
-    'nav.restrictions': 'تعلیق و سکوت',
+    'nav.restrictions': 'تعلیق و بی‌صدا',
     'nav.chat-words': 'فیلتر کلمات',
     'desc.players': 'برچسب بازیکنان را ببینید، گروهی برچسب بزنید و بازیکنان معلق یا بی‌صدا را پیدا کنید.',
     'desc.reports': 'پیام‌هایی که بازیکنان گزارش کرده‌اند یا فیلتر علامت زده است.',
-    'desc.restrictions': 'همهٔ تعلیق‌ها، سکوت‌ها و اخطارها، با امکان برداشتن زودتر از موعد.',
+    'desc.restrictions': 'همهٔ تعلیق‌ها، بی‌صدا شدن‌ها و اخطارها، با امکان برداشتن زودتر از موعد.',
     'desc.chat-words': 'کلمه‌هایی که در گفتگو پنهان، رد یا برای بررسی علامت زده می‌شوند.',
     'desc.report-titles': 'دلیل‌هایی که بازیکن هنگام گزارش یک پیام انتخاب می‌کند.',
     'tab.report-titles': 'عنوان‌های گزارش',
@@ -2039,7 +2040,7 @@ var MESSAGES = {
     'rs.note.hint': 'برای همکاران؛ به بازیکن نشان داده نمی‌شود.',
     'rs.liftNote': 'چرا زودتر برداشته می‌شود؟',
     'rs.kind.suspend': 'تعلیق',
-    'rs.kind.mute': 'سکوت',
+    'rs.kind.mute': 'بی‌صدا',
     'rs.kind.warn': 'اخطار',
     'rs.status.active': 'فعال',
     'rs.status.expired': 'تمام شده',
@@ -2059,7 +2060,7 @@ var MESSAGES = {
     'rs.done.warn': 'اخطار برای {name} فرستاده شد.',
     'rs.lift': 'برداشتن',
     'rs.lift.suspend': 'برداشتن تعلیق',
-    'rs.lift.mute': 'برداشتن سکوت',
+    'rs.lift.mute': 'برداشتن بی‌صدایی',
     'rs.lift.text': 'محدودیت {name} همین حالا برداشته می‌شود.',
     'rs.lift.ok': 'بله، بردار',
     'rs.lifted': 'محدودیت برداشته شد.',
@@ -2279,7 +2280,7 @@ var MESSAGES = {
     'rp.seeRestriction': 'دیدن محدودیت',
     'rp.count.reports': '{n} گزارش',
     'rp.count.warn': '{n} اخطار',
-    'rp.count.mute': '{n} سکوت',
+    'rp.count.mute': '{n} بی‌صدا',
     'rp.count.suspend': '{n} تعلیق',
     'rp.decide': 'تصمیم',
     'rp.decision': 'نتیجه',
@@ -2356,8 +2357,8 @@ var MESSAGES = {
     'pc.phone': 'شمارهٔ موبایل',
     'pc.phone.none': 'ثبت نشده',
     'pc.history': 'سابقه',
-    'pc.historyN': '{n} مورد در سابقه',
-    'pc.reportsN': '{n} گزارش علیه او',
+    'pc.historyN': 'محدودیت‌های قبلی ({n})',
+    'pc.reportsN': 'گزارش‌های گفتگو علیه او ({n})',
     'pc.lastWarn': 'آخرین اخطار: {date}',
     'filter.tag': 'برچسب',
     'filter.kind': 'نوع',
@@ -7488,12 +7489,13 @@ var MESSAGES = {
     'po.chart.desc': "Each bar is one day; hover a bar to see its number.",
     'po.chart.activePlayers': "Active",
     'po.chart.newPlayers': "New",
+    'po.chart.none.activePlayers': "No player signed in during the last 30 days.",
+    'po.chart.none.newPlayers': "No new players in the last 30 days.",
     'po.reach.title': "Active players",
     'po.reach.desc': "Players who signed in.",
     'po.reach.today': "Today",
     'po.reach.week': "Last 7 days",
     'po.reach.month': "Last 30 days",
-    'po.reach.stick': "Daily stickiness",
     'po.reach.new30': "New in 30 days",
     'po.platforms.title': "Platforms",
     'po.countries.title': "Countries",
@@ -9314,7 +9316,7 @@ var MESSAGES = {
     'prp.action.warn.hint': 'The player gets a warning and sees its text in the game.',
     'prp.action.mute.hint': 'The player cannot send chat messages until the end.',
     'prp.action.suspend.hint': 'The player cannot sign in until the end and is signed out now.',
-    'pc.playerReportsN': '{n} player reports against them',
+    'pc.playerReportsN': 'Player reports against them ({n})',
     'code.TEXT_REQUIRED': 'Write some text.',
     'code.INVALID_REPORT_STATUS': 'This status cannot be set here.',
     'code.TOO_MANY_NOTES': 'A report keeps at most fifty notes.',
@@ -9677,8 +9679,8 @@ var MESSAGES = {
     'pc.phone': 'Phone number',
     'pc.phone.none': 'Not set',
     'pc.history': 'History',
-    'pc.historyN': '{n} items in history',
-    'pc.reportsN': '{n} reports against them',
+    'pc.historyN': 'Past restrictions ({n})',
+    'pc.reportsN': 'Chat reports against them ({n})',
     'pc.lastWarn': 'Last warning: {date}',
     'filter.tag': 'Tag',
     'filter.kind': 'Type',
@@ -21472,6 +21474,7 @@ function poChart(days, field) {
     if (days[i]) axis.appendChild(h('span', { text: i === days.length - 1 ? t('po.today') : poDayLabel(days[i].day) }));
   });
   box.appendChild(axis);
+  if (!days.some(function (d) { return Number(d[field]) > 0; })) box.appendChild(h('p', { class: 'k-po-chart-empty', text: t('po.chart.none.' + field) }));
   return box;
 }
 
@@ -21586,14 +21589,11 @@ function peopleOverviewPage(container) {
     seg.classList.add('k-seg--sm');
     seg.setAttribute('data-po-metric', '');
     var sum = days.reduce(function (a, x) { return a + (Number(x.newPlayers) || 0); }, 0);
-    var dau = Number(tt.activeToday) || 0;
-    var mau = Number(tt.active30) || 0;
     var reach = h('div', { class: 'k-po-reach' },
       poReach(t('po.reach.today'), tt.activeToday),
       poReach(t('po.reach.week'), tt.active7),
       poReach(t('po.reach.month'), tt.active30),
       h('div', { class: 'k-po-reach-foot' },
-        h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.stick')), h('b', { text: mau ? fmtNum(Math.round(dau / mau * 100)) + '%' : '–' })),
         h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.new30')), h('b', { text: poNum(sum) }))));
     body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
       kCard({ title: t('po.chart.title'), desc: t('po.chart.desc'), actions: seg, body: chartHost }),
@@ -25300,11 +25300,12 @@ function activityText(it) {
 }
 
 function activityWhat(it) {
-  return h('div', { class: 'flex items-start gap-2 min-w-0', 'data-activity': it.kind + ':' + it.action },
+  var link = activityLink(it);
+  return h('div', { class: 'k-act', 'data-activity': it.kind + ':' + it.action },
     h('span', { class: 'eco-act-icon eco-act-icon--' + it.kind }, icon(ACTIVITY_ICON[it.kind] || 'activity', 'h-4 w-4')),
-    h('div', { class: 'min-w-0' },
-      h('div', { class: 'flex items-center gap-2 flex-wrap' }, tag(t('act.' + it.kind), ACTIVITY_COLOR[it.kind]), activityLink(it)),
-      h('div', { class: 'text-sm', dir: 'auto', text: activityText(it) })));
+    h('div', { class: 'k-act-text' },
+      h('div', { class: 'k-act-main', dir: 'auto', text: activityText(it) }),
+      h('div', { class: 'k-act-sub' }, h('span', { 'data-activity-kind': it.kind, text: t('act.' + it.kind) }), link)));
 }
 
 function activityLink(it) {
@@ -25318,7 +25319,7 @@ function activityLink(it) {
 
 function activityWhere(it) {
   var parts = [];
-  if (it.country) parts.push(h('span', { class: 'font-mono text-xs', dir: 'ltr', text: it.country }));
+  if (it.country) parts.push(h('span', { class: 'k-act-country', title: it.country, text: typeof poCountry === 'function' ? poCountry(it.country) : it.country }));
   if (it.platform) parts.push(tag(has('pf.' + it.platform) ? t('pf.' + it.platform) : it.platform, 'secondary'));
   if (it.ip) parts.push(mono(it.ip));
   if (!parts.length) return h('span', { class: 'text-secondary-400', text: '—' });

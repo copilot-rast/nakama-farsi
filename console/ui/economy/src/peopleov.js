@@ -65,6 +65,7 @@ function poChart(days, field) {
     if (days[i]) axis.appendChild(h('span', { text: i === days.length - 1 ? t('po.today') : poDayLabel(days[i].day) }));
   });
   box.appendChild(axis);
+  if (!days.some(function (d) { return Number(d[field]) > 0; })) box.appendChild(h('p', { class: 'k-po-chart-empty', text: t('po.chart.none.' + field) }));
   return box;
 }
 
@@ -179,14 +180,11 @@ function peopleOverviewPage(container) {
     seg.classList.add('k-seg--sm');
     seg.setAttribute('data-po-metric', '');
     var sum = days.reduce(function (a, x) { return a + (Number(x.newPlayers) || 0); }, 0);
-    var dau = Number(tt.activeToday) || 0;
-    var mau = Number(tt.active30) || 0;
     var reach = h('div', { class: 'k-po-reach' },
       poReach(t('po.reach.today'), tt.activeToday),
       poReach(t('po.reach.week'), tt.active7),
       poReach(t('po.reach.month'), tt.active30),
       h('div', { class: 'k-po-reach-foot' },
-        h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.stick')), h('b', { text: mau ? fmtNum(Math.round(dau / mau * 100)) + '%' : '–' })),
         h('div', { class: 'k-po-reach-row' }, kLabel(t('po.reach.new30')), h('b', { text: poNum(sum) }))));
     body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
       kCard({ title: t('po.chart.title'), desc: t('po.chart.desc'), actions: seg, body: chartHost }),

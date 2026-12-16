@@ -125,7 +125,7 @@ test.describe('player reports: console review', () => {
     await expect(rows(page)).toHaveCount(2);
     await page.goto(page.url().split('#')[0] + '#/players/' + B.id);
     const link = page.locator('[data-player-mod] [data-player-reports-link]');
-    await expect(link).toContainText('۲ گزارش بازیکن علیه او');
+    await expect(link).toContainText('گزارش‌های بازیکنان علیه او (۲)');
   });
 });
 

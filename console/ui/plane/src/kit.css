@@ -3571,3 +3571,116 @@ html.pl .k-pe-adv-body {
 @media (max-width: 640px) {
   html.pl .k-pe-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] :is(.contents > .x-tooltip > button.x-button, > .absolute .x-popover > button.x-button) {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+  --x-button-bg: var(--surface) !important;
+  --x-button-dark-bg: var(--surface) !important;
+  --x-button-text: var(--ink-1) !important;
+  --x-button-dark-text: var(--ink-1) !important;
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] > .absolute .x-popover > button.x-button {
+  width: 32px;
+  padding: 0;
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] :is(.contents > .x-tooltip > button.x-button, > .absolute .x-popover > button.x-button):hover {
+  background: var(--hover);
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] .text-primary-500 {
+  color: var(--ink-3) !important;
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] .text-primary-500 svg {
+  color: var(--pos);
+}
+
+html.pl .k-po-chart-empty {
+  position: absolute;
+  inset: 0 0 28px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+html.pl .k-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+html.pl .k-act .eco-act-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+html.pl .k-act-text {
+  display: grid;
+  min-width: 0;
+}
+
+html.pl .k-act-main {
+  overflow: hidden;
+  color: var(--ink-1);
+  font-size: 13px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.pl .k-act-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-3);
+}
+
+html.pl .k-act-sub .eco-link {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.pl .k-act-country {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+html.pl .v-popper__popper .x-popover-container {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.pl .v-popper__popper .v-popper__inner {
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-1), 0 12px 32px -8px rgb(0 0 0 / .25);
+}
+
+html.pl.dark .v-popper__popper .v-popper__inner {
+  box-shadow: 0 0 0 1px var(--line-1), 0 12px 32px -8px rgb(0 0 0 / .6);
+}

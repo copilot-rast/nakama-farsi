@@ -119,6 +119,20 @@ html.pl {
   --lift-shadow: 0 0 #0000;
 }
 
+html.pl {
+  --secondary-color-50: 250, 250, 250;
+  --secondary-color-100: 244, 244, 245;
+  --secondary-color-200: 228, 228, 231;
+  --secondary-color-300: 212, 212, 216;
+  --secondary-color-400: 161, 161, 170;
+  --secondary-color-500: 113, 113, 122;
+  --secondary-color-600: 82, 82, 91;
+  --secondary-color-700: 63, 63, 70;
+  --secondary-color-800: 39, 39, 42;
+  --secondary-color-900: 27, 27, 30;
+  --secondary-color-950: 12, 12, 14;
+}
+
 html.pl[dir="ltr"] {
   --dir: 1;
 }
