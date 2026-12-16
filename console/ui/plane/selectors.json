@@ -372,6 +372,18 @@
         "#/players/00000000-0000-0000-0000-000000000000/payments"
       ],
       "min": 1
+    },
+    {
+      "id": "native-drawer",
+      "what": "native view drawers (no .x-form) shown as centered modals; their close button wrapper",
+      "selector": "div.fixed.inset-0.flex.justify-end > .relative.flex.flex-col.shadow-lg",
+      "classes": [
+        "absolute!",
+        "shadow-lg",
+        "h-screen"
+      ],
+      "routes": [],
+      "min": 0
     }
   ]
 }

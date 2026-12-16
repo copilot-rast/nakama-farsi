@@ -459,3 +459,38 @@ function kDialog(o) {
     ok.focus();
   });
 }
+
+var kModalSeq = 0;
+
+function kModal(o) {
+  kModalSeq += 1;
+  var tid = 'k-modal-t' + kModalSeq;
+  var done = false;
+  var back = h('div', { class: 'k-scrim' });
+  var closeBtn = kButton({ variant: 'ghost', size: 'sm', icon: 'close', title: o.closeLabel || '', onclick: function () { close(); } });
+  var body = h('div', { class: 'k-modal-body' }, o.body || null);
+  var foot = o.foot ? h('div', { class: 'k-modal-foot' }, o.foot) : null;
+  var box = h('div', { class: 'k-modal' + (o.wide ? ' k-modal--wide' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid },
+    h('div', { class: 'k-modal-head' },
+      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', id: tid, text: o.title }), o.desc ? h('p', { class: 'k-modal-desc', text: o.desc }) : null),
+      closeBtn),
+    body, foot);
+  var root = h('div', { class: 'k-layer', 'data-economy': 'dialog', 'data-k-modal': o.id || '', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, back, h('div', { class: 'k-dialog-holder' }, box));
+  var prev = document.activeElement;
+  function esc(e) { if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.k-pop-layer')) { e.preventDefault(); e.stopPropagation(); close(); } }
+  function close() {
+    if (done) return;
+    done = true;
+    document.removeEventListener('keydown', esc, true);
+    root.classList.add('k-leave');
+    setTimeout(function () { root.remove(); }, kCalm() ? 0 : 160);
+    if (prev && prev.isConnected) { try { prev.focus({ preventScroll: true }); } catch (e) { prev = null; } }
+    if (o.onclose) o.onclose();
+  }
+  root.addEventListener('mousedown', function (e) { if (e.target === back || e.target.classList.contains('k-dialog-holder')) close(); });
+  document.addEventListener('keydown', esc, true);
+  document.body.appendChild(root);
+  var first = body.querySelector('input:not([type=hidden]), textarea, select, button');
+  (first || closeBtn).focus({ preventScroll: true });
+  return { close: close, root: root, body: body, box: box };
+}

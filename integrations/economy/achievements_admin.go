@@ -288,6 +288,7 @@ func (s *service) achievementConsoleRoutes() []consoleRoute {
 		{consolePrefix + "/users/{userId}/achievements", http.MethodPost, s.consoleUserAchievementGive},
 		{consolePrefix + "/users/{userId}/achievements/{achievementId}", http.MethodDelete, s.consoleUserAchievementRevoke},
 		{consolePrefix + "/users/{userId}/achievements/{achievementId}/claim", http.MethodPost, s.consoleUserAchievementClaim},
+		{consolePrefix + "/users/{userId}/wallet", http.MethodPost, s.consoleUserWalletChange},
 	}
 }
 

@@ -13,7 +13,7 @@ function refLabel(item) {
 function textInput(value, opts) {
   opts = opts || {};
   var el = h(opts.multiline ? 'textarea' : 'input', {
-    class: INPUT_MD + (opts.mono ? ' font-mono text-sm' : '') + (opts.multiline ? ' eco-textarea' : ''),
+    class: INPUT_MD + (opts.mono ? ' font-mono text-sm' : '') + (opts.multiline ? ' k-textarea eco-textarea' : ''),
     type: opts.multiline ? null : 'text',
     dir: opts.ltr ? 'ltr' : 'auto',
     'data-ltr': opts.ltr ? '' : null,
