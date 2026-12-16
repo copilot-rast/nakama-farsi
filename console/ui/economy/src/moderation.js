@@ -163,43 +163,41 @@ function restrictionForm(kind, opts) {
 function formDialog(opts) {
   return new Promise(function (resolve) {
     var done = false;
-    var top = h('div', {});
+    var top = h('div', { class: 'k-modal-alert' });
     function finish(v) {
       if (done) return;
       done = true;
-      root.remove();
       document.removeEventListener('keydown', esc, true);
+      root.classList.add('k-leave');
+      setTimeout(function () { root.remove(); }, kCalm() ? 0 : 160);
       resolve(v);
     }
     function esc(e) {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(null); return; }
+      if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) { e.preventDefault(); e.stopPropagation(); finish(null); return; }
       if (e.key === 'Tab') trapTab(e, box);
     }
-    var ok = button({ variant: opts.danger ? 'dangerSolid' : 'primary', size: 'footer', label: opts.ok, onclick: function () { submit(); } });
+    var ok = kButton({ variant: opts.danger ? 'danger' : 'primary', label: opts.ok, onclick: function () { submit(); } });
     ok.setAttribute('data-dialog-ok', '');
     function submit() {
       clear(top);
       if (opts.validate && !opts.validate()) return;
-      setBusy(ok, true, t('saving'));
+      ok.busy(true, t('saving'));
       opts.submit().then(function (res) { finish(res || true); }, function (err) {
-        setBusy(ok, false);
-        if (!opts.showError || !opts.showError(err)) top.appendChild(h('div', { class: 'mb-4' }, notice('error', errorText(err))));
+        ok.busy(false);
+        if (!opts.showError || !opts.showError(err)) top.appendChild(notice('error', errorText(err)));
       });
     }
-    var box = h('div', { class: 'relative w-full eco-dialog eco-dialog--form bg-white dark:bg-secondary-900 rounded-md shadow-lg overflow-hidden flex flex-col', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title, 'data-form-dialog': opts.id || '' },
-      h('div', { class: 'p-6 overflow-y-auto' },
-        h('div', { class: 'flex gap-3 mb-4' },
-          h('div', { class: 'shrink-0 ' + (opts.danger ? 'text-error-600 dark:text-error-400' : 'eco-selected') }, icon(opts.icon || 'alert', 'h-6 w-6')),
-          h('div', { class: 'min-w-0' },
-            h('h2', { class: 'text-lg font-semibold mb-1', text: opts.title }),
-            opts.text ? h('p', { class: 'text-sm text-secondary-600 dark:text-secondary-300', text: opts.text }) : null)),
-        top, opts.body),
-      h('div', { class: 'flex gap-3 justify-end bg-secondary-50 dark:bg-secondary-800 px-6 py-3' },
-        button({ variant: 'ghost', size: 'footer', label: t('cancel'), onclick: function () { finish(null); } }), ok));
-    var holder = h('div', { class: 'fixed z-[70] inset-0 flex items-center justify-center p-4' }, box);
-    holder.addEventListener('mousedown', function (e) { if (e.target === holder) finish(null); });
-    var root = h('div', { 'data-economy': 'dialog', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      h('div', { class: 'fixed z-[70] inset-0 opacity-60 dark:opacity-70 dark:bg-black bg-secondary-900' }), holder);
+    var tid = 'k-fd-' + (opts.id || 'form');
+    var box = h('div', { class: 'k-modal eco-dialog eco-dialog--form', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid, 'data-form-dialog': opts.id || '' },
+      h('div', { class: 'k-modal-head' },
+        h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', id: tid, text: opts.title }), opts.text ? h('p', { class: 'k-modal-desc', text: opts.text }) : null),
+        kButton({ variant: 'ghost', size: 'sm', icon: 'close', title: t('close'), onclick: function () { finish(null); } })),
+      h('div', { class: 'k-modal-body' }, top, opts.body),
+      h('div', { class: 'k-modal-foot' }, kButton({ variant: 'secondary', label: t('cancel'), onclick: function () { finish(null); } }), ok));
+    var holder = h('div', { class: 'k-dialog-holder' }, box);
+    var back = h('div', { class: 'k-scrim' });
+    var root = h('div', { class: 'k-layer', 'data-economy': 'dialog', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, back, holder);
+    root.addEventListener('mousedown', function (e) { if (e.target === holder || e.target === back) finish(null); });
     document.body.appendChild(root);
     document.addEventListener('keydown', esc, true);
     var first = box.querySelector('[data-duration] button, textarea, input');

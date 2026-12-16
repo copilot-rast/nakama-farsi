@@ -3169,3 +3169,105 @@ html.pl .k-pt-preview--bad {
   background: var(--tint-bad-bg);
   color: var(--tint-bad-fg);
 }
+
+html.pl :is(#main, [data-economy], .x-modal, div.fixed.inset-0.flex.justify-end) :is(input.appearance-none, select.appearance-none) {
+  height: 36px;
+  min-height: 36px;
+  padding-block: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: none;
+}
+
+html.pl :is(#main, [data-economy], .x-modal, div.fixed.inset-0.flex.justify-end) textarea.appearance-none {
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--ink-1);
+  font-size: 14px;
+  line-height: 22px;
+  box-shadow: none;
+}
+
+html.pl :is(#main, [data-economy], .x-modal, div.fixed.inset-0.flex.justify-end) :is(input.appearance-none, select.appearance-none, textarea.appearance-none):focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html.pl :is(#main, .x-modal, div.fixed.inset-0.flex.justify-end) .x-select .x-popover > div.w-full.border {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding-block: 0;
+  padding-inline: 12px 36px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease);
+}
+
+html.pl :is(#main, .x-modal, div.fixed.inset-0.flex.justify-end) .x-select .x-popover > div.w-full.border:hover {
+  border-color: color-mix(in srgb, var(--ink-3) 45%, var(--line-2));
+}
+
+html.pl :is(#main, .x-modal, div.fixed.inset-0.flex.justify-end) .x-select .x-popover > div.w-full.border :is(.text-secondary-400, .text-secondary-500) {
+  color: var(--ink-3);
+}
+
+html.pl :is(#main, .x-modal, div.fixed.inset-0.flex.justify-end) .x-select > .relative > .absolute.inset-y-0 {
+  inset-inline: auto 0;
+  padding-inline: 10px;
+  color: var(--ink-3);
+}
+
+html.pl :is(#main, .x-modal, div.fixed.inset-0.flex.justify-end) .x-select > .relative > .absolute.inset-y-0 svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .v-popper__popper .x-menu-item {
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  background: transparent !important;
+  color: var(--ink-1);
+  font-size: 14px;
+  transition: background-color 120ms var(--ease);
+}
+
+html.pl .v-popper__popper .x-menu-item:hover,
+html.pl .v-popper__popper .x-menu-item:focus-visible,
+html.pl .v-popper__popper .x-menu-item[aria-selected="true"],
+html.pl .v-popper__popper .x-menu-item[data-highlighted] {
+  background: var(--hover) !important;
+  outline: none;
+}
+
+html.pl .v-popper__popper :is(input.appearance-none, input) {
+  height: 32px;
+  min-height: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: 13px;
+}
+
+html.pl .k-modal-alert:empty {
+  display: none;
+}
+
+html.pl .k-modal-alert {
+  margin-bottom: 16px;
+}

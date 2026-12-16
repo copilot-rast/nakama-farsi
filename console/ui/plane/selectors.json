@@ -384,6 +384,20 @@
       ],
       "routes": [],
       "min": 0
+    },
+    {
+      "id": "native-fields",
+      "what": "native x-select trigger and chevron, x-table wrapper restyled as kit field and table",
+      "selector": "#main .x-select .x-popover > div.w-full.border, #main .x-table",
+      "classes": [
+        "inset-y-0",
+        "x-table",
+        "x-menu-item"
+      ],
+      "routes": [
+        "#/players/00000000-0000-0000-0000-000000000000/storage"
+      ],
+      "min": 1
     }
   ]
 }
