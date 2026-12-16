@@ -388,6 +388,7 @@ function nativeTweaks() {
   playerHead();
   playerTabs();
   playerSections();
+  playerEditButton();
   playerModCard();
   playerProgressCard();
   playerActivityCard();

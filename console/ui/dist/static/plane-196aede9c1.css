@@ -9138,6 +9138,41 @@ html.pl[data-pl-route="players-detail"] #main aside.w-65 .border-dashed button.x
   --x-button-text: var(--ink-1) !important;
   --x-button-dark-text: var(--ink-1) !important;
 }
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] > .x-tooltip.inline-block {
+  display: none;
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] > .text-xs.text-primary-500 {
+  color: var(--ink-3);
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] > .text-xs.text-primary-500 svg {
+  color: var(--pos);
+}
+
+html.pl[data-pl-route="players-detail"] [data-player-actions] {
+  align-items: center;
+  gap: 8px;
+}
+
+html.pl .k-pe-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html.pl .k-pe-row .k-field {
+  margin: 0;
+}
+
+html.pl .k-pe-adv-body {
+  padding: 12px;
+}
+
+@media (max-width: 640px) {
+  html.pl .k-pe-row { grid-template-columns: minmax(0, 1fr); }
+}
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;
 }

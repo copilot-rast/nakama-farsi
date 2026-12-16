@@ -2098,6 +2098,17 @@ var MESSAGES = {
     'pl.suspendedUntil': 'معلق تا {date}',
     'pl.mutedUntil': 'بی‌صدا تا {date}',
     'pl.ok': 'بدون محدودیت',
+    'pe.edit': "ویرایش",
+    'pe.title': "ویرایش اطلاعات بازیکن",
+    'pe.desc': "این‌ها در بازی برای بازیکن و دیگران دیده می‌شود.",
+    'pe.username.hint': "فقط حروف انگلیسی، عدد، نقطه و خط زیر؛ باید یکتا باشد.",
+    'pe.username.required': "نام کاربری را بنویسید.",
+    'pe.avatar': "نشانی تصویر پروفایل",
+    'pe.advanced': "تنظیمات پیشرفته (برای تیم فنی)",
+    'pe.meta': "داده‌های اضافهٔ حساب",
+    'pe.meta.hint': "فقط اگر تیم فنی خواسته تغییر دهید؛ قالب JSON.",
+    'pe.meta.bad': "این متن JSON درستی نیست.",
+    'pe.saved': "اطلاعات بازیکن ذخیره شد.",
     'pa.title': "اطلاعات حساب",
     'pa.desc': "مشخصات حساب و راه‌هایی که بازیکن با آن وارد بازی می‌شود.",
     'pa.none': "ثبت نشده",
@@ -9408,6 +9419,17 @@ var MESSAGES = {
     'pl.suspendedUntil': 'Suspended until {date}',
     'pl.mutedUntil': 'Muted until {date}',
     'pl.ok': 'No restrictions',
+    'pe.edit': "Edit",
+    'pe.title': "Edit player details",
+    'pe.desc': "These are shown in the game to the player and others.",
+    'pe.username.hint': "English letters, numbers, dots and underscores only; must be unique.",
+    'pe.username.required': "Write a username.",
+    'pe.avatar': "Profile picture URL",
+    'pe.advanced': "Advanced settings (for the tech team)",
+    'pe.meta': "Extra account data",
+    'pe.meta.hint': "Only change it if the tech team asks; JSON format.",
+    'pe.meta.bad': "This text is not valid JSON.",
+    'pe.saved': "Player details saved.",
     'pa.title': "Account details",
     'pa.desc': "Account facts and the ways this player signs in.",
     'pa.none': "Not set",
@@ -22138,6 +22160,70 @@ function playerAccountCard(id, grid) {
     if (Object.keys(meta).length) card.body.appendChild(ptTech({ metadata: meta }));
   }
   if (existing) existing.replaceWith(card); else grid.appendChild(card);
+}
+
+function playerEditOpen(id) {
+  Promise.all([freshLanguages(), consoleApi('GET', '/account/' + encodeURIComponent(id))]).then(function (r) {
+    var u = (r[1].account && r[1].account.user) || {};
+    var f = {};
+    function text(name, value, attrs) { f[name] = kInput(Object.assign({ value: value || '' }, attrs || {})); return f[name]; }
+    var codes = LANGS.items.map(function (l) { return l.code; });
+    if (u.lang_tag && codes.indexOf(u.lang_tag) === -1) codes.push(u.lang_tag);
+    var lang = kSelect([{ value: '', label: t('pa.none') }].concat(codes.map(function (c) { return { value: c, label: langName(c) }; })), u.lang_tag || '', null, { 'aria-label': t('pt.notif.lang') });
+    var meta = kTextarea({ rows: 6, dir: 'ltr', class: 'k-input k-textarea k-mono', spellcheck: 'false' });
+    meta.value = JSON.stringify(ptJson(u.metadata), null, 2);
+    var fields = {
+      username: kField({ label: t('pa.username'), control: text('username', u.username, { dir: 'ltr' }), hint: t('pe.username.hint') }),
+      display: kField({ label: t('pa.displayName'), optional: t('optional'), control: text('display', u.display_name) }),
+      lang: kField({ label: t('pt.notif.lang'), control: lang }),
+      tz: kField({ label: t('pa.timezone'), optional: t('optional'), control: text('tz', u.timezone, { dir: 'ltr', placeholder: 'Asia/Tehran' }) }),
+      loc: kField({ label: t('pa.location'), optional: t('optional'), control: text('loc', u.location) }),
+      avatar: kField({ label: t('pe.avatar'), optional: t('optional'), control: text('avatar', u.avatar_url, { dir: 'ltr', placeholder: 'https://' }) }),
+      meta: kField({ label: t('pe.meta'), control: meta, hint: t('pe.meta.hint') })
+    };
+    var adv = h('details', { class: 'k-pt-tech k-pe-adv' }, h('summary', {}, kIcon('code'), kLabel(t('pe.advanced'))), h('div', { class: 'k-pe-adv-body' }, fields.meta));
+    var save = kButton({ variant: 'primary', label: t('save'), onclick: function () {
+      var name = f.username.value.trim();
+      if (!name) { fields.username.setError(t('pe.username.required')); f.username.focus(); return; }
+      var md;
+      try { md = JSON.parse(meta.value || '{}'); if (!md || typeof md !== 'object' || Array.isArray(md)) throw new Error('x'); } catch (e) { adv.open = true; fields.meta.setError(t('pe.meta.bad')); return; }
+      save.busy(true, t('saving'));
+      consoleApi('POST', '/account/' + encodeURIComponent(id), {
+        username: name, display_name: f.display.value.trim(), lang_tag: lang.value || '', timezone: f.tz.value.trim(),
+        location: f.loc.value.trim(), avatar_url: f.avatar.value.trim(), metadata: JSON.stringify(md)
+      }).then(function () {
+        m.close();
+        toast('success', t('pe.saved'));
+        PA.at = 0;
+        PLAYER_HEAD.data = null;
+        PLAYER_HEAD.at = 0;
+        if (PLAYER_CARD.id === id) PLAYER_CARD.at = 0;
+        schedule();
+      }, function (err) { save.busy(false); fields.username.setError(errorText(err)); });
+    } });
+    var m = kModal({ id: 'player-edit', title: t('pe.title'), desc: t('pe.desc'), closeLabel: t('close'),
+      body: h('div', { class: 'k-pt-form' },
+        h('div', { class: 'k-pe-row' }, fields.username, fields.display),
+        h('div', { class: 'k-pe-row' }, fields.lang, fields.tz),
+        h('div', { class: 'k-pe-row' }, fields.loc, fields.avatar),
+        adv),
+      foot: [kButton({ variant: 'secondary', label: t('cancel'), onclick: function () { m.close(); } }), save] });
+  }, function (err) { toast('error', errorText(err)); });
+}
+
+function playerEditButton() {
+  var id = playerHeadRoute();
+  var acts = id ? document.querySelector('#main > main div.mb-4.relative > div.flex > div.justify-end') : null;
+  var mine = document.querySelector('[data-player-edit]');
+  if (!acts || !aclCan('ACCOUNT', 1)) { if (mine) mine.remove(); return; }
+  acts.setAttribute('data-player-actions', '');
+  if (mine && mine.parentNode === acts && mine.getAttribute('data-id') === id) return;
+  if (mine) mine.remove();
+  var b = kButton({ variant: 'secondary', size: 'sm', icon: 'edit', label: t('pe.edit'), onclick: function () { playerEditOpen(id); } });
+  b.setAttribute('data-player-edit', '');
+  b.setAttribute('data-id', id);
+  var menu = acts.querySelector(':scope > .absolute');
+  acts.insertBefore(b, menu || null);
 }
 
 ICONS['event-types'] = '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>';
@@ -38446,6 +38532,7 @@ function nativeTweaks() {
   playerHead();
   playerTabs();
   playerSections();
+  playerEditButton();
   playerModCard();
   playerProgressCard();
   playerActivityCard();
