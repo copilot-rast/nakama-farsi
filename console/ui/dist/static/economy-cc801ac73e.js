@@ -21325,7 +21325,7 @@ function playerHead() {
     PLAYER_HEAD.loading = true;
     baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
       if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
-    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404) PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404 && id !== '00000000-0000-0000-0000-000000000000') PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
   }
   var host = id ? document.querySelector('#main > main div.mb-4.relative > div.flex > div.flex.items-center.gap-1 > div.flex.gap-4.items-center') : null;
   var mine = document.querySelector('[data-player-head]');
@@ -21336,7 +21336,7 @@ function playerHead() {
     PLAYER_HEAD.loading = true;
     baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
       if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
-    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404) PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404 && id !== '00000000-0000-0000-0000-000000000000') PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
   }
   var p = PLAYER_HEAD.data;
   var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.username, p.displayName, p.banned, p.suspension && p.suspension.endsAt, p.mute && p.mute.endsAt, p.createTime]) : '');

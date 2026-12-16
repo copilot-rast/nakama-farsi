@@ -2741,7 +2741,7 @@ html.pl .pl-ps-row {
 
   html.pl div.fixed.inset-0.flex.justify-end > :is(.x-form, .relative.flex.flex-col.shadow-lg) {
     width: 100%;
-    max-width: 720px;
+    max-width: 680px;
     height: auto;
     max-height: min(880px, calc(100vh - 64px));
     border: 0;
@@ -3839,4 +3839,54 @@ html.pl .k-missing {
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line-1);
+}
+
+html.pl #main aside.w-65 .rounded-md.bg-primary-100 {
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  padding-inline-end: 36px;
+  border-radius: 10px;
+  background: var(--well) !important;
+  box-shadow: inset 0 0 0 1px var(--line-1);
+  color: var(--ink-1);
+}
+
+html.pl #main aside.w-65 .rounded-md.bg-primary-100 pre {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--ink-1);
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+html.pl #main aside.w-65 .relative > .absolute.top-0\.5 {
+  top: 6px;
+  inset-inline: auto 6px;
+  margin: 0;
+}
+
+html.pl #main aside.w-65 .relative > .absolute.top-0\.5 button.x-button {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  box-shadow: none;
+}
+
+html.pl #main aside.w-65 .relative > .absolute.top-0\.5 button.x-button:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl #main aside.w-65 .relative > .flex.justify-between.text-xs {
+  padding-inline: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
 }

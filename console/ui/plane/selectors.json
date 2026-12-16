@@ -353,7 +353,9 @@
         "gap-1",
         "mt-2",
         "text-base",
-        "min-w-0"
+        "min-w-0",
+        "bg-primary-100",
+        "top-0.5"
       ],
       "routes": [
         "#/players/00000000-0000-0000-0000-000000000000"
