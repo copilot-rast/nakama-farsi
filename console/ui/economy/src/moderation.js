@@ -297,11 +297,11 @@ LISTS.players = {
     { label: 'col.player', render: function (it) {
       return h('div', { class: 'min-w-0' },
         h('div', { class: 'font-medium truncate', text: it.displayName || it.username }),
-        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', text: it.username }) : null, mono(String(it.id).slice(0, 8))));
+        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', dir: 'ltr', text: '@' + it.username }) : null, mono(String(it.id).slice(0, 8))));
     }, skeleton: '50%' },
-    { label: 'col.tags', render: function (it) { return playerTags(it.tags, 4); }, skeleton: '40%' },
+    { label: 'col.tags', render: function (it) { return (it.tags || []).length ? playerTags(it.tags, 4) : h('span', { class: 'text-secondary-400', text: '—' }); }, skeleton: '40%' },
     { label: 'col.status', render: playerStatus, width: 220 },
-    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 },
+    { label: 'col.joined', render: function (it) { return dateCell(it.createTime); }, width: 170 },
     { label: 'col.actions', render: playerRowMenu, width: 56 }
   ]
 };

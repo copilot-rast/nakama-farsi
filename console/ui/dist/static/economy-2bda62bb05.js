@@ -585,7 +585,7 @@ var MESSAGES = {
     'pc.kind.email': 'ایمیل و رمز',
     'f.pc.kind': 'ساخت با',
     'f.pc.phone': 'شمارهٔ موبایل',
-    'f.pc.phone.hint': 'مثل ۰۹۱۲۱۲۳۴۵۶۷ یا با کد کشور مثل +971501234567',
+    'f.pc.phone.hint': 'مثل ۰۹۱۲۱۲۳۴۵۶۷ یا با کد کشور مثل ‎+۹۷۱۵۰۱۲۳۴۵۶۷',
     'f.pc.email': 'ایمیل',
     'f.pc.password': 'رمز',
     'f.pc.password.hint': '۸ تا ۱۲۸ حرف؛ به بازیکن بدهید',
@@ -794,6 +794,7 @@ var MESSAGES = {
     'col.expire': 'پایان اعتبار',
     'col.updated': 'به‌روزرسانی',
     'col.created': 'زمان',
+    'col.joined': 'تاریخ عضویت',
     'col.user': 'کاربر',
     'col.product': 'محصول',
     'col.method': 'روش',
@@ -2184,7 +2185,7 @@ var MESSAGES = {
     'pt.wallet.edit': "تغییر موجودی",
     'pt.wallet.edit.desc': "موجودی یک ارز را زیاد یا کم کنید یا عدد دقیقش را بگذارید.",
     'pt.wallet.currency': "ارز",
-    'pt.wallet.mode': "کار",
+    'pt.wallet.mode': "نوع تغییر",
     'pt.wallet.add': "افزودن",
     'pt.wallet.sub': "کم کردن",
     'pt.wallet.set': "گذاشتن عدد دقیق",
@@ -2374,7 +2375,7 @@ var MESSAGES = {
     'col.tags': 'برچسب‌ها',
     'col.kind': 'نوع',
     'col.reason': 'دلیل',
-    'col.by': 'به دست',
+    'col.by': 'انجام‌دهنده',
     'col.message': 'پیام',
     'col.reporter': 'گزارش‌دهنده',
     'col.word': 'کلمه',
@@ -3428,7 +3429,7 @@ var MESSAGES = {
     'act.config.changed': "پیکربندی بازی برایش عوض شد: {variants}",
     'act.actor.player': "خود بازیکن",
     'act.actor.system': "سیستم",
-    'act.actor.console': "کنسول ({name})",
+    'act.actor.console': "مدیر ({name})",
     'act.open': "باز کردن",
     'act.all': "همهٔ فعالیت‌ها",
     'act.card': "فعالیت اخیر",
@@ -8120,6 +8121,7 @@ var MESSAGES = {
     'col.expire': 'Expires',
     'col.updated': 'Updated',
     'col.created': 'Time',
+    'col.joined': 'Joined',
     'col.user': 'User',
     'col.product': 'Product',
     'col.method': 'Method',
@@ -9510,7 +9512,7 @@ var MESSAGES = {
     'pt.wallet.edit': "Change balance",
     'pt.wallet.edit.desc': "Add to or take from one currency, or set its exact amount.",
     'pt.wallet.currency': "Currency",
-    'pt.wallet.mode': "Action",
+    'pt.wallet.mode': "Change type",
     'pt.wallet.add': "Add",
     'pt.wallet.sub': "Take away",
     'pt.wallet.set': "Set exact amount",
@@ -9700,7 +9702,7 @@ var MESSAGES = {
     'col.tags': 'Tags',
     'col.kind': 'Type',
     'col.reason': 'Reason',
-    'col.by': 'By',
+    'col.by': 'Done by',
     'col.message': 'Message',
     'col.reporter': 'Reporter',
     'col.word': 'Word',
@@ -10754,7 +10756,7 @@ var MESSAGES = {
     'act.config.changed': "Game config changed for them: {variants}",
     'act.actor.player': "The player",
     'act.actor.system': "System",
-    'act.actor.console': "Console ({name})",
+    'act.actor.console': "Admin ({name})",
     'act.open': "Open",
     'act.all': "All activity",
     'act.card': "Recent activity",
@@ -20594,11 +20596,11 @@ LISTS.players = {
     { label: 'col.player', render: function (it) {
       return h('div', { class: 'min-w-0' },
         h('div', { class: 'font-medium truncate', text: it.displayName || it.username }),
-        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', text: it.username }) : null, mono(String(it.id).slice(0, 8))));
+        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', dir: 'ltr', text: '@' + it.username }) : null, mono(String(it.id).slice(0, 8))));
     }, skeleton: '50%' },
-    { label: 'col.tags', render: function (it) { return playerTags(it.tags, 4); }, skeleton: '40%' },
+    { label: 'col.tags', render: function (it) { return (it.tags || []).length ? playerTags(it.tags, 4) : h('span', { class: 'text-secondary-400', text: '—' }); }, skeleton: '40%' },
     { label: 'col.status', render: playerStatus, width: 220 },
-    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 },
+    { label: 'col.joined', render: function (it) { return dateCell(it.createTime); }, width: 170 },
     { label: 'col.actions', render: playerRowMenu, width: 56 }
   ]
 };
@@ -21448,7 +21450,8 @@ function poDelta(today, prev) {
   prev = Number(prev) || 0;
   if (!prev) return null;
   var pct = Math.round((today - prev) / prev * 100);
-  return { dir: pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat', text: (pct > 0 ? '+' : pct < 0 ? '−' : '') + fmtNum(Math.abs(pct)) + '%' };
+  if (!pct) return null;
+  return { dir: pct > 0 ? 'up' : 'down', text: (pct > 0 ? '+' : '−') + fmtNum(Math.abs(pct)) + ovPct() };
 }
 
 function poCountry(code) {
@@ -21526,7 +21529,7 @@ function poShares(list, label, icon) {
     box.appendChild(h('li', { class: 'k-po-share', style: '--w:' + (n / max).toFixed(4) + ';--i:' + i },
       h('div', { class: 'k-po-share-row' },
         h('span', { class: 'k-po-share-name' }, icon ? kIcon(icon(x.key)) : null, kLabel(label(x.key))),
-        h('span', { class: 'k-po-share-num' }, h('b', { text: poNum(n) }), h('span', { text: fmtNum(Math.round(n / total * 100)) + '%' }))),
+        h('span', { class: 'k-po-share-num' }, h('b', { text: poNum(n) }), h('span', { text: fmtNum(Math.round(n / total * 100)) + ovPct() }))),
       h('span', { class: 'k-po-share-track' }, h('span', { class: 'k-po-share-fill' }))));
   });
   return box;
@@ -21535,7 +21538,7 @@ function poShares(list, label, icon) {
 function poSafety(tt) {
   var rows = [
     { key: 'suspended', icon: 'ban', tone: 'bad', n: tt.suspended, href: hashFor('restrictions', null, { kind: 'suspend', status: 'active' }) },
-    { key: 'muted', icon: 'lock', tone: 'warn', n: tt.muted, href: hashFor('restrictions', null, { kind: 'mute', status: 'active' }) },
+    { key: 'muted', icon: 'micoff', tone: 'warn', n: tt.muted, href: hashFor('restrictions', null, { kind: 'mute', status: 'active' }) },
     { key: 'warned30', icon: 'warn', tone: 'mute', n: tt.warned30, href: hashFor('restrictions', null, { kind: 'warn' }) },
     { key: 'openReports', icon: 'flag', tone: 'info', n: tt.openReports, href: pageAllowed('player-reports') ? hashFor('player-reports') : null },
     { key: 'pendingDeletions', icon: 'trash', tone: 'mute', n: tt.pendingDeletions, href: null }
@@ -21791,6 +21794,7 @@ function ptWalletEdit(id, wallet, after) {
   }
   function paint() {
     var cur = Number(wallet[state.key]) || 0;
+    preview.hidden = !String(state.amount).trim();
     clear(preview).appendChild(kLabel(t('pt.wallet.preview', { name: ptCurName(state.key), from: ptAmount(cur), to: ptAmount(next()) })));
     preview.classList.toggle('k-pt-preview--bad', next() < 0);
   }
@@ -21879,7 +21883,8 @@ function ptWalletBuild(box, id) {
     state.items = null;
     state.err = null;
     paintLedger();
-    consoleApi('GET', '/account/' + encodeURIComponent(id) + '/wallet' + qs({ limit: 20, cursor: state.cursor })).then(function (r) {
+    Promise.all([consoleApi('GET', '/account/' + encodeURIComponent(id) + '/wallet' + qs({ limit: 20, cursor: state.cursor })), ptCurrencies()]).then(function (all) {
+      var r = all[0] || {};
       state.items = r.items || [];
       state.next = r.next_cursor || '';
       paintLedger();
@@ -22011,11 +22016,36 @@ function ptNotifBuild(box, id) {
 }
 
 function playerTabs() {
+  var m = /^#\/players\/[0-9a-f-]{36}(?:\/([a-z-]+))?/.exec(location.hash || '');
+  var tab = m ? (m[1] || 'account') : '';
+  if (document.documentElement.getAttribute('data-player-tabname') !== tab) {
+    if (tab) document.documentElement.setAttribute('data-player-tabname', tab);
+    else document.documentElement.removeAttribute('data-player-tabname');
+  }
+  if (tab === 'friends' || tab === 'groups') playerStateTags();
+  nativeDangerItems();
   var w = ptRoute('wallet');
   var n = ptRoute('notifications');
   if (w) ptMount('wallet', w, ptWalletBuild);
   else if (n) ptMount('notifications', n, ptNotifBuild);
   else ptMount('', null, null);
+}
+
+var PLAYER_TONES = [[/blocked|banned|مسدود/i, 'bad'], [/invite|request|دعوت|درخواست/i, 'warn'], [/^(friend|member|admin|superadmin|دوست|عضو|مدیر|مدیر ارشد)$/i, 'ok']];
+
+function playerStateTags() {
+  document.querySelectorAll('#main td .x-tag:not([data-k-tone])').forEach(function (tag) {
+    var txt = tag.textContent.trim();
+    var tone = 'mute';
+    for (var i = 0; i < PLAYER_TONES.length; i++) if (PLAYER_TONES[i][0].test(txt)) { tone = PLAYER_TONES[i][1]; break; }
+    tag.setAttribute('data-k-tone', tone);
+  });
+}
+
+function nativeDangerItems() {
+  document.querySelectorAll('.v-popper__popper .x-menu-item:not([data-k-danger])').forEach(function (it) {
+    it.setAttribute('data-k-danger', /^(حذف|delete|remove|مسدود|block)/i.test(it.textContent.trim()) ? '1' : '0');
+  });
 }
 
 var PLAYER_GROUPS = [
@@ -25307,17 +25337,38 @@ function supportSettingsPage(container) {
 
 var ACTIVITY_KINDS = ['signin', 'purchase', 'prize', 'event', 'restriction', 'report', 'ticket', 'chat', 'referral', 'config'];
 var ACTIVITY_COLOR = { signin: 'secondary', purchase: 'success', prize: 'success', event: 'primary', restriction: 'error', report: 'warning', ticket: 'primary', chat: 'primary', referral: 'success', config: 'secondary' };
-var ACTIVITY_ICON = { signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
+var ACTIVITY_ICON = { item: 'items', achievement: 'achievements', signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
 var CONFIG_TYPES = ['string', 'number', 'bool', 'json', 'text'];
 var PLATFORMS = ['android', 'ios', 'web', 'windows', 'macos', 'linux'];
 var REFERRAL_STATUS_COLOR = { pending: 'warning', held: 'error', completed: 'success', rejected: 'secondary' };
 
+var ACT_NAMES = { state: '', item: {}, achievement: {}, prize: {}, productKey: {}, meta: {} };
+var ACT_SOURCES = { item: '/items', achievement: '/achievements', prize: '/prizes', productKey: '/products', meta: '/metas' };
+
+function actNamesLoad() {
+  if (ACT_NAMES.state || !token()) return;
+  ACT_NAMES.state = 'loading';
+  Promise.all(Object.keys(ACT_SOURCES).map(function (k) {
+    return api('GET', ACT_SOURCES[k] + '?limit=200').then(function (r) {
+      (r.items || []).forEach(function (x) { if (x.key) ACT_NAMES[k][x.key] = i18nText(x.name) || x.key; });
+    }, function () { return null; });
+  })).then(function () {
+    ACT_NAMES.state = 'ready';
+    var card = document.querySelector('[data-player-activity]');
+    if (card) card.removeAttribute('data-key');
+    if (typeof listReloads === 'object' && listReloads.activity) listReloads.activity();
+    schedule();
+  });
+}
+
 function activityText(it) {
   var d = it.data || {};
   var vars = {};
+  actNamesLoad();
   Object.keys(d).forEach(function (k) {
     var v = d[k];
     vars[k] = typeof v === 'number' ? fmtNum(v) : Array.isArray(v) ? v.join('، ') : v == null ? '' : String(v);
+    if (ACT_NAMES[k] && typeof v === 'string' && ACT_NAMES[k][v]) vars[k] = ACT_NAMES[k][v];
   });
   if (d.method && has('method.' + d.method)) vars.method = t('method.' + d.method);
   if (d.status && has('tk.status.' + d.status)) vars.status = t('tk.status.' + d.status);
@@ -25361,7 +25412,7 @@ function actorText(a) {
   if (a === 'player') return t('act.actor.player');
   if (a === 'system') return t('act.actor.system');
   if (a.indexOf('console:') === 0) return t('act.actor.console', { name: a.slice(8) || 'admin' });
-  return a;
+  return t('act.actor.console', { name: a });
 }
 
 LISTS.activity = {
@@ -25378,7 +25429,7 @@ LISTS.activity = {
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 160 },
-    { label: 'col.player', render: function (it) { return playerLink(it.userId, it.displayName || it.username); }, width: 150 },
+    { label: 'col.player', render: function (it) { return it.userId === '00000000-0000-0000-0000-000000000000' ? h('span', { class: 'text-secondary-400', text: t('act.actor.system') }) : playerLink(it.userId, it.displayName || it.username); }, width: 150 },
     { label: 'col.what', render: activityWhat, skeleton: '70%' },
     { label: 'col.where', render: activityWhere, width: 200 },
     { label: 'col.by', render: function (it) { return h('span', { class: 'text-sm text-secondary-600 dark:text-secondary-300', text: actorText(it.actor) }); }, width: 140 }
@@ -25395,7 +25446,9 @@ function activityTop() {
 }
 
 function activityPage(container, query, ctx) {
-  return listPage(container, 'activity', query, ctx);
+  var list = listPage(container, 'activity', query, ctx);
+  listReloads.activity = list.reload;
+  return list;
 }
 
 var ACTIVITY_CARD = { id: null, data: null, loading: false, at: 0, err: null, kind: '' };
@@ -38579,6 +38632,7 @@ function nativeTweaks() {
 }
 
 var K_ICON = {
+  micoff: '<path d="M12 19v3"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M16.95 16.95A7 7 0 0 1 5 12v-2"/><path d="M18.89 13.23A7 7 0 0 0 19 12v-2"/><path d="m2 2 20 20"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>',
   dots: "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"5\" r=\"1\"/><circle cx=\"12\" cy=\"19\" r=\"1\"/>",
   more: "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>",
   chevron: "<path d=\"m6 9 6 6 6-6\"/>",

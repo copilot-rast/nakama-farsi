@@ -385,7 +385,10 @@
       "classes": [
         "absolute!",
         "shadow-lg",
-        "h-screen"
+        "h-screen",
+        "grid-cols-1",
+        "grow",
+        "p-6"
       ],
       "routes": [],
       "min": 0

@@ -116,6 +116,7 @@ function ptWalletEdit(id, wallet, after) {
   }
   function paint() {
     var cur = Number(wallet[state.key]) || 0;
+    preview.hidden = !String(state.amount).trim();
     clear(preview).appendChild(kLabel(t('pt.wallet.preview', { name: ptCurName(state.key), from: ptAmount(cur), to: ptAmount(next()) })));
     preview.classList.toggle('k-pt-preview--bad', next() < 0);
   }
@@ -204,7 +205,8 @@ function ptWalletBuild(box, id) {
     state.items = null;
     state.err = null;
     paintLedger();
-    consoleApi('GET', '/account/' + encodeURIComponent(id) + '/wallet' + qs({ limit: 20, cursor: state.cursor })).then(function (r) {
+    Promise.all([consoleApi('GET', '/account/' + encodeURIComponent(id) + '/wallet' + qs({ limit: 20, cursor: state.cursor })), ptCurrencies()]).then(function (all) {
+      var r = all[0] || {};
       state.items = r.items || [];
       state.next = r.next_cursor || '';
       paintLedger();
@@ -336,11 +338,36 @@ function ptNotifBuild(box, id) {
 }
 
 function playerTabs() {
+  var m = /^#\/players\/[0-9a-f-]{36}(?:\/([a-z-]+))?/.exec(location.hash || '');
+  var tab = m ? (m[1] || 'account') : '';
+  if (document.documentElement.getAttribute('data-player-tabname') !== tab) {
+    if (tab) document.documentElement.setAttribute('data-player-tabname', tab);
+    else document.documentElement.removeAttribute('data-player-tabname');
+  }
+  if (tab === 'friends' || tab === 'groups') playerStateTags();
+  nativeDangerItems();
   var w = ptRoute('wallet');
   var n = ptRoute('notifications');
   if (w) ptMount('wallet', w, ptWalletBuild);
   else if (n) ptMount('notifications', n, ptNotifBuild);
   else ptMount('', null, null);
+}
+
+var PLAYER_TONES = [[/blocked|banned|مسدود/i, 'bad'], [/invite|request|دعوت|درخواست/i, 'warn'], [/^(friend|member|admin|superadmin|دوست|عضو|مدیر|مدیر ارشد)$/i, 'ok']];
+
+function playerStateTags() {
+  document.querySelectorAll('#main td .x-tag:not([data-k-tone])').forEach(function (tag) {
+    var txt = tag.textContent.trim();
+    var tone = 'mute';
+    for (var i = 0; i < PLAYER_TONES.length; i++) if (PLAYER_TONES[i][0].test(txt)) { tone = PLAYER_TONES[i][1]; break; }
+    tag.setAttribute('data-k-tone', tone);
+  });
+}
+
+function nativeDangerItems() {
+  document.querySelectorAll('.v-popper__popper .x-menu-item:not([data-k-danger])').forEach(function (it) {
+    it.setAttribute('data-k-danger', /^(حذف|delete|remove|مسدود|block)/i.test(it.textContent.trim()) ? '1' : '0');
+  });
 }
 
 var PLAYER_GROUPS = [

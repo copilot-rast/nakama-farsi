@@ -1,16 +1,37 @@
 var ACTIVITY_KINDS = ['signin', 'purchase', 'prize', 'event', 'restriction', 'report', 'ticket', 'chat', 'referral', 'config'];
 var ACTIVITY_COLOR = { signin: 'secondary', purchase: 'success', prize: 'success', event: 'primary', restriction: 'error', report: 'warning', ticket: 'primary', chat: 'primary', referral: 'success', config: 'secondary' };
-var ACTIVITY_ICON = { signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
+var ACTIVITY_ICON = { item: 'items', achievement: 'achievements', signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
 var CONFIG_TYPES = ['string', 'number', 'bool', 'json', 'text'];
 var PLATFORMS = ['android', 'ios', 'web', 'windows', 'macos', 'linux'];
 var REFERRAL_STATUS_COLOR = { pending: 'warning', held: 'error', completed: 'success', rejected: 'secondary' };
 
+var ACT_NAMES = { state: '', item: {}, achievement: {}, prize: {}, productKey: {}, meta: {} };
+var ACT_SOURCES = { item: '/items', achievement: '/achievements', prize: '/prizes', productKey: '/products', meta: '/metas' };
+
+function actNamesLoad() {
+  if (ACT_NAMES.state || !token()) return;
+  ACT_NAMES.state = 'loading';
+  Promise.all(Object.keys(ACT_SOURCES).map(function (k) {
+    return api('GET', ACT_SOURCES[k] + '?limit=200').then(function (r) {
+      (r.items || []).forEach(function (x) { if (x.key) ACT_NAMES[k][x.key] = i18nText(x.name) || x.key; });
+    }, function () { return null; });
+  })).then(function () {
+    ACT_NAMES.state = 'ready';
+    var card = document.querySelector('[data-player-activity]');
+    if (card) card.removeAttribute('data-key');
+    if (typeof listReloads === 'object' && listReloads.activity) listReloads.activity();
+    schedule();
+  });
+}
+
 function activityText(it) {
   var d = it.data || {};
   var vars = {};
+  actNamesLoad();
   Object.keys(d).forEach(function (k) {
     var v = d[k];
     vars[k] = typeof v === 'number' ? fmtNum(v) : Array.isArray(v) ? v.join('، ') : v == null ? '' : String(v);
+    if (ACT_NAMES[k] && typeof v === 'string' && ACT_NAMES[k][v]) vars[k] = ACT_NAMES[k][v];
   });
   if (d.method && has('method.' + d.method)) vars.method = t('method.' + d.method);
   if (d.status && has('tk.status.' + d.status)) vars.status = t('tk.status.' + d.status);
@@ -54,7 +75,7 @@ function actorText(a) {
   if (a === 'player') return t('act.actor.player');
   if (a === 'system') return t('act.actor.system');
   if (a.indexOf('console:') === 0) return t('act.actor.console', { name: a.slice(8) || 'admin' });
-  return a;
+  return t('act.actor.console', { name: a });
 }
 
 LISTS.activity = {
@@ -71,7 +92,7 @@ LISTS.activity = {
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 160 },
-    { label: 'col.player', render: function (it) { return playerLink(it.userId, it.displayName || it.username); }, width: 150 },
+    { label: 'col.player', render: function (it) { return it.userId === '00000000-0000-0000-0000-000000000000' ? h('span', { class: 'text-secondary-400', text: t('act.actor.system') }) : playerLink(it.userId, it.displayName || it.username); }, width: 150 },
     { label: 'col.what', render: activityWhat, skeleton: '70%' },
     { label: 'col.where', render: activityWhere, width: 200 },
     { label: 'col.by', render: function (it) { return h('span', { class: 'text-sm text-secondary-600 dark:text-secondary-300', text: actorText(it.actor) }); }, width: 140 }
@@ -88,7 +109,9 @@ function activityTop() {
 }
 
 function activityPage(container, query, ctx) {
-  return listPage(container, 'activity', query, ctx);
+  var list = listPage(container, 'activity', query, ctx);
+  listReloads.activity = list.reload;
+  return list;
 }
 
 var ACTIVITY_CARD = { id: null, data: null, loading: false, at: 0, err: null, kind: '' };

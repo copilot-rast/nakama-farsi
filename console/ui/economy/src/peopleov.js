@@ -9,7 +9,8 @@ function poDelta(today, prev) {
   prev = Number(prev) || 0;
   if (!prev) return null;
   var pct = Math.round((today - prev) / prev * 100);
-  return { dir: pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat', text: (pct > 0 ? '+' : pct < 0 ? '−' : '') + fmtNum(Math.abs(pct)) + '%' };
+  if (!pct) return null;
+  return { dir: pct > 0 ? 'up' : 'down', text: (pct > 0 ? '+' : '−') + fmtNum(Math.abs(pct)) + ovPct() };
 }
 
 function poCountry(code) {
@@ -87,7 +88,7 @@ function poShares(list, label, icon) {
     box.appendChild(h('li', { class: 'k-po-share', style: '--w:' + (n / max).toFixed(4) + ';--i:' + i },
       h('div', { class: 'k-po-share-row' },
         h('span', { class: 'k-po-share-name' }, icon ? kIcon(icon(x.key)) : null, kLabel(label(x.key))),
-        h('span', { class: 'k-po-share-num' }, h('b', { text: poNum(n) }), h('span', { text: fmtNum(Math.round(n / total * 100)) + '%' }))),
+        h('span', { class: 'k-po-share-num' }, h('b', { text: poNum(n) }), h('span', { text: fmtNum(Math.round(n / total * 100)) + ovPct() }))),
       h('span', { class: 'k-po-share-track' }, h('span', { class: 'k-po-share-fill' }))));
   });
   return box;
@@ -96,7 +97,7 @@ function poShares(list, label, icon) {
 function poSafety(tt) {
   var rows = [
     { key: 'suspended', icon: 'ban', tone: 'bad', n: tt.suspended, href: hashFor('restrictions', null, { kind: 'suspend', status: 'active' }) },
-    { key: 'muted', icon: 'lock', tone: 'warn', n: tt.muted, href: hashFor('restrictions', null, { kind: 'mute', status: 'active' }) },
+    { key: 'muted', icon: 'micoff', tone: 'warn', n: tt.muted, href: hashFor('restrictions', null, { kind: 'mute', status: 'active' }) },
     { key: 'warned30', icon: 'warn', tone: 'mute', n: tt.warned30, href: hashFor('restrictions', null, { kind: 'warn' }) },
     { key: 'openReports', icon: 'flag', tone: 'info', n: tt.openReports, href: pageAllowed('player-reports') ? hashFor('player-reports') : null },
     { key: 'pendingDeletions', icon: 'trash', tone: 'mute', n: tt.pendingDeletions, href: null }
