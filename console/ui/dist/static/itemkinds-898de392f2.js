@@ -1575,11 +1575,10 @@ function ikSyncNav() {
   var dev = document.querySelector('.x-drawer a[href="#/api-explorer"], .x-drawer a[href="#/runtime"]');
   var group = dev && dev.closest('.x-drawer .grid > div');
   var existing = document.querySelectorAll('[data-ik-group]');
-  var kinds = (ikKindCache || []).filter(function (k) { return k.enabled !== false; });
-  if (!group || !ikAllowed() || !ikModOn('itemkinds') || !kinds.length) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
+  if (!group || !ikAllowed() || !ikModOn('itemkinds')) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
   var target = document.querySelector('.x-drawer [data-cup-group]') || document.querySelector('.x-drawer [data-clan-group="trophies"]') || document.querySelector('.x-drawer [data-quiz-group]') || document.querySelector('.x-drawer [data-campaign-group]') || document.querySelector('.x-drawer [data-shopx-group]') || document.querySelector('.x-drawer [data-account-group]') || document.querySelector('.x-drawer [data-analytics-group]') || group;
   var active = ikActiveId();
-  var items = ikNavItems();
+  var items = ikMenuItems();
   var key = ikLang() + '|' + active + '|' + items.map(function (i) { return i.id + ':' + i.label; }).join(',');
   var mine = document.querySelector('[data-ik-group="itemkinds"]');
   if (mine && existing.length === 1 && mine.getAttribute('data-key') === key && mine.nextElementSibling === target) return;
@@ -1679,10 +1678,15 @@ function ikStartPage(root) {
   frame.content.appendChild(card);
 }
 
-window.NakamaItemKinds = { version: 1, pages: function () {
+function ikMenuItems() {
+  if (!ikKindCache) return [{ id: 'itemkinds', label: t('nav.itemkinds/start') }];
   var items = ikNavItems();
-  if (ikKindCache && !(ikKindCache || []).some(function (k) { return k.enabled !== false; })) items.unshift({ id: 'itemkinds/start', label: t('nav.itemkinds/start') });
-  return items.map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
+  if (!ikKindCache.some(function (k) { return k.enabled !== false; })) items.unshift({ id: 'itemkinds/start', label: t('nav.itemkinds/start') });
+  return items;
+}
+
+window.NakamaItemKinds = { version: 1, pages: function () {
+  return ikMenuItems().map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
 }, reload: function () { return ikLoadKinds(true).then(function () { ikMounted = null; ikSchedule(); }); } };
 
 if (IK_HASH.test(location.hash)) {

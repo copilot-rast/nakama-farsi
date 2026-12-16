@@ -5,10 +5,12 @@ import { restoreConfig } from '../../lib/db';
 import { CONSOLE_URL } from '../../lib/env';
 import { go, noHorizontalScroll, open, psWindow, root, settle } from '../../lib/console';
 
-const MODES = ['بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'];
+const MODES = ['بازی', 'بازیکنان', 'دارایی‌های بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'];
 
 const SIDE: Record<string, string[]> = {
-  'بازی': ['داشبورد', 'بازیکنان', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'],
+  'بازی': ['داشبورد', 'بازیکنان', 'دارایی‌های بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'],
+  'بازیکنان': ['بازیکنان'],
+  'دارایی‌های بازی': ['دارایی‌های بازی'],
   'اقتصاد': ['نمای کلی', 'فروشگاه', 'پیشرفت', 'جایزه‌ها', 'بازی‌ها', 'رشد'],
   'رقابت': ['تورنمنت‌ها', 'جام و لیگ', 'کلن‌ها', 'جدول امتیاز', 'مرحله‌ها', 'آزمون‌ها'],
   'انتشار': ['محتوا', 'تبلیغات', 'پیام به بازیکن'],
@@ -142,7 +144,7 @@ async function palette(page: Page, text: string) {
 }
 
 test.describe('console areas: one link per area, tabs and tools on every page', () => {
-  test('the rail has seven modes and each mode lists its area links', async ({ page }) => {
+  test('the rail has nine modes and each mode lists its area links', async ({ page }) => {
     await home(page);
     const modes = page.locator('.pl-rail .pl-mode[data-pl-mode]:not([data-pl-mode="settings"])');
     await expect(modes.first()).toBeVisible();

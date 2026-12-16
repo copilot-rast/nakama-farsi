@@ -64,7 +64,7 @@ test.describe('console shell', () => {
     await expect(page.locator('#economy-root [data-players-overview]')).toBeVisible();
     await expect(page.locator('.pl-rail [aria-current]')).toHaveCount(1);
     await expect(page.locator('.pl-side a.pl-nav[href="#/moderation/people"]')).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('.pl-rail .pl-mode[data-pl-mode="game"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('.pl-rail .pl-mode[data-pl-mode="players"]')).toHaveAttribute('aria-current', 'true');
   });
 
   test('EN/FA switch re-renders our sections and pages in the other language', async ({ page }) => {

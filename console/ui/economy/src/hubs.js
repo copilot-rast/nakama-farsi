@@ -121,14 +121,20 @@ function areaDrawer() {
 
 function areaGroupLinks(group) {
   var links = areaDrawer();
-  return Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  var out = Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  if (!out.length && group === 'itemkinds' && window.NakamaItemKinds && token()) {
+    out = window.NakamaItemKinds.pages().map(function (x) { return { href: x.href, badge: 0, text: x.label, group: group }; });
+  }
+  return out;
 }
 
 function entryOk(e) {
   if (e.foreign) {
     if (e.mod && !moduleOn(e.mod)) return false;
     if (e.area.mod && !moduleOn(e.area.mod)) return false;
-    return !!areaDrawer()[e.href.split('?')[0]];
+    var path = e.href.split('?')[0];
+    if (areaDrawer()[path]) return true;
+    return !!(e.area.group && areaGroupLinks(e.area.group).some(function (l) { return l.href.split('?')[0] === path; }));
   }
   if (e.ps) return psAllowed().some(function (s) { return s.id === e.key; });
   return pageAllowed(e.page);

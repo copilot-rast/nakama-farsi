@@ -117,6 +117,8 @@ var MESSAGES = {
     'pal.x-players': "حساب بازیکنان",
     'pal.content-settings': "تنظیمات محتوای دانلودی",
     'mode.game': "بازی",
+    'mode.players': "بازیکنان",
+    'mode.assets': "دارایی‌های بازی",
     'mode.economy': "اقتصاد",
     'mode.compete': "رقابت",
     'mode.publication': "انتشار",
@@ -7444,6 +7446,8 @@ var MESSAGES = {
     'pal.x-players': "Player accounts",
     'pal.content-settings': "Content settings",
     'mode.game': "Game",
+    'mode.players': "Players",
+    'mode.assets': "Game assets",
     'mode.economy': "Economy",
     'mode.compete': "Competition",
     'mode.publication': "Publishing",
@@ -17418,7 +17422,9 @@ var LEGACY_HUBS = {
   insights: { section: 'system', tabs: [['insights-overview', ''], ['insights-sessions', 'sessions'], ['heatmaps', 'heatmaps'], ['insights-settings', 'settings']] }
 };
 var AREA_MODES = [
-  { id: 'game', icon: 'home', order: ['#/', 'people'] },
+  { id: 'game', icon: 'home', order: ['#/'] },
+  { id: 'players', icon: 'user' },
+  { id: 'assets', icon: 'package' },
   { id: 'economy', icon: 'coins' },
   { id: 'compete', icon: 'trophy' },
   { id: 'publication', icon: 'megaphone' },
@@ -17426,9 +17432,9 @@ var AREA_MODES = [
   { id: 'analytics', icon: 'chart' },
   { id: 'system', icon: 'server' }
 ];
-var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'economy', insights: 'analytics' };
+var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'assets', insights: 'analytics' };
 var AREA_DEFS = [
-  { id: 'people', mode: 'game', section: 'moderation', icon: 'user', tabs: [
+  { id: 'people', mode: 'players', section: 'moderation', icon: 'user', tabs: [
     { id: 'overview', icon: 'dashboard', lists: [['players-overview', '']] },
     { id: 'manage', icon: 'users', lists: [['players', 'manage'], ['#/players']] },
     { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
@@ -17452,7 +17458,7 @@ var AREA_DEFS = [
   { id: 'growth', mode: 'economy', section: 'economy', icon: 'zap', tabs: [
     { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
     { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
-  { id: 'kinds', mode: 'economy', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'kinds', mode: 'assets', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
   { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
     { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
     { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
@@ -37826,14 +37832,20 @@ function areaDrawer() {
 
 function areaGroupLinks(group) {
   var links = areaDrawer();
-  return Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  var out = Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  if (!out.length && group === 'itemkinds' && window.NakamaItemKinds && token()) {
+    out = window.NakamaItemKinds.pages().map(function (x) { return { href: x.href, badge: 0, text: x.label, group: group }; });
+  }
+  return out;
 }
 
 function entryOk(e) {
   if (e.foreign) {
     if (e.mod && !moduleOn(e.mod)) return false;
     if (e.area.mod && !moduleOn(e.area.mod)) return false;
-    return !!areaDrawer()[e.href.split('?')[0]];
+    var path = e.href.split('?')[0];
+    if (areaDrawer()[path]) return true;
+    return !!(e.area.group && areaGroupLinks(e.area.group).some(function (l) { return l.href.split('?')[0] === path; }));
   }
   if (e.ps) return psAllowed().some(function (s) { return s.id === e.key; });
   return pageAllowed(e.page);

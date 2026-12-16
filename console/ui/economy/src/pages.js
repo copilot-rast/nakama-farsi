@@ -34,7 +34,9 @@ var LEGACY_HUBS = {
   insights: { section: 'system', tabs: [['insights-overview', ''], ['insights-sessions', 'sessions'], ['heatmaps', 'heatmaps'], ['insights-settings', 'settings']] }
 };
 var AREA_MODES = [
-  { id: 'game', icon: 'home', order: ['#/', 'people'] },
+  { id: 'game', icon: 'home', order: ['#/'] },
+  { id: 'players', icon: 'user' },
+  { id: 'assets', icon: 'package' },
   { id: 'economy', icon: 'coins' },
   { id: 'compete', icon: 'trophy' },
   { id: 'publication', icon: 'megaphone' },
@@ -42,9 +44,9 @@ var AREA_MODES = [
   { id: 'analytics', icon: 'chart' },
   { id: 'system', icon: 'server' }
 ];
-var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'economy', insights: 'analytics' };
+var AREA_GROUP_MODE = { economy: 'economy', publication: 'publication', moderation: 'community', support: 'community', system: 'system', developer: 'system', cups: 'compete', trophies: 'compete', clans: 'compete', quiz: 'compete', itemkinds: 'assets', insights: 'analytics' };
 var AREA_DEFS = [
-  { id: 'people', mode: 'game', section: 'moderation', icon: 'user', tabs: [
+  { id: 'people', mode: 'players', section: 'moderation', icon: 'user', tabs: [
     { id: 'overview', icon: 'dashboard', lists: [['players-overview', '']] },
     { id: 'manage', icon: 'users', lists: [['players', 'manage'], ['#/players']] },
     { id: 'restrictions', lists: [['restrictions', 'restrictions']] },
@@ -68,7 +70,7 @@ var AREA_DEFS = [
   { id: 'growth', mode: 'economy', section: 'economy', icon: 'zap', tabs: [
     { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
     { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
-  { id: 'kinds', mode: 'economy', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'kinds', mode: 'assets', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
   { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
     { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
     { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
