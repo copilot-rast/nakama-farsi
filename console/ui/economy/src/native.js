@@ -387,6 +387,7 @@ function nativeTweaks() {
   satoriRoutes();
   playerHead();
   playerTabs();
+  playerSections();
   playerModCard();
   playerProgressCard();
   playerActivityCard();

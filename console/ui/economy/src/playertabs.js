@@ -342,3 +342,177 @@ function playerTabs() {
   else if (n) ptMount('notifications', n, ptNotifBuild);
   else ptMount('', null, null);
 }
+
+var PLAYER_GROUPS = [
+  { id: 'summary', keys: ['player-mod', 'player-progress', 'player-activity'] },
+  { id: 'game', keys: ['player-tasks', 'player-items', 'player-achievements', 'player-chance', 'player-game-stats', 'lbx-player', 'quiz-player', 'campaign-player'] },
+  { id: 'shop', keys: ['player-offers', 'player-friend-gifts'] },
+  { id: 'social', keys: ['player-chat-quota', 'player-social'] },
+  { id: 'account', keys: ['player-account', 'native'] }
+];
+
+function playerGroupOf(card) {
+  var key = 'native';
+  for (var i = 0; i < card.attributes.length; i++) {
+    var n = card.attributes[i].name;
+    if (n.indexOf('data-player-') === 0 && n !== 'data-player-head-host') { key = n.slice(5); break; }
+    if (n === 'data-lbx-player' || n === 'data-quiz-player' || n === 'data-campaign-player') { key = n.slice(5); break; }
+  }
+  for (var g = 0; g < PLAYER_GROUPS.length; g++) if (PLAYER_GROUPS[g].keys.indexOf(key) !== -1) return g;
+  return 1;
+}
+
+function playerSections() {
+  var id = playerCardRoute();
+  var nav = document.querySelector('[data-player-sections]');
+  var host = id ? document.querySelector('#main > main div.flex.flex-col.flex-1.min-w-0.px-4.mt-4') : null;
+  var grid = host && host.querySelector(':scope > div.grid.grid-cols-1.gap-4');
+  if (!grid) { if (nav) nav.remove(); return; }
+  playerAccountCard(id, grid);
+  var seen = {};
+  var cards = Array.prototype.slice.call(grid.children).filter(function (c) {
+    var ours = Array.prototype.some.call(c.attributes, function (x) { return /^data-(player-|lbx-|quiz-|campaign-)/.test(x.name); });
+    if (ours || c.tagName !== 'DIV') return true;
+    if (!c.hasAttribute('data-native-account')) c.setAttribute('data-native-account', '');
+    return false;
+  });
+  cards.forEach(function (c) {
+    var g = playerGroupOf(c);
+    var o = String(g * 100 + cards.indexOf(c));
+    if (c.style.order !== o) c.style.order = o;
+    c.setAttribute('data-pg', PLAYER_GROUPS[g].id);
+    if (!seen[g]) { seen[g] = c; if (c.getAttribute('data-pg-head') !== t('pgrp.' + PLAYER_GROUPS[g].id)) c.setAttribute('data-pg-head', t('pgrp.' + PLAYER_GROUPS[g].id)); }
+    else if (c.hasAttribute('data-pg-head')) c.removeAttribute('data-pg-head');
+  });
+  grid.classList.add('k-ps-grid');
+  var key = lang() + '|' + Object.keys(seen).join(',');
+  if (nav && nav.getAttribute('data-key') === key && nav.parentNode === host) return;
+  if (nav) nav.remove();
+  nav = h('nav', { class: 'k-ps-nav', 'data-player-sections': '', 'data-key': key, 'aria-label': t('pgrp.nav'), 'data-l10n-skip': '' });
+  PLAYER_GROUPS.forEach(function (g, i) {
+    if (!seen[i]) return;
+    var b = h('button', { type: 'button', class: 'k-ps-chip', 'data-ps-go': g.id }, kLabel(t('pgrp.' + g.id)));
+    b.addEventListener('click', function () {
+      var target = grid.querySelector('[data-pg="' + g.id + '"][data-pg-head]');
+      if (!target) return;
+      var scroller = grid.parentElement;
+      while (scroller && scroller !== document.body && !(scroller.scrollHeight > scroller.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+      if (!scroller || scroller === document.body) scroller = document.scrollingElement;
+      var top = target.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - 40;
+      scroller.scrollBy({ top: top, behavior: kCalm() ? 'auto' : 'smooth' });
+    });
+    nav.appendChild(b);
+  });
+  host.insertBefore(nav, grid);
+  playerSpy(nav, grid);
+}
+
+function playerSpy(nav, grid) {
+  var scroller = grid.parentElement;
+  while (scroller && scroller !== document.body && !/auto|scroll/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+  var target = !scroller || scroller === document.body ? window : scroller;
+  function mark() {
+    if (!nav.isConnected) { target.removeEventListener('scroll', onScroll); return; }
+    var line = nav.getBoundingClientRect().bottom + 60;
+    var heads = grid.querySelectorAll('[data-pg-head]');
+    var on = heads.length ? heads[0].getAttribute('data-pg') : '';
+    Array.prototype.slice.call(heads).sort(function (x, y) { return x.getBoundingClientRect().top - y.getBoundingClientRect().top; }).forEach(function (x) { if (x.getBoundingClientRect().top <= line) on = x.getAttribute('data-pg'); });
+    nav.querySelectorAll('[data-ps-go]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-ps-go') === on ? 'true' : 'false'); });
+  }
+  var queued = false;
+  function onScroll() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; mark(); }); }
+  target.addEventListener('scroll', onScroll, { passive: true });
+  mark();
+}
+
+var PA = { id: null, data: null, loading: false, at: 0, err: null };
+var PA_METHODS = [
+  { key: 'email', field: 'email', icon: 'mail', unlink: 'email' },
+  { key: 'google', field: 'google_id', icon: 'globe', unlink: 'google' },
+  { key: 'apple', field: 'apple_id', icon: 'globe', unlink: 'apple' },
+  { key: 'facebook', field: 'facebook_id', icon: 'globe', unlink: 'facebook' },
+  { key: 'fbig', field: 'facebook_instant_game_id', icon: 'globe', unlink: 'facebookinstantgame' },
+  { key: 'gamecenter', field: 'gamecenter_id', icon: 'game', unlink: 'gamecenter' },
+  { key: 'steam', field: 'steam_id', icon: 'game', unlink: 'steam' },
+  { key: 'custom', field: 'custom_id', icon: 'key', unlink: 'custom' }
+];
+
+function paLoad(id) {
+  PA.loading = true;
+  consoleApi('GET', '/account/' + encodeURIComponent(id)).then(function (r) {
+    PA.data = r.account || {};
+    PA.err = null;
+  }, function (err) { PA.err = err; }).then(function () {
+    PA.loading = false;
+    PA.at = Date.now();
+    var c = document.querySelector('[data-player-account]');
+    if (c) c.removeAttribute('data-key');
+    schedule();
+  });
+}
+
+function paUnlink(id, label, path, body) {
+  confirmModal({ title: t('pa.unlink.title', { name: label }), text: t('pa.unlink.text'), ok: t('pa.unlink'), danger: true }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('POST', '/account/' + encodeURIComponent(id) + '/unlink' + path, body).then(function () {
+      toast('success', t('pa.unlinked', { name: label }));
+      PA.at = 0;
+      paLoad(id);
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
+
+function paMethodRow(icon, label, value, onUnlink) {
+  return h('li', { class: 'k-pa-row' },
+    h('span', { class: 'k-pa-ic' }, kIcon(icon)),
+    h('span', { class: 'k-pa-text' }, kLabel(label, 'k-pa-name'), value ? h('span', { class: 'k-pa-value', dir: 'ltr', title: value, text: value }) : null),
+    kTag(t('pa.linked'), 'ok', true),
+    onUnlink ? kButton({ variant: 'ghost', size: 'sm', label: t('pa.unlink'), class: 'k-pa-unlink', onclick: onUnlink }) : null);
+}
+
+function playerAccountCard(id, grid) {
+  var existing = grid.querySelector(':scope > [data-player-account]');
+  if (PA.id !== id) { PA.id = id; PA.data = null; PA.err = null; PA.at = 0; }
+  if (!PA.loading && Date.now() - PA.at > 30000) paLoad(id);
+  var a = PA.data;
+  var key = lang() + '|' + id + '|' + (a ? JSON.stringify([a.user, a.email, a.devices, a.custom_id]) : PA.err ? 'err' : 'loading');
+  if (existing && existing.getAttribute('data-key') === key) return;
+  var card = kCard({ title: t('pa.title'), desc: t('pa.desc') });
+  card.setAttribute('data-player-account', '');
+  card.setAttribute('data-key', key);
+  card.setAttribute('data-l10n-skip', '');
+  if (!a) {
+    card.body.appendChild(PA.err ? errorBlock(PA.err, function () { paLoad(id); }) : h('div', { class: 'k-pt-skel' }, [0, 1, 2].map(function () { return h('div', { class: 'k-pt-skel-row' }, kSkeleton('90px', '12px'), kSkeleton('160px', '12px')); })));
+  } else {
+    var u = a.user || {};
+    var none = t('pa.none');
+    card.body.appendChild(ptRows([
+      [t('pa.username'), u.username || none],
+      [t('pa.displayName'), u.display_name || none],
+      [t('pa.status'), h('span', { class: 'k-pa-online' }, h('span', { class: 'k-pa-dot' + (u.online ? ' k-pa-dot--on' : '') }), kLabel(u.online ? t('pa.online') : t('pa.offline')))],
+      [t('pt.notif.lang'), u.lang_tag ? langName(u.lang_tag) : none],
+      [t('pa.timezone'), u.timezone || null],
+      [t('pa.location'), u.location || null],
+      [t('pa.created'), u.create_time ? fmtDate(u.create_time, true) : null],
+      [t('pa.updated'), u.update_time ? fmtDate(u.update_time, true) : null]
+    ]));
+    var list = h('ul', { class: 'k-pa-list' });
+    var write = aclCan('ACCOUNT', 1);
+    (a.devices || []).forEach(function (d, i) {
+      list.appendChild(paMethodRow('smartphone', t('pa.device', { n: fmtNum(i + 1) }), d.id, write ? function () { paUnlink(id, t('pa.device', { n: fmtNum(i + 1) }), '/device', { device_id: d.id }); } : null));
+    });
+    var missing = [];
+    PA_METHODS.forEach(function (m) {
+      var v = m.field === 'email' ? a.email : m.field === 'custom_id' ? a.custom_id : u[m.field];
+      if (!v) { missing.push(t('pa.m.' + m.key)); return; }
+      list.appendChild(paMethodRow(m.icon, t('pa.m.' + m.key), v, write ? function () { paUnlink(id, t('pa.m.' + m.key), '/' + m.unlink); } : null));
+    });
+    var signin = h('div', { class: 'k-pa-signin' }, h('h3', { class: 'k-pa-h' }, kLabel(t('pa.signin'))), list.children.length ? list : h('p', { class: 'k-pa-empty', text: t('pa.signin.none') }),
+      missing.length ? h('p', { class: 'k-pa-missing', text: t('pa.notLinked', { list: missing.join(lang() === 'fa' ? '، ' : ', ') }) }) : null,
+      list.children.length ? h('p', { class: 'k-pa-warn', text: t('pa.signin.warn') }) : null);
+    card.body.appendChild(signin);
+    var meta = ptJson(u.metadata);
+    if (Object.keys(meta).length) card.body.appendChild(ptTech({ metadata: meta }));
+  }
+  if (existing) existing.replaceWith(card); else grid.appendChild(card);
+}

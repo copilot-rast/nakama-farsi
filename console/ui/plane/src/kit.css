@@ -3271,3 +3271,210 @@ html.pl .k-modal-alert:empty {
 html.pl .k-modal-alert {
   margin-bottom: 16px;
 }
+
+html.pl .k-ps-nav {
+  position: sticky;
+  top: calc(var(--topbar-h) + 8px);
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 16px;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 0 0 1px var(--line-1), 0 6px 16px -10px rgb(0 0 0 / .25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  scrollbar-width: none;
+}
+
+html.pl .k-ps-chip {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+html.pl .k-ps-chip:hover {
+  color: var(--ink-1);
+}
+
+html.pl .k-ps-chip[aria-current="true"] {
+  background: var(--selected);
+  color: var(--ink-1);
+}
+
+html.pl .k-ps-chip:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+
+html.pl .k-ps-grid > [data-pg-head] {
+  position: relative;
+  margin-top: 36px;
+}
+
+html.pl .k-ps-grid > [data-pg-head]:first-child,
+html.pl .k-ps-grid > [data-pg="summary"][data-pg-head] {
+  margin-top: 28px;
+}
+
+html.pl .k-ps-grid > [data-pg-head]::before {
+  content: attr(data-pg-head);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  inset-inline-start: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.flex.justify-between:first-child,
+html.pl :is([data-lbx-player], [data-quiz-player], [data-campaign-player]) > .px-4.py-3 > div.flex.justify-between:first-child {
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+html.pl [data-economy^="player-"] h2.font-medium,
+html.pl :is([data-lbx-player], [data-quiz-player], [data-campaign-player]) h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+html.pl [data-economy^="player-"] .eco-link,
+html.pl :is([data-lbx-player], [data-quiz-player], [data-campaign-player]) .eco-link {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html.pl [data-economy^="player-"] .eco-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.pl [data-player-game-stats] > .px-4.py-3 > section.border {
+  border: 0;
+  padding: 0;
+}
+
+html.pl [data-native-account] {
+  display: none !important;
+}
+
+html.pl .k-pa-signin {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+html.pl .k-pa-h {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+html.pl .k-pa-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line-1);
+}
+
+html.pl .k-pa-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+}
+
+html.pl .k-pa-row + .k-pa-row {
+  border-top: 1px solid var(--line-1);
+}
+
+html.pl .k-pa-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--well);
+  color: var(--ink-2);
+}
+
+html.pl .k-pa-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+html.pl .k-pa-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+html.pl .k-pa-value {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-3);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  unicode-bidi: plaintext;
+}
+
+html.pl .k-pa-unlink {
+  color: var(--tint-bad-fg);
+}
+
+html.pl .k-pa-missing,
+html.pl .k-pa-empty,
+html.pl .k-pa-warn {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-3);
+}
+
+html.pl .k-pa-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html.pl .k-pa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: .5;
+}
+
+html.pl .k-pa-dot--on {
+  background: var(--pos);
+  opacity: 1;
+}
