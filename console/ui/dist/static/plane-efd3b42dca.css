@@ -9300,6 +9300,162 @@ html.pl .v-popper__popper .v-popper__inner {
 html.pl.dark .v-popper__popper .v-popper__inner {
   box-shadow: 0 0 0 1px var(--line-1), 0 12px 32px -8px rgb(0 0 0 / .6);
 }
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 16px;
+  margin-bottom: 12px;
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child > :nth-child(2):not(:last-child) {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child > :last-child:not(:first-child) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+}
+
+html.pl [data-economy^="player-"] .eco-pc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+html.pl [data-economy^="player-"] .eco-pc-grid > div,
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line-1);
+}
+
+html.pl [data-economy^="player-"] .eco-pc-grid > div > :first-child,
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :first-child {
+  grid-column: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--ink-3);
+}
+
+html.pl [data-economy^="player-"] .eco-pc-grid > div > :not(:first-child),
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :not(:first-child) {
+  grid-column: 2;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--ink-1);
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.border-t.flex:not(.flex-col) {
+  display: flex;
+  grid-template-columns: none;
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > div.border-t.flex:not(.flex-col) > :first-child {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  html.pl [data-economy^="player-"] .eco-pc-grid > div,
+  html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.pl [data-economy^="player-"] .eco-pc-grid > div > :not(:first-child),
+  html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :not(:first-child) {
+    grid-column: 1;
+  }
+
+  html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.pl [data-economy^="player-"] > .px-4.py-3 > div.justify-between:first-child > :last-child:not(:first-child) {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 4px 16px;
+  color: var(--ink-1);
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :only-child > :first-child {
+  grid-column: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--ink-3);
+}
+
+html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :only-child > :not(:first-child) {
+  grid-column: 2;
+  margin: 0;
+  font-size: 13px;
+  line-height: 22px;
+}
+
+html.pl [data-player-game-stats] {
+  padding: 16px 20px 20px;
+}
+
+html.pl [data-player-game-stats] > section.border {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :only-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.pl [data-economy^="player-"] > .px-4.py-3 > :is(div.border-t, div.min-w-0) > :only-child > :not(:first-child) {
+    grid-column: 1;
+  }
+}
+
+html.pl [data-pl-missing] > :not([data-player-missing]),
+html.pl:has([data-pl-missing]) #main aside.w-65 {
+  display: none !important;
+}
+
+html.pl .k-missing {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  margin: 12px 1.5rem 0;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-1);
+}
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;
 }

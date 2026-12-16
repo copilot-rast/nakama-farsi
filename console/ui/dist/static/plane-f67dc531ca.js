@@ -1003,7 +1003,8 @@ function nativeCrumbs(bar) {
 function crumbsFor(bar) {
   var info = pageInfo();
   var nat = nativeCrumbs(bar);
-  var who = document.querySelector('[data-player-head] .k-ph-name');
+  var who = document.querySelector('[data-player-head] .k-ph-name') || document.querySelector('[data-player-missing]');
+  if (who && !who.classList.contains('k-ph-name')) who = { textContent: who.getAttribute('data-crumb') };
   if (who && who.textContent) nat.forEach(function (c) { if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(c.label)) c.label = who.textContent; });
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];

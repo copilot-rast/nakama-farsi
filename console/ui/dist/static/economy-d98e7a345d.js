@@ -2099,6 +2099,10 @@ var MESSAGES = {
     'pl.suspendedUntil': 'معلق تا {date}',
     'pl.mutedUntil': 'بی‌صدا تا {date}',
     'pl.ok': 'بدون محدودیت',
+    'pm.crumb': "پیدا نشد",
+    'pm.title': "این بازیکن پیدا نشد",
+    'pm.hint': "ممکن است حسابش حذف شده باشد یا نشانی اشتباه کپی شده باشد.",
+    'pm.back': "رفتن به فهرست بازیکنان",
     'pe.edit': "ویرایش",
     'pe.title': "ویرایش اطلاعات بازیکن",
     'pe.desc': "این‌ها در بازی برای بازیکن و دیگران دیده می‌شود.",
@@ -9421,6 +9425,10 @@ var MESSAGES = {
     'pl.suspendedUntil': 'Suspended until {date}',
     'pl.mutedUntil': 'Muted until {date}',
     'pl.ok': 'No restrictions',
+    'pm.crumb': "Not found",
+    'pm.title': "This player was not found",
+    'pm.hint': "The account may have been deleted, or the address was copied wrong.",
+    'pm.back': "Go to the players list",
     'pe.edit': "Edit",
     'pe.title': "Edit player details",
     'pe.desc': "These are shown in the game to the player and others.",
@@ -21295,18 +21303,40 @@ function playerHeadRoute() {
   return m ? m[1] : null;
 }
 
+function playerMissing(id) {
+  var box = document.querySelector('#main > main > div.flex.flex-col.flex-1');
+  var mine = document.querySelector('[data-player-missing]');
+  var show = !!(id && box && PLAYER_HEAD.id === id && PLAYER_HEAD.missing);
+  document.querySelectorAll('[data-pl-missing]').forEach(function (x) { if (!show || x !== box) x.removeAttribute('data-pl-missing'); });
+  if (!show) { if (mine) mine.remove(); return; }
+  box.setAttribute('data-pl-missing', '');
+  if (mine && mine.parentNode === box) return;
+  if (mine) mine.remove();
+  box.insertBefore(h('div', { class: 'k-missing', 'data-player-missing': '', 'data-crumb': t('pm.crumb'), 'data-l10n-skip': '' },
+    kEmpty({ icon: 'user', title: t('pm.title'), hint: t('pm.hint'), action: h('a', { class: 'k-btn k-btn--secondary k-btn--md', href: hashFor('players') }, kIcon('users'), kLabel(t('pm.back'))) })), box.firstChild);
+}
+
 function playerHead() {
   var id = playerHeadRoute();
+  if (id && PLAYER_HEAD.id === id && PLAYER_HEAD.missing) { playerMissing(id); return; }
+  playerMissing(null);
+  if (id && PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; PLAYER_HEAD.missing = false; }
+  if (id && !PLAYER_HEAD.data && !PLAYER_HEAD.loading && Date.now() - PLAYER_HEAD.at > 20000 && aclCan('ACCOUNT', 0)) {
+    PLAYER_HEAD.loading = true;
+    baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
+      if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404) PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
+  }
   var host = id ? document.querySelector('#main > main div.mb-4.relative > div.flex > div.flex.items-center.gap-1 > div.flex.gap-4.items-center') : null;
   var mine = document.querySelector('[data-player-head]');
   if (!host) { if (mine) mine.remove(); return; }
-  if (PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; }
+  if (PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; PLAYER_HEAD.missing = false; }
   if (PLAYER_CARD.id === id && PLAYER_CARD.data) PLAYER_HEAD.data = PLAYER_CARD.data;
   if (!PLAYER_HEAD.data && !PLAYER_HEAD.loading && Date.now() - PLAYER_HEAD.at > 20000 && aclCan('ACCOUNT', 0)) {
     PLAYER_HEAD.loading = true;
     baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
-      if (PLAYER_HEAD.id === id) PLAYER_HEAD.data = res;
-    }, function () { return null; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); });
+      if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404) PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
   }
   var p = PLAYER_HEAD.data;
   var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.username, p.displayName, p.banned, p.suspension && p.suspension.endsAt, p.mute && p.mute.endsAt, p.createTime]) : '');
