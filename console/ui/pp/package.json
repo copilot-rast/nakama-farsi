@@ -1,0 +1,11 @@
+{
+  "name": "nakama-console-pp",
+  "private": true,
+  "description": "Police Patrol seed and device state pages injected into the prebuilt Nakama Console UI.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  }
+}

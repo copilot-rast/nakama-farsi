@@ -66,3 +66,65 @@ export function cleanupLeftovers() {
 export function dropBackup() {
   sql('DROP SCHEMA IF EXISTS zz_e2e_backup CASCADE');
 }
+
+const TRACK_FILE = path.join(STATE_DIR, 'tracked-assets.jsonl');
+const GUARD_FILE = path.join(STATE_DIR, 'real-e2e-rows.json');
+const UUIDISH = `'^e2e[0-9a-f]{5}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^e2e[0-9a-f]{29}'`;
+const quote = (s: string) => `'${s.replace(/'/g, "''")}'`;
+
+export function trackAssets(opts: { prefix?: string; ids?: string[] }) {
+  if (opts.prefix !== undefined && !/^e2e.*[g-z_]/i.test(opts.prefix)) throw new Error('an e2e asset prefix needs a letter after f or an underscore so no UUID or GUID can match it: ' + opts.prefix);
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  fs.appendFileSync(TRACK_FILE, JSON.stringify({ prefix: opts.prefix, ids: (opts.ids || []).filter(Boolean) }) + '\n');
+}
+
+export function cleanupTrackedAssets() {
+  if (!fs.existsSync(TRACK_FILE)) return;
+  const ids = new Set<string>();
+  const prefixes = new Set<string>();
+  for (const line of fs.readFileSync(TRACK_FILE, 'utf8').split('\n').filter(Boolean)) {
+    const t = JSON.parse(line);
+    if (t.prefix) prefixes.add(t.prefix);
+    for (const id of t.ids || []) ids.add(id);
+  }
+  const cond = (col: string) => [ids.size ? `${col} IN (${[...ids].map(quote).join(',')})` : '', ...[...prefixes].map((p) => `starts_with(${col}, ${quote(p)})`)].filter(Boolean).join(' OR ') || 'false';
+  const garage = sql(`SELECT to_regclass('pp_garage_sync') IS NOT NULL`) === 't';
+  const stmts = [
+    garage ? `DELETE FROM pp_garage_conflict WHERE ${cond('asset_id')}` : '',
+    garage ? `DELETE FROM pp_garage_change WHERE ${cond('asset_id')}` : '',
+    garage ? `DELETE FROM pp_garage_sync WHERE ${cond('asset_id')}` : '',
+    `DELETE FROM assets_entry_history WHERE ${cond('asset_id')}`,
+    `DELETE FROM assets_entry WHERE ${cond('asset_id')}`,
+  ].filter(Boolean);
+  sql(stmts.join('; '));
+  fs.rmSync(TRACK_FILE, { force: true });
+}
+
+function realE2eRows(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [name, q] of [
+    ['assets', `SELECT string_agg(asset_id, ',' ORDER BY asset_id) FROM assets_entry WHERE asset_id ~* ${UUIDISH}`],
+    ['items', `SELECT string_agg(key, ',' ORDER BY key) FROM economy_item WHERE key ~* ${UUIDISH}`],
+  ]) {
+    out[name] = sql(q);
+  }
+  return out;
+}
+
+export function rememberRealE2eRows() {
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  fs.rmSync(TRACK_FILE, { force: true });
+  fs.writeFileSync(GUARD_FILE, JSON.stringify(realE2eRows()));
+}
+
+export function realE2eRowsLost(): string[] {
+  if (!fs.existsSync(GUARD_FILE)) return [];
+  const before: Record<string, string> = JSON.parse(fs.readFileSync(GUARD_FILE, 'utf8'));
+  const after = realE2eRows();
+  const lost: string[] = [];
+  for (const k of Object.keys(before)) {
+    const now = new Set((after[k] || '').split(',').filter(Boolean));
+    for (const id of (before[k] || '').split(',').filter(Boolean)) if (!now.has(id)) lost.push(k + ':' + id);
+  }
+  return lost;
+}

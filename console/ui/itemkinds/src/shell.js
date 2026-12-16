@@ -89,6 +89,7 @@ function ikSyncNav() {
   var target = document.querySelector('.x-drawer [data-cup-group]') || document.querySelector('.x-drawer [data-clan-group="trophies"]') || document.querySelector('.x-drawer [data-quiz-group]') || document.querySelector('.x-drawer [data-campaign-group]') || document.querySelector('.x-drawer [data-shopx-group]') || document.querySelector('.x-drawer [data-account-group]') || document.querySelector('.x-drawer [data-analytics-group]') || group;
   var active = ikActiveId();
   var items = ikMenuItems();
+  if (!items.length) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
   var key = ikLang() + '|' + active + '|' + items.map(function (i) { return i.id + ':' + i.label; }).join(',');
   var mine = document.querySelector('[data-ik-group="itemkinds"]');
   if (mine && existing.length === 1 && mine.getAttribute('data-key') === key && mine.nextElementSibling === target) return;
@@ -190,6 +191,7 @@ function ikStartPage(root) {
 }
 
 function ikMenuItems() {
+  if (window.NakamaPp && !(ikKindCache || []).some(function (k) { return k.enabled !== false; })) return [];
   if (!ikKindCache) return [{ id: 'itemkinds', label: t('nav.itemkinds/start') }];
   var items = ikNavItems();
   if (!ikKindCache.some(function (k) { return k.enabled !== false; })) items.unshift({ id: 'itemkinds/start', label: t('nav.itemkinds/start') });

@@ -25,6 +25,12 @@ export async function open(page: Page, hash: string) {
 
 export async function go(page: Page, hash: string) {
   await page.evaluate((h) => { location.hash = h; }, hash);
+  if (hash.includes('?')) {
+    for (let i = 0; i < 5; i++) {
+      await page.waitForTimeout(250);
+      if (!(await page.evaluate(() => location.hash.includes('?')))) await page.evaluate((h) => { location.hash = h; }, hash);
+    }
+  }
   await root(page).waitFor();
   await settle(page);
 }
