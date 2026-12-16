@@ -158,7 +158,7 @@ test.describe('plane visual: native pages', () => {
     expect(fill.replace(/\s+/g, ' ')).toBe(ink3);
   });
 
-  test('storage object editor: docked panel, Monaco takes typing where it was clicked', async ({ page }) => {
+  test('storage object editor: centered modal, Monaco takes typing where it was clicked', async ({ page }) => {
     await show(page, '#/storage');
     const row = page.locator('#main tbody tr').filter({ hasText: 'economy_items' }).first();
     await row.click();
@@ -166,7 +166,7 @@ test.describe('plane visual: native pages', () => {
     await expect(form).toBeVisible();
     await still(page);
     const r = await form.evaluate((e) => ({ radius: getComputedStyle(e).borderTopLeftRadius, top: e.getBoundingClientRect().top }));
-    expect(r.radius).toBe('0px');
+    expect(r.radius).toBe('14px');
     expect(r.top).toBeGreaterThanOrEqual(0);
     const editor = form.locator('.monaco-editor').first();
     await expect(editor).toBeVisible();
@@ -217,13 +217,13 @@ test.describe('plane visual: our pages', () => {
     }
   });
 
-  test('product editor: language tabs as a full-width segment, payment methods as chips, docked panel', async ({ page }) => {
+  test('product editor: language tabs as a full-width segment, payment methods as chips, centered modal', async ({ page }) => {
     await show(page, '#/economy/products/new', '[data-economy="panel"] form');
     const form = page.locator('[data-economy="panel"] .x-form');
     await still(page);
     const w = await form.evaluate((e) => ({ width: e.getBoundingClientRect().width, radius: getComputedStyle(e).borderTopLeftRadius }));
     expect(w.width).toBeLessThanOrEqual(682);
-    expect(w.radius).toBe('0px');
+    expect(w.radius).toBe('14px');
     const tabs = form.locator('[data-translated="name"] .eco-tr-tabs');
     const tb = await tabs.boundingBox();
     const inner = await form.locator('[data-translated="name"]').boundingBox();

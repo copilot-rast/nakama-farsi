@@ -59,11 +59,11 @@ test.describe('console shell', () => {
       await expect(page.locator('.x-drawer [data-economy-nav] a[aria-current="page"]')).toHaveCount(1);
     }
     await page.locator('.pl-rail .pl-mode[data-pl-mode="game"]').click();
-    await page.locator('.pl-side a.pl-nav[href="#/players"]').click();
-    await expect(page).toHaveURL(/#\/players/);
-    await expect(page.locator('#economy-root')).toHaveCount(0);
+    await page.locator('.pl-side a.pl-nav[href="#/moderation/people"]').click();
+    await expect(page).toHaveURL(/#\/moderation\/people$/);
+    await expect(page.locator('#economy-root [data-players-overview]')).toBeVisible();
     await expect(page.locator('.pl-rail [aria-current]')).toHaveCount(1);
-    await expect(page.locator('.pl-side a.pl-nav[href="#/players"]')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.pl-side a.pl-nav[href="#/moderation/people"]')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.pl-rail .pl-mode[data-pl-mode="game"]')).toHaveAttribute('aria-current', 'true');
   });
 
