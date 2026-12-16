@@ -350,7 +350,9 @@
         "w-65",
         "items-center",
         "gap-4",
-        "gap-1"
+        "gap-1",
+        "mt-2",
+        "text-base"
       ],
       "routes": [
         "#/players/00000000-0000-0000-0000-000000000000"

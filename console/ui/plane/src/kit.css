@@ -3478,3 +3478,61 @@ html.pl .k-pa-dot--on {
   background: var(--pos);
   opacity: 1;
 }
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 {
+  background: var(--surface) !important;
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .text-base.font-semibold {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .flex.gap-1 button.x-button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  box-shadow: none;
+  --x-button-text: var(--ink-2) !important;
+  --x-button-dark-text: var(--ink-2) !important;
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .flex.gap-1 button.x-button:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .border-dashed {
+  padding: 16px 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .border-dashed .mt-2 {
+  margin-top: 12px;
+}
+
+html.pl[data-pl-route="players-detail"] #main aside.w-65 .border-dashed button.x-button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+  --x-button-bg: var(--surface) !important;
+  --x-button-dark-bg: var(--surface) !important;
+  --x-button-text: var(--ink-1) !important;
+  --x-button-dark-text: var(--ink-1) !important;
+}

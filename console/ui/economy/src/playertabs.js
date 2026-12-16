@@ -499,7 +499,7 @@ function playerAccountCard(id, grid) {
     var list = h('ul', { class: 'k-pa-list' });
     var write = aclCan('ACCOUNT', 1);
     (a.devices || []).forEach(function (d, i) {
-      list.appendChild(paMethodRow('smartphone', t('pa.device', { n: fmtNum(i + 1) }), d.id, write ? function () { paUnlink(id, t('pa.device', { n: fmtNum(i + 1) }), '/device', { device_id: d.id }); } : null));
+      list.appendChild(paMethodRow('game', t('pa.device', { n: fmtNum(i + 1) }), d.id, write ? function () { paUnlink(id, t('pa.device', { n: fmtNum(i + 1) }), '/device', { device_id: d.id }); } : null));
     });
     var missing = [];
     PA_METHODS.forEach(function (m) {
