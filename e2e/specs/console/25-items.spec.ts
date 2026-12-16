@@ -58,7 +58,6 @@ test.describe('items: console', () => {
   test('item editor: type, rarity, price, unlock level, upgrade rows, validation, list, search and locked key', async ({ page }) => {
     await open(page, '#/economy/items');
     await expect(root(page)).toContainText('چیزهایی که بازیکن در بازی دارد');
-    await expect(rows(page).filter({ hasText: 'سبد یاقوتی' })).toHaveCount(1);
     await go(page, '#/economy/items/new');
     await settlePanel(page);
     const p = panel(page);

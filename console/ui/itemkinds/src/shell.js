@@ -1,6 +1,6 @@
 var IK_ROOT = 'itemkinds-root';
 var IK_STATIC = ['routes', 'runs', 'settings'];
-var IK_HASH = /^#\/(itemkinds)(?:\/([^/?]*))?(?:\/([^/?]+))?/;
+var IK_HASH = /^#\/(itemkinds)(?:\/([^/?]*))?(?:\/([^/?]+))?(?:\/([^/?]+))?/;
 var ikPending = null;
 var ikRouter = null;
 var ikMounted = null;
@@ -10,6 +10,7 @@ var ikFetched = false;
 function ikRoute(hash) {
   var m = IK_HASH.exec(hash === undefined ? location.hash : hash);
   if (!m) return null;
+  if (m[2] === 'kind' && m[3] && m[4]) return 'itemkinds/item';
   if (m[2] === 'kind' && m[3]) return 'itemkinds/kind';
   if (IK_STATIC.indexOf(m[2]) !== -1) return 'itemkinds/' + m[2];
   if (m[2] === 'start') return 'itemkinds/start';
@@ -34,8 +35,8 @@ function ikNavItems() {
 function ikTitle() {
   var page = ikRoute();
   if (!page) return '';
-  if (page === 'itemkinds/kind') {
-    var k = ikKind((location.hash.split('?')[0].split('/')[3] || ''));
+  if (page === 'itemkinds/kind' || page === 'itemkinds/item') {
+    var k = ikKind(decodeURIComponent(location.hash.split('?')[0].split('/')[3] || ''));
     return t('group.itemkinds') + ' - ' + (k ? textOf(k.label, k.key) : '');
   }
   return t('group.itemkinds') + ' - ' + t('nav.' + page);
@@ -64,7 +65,7 @@ function ikAddRoutes() {
 
 function ikActiveId() {
   var page = ikRoute();
-  if (page === 'itemkinds/kind') return 'itemkinds/kind/' + (location.hash.split('?')[0].split('/')[3] || '');
+  if (page === 'itemkinds/kind' || page === 'itemkinds/item') return 'itemkinds/kind/' + (location.hash.split('?')[0].split('/')[3] || '');
   return page;
 }
 
@@ -116,7 +117,8 @@ function ikRender(page, root) {
     var key = location.hash.split('?')[0].split('/')[3] || '';
     if (!key && ikKindCache && ikKindCache[0]) { location.replace('#/itemkinds/kind/' + ikKindCache[0].key); return; }
     kindPage(root);
-  } else if (page === 'itemkinds/routes') routesPage(root);
+  } else if (page === 'itemkinds/item') itemPage(root);
+  else if (page === 'itemkinds/routes') routesPage(root);
   else if (page === 'itemkinds/runs') runsPage(root);
   else ikSettingsPage(root);
 }

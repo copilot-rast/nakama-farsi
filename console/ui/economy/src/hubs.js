@@ -410,7 +410,7 @@ function foreignChrome(on) {
   var old = document.querySelectorAll('[data-hub-foreign]');
   var e = on ? foreignHit(location.hash) : null;
   var host = e ? foreignHost() : null;
-  if (!e || !host) {
+  if (!e || !host || host.el.querySelector('[data-hub-skip]')) {
     Array.prototype.forEach.call(old, function (x) { x.remove(); });
     return;
   }

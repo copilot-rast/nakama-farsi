@@ -95,43 +95,109 @@ function ikSkeletonRows(n, cols) {
   return rows;
 }
 
+function ikKindIcon(kind) {
+  var name = kind && kind.icon;
+  return name && window.NakamaKit && ikIconOk(name) ? name : 'box';
+}
+
+function ikIconOk(name) {
+  var el = K().icon(name);
+  return !!(el && el.querySelector('svg, path'));
+}
+
+function ikItemHref(kind, id) {
+  return '#/itemkinds/kind/' + encodeURIComponent(kind.key) + '/' + encodeURIComponent(id);
+}
+
+function ikCardRow(label, value) {
+  return h('div', { class: 'ik-card-row' }, h('dt', { text: label }), h('dd', {}, value));
+}
+
+function ikItemCard(kind, it, icon) {
+  var k = K();
+  var price = ikPrice(it.price);
+  var rows = h('dl', { class: 'ik-card-rows' });
+  (kind.columns || []).slice(0, 3).forEach(function (c) {
+    var v = ikColumnValue(kind, c, it);
+    rows.appendChild(ikCardRow(textOf(c.label, c.key), v == null ? h('span', { class: 'ik-muted', text: '—' }) : k.label(v)));
+  });
+  var tags = h('div', { class: 'ik-tags' }, ikStatusTag(it.status), it.isActive ? null : k.tag(t('k.hidden'), 'mute'));
+  var a = h('a', { class: 'ik-card', href: ikItemHref(kind, it.id), 'data-ik-row': it.key },
+    h('div', { class: 'ik-card-art' }, k.icon(icon)),
+    h('div', { class: 'ik-card-body' },
+      h('div', { class: 'ik-card-head' }, h('span', { class: 'ik-card-name', dir: 'auto', text: textOf(it.name, it.key) }), h('span', { class: 'ik-card-key k-mono', dir: 'ltr', text: it.key })),
+      tags,
+      rows.childNodes.length ? rows : null),
+    h('div', { class: 'ik-card-foot' },
+      h('span', { class: price ? 'ik-card-price' : 'ik-card-price ik-muted', text: price || t('k.notForSale') }),
+      h('span', { class: 'ik-muted', text: it.unlockLevel ? t('k.level', { n: k.fmtNum(it.unlockLevel) }) : t('k.anyLevelShort') })));
+  if (it.status === 'pending' && it.reason) a.setAttribute('title', it.reason);
+  return a;
+}
+
+function ikCardSkeleton(n) {
+  var k = K();
+  var out = [];
+  for (var i = 0; i < n; i++) {
+    out.push(h('div', { class: 'ik-card ik-card--skel', 'aria-hidden': 'true' },
+      h('div', { class: 'ik-card-art' }, k.skeleton('48px', '32px')),
+      h('div', { class: 'ik-card-body' }, k.skeleton('60%', '14px'), k.skeleton('40%', '10px'), k.skeleton('56px', '20px'), k.skeleton('100%', '10px'), k.skeleton('100%', '10px')),
+      h('div', { class: 'ik-card-foot' }, k.skeleton('72px', '12px'), k.skeleton('48px', '12px'))));
+  }
+  return out;
+}
+
+function ikKpis(kind) {
+  var k = K();
+  var c = kind.counts || {};
+  var total = (c.ok || 0) + (c.pending || 0) + (c.deleted || 0) + (c.unlinked || 0);
+  var box = h('div', { class: 'ik-kpis' },
+    k.kpi({ label: t('k.kpi.total'), value: k.fmtNum(total), hint: t('k.kpi.totalHint') }),
+    k.kpi({ label: t('st.ok'), value: k.fmtNum(c.ok || 0), hint: t('k.kpi.okHint') }),
+    k.kpi({ label: t('st.pending'), value: k.fmtNum(c.pending || 0), hint: t('k.kpi.pendingHint') }),
+    k.kpi({ label: t('st.deleted'), value: k.fmtNum(c.deleted || 0), hint: t('k.kpi.deletedHint') }));
+  box.setAttribute('data-ik-counts', kind.key);
+  return box;
+}
+
 function kindPage(root) {
   var k = K();
-  var key = (location.hash.split('?')[0].split('/')[3] || '');
+  var key = decodeURIComponent(location.hash.split('?')[0].split('/')[3] || '');
   var kind = ikKind(key);
   if (!kind) { clear(root).appendChild(h('div', { class: 'px-6' }, k.notice({ tone: 'bad', text: t('code.KIND_NOT_FOUND') }))); return; }
   var q = hashQuery();
-  var state = { q: q.q || '', status: q.status || '', parent: q.parent || '', page: 1, limit: 25, total: 0 };
+  var state = { q: q.q || '', status: q.status || '', parent: q.parent || '', page: 1, limit: 24, total: 0 };
   var kindName = textOf(kind.label, kind.key);
+  var icon = ikKindIcon(kind);
   var actions = [
-    k.button({ variant: 'secondary', icon: 'refresh', label: t('k.reroute'), onclick: function () { reroutePanel(kind.key, function () { paint(); }); } }),
-    k.button({ variant: 'primary', icon: 'plus', label: t('k.new'), onclick: function () { createPanel(kind, function () { paint(); }); } })
+    k.button({ variant: 'secondary', icon: 'refresh', label: t('k.reroute'), onclick: function () { reroutePanel(kind.key, function () { ikLoadKinds(true).then(function () { ikMounted = null; ikSchedule(); }); }); } }),
+    k.button({ variant: 'primary', icon: 'plus', label: t('k.new'), onclick: function () { location.hash = ikItemHref(kind, 'new'); } })
   ];
   actions[0].setAttribute('data-ik-reroute', kind.key);
   actions[1].setAttribute('data-ik-new', kind.key);
   var frame = pageFrame('itemkinds/kind', t('desc.itemkinds/kind', { name: kindName }), actions);
   frame.el.querySelector('h1').textContent = kindName;
   clear(root).appendChild(frame.el);
+  frame.content.appendChild(ikKpis(kind));
   var counts = kind.counts || {};
   var total = (counts.ok || 0) + (counts.pending || 0) + (counts.deleted || 0) + (counts.unlinked || 0);
   var segOpts = [{ value: '', label: t('all') + ' ' + k.fmtNum(total) }];
   ['ok', 'pending', 'deleted', 'unlinked'].forEach(function (st) { if (st === 'ok' || counts[st]) segOpts.push({ value: st, label: t('st.' + st) + ' ' + k.fmtNum(counts[st] || 0) }); });
   var seg = k.seg(segOpts, state.status, function (v) { state.status = v; state.page = 1; paint(); }, t('f.status'));
-  seg.setAttribute('data-ik-counts', kind.key);
   var timer = null;
   var search = k.search({ value: state.q, placeholder: t('k.searchHint'), oninput: function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.input.value.trim(); state.page = 1; paint(); }, 300); } });
   search.input.setAttribute('name', 'q');
   var countEl = k.label('', 'ik-count');
-  var refresh = k.button({ variant: 'ghost', size: 'sm', icon: 'refresh', title: t('refresh'), onclick: function () { paint(); } });
-  var list = h('div', { 'data-ik-list': kind.key });
+  var bar = h('div', { class: 'ik-cards-bar' }, search, seg, h('span', { class: 'ik-cards-bar-end' }, countEl));
+  var list = h('div', { class: 'ik-cards', 'data-ik-list': kind.key });
   var foot = h('div', { class: 'ik-foot' });
-  var card = k.card({ flush: true, body: [k.toolbar({ search: search, filters: [seg], end: [countEl, refresh] }), list, foot] });
-  card.classList.add('ik-list-card');
-  frame.content.appendChild(card);
-  var cols = [{ key: 'item', label: t('k.col.item'), main: true }, { key: 'status', label: t('f.status') }, { key: 'price', label: t('f.price') }, { key: 'level', label: t('f.unlockLevel'), width: '120px' }];
-  (kind.columns || []).forEach(function (c) { cols.push({ key: 'c:' + c.key, label: textOf(c.label, c.key) }); });
+  frame.content.appendChild(bar);
+  frame.content.appendChild(list);
+  frame.content.appendChild(foot);
   function paint() {
-    clear(list).appendChild(k.table({ columns: cols, rows: ikSkeletonRows(6, cols) }));
+    clear(list);
+    list.classList.remove('ik-cards--empty');
+    ikCardSkeleton(8).forEach(function (c) { list.appendChild(c); });
     clear(foot);
     Promise.all([api('GET', IK_BASE + '/kinds/' + kind.key + '/items' + qs({ q: state.q, status: state.status, parent: state.parent, page: state.page, limit: state.limit })), loadCurrencies(), ikParentNames()]).then(function (res) {
       var d = res[0];
@@ -140,30 +206,17 @@ function kindPage(root) {
       clear(list);
       if (!d.items.length) {
         var filtered = state.q || state.status;
-        list.appendChild(k.empty({ icon: filtered ? 'search' : 'box', title: filtered ? t('empty') : t('k.emptyTitle', { name: kindName }), hint: filtered ? t('k.emptyFiltered') : t('k.empty'), action: filtered ? null : k.button({ variant: 'primary', icon: 'plus', label: t('k.new'), onclick: function () { createPanel(kind, paint); } }) }));
+        list.classList.add('ik-cards--empty');
+        list.appendChild(k.card({ body: k.empty({ icon: filtered ? 'search' : icon, title: filtered ? t('empty') : t('k.emptyTitle', { name: kindName }), hint: filtered ? t('k.emptyFiltered') : t('k.empty'), action: filtered ? null : k.button({ variant: 'primary', icon: 'plus', label: t('k.new'), onclick: function () { location.hash = ikItemHref(kind, 'new'); } }) }) }));
         return;
       }
-      var rows = d.items.map(function (it) {
-        var r = { it: it };
-        r.item = ikCell(textOf(it.name, it.key), h('span', { class: 'k-mono ik-cell-key', dir: 'ltr', text: it.key }));
-        var tags = h('div', { class: 'ik-tags' }, ikStatusTag(it.status), it.isActive ? null : k.tag(t('k.hidden'), 'mute'));
-        if (it.status === 'pending' && it.reason) tags.setAttribute('title', it.reason);
-        r.status = tags;
-        var price = ikPrice(it.price);
-        r.price = price ? k.label(price) : h('span', { class: 'ik-muted', text: t('k.notForSale') });
-        r.level = it.unlockLevel ? k.label(t('k.level', { n: k.fmtNum(it.unlockLevel) })) : h('span', { class: 'ik-muted', text: '—' });
-        (kind.columns || []).forEach(function (c) { var v = ikColumnValue(kind, c, it); r['c:' + c.key] = v == null ? h('span', { class: 'ik-muted', text: '—' }) : k.label(v); });
-        return r;
-      });
-      var tbl = k.table({ columns: cols, rows: rows, onrow: function (r) { itemPanel(kind, r.it.id, paint); } });
-      Array.prototype.forEach.call(tbl.querySelectorAll('tbody tr'), function (tr, i) { tr.setAttribute('data-ik-row', d.items[i].key); });
-      list.appendChild(tbl);
+      d.items.forEach(function (it) { list.appendChild(ikItemCard(kind, it, icon)); });
       var pages = Math.max(1, Math.ceil(state.total / state.limit));
       if (pages > 1) {
         var from = (state.page - 1) * state.limit + 1;
         foot.appendChild(k.pager({ label: t('pager'), range: t('range', { from: k.fmtNum(from), to: k.fmtNum(Math.min(state.total, state.page * state.limit)), total: k.fmtNum(state.total) }), page: state.page, pages: pages, pageText: t('page.of', { page: k.fmtNum(state.page), pages: k.fmtNum(pages) }), prevLabel: t('prev'), nextLabel: t('next'), onpage: function (p) { state.page = p; paint(); } }));
       }
-    }, function (err) { clear(list).appendChild(h('div', { class: 'ik-pad' }, k.notice({ tone: 'bad', text: ikErrText(err) }))); });
+    }, function (err) { clear(list).appendChild(k.notice({ tone: 'bad', text: ikErrText(err) })); });
   }
   paint();
 }
@@ -416,58 +469,6 @@ function ikPendingNotice(profile) {
   return null;
 }
 
-function itemPanel(kind, id, done) {
-  var k = K();
-  var body = h('div', { class: 'ik-stack ik-stack--lg' }, k.skeleton('60%', '14px'), k.skeleton('100%', '36px'), k.skeleton('100%', '36px'), k.skeleton('80%', '14px'), k.skeleton('100%', '120px'));
-  var save = k.button({ variant: 'primary', label: t('save'), disabled: true });
-  save.setAttribute('data-ik-save', 'item');
-  var m = ikModal({ id: 'item', title: textOf(kind.label, kind.key), body: body, foot: [k.button({ variant: 'secondary', label: t('cancel'), onclick: function () { m.close(); } }), save] });
-  Promise.all([api('GET', IK_BASE + '/items/' + id), loadCurrencies(), loadLanguages(), ikParentNames()]).then(function (res) {
-    var d = res[0];
-    var item = d.item;
-    var profile = d.profile || { status: 'unlinked', data: {} };
-    m.box.querySelector('.k-modal-title').textContent = textOf(item.name, item.key);
-    var descEl = m.box.querySelector('.k-modal-desc') || m.box.querySelector('.k-modal-heading').appendChild(h('p', { class: 'k-modal-desc' }));
-    clear(descEl).appendChild(h('span', { class: 'ik-head-meta' }, k.label(textOf(kind.label, kind.key)), h('span', { class: 'ik-dot', text: '·' }), ikMono(item.key), ikStatusTag(profile.status || 'unlinked')));
-    clear(body);
-    var note = ikPendingNotice(profile);
-    if (note) body.appendChild(note);
-    var sale = ikSale(item, res[1]);
-    body.appendChild(ikSection(t('k.sale'), t('k.saleHint'), sale.el, 'item'));
-    var names = ikNameInputs(item.name || {}, res[2]);
-    body.appendChild(ikSection(t('f.name'), null, names, 'name'));
-    var form = ikForm(kind.fields, profile.data || {}, { name: 'data' });
-    if (form.editable) body.appendChild(ikSection(t('k.profile'), null, form.editable, 'profile'));
-    if (form.readonly) body.appendChild(ikSection(t('k.fromUnity'), t('k.fromUnityHint'), form.readonly, 'unity'));
-    if (d.view && Object.keys(d.view).length) body.appendChild(ikSection(t('k.view'), t('k.viewHint'), ikViewBlock(d.view), 'view'));
-    if (d.hasUnlockPrices) body.appendChild(ikSection(t('k.unlockPrices'), null, (d.unlockPrices || []).length ? h('div', { class: 'ik-tags', 'data-ik-unlock': '' }, d.unlockPrices.map(function (p) { return k.tag(ikPrice(p) || '—', 'mute'); })) : h('span', { class: 'ik-muted', text: t('none') }), 'unlock'));
-    body.appendChild(ikTech([
-      [t('f.source'), d.source ? h('span', { class: 'ik-tags' }, ikMono(d.source.assetId), ikMono(d.source.type)) : ikMono(profile.sourceAssetId)],
-      [t('f.version'), k.label(profile.sourceVersion ? k.fmtNum(profile.sourceVersion) : '—')],
-      [t('f.parent'), item.parentKey ? k.label(ikNameOf(item.parentKey) || item.parentKey) : ikMono('')],
-      [t('f.requires'), item.requiresKey ? k.label(ikNameOf(item.requiresKey) || item.requiresKey) : ikMono('')],
-      [t('f.updated'), k.label(profile.updatedBy ? t('updated', { by: profile.updatedBy, at: k.fmtDate(profile.updatedAt) }) : '—')]
-    ]));
-    save.disabled = false;
-    save.addEventListener('click', function () {
-      var errors = [];
-      var payload = sale.read(errors);
-      payload.name = names.read();
-      payload.data = form.read(JSON.parse(JSON.stringify(profile.data || {})), errors);
-      m.error('');
-      if (errors.length) { m.error(errors[0]); return; }
-      save.busy(true);
-      api('PUT', IK_BASE + '/items/' + id + qs({ kind: kind.key }), payload).then(function () {
-        save.busy(false);
-        toast('success', t('saved'));
-        m.close();
-        ikNames[item.key] = textOf(payload.name, item.key);
-        if (done) done();
-      }, function (err) { save.busy(false); m.error(ikErrText(err)); });
-    });
-  }, function (err) { clear(body).appendChild(k.notice({ tone: 'bad', text: ikErrText(err) })); });
-}
-
 function ikViewBlock(view) {
   var k = K();
   var flat = Object.keys(view).every(function (x) { return view[x] == null || typeof view[x] !== 'object' || !Object.keys(view[x]).some(function (y) { return typeof view[x][y] === 'object' && view[x][y] !== null; }); });
@@ -484,25 +485,191 @@ function ikViewBlock(view) {
   return box;
 }
 
-function createPanel(kind, done) {
+function ikDetailShell(page, kind) {
   var k = K();
-  var body = h('div', { class: 'ik-stack ik-stack--lg' }, k.skeleton('100%', '36px'), k.skeleton('100%', '36px'));
-  var save = k.button({ variant: 'primary', icon: 'plus', label: t('k.create'), disabled: true });
-  save.setAttribute('data-ik-save', 'create');
-  var m = ikModal({ id: 'create', title: t('k.newOf', { name: textOf(kind.label, kind.key) }), desc: t('k.newHint'), body: body, foot: [k.button({ variant: 'secondary', label: t('cancel'), onclick: function () { m.close(); } }), save] });
+  var kindName = textOf(kind.label, kind.key);
+  var back = h('a', { class: 'ik-back', href: '#/itemkinds/kind/' + encodeURIComponent(kind.key) }, k.icon('back'), k.label(t('k.backTo', { name: kindName })));
+  var hero = h('section', { class: 'ik-hero' });
+  var note = h('div', { class: 'ik-note' });
+  var main = h('div', { class: 'ik-detail-main' });
+  var side = h('nav', { class: 'ik-detail-side', 'aria-label': t('k.sections') });
+  var bar = h('div', { class: 'ik-savebar' });
+  var el = h('div', { class: 'ik-page ik-detail flex flex-col flex-1 px-4 md:px-6 pb-6 max-w-[1600px] w-full mx-auto', 'data-ik-page': page, 'data-hub-skip': '' },
+    back, hero, note, h('div', { class: 'ik-detail-grid' }, main, side), bar);
+  return { el: el, hero: hero, note: note, main: main, side: side, bar: bar };
+}
+
+function ikHero(hero, o) {
+  var k = K();
+  clear(hero);
+  var stats = h('dl', { class: 'ik-hero-stats' });
+  (o.stats || []).forEach(function (s) { stats.appendChild(h('div', { class: 'ik-hero-stat' }, h('dt', { text: s[0] }), h('dd', {}, typeof s[1] === 'string' ? k.label(s[1]) : s[1]))); });
+  hero.appendChild(h('div', { class: 'ik-hero-top' },
+    h('div', { class: 'ik-hero-art' }, k.icon(o.icon)),
+    h('div', { class: 'ik-hero-text' },
+      h('h1', { class: 'ik-hero-title', dir: 'auto', text: o.title }),
+      o.key ? h('span', { class: 'ik-hero-key k-mono', dir: 'ltr', text: o.key }) : null,
+      o.tags ? h('div', { class: 'ik-tags' }, o.tags) : null)));
+  if (o.stats && o.stats.length) hero.appendChild(stats);
+}
+
+function ikSecCard(sec) {
+  var id = 'ik-sec-' + sec.name;
+  var card = h('section', { class: 'ik-dsec', id: id, 'data-ik-section': sec.name },
+    h('header', { class: 'ik-dsec-head' }, h('h2', { class: 'ik-dsec-title', text: sec.title }), sec.desc ? h('p', { class: 'ik-dsec-desc', text: sec.desc }) : null),
+    h('div', { class: 'ik-dsec-body' }, sec.body));
+  return card;
+}
+
+function ikPaintSections(shell, sections) {
+  clear(shell.main);
+  clear(shell.side);
+  var links = [];
+  sections.forEach(function (sec) {
+    shell.main.appendChild(ikSecCard(sec));
+    var a = h('a', { href: '#', class: 'ik-side-link', 'data-sec': sec.name, text: sec.title });
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.getElementById('ik-sec-' + sec.name);
+      if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      links.forEach(function (l) { l.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+    });
+    links.push(a);
+    shell.side.appendChild(a);
+  });
+  if (links[0]) links[0].setAttribute('aria-current', 'true');
+  shell.side.hidden = sections.length < 2;
+}
+
+function ikDetailSkeleton(shell) {
+  var k = K();
+  clear(shell.hero).appendChild(h('div', { class: 'ik-hero-top' }, h('div', { class: 'ik-hero-art' }, k.skeleton('40px', '28px')), h('div', { class: 'ik-hero-text' }, k.skeleton('220px', '20px'), k.skeleton('120px', '12px'), k.skeleton('64px', '20px'))));
+  var stats = h('dl', { class: 'ik-hero-stats' });
+  for (var i = 0; i < 4; i++) stats.appendChild(h('div', { class: 'ik-hero-stat' }, k.skeleton('56px', '10px'), k.skeleton('88px', '16px')));
+  shell.hero.appendChild(stats);
+  clear(shell.main);
+  for (var j = 0; j < 2; j++) shell.main.appendChild(h('section', { class: 'ik-dsec' }, h('header', { class: 'ik-dsec-head' }, k.skeleton('120px', '14px'), k.skeleton('220px', '10px')), h('div', { class: 'ik-dsec-body ik-stack' }, k.skeleton('100%', '36px'), k.skeleton('100%', '36px'), k.skeleton('60%', '36px'))));
+  clear(shell.side);
+  for (var x = 0; x < 4; x++) shell.side.appendChild(h('div', { class: 'ik-side-link' }, k.skeleton('70%', '12px')));
+}
+
+function ikSaveBar(shell, o) {
+  var k = K();
+  var meta = h('span', { class: 'ik-save-meta', text: o.meta || '' });
+  var msg = h('div', { 'data-ik-msg': '', class: 'ik-save-msg' });
+  var cancel = k.button({ variant: 'secondary', label: t('cancel'), onclick: function () { location.hash = '#/itemkinds/kind/' + encodeURIComponent(o.kind.key); } });
+  var save = k.button({ variant: 'primary', icon: o.icon || null, label: o.label });
+  save.setAttribute('data-ik-save', o.name);
+  clear(shell.bar).appendChild(h('div', { class: 'ik-savebar-in' }, meta, msg, h('div', { class: 'ik-savebar-btns' }, cancel, save)));
+  return {
+    save: save,
+    meta: meta,
+    error: function (text) { clear(msg); if (text) msg.appendChild(k.notice({ tone: 'bad', text: text })); }
+  };
+}
+
+function itemPage(root) {
+  var k = K();
+  var parts = location.hash.split('?')[0].split('/');
+  var kind = ikKind(decodeURIComponent(parts[3] || ''));
+  var id = decodeURIComponent(parts[4] || '');
+  if (!kind) { clear(root).appendChild(h('div', { class: 'px-6' }, k.notice({ tone: 'bad', text: t('code.KIND_NOT_FOUND') }))); return; }
+  if (id === 'new') { createPage(root, kind); return; }
+  var shell = ikDetailShell('itemkinds/item', kind);
+  clear(root).appendChild(shell.el);
+  ikDetailSkeleton(shell);
+  var icon = ikKindIcon(kind);
+  function load() {
+    Promise.all([api('GET', IK_BASE + '/items/' + encodeURIComponent(id)), loadCurrencies(), loadLanguages(), ikParentNames()]).then(function (res) {
+      var d = res[0];
+      var item = d.item;
+      var profile = d.profile || { status: 'unlinked', data: {} };
+      var status = profile.status || 'unlinked';
+      var price = ikPrice(item.price);
+      ikHero(shell.hero, {
+        icon: icon,
+        title: textOf(item.name, item.key),
+        key: item.key,
+        tags: [ikStatusTag(status), item.isActive ? null : k.tag(t('k.hidden'), 'mute')],
+        stats: [
+          [t('f.price'), price || t('k.notForSale')],
+          [t('f.unlockLevel'), item.unlockLevel ? t('k.level', { n: k.fmtNum(item.unlockLevel) }) : t('k.anyLevelShort')],
+          [t('k.inShop'), item.isActive ? t('k.shown') : t('k.notShown')],
+          [t('f.version'), profile.sourceVersion ? k.fmtNum(profile.sourceVersion) : t('k.noUnity')]
+        ]
+      });
+      clear(shell.note);
+      var note = ikPendingNotice(profile);
+      if (note) shell.note.appendChild(note);
+      var sale = ikSale(item, res[1]);
+      var names = ikNameInputs(item.name || {}, res[2]);
+      var form = ikForm(kind.fields, profile.data || {}, { name: 'data' });
+      var sections = [
+        { name: 'item', title: t('k.sale'), desc: t('k.saleHint'), body: sale.el },
+        { name: 'name', title: t('f.name'), desc: t('k.nameHint'), body: names }
+      ];
+      if (form.editable) sections.push({ name: 'profile', title: t('k.profile'), desc: t('k.profileHint'), body: form.editable });
+      if (form.readonly) sections.push({ name: 'unity', title: t('k.fromUnity'), desc: t('k.fromUnityHint'), body: form.readonly });
+      if (d.view && Object.keys(d.view).length) sections.push({ name: 'view', title: t('k.view'), desc: t('k.viewHint'), body: ikViewBlock(d.view) });
+      if (d.hasUnlockPrices) sections.push({ name: 'unlock', title: t('k.unlockPrices'), body: (d.unlockPrices || []).length ? h('div', { class: 'ik-tags', 'data-ik-unlock': '' }, d.unlockPrices.map(function (p) { return k.tag(ikPrice(p) || '—', 'mute'); })) : h('span', { class: 'ik-muted', text: t('none') }) });
+      var tech = h('dl', { class: 'ik-dl ik-dl--tech' });
+      [
+        [t('f.key'), ikMono(item.key)],
+        [t('f.source'), d.source ? h('span', { class: 'ik-tags' }, ikMono(d.source.assetId), ikMono(d.source.type)) : ikMono(profile.sourceAssetId)],
+        [t('f.parent'), item.parentKey ? k.label(ikNameOf(item.parentKey) || item.parentKey) : ikMono('')],
+        [t('f.requires'), item.requiresKey ? k.label(ikNameOf(item.requiresKey) || item.requiresKey) : ikMono('')]
+      ].forEach(function (r) { tech.appendChild(h('div', { class: 'ik-dl-row' }, h('dt', { text: r[0] }), h('dd', {}, r[1]))); });
+      sections.push({ name: 'tech', title: t('k.tech'), desc: t('k.techHint'), body: tech });
+      ikPaintSections(shell, sections);
+      var bar = ikSaveBar(shell, { kind: kind, name: 'item', label: t('save'), meta: profile.updatedBy ? t('updated', { by: ikActor(profile.updatedBy), at: k.fmtDate(profile.updatedAt) }) : '' });
+      bar.save.addEventListener('click', function () {
+        var errors = [];
+        var payload = sale.read(errors);
+        payload.name = names.read();
+        payload.data = form.read(JSON.parse(JSON.stringify(profile.data || {})), errors);
+        bar.error('');
+        if (errors.length) { bar.error(errors[0]); return; }
+        bar.save.busy(true);
+        api('PUT', IK_BASE + '/items/' + encodeURIComponent(id) + qs({ kind: kind.key }), payload).then(function () {
+          bar.save.busy(false);
+          toast('success', t('saved'));
+          ikNames[item.key] = textOf(payload.name, item.key);
+          ikLoadKinds(true);
+          load();
+        }, function (err) { bar.save.busy(false); bar.error(ikErrText(err)); });
+      });
+    }, function (err) {
+      clear(shell.hero);
+      clear(shell.main).appendChild(k.notice({ tone: 'bad', text: ikErrText(err) }));
+      clear(shell.side);
+    });
+  }
+  load();
+}
+
+function createPage(root, kind) {
+  var k = K();
+  var shell = ikDetailShell('itemkinds/new', kind);
+  clear(root).appendChild(shell.el);
+  ikDetailSkeleton(shell);
+  var kindName = textOf(kind.label, kind.key);
   Promise.all([loadCurrencies(), loadLanguages()]).then(function (res) {
-    clear(body);
+    ikHero(shell.hero, { icon: ikKindIcon(kind), title: t('k.newOf', { name: kindName }), tags: [h('span', { class: 'ik-sec-desc', text: t('k.newHint') })] });
     var key = k.input({ name: 'key', dir: 'ltr', placeholder: 'audi_q2' });
     var keyField = k.field({ label: t('f.key'), control: key, hint: t('k.keyHint') });
     var names = ikNameInputs({}, res[1]);
-    body.appendChild(ikSection(t('k.basics'), null, h('div', { class: 'ik-stack' }, keyField, names), 'basics'));
     var sale = ikSale({ isActive: true }, res[0]);
-    body.appendChild(ikSection(t('k.sale'), t('k.saleHint'), sale.el, 'item'));
     var form = ikForm(kind.fields, {}, { name: 'data', editAll: true });
-    if (form.editable) body.appendChild(ikSection(t('k.profile'), t('k.profileNewHint'), form.editable, 'profile'));
-    save.disabled = false;
+    var sections = [
+      { name: 'basics', title: t('k.basics'), body: h('div', { class: 'ik-stack' }, keyField, names) },
+      { name: 'item', title: t('k.sale'), desc: t('k.saleHint'), body: sale.el }
+    ];
+    if (form.editable) sections.push({ name: 'profile', title: t('k.profile'), desc: t('k.profileNewHint'), body: form.editable });
+    ikPaintSections(shell, sections);
+    var bar = ikSaveBar(shell, { kind: kind, name: 'create', label: t('k.create'), icon: 'plus' });
     key.focus();
-    save.addEventListener('click', function () {
+    bar.save.addEventListener('click', function () {
       var errors = [];
       keyField.setError('');
       var payload = sale.read(errors);
@@ -510,18 +677,18 @@ function createPanel(kind, done) {
       if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(payload.key)) { keyField.setError(t('k.badKey')); errors.unshift(t('k.badKey')); }
       payload.name = names.read();
       payload.data = form.read({}, errors);
-      m.error('');
-      if (errors.length) { m.error(errors[0]); return; }
-      save.busy(true);
-      api('POST', IK_BASE + '/kinds/' + kind.key + '/items', payload).then(function () {
-        save.busy(false);
+      bar.error('');
+      if (errors.length) { bar.error(errors[0]); return; }
+      bar.save.busy(true);
+      api('POST', IK_BASE + '/kinds/' + kind.key + '/items', payload).then(function (out) {
+        bar.save.busy(false);
         toast('success', t('k.created'));
-        m.close();
         ikLoadKinds(true);
-        if (done) done();
-      }, function (err) { save.busy(false); m.error(ikErrText(err)); });
+        var newId = out && (out.id || (out.item && out.item.id));
+        location.hash = newId ? ikItemHref(kind, newId) : '#/itemkinds/kind/' + encodeURIComponent(kind.key);
+      }, function (err) { bar.save.busy(false); bar.error(ikErrText(err)); });
     });
-  });
+  }, function (err) { clear(shell.main).appendChild(k.notice({ tone: 'bad', text: ikErrText(err) })); });
 }
 
 function ikActionTag(a) {
