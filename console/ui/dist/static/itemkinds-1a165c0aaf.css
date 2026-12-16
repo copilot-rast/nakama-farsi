@@ -40,7 +40,6 @@
 .ik-filters .ik-field{margin-bottom:0;min-width:10rem}
 @media (max-width:640px){.ik-filters{flex-direction:column;align-items:stretch}.ik-filters .ik-field{min-width:0}}
 .ik-dot{display:inline-block;width:.75rem;height:.75rem;border-radius:9999px;background:rgb(var(--secondary-color-300));flex-shrink:0}
-.ik-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem 1rem}
 .ik-dl dt{color:rgb(var(--secondary-color-500))}
 .ik-dl dd{margin:0;overflow-wrap:anywhere}
 .ik-icon{width:1.75rem;height:1.75rem;border-radius:.375rem;object-fit:cover;flex-shrink:0}

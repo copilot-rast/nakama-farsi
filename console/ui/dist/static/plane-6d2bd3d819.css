@@ -9742,6 +9742,7 @@ html.pl .ik-sub-title {
 
 html.pl .ik-dl {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
 }
 
@@ -10434,6 +10435,12 @@ html.pl .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
 
 html.pl.dark :is(#main, [data-economy]) .x-form label.x-checkbox .x-input-footer p.text-secondary-500 {
   color: var(--ink-2);
+}
+
+
+html.pl .ik-json-part {
+  display: grid;
+  gap: 8px;
 }
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;

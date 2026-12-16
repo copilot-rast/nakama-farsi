@@ -65,7 +65,7 @@ var IK_TEXT = {
     'k.fromUnityHint': 'این‌ها از یونیتی می‌آیند و فقط از خود یونیتی عوض می‌شوند.',
     'k.viewHint': 'سرور با قطعه‌های نصب‌شده حساب می‌کند.',
     'k.tech': 'اطلاعات فنی',
-    'k.anyLevelShort': 'از اول باز', 'k.kpi.total': 'همهٔ آیتم‌ها', 'k.kpi.totalHint': 'ساخته‌شده در پنل یا یونیتی', 'k.kpi.okHint': 'بازیکن‌ها می‌بینند', 'k.kpi.pendingHint': 'اطلاعات یونیتی کامل نیست', 'k.kpi.deletedHint': 'کارتش در یونیتی حذف شده',
+    'k.anyLevelShort': 'از اول باز', 'k.json.item': 'مورد', 'jk.maxSpeedKmh': 'بیشترین سرعت (کیلومتر بر ساعت)', 'jk.maxSpeedVisualCoefficient': 'ضریب نمایش سرعت', 'jk.runtimeSpeedMultiplier': 'ضریب سرعت', 'jk.runtimeAccelerattionMultiplier': 'ضریب شتاب', 'jk.runtimeAccelerationMultiplier': 'ضریب شتاب', 'jk.nitroMaxSpeed': 'بیشترین سرعت با نیترو', 'jk.nitroDuration': 'مدت نیترو (ثانیه)', 'jk.offroadPerformance': 'کارایی در خاکی', 'jk.maxSteerAngleDegree': 'بیشترین زاویهٔ فرمان', 'jk.steerSpeed': 'سرعت فرمان', 'jk.maxBrakeTorque': 'قدرت ترمز', 'jk.wheelWidth': 'پهنای چرخ', 'jk.engineMaxTorque': 'گشتاور موتور', 'jk.engineMaxRPM': 'بیشترین دور موتور', 'jk.gem': 'جم', 'jk.coin': 'سکه', 'jk.oil': 'روغن', 'jk.fuel': 'سوخت', 'jk.tire': 'لاستیک', 'jk.brake': 'ترمز', 'jk.repair': 'تعمیر', 'jk.carWash': 'کارواش', 'jk.garageMultiplier': 'ضریب گاراژ', 'jk.repairConfigured': 'تعمیر تنظیم شده', 'jk.seconds': 'ثانیه', 'jk.minutes': 'دقیقه', 'jk.hours': 'ساعت', 'jk.level': 'سطح', 'jk.amount': 'مقدار', 'jk.price': 'قیمت', 'jk.min': 'کمینه', 'jk.max': 'بیشینه', 'jk.value': 'مقدار', 'k.kpi.total': 'همهٔ آیتم‌ها', 'k.kpi.totalHint': 'ساخته‌شده در پنل یا یونیتی', 'k.kpi.okHint': 'بازیکن‌ها می‌بینند', 'k.kpi.pendingHint': 'اطلاعات یونیتی کامل نیست', 'k.kpi.deletedHint': 'کارتش در یونیتی حذف شده',
     'k.backTo': 'بازگشت به {name}', 'k.sections': 'بخش‌های این صفحه', 'k.inShop': 'در فروشگاه', 'k.shown': 'دیده می‌شود', 'k.notShown': 'دیده نمی‌شود', 'k.noUnity': 'کارت یونیتی ندارد',
     'k.nameHint': 'نامی که بازیکن در بازی می‌بیند.', 'k.profileHint': 'تنظیم‌هایی که از پنل عوض می‌شوند.', 'k.techHint': 'برای برنامه‌نویس؛ معمولاً لازم نیست.',
     'k.newOf': 'آیتم تازه در {name}',
@@ -168,7 +168,7 @@ var IK_TEXT = {
     'k.fromUnityHint': 'These come from Unity and change only in Unity.',
     'k.viewHint': 'Worked out by the server with the fitted parts.',
     'k.tech': 'Technical details',
-    'k.anyLevelShort': 'Open from start', 'k.kpi.total': 'All items', 'k.kpi.totalHint': 'Made in the console or Unity', 'k.kpi.okHint': 'Players see them', 'k.kpi.pendingHint': 'Unity details are incomplete', 'k.kpi.deletedHint': 'Card deleted in Unity',
+    'k.anyLevelShort': 'Open from start', 'k.json.item': 'Item', 'jk.maxSpeedKmh': 'Top speed (km/h)', 'jk.maxSpeedVisualCoefficient': 'Speed display factor', 'jk.runtimeSpeedMultiplier': 'Speed factor', 'jk.runtimeAccelerattionMultiplier': 'Acceleration factor', 'jk.runtimeAccelerationMultiplier': 'Acceleration factor', 'jk.nitroMaxSpeed': 'Nitro top speed', 'jk.nitroDuration': 'Nitro time (s)', 'jk.offroadPerformance': 'Off-road performance', 'jk.maxSteerAngleDegree': 'Max steering angle', 'jk.steerSpeed': 'Steering speed', 'jk.maxBrakeTorque': 'Brake power', 'jk.wheelWidth': 'Wheel width', 'jk.engineMaxTorque': 'Engine torque', 'jk.engineMaxRPM': 'Max engine RPM', 'jk.gem': 'Gem', 'jk.coin': 'Coin', 'jk.oil': 'Oil', 'jk.fuel': 'Fuel', 'jk.tire': 'Tires', 'jk.brake': 'Brakes', 'jk.repair': 'Repair', 'jk.carWash': 'Car wash', 'jk.garageMultiplier': 'Garage multiplier', 'jk.repairConfigured': 'Repair set up', 'jk.seconds': 'Seconds', 'jk.minutes': 'Minutes', 'jk.hours': 'Hours', 'jk.level': 'Level', 'jk.amount': 'Amount', 'jk.price': 'Price', 'jk.min': 'Minimum', 'jk.max': 'Maximum', 'jk.value': 'Value', 'k.kpi.total': 'All items', 'k.kpi.totalHint': 'Made in the console or Unity', 'k.kpi.okHint': 'Players see them', 'k.kpi.pendingHint': 'Unity details are incomplete', 'k.kpi.deletedHint': 'Card deleted in Unity',
     'k.backTo': 'Back to {name}', 'k.sections': 'Sections on this page', 'k.inShop': 'In the shop', 'k.shown': 'Shown', 'k.notShown': 'Hidden', 'k.noUnity': 'No Unity card',
     'k.nameHint': 'The name players see in the game.', 'k.profileHint': 'Settings you can change from the console.', 'k.techHint': 'For developers; usually not needed.',
     'k.newOf': 'New item in {name}',
@@ -975,11 +975,11 @@ function ikReadValue(f, v) {
   }
   if (f.type === 'group') {
     var dl = h('dl', { class: 'ik-dl ik-dl--grid' });
-    (f.fields || []).forEach(function (s) { if (v[s.key] == null) return; dl.appendChild(h('div', { class: 'ik-dl-item' }, h('dt', { text: textOf(s.label, s.key) }), h('dd', {}, ikReadValue(s, v[s.key])))); });
+    (f.fields || []).forEach(function (s) { if (v[s.key] == null) return; dl.appendChild(h('div', { class: 'ik-dl-item' }, h('dt', { text: ikSubLabel(s) }), h('dd', {}, ikReadValue(s, v[s.key])))); });
     return dl.firstChild ? dl : h('span', { class: 'ik-muted', text: '—' });
   }
   if (f.type === 'list') {
-    var cols = (f.fields || []).filter(function (s) { return s.type !== 'json'; }).slice(0, 5).map(function (s) { return { key: s.key, label: textOf(s.label, s.key) }; });
+    var cols = (f.fields || []).filter(function (s) { return s.type !== 'json'; }).slice(0, 5).map(function (s) { return { key: s.key, label: ikSubLabel(s) }; });
     var rows = (Array.isArray(v) ? v : []).map(function (row) {
       var r = {};
       (f.fields || []).forEach(function (s) {
@@ -993,9 +993,80 @@ function ikReadValue(f, v) {
     });
     return h('div', { class: 'ik-mini' }, k.table({ columns: cols, rows: rows }));
   }
-  if (f.type === 'json' || typeof v === 'object') return h('pre', { class: 'ik-pre', dir: 'ltr', text: JSON.stringify(v, null, 2) });
+  if (f.type === 'json' || typeof v === 'object') return ikJsonView(v, 0);
   var nm = ikNameOf(String(v));
   return k.label(nm || String(v));
+}
+
+function ikPlain(v) {
+  return v === null || typeof v !== 'object';
+}
+
+function ikFlat(o) {
+  return o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).every(function (x) { return ikPlain(o[x]); });
+}
+
+function ikKeyLabel(key) {
+  if ((ikCurrencies || []).some(function (c) { return c.key === key; })) return ikCurName(key);
+  if (has('jk.' + key)) return t('jk.' + key);
+  var s = String(key).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim();
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
+function ikSubLabel(s) {
+  var l = textOf(s.label, '');
+  return l && l !== s.key ? l : ikKeyLabel(s.key);
+}
+
+function ikPlainText(v) {
+  var k = K();
+  if (v === null || v === undefined || v === '') return '—';
+  if (typeof v === 'boolean') return v ? t('yes') : t('no');
+  if (typeof v === 'number') return k.fmtNum(Math.round(v * 1000) / 1000);
+  return ikNameOf(String(v)) || String(v);
+}
+
+function ikJsonView(v, depth) {
+  var k = K();
+  if (ikPlain(v)) return k.label(ikPlainText(v));
+  if (Array.isArray(v)) {
+    if (!v.length) return h('span', { class: 'ik-muted', text: t('none') });
+    if (v.every(ikPlain)) return h('div', { class: 'ik-tags' }, v.map(function (x) { return k.tag(ikPlainText(x), 'mute'); }));
+    if (v.every(ikFlat)) {
+      var keys = [];
+      v.forEach(function (o) { Object.keys(o).forEach(function (x) { if (keys.indexOf(x) === -1) keys.push(x); }); });
+      var cols = keys.map(function (x) { return { key: x, label: ikKeyLabel(x) }; });
+      return h('div', { class: 'ik-mini', 'data-ik-json': '' }, k.table({ columns: cols, rows: v.map(function (o) { var r = {}; keys.forEach(function (x) { r[x] = ikPlainText(o[x]); }); return r; }) }));
+    }
+  }
+  var names = Object.keys(v);
+  if (!names.length) return h('span', { class: 'ik-muted', text: t('none') });
+  if (ikFlat(v)) {
+    var dl = h('dl', { class: 'ik-dl ik-dl--grid', 'data-ik-json': '' });
+    names.forEach(function (x) { dl.appendChild(h('div', { class: 'ik-dl-item' }, h('dt', { text: ikKeyLabel(x) }), h('dd', {}, k.label(ikPlainText(v[x]))))); });
+    return dl;
+  }
+  if (!Array.isArray(v) && names.every(function (x) { return ikFlat(v[x]); })) {
+    var inner = [];
+    names.forEach(function (x) { Object.keys(v[x]).forEach(function (y) { if (inner.indexOf(y) === -1) inner.push(y); }); });
+    var tcols = [{ key: '__name', label: t('k.json.item'), main: true }].concat(inner.map(function (y) { return { key: y, label: ikKeyLabel(y) }; }));
+    var trows = names.map(function (x) { var r = { __name: k.label(ikKeyLabel(x)) }; inner.forEach(function (y) { r[y] = ikPlainText(v[x][y]); }); return r; });
+    return h('div', { class: 'ik-mini', 'data-ik-json': '' }, k.table({ columns: tcols, rows: trows }));
+  }
+  var objs = names.filter(function (x) { return !ikPlain(v[x]) && ikFlat(v[x]); });
+  var plains = names.filter(function (x) { return ikPlain(v[x]); });
+  if (!Array.isArray(v) && objs.length >= 2 && objs.length + plains.length === names.length) {
+    var o2 = {}, p2 = {};
+    objs.forEach(function (x) { o2[x] = v[x]; });
+    plains.forEach(function (x) { p2[x] = v[x]; });
+    return h('div', { class: 'ik-json-part' }, ikJsonView(o2, depth), ikJsonView(p2, depth));
+  }
+  if (depth > 2) return h('pre', { class: 'ik-pre', dir: 'ltr', text: JSON.stringify(v, null, 2) });
+  var box = h('div', { class: 'ik-stack', 'data-ik-json': '' });
+  (Array.isArray(v) ? v.map(function (x, i) { return [String(i + 1), x]; }) : names.map(function (x) { return [ikKeyLabel(x), v[x]]; })).forEach(function (pair) {
+    box.appendChild(h('div', { class: 'ik-json-part' }, h('p', { class: 'ik-sub-title', text: pair[0] }), ikJsonView(pair[1], depth + 1)));
+  });
+  return box;
 }
 
 function ikForm(fields, data, opts) {
@@ -1007,7 +1078,7 @@ function ikForm(fields, data, opts) {
   (fields || []).forEach(function (f) {
     var path = opts.name ? opts.name + '.' + f.key : f.key;
     if (f.readOnly && !opts.editAll) {
-      readonly.appendChild(h('div', { class: 'ik-dl-row' + (f.type === 'list' || f.type === 'group' || f.type === 'json' ? ' ik-dl-row--wide' : ''), 'data-ik-field': path }, h('dt', { text: textOf(f.label, f.key) }), h('dd', {}, ikReadValue(f, data[f.key]))));
+      readonly.appendChild(h('div', { class: 'ik-dl-row' + (f.type === 'list' || f.type === 'group' || f.type === 'json' ? ' ik-dl-row--wide' : ''), 'data-ik-field': path }, h('dt', { text: textOf(f.label, f.key).replace(/\s*\([A-Za-z0-9_.]+\)\s*$/, '') }), h('dd', {}, ikReadValue(f, data[f.key]))));
       parts.push({ f: f, part: { read: function () { return data[f.key]; } } });
       return;
     }
@@ -1269,7 +1340,7 @@ function itemPage(root) {
       if (form.readonly) sections.push({ name: 'unity', title: t('k.fromUnity'), desc: t('k.fromUnityHint'), body: form.readonly });
       if (d.view && Object.keys(d.view).length) sections.push({ name: 'view', title: t('k.view'), desc: t('k.viewHint'), body: ikViewBlock(d.view) });
       if (d.hasUnlockPrices) sections.push({ name: 'unlock', title: t('k.unlockPrices'), body: (d.unlockPrices || []).length ? h('div', { class: 'ik-tags', 'data-ik-unlock': '' }, d.unlockPrices.map(function (p) { return k.tag(ikPrice(p) || '—', 'mute'); })) : h('span', { class: 'ik-muted', text: t('none') }) });
-      var tech = h('dl', { class: 'ik-dl ik-dl--tech' });
+      var tech = h('dl', { class: 'ik-dl' });
       [
         [t('f.key'), ikMono(item.key)],
         [t('f.source'), d.source ? h('span', { class: 'ik-tags' }, ikMono(d.source.assetId), ikMono(d.source.type)) : ikMono(profile.sourceAssetId)],
