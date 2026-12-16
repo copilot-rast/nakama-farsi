@@ -1,6 +1,6 @@
 {
   "note": "Every native class the plane overlay depends on. npm run check fails when one disappears from the console bundle (CSS or JS) or when plane CSS uses a native class that is not listed here. routes/min are checked by e2e 10-plane-visual.",
-  "own": "^(pl|dark|open|pl-.+|eco-.+|ps-.+|setup-.+|brand-.+|economy-.+|l10n-.+|sg|sg-.+|k-.+|nd-.+)$",
+  "own": "^(pl|dark|open|pl-.+|eco-.+|ps-.+|setup-.+|brand-.+|economy-.+|l10n-.+|sg|sg-.+|k-.+|nd-.+|ik-.+)$",
   "selectors": [
     {
       "id": "shell-drawer",

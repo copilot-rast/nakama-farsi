@@ -12,8 +12,9 @@ function ikRoute(hash) {
   if (!m) return null;
   if (m[2] === 'kind' && m[3]) return 'itemkinds/kind';
   if (IK_STATIC.indexOf(m[2]) !== -1) return 'itemkinds/' + m[2];
-  var first = (ikKindCache || [])[0];
-  return first ? 'itemkinds/kind' : 'itemkinds/routes';
+  if (m[2] === 'start') return 'itemkinds/start';
+  var first = (ikKindCache || []).filter(function (k) { return k.enabled !== false; })[0];
+  return first ? 'itemkinds/kind' : 'itemkinds/start';
 }
 
 function ikAllowed() {
@@ -107,6 +108,7 @@ function ikUnmount() {
   if (root) root.remove();
   ikShowMains();
   closePanel();
+  ikCloseModals();
   ikMounted = null;
 }
 
@@ -149,6 +151,7 @@ function ikSync() {
   if (ikMounted !== key) {
     ikMounted = key;
     closePanel();
+  ikCloseModals();
     if (ikModOn('itemkinds')) ikRender(page, root);
     else window.NakamaConsole.modules.offPage(root, 'itemkinds');
   }
@@ -175,8 +178,20 @@ function ikBoot() {
   ikSync();
 }
 
+function ikStartPage(root) {
+  var k = K();
+  var frame = pageFrame('itemkinds/start', '');
+  clear(root).appendChild(frame.el);
+  var desc = frame.el.querySelector('h1 + p');
+  if (desc) desc.remove();
+  var card = k.card({ body: k.empty({ icon: 'box', title: t('start.title'), hint: t('start.hint') }) });
+  frame.content.appendChild(card);
+}
+
 window.NakamaItemKinds = { version: 1, pages: function () {
-  return ikNavItems().map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
+  var items = ikNavItems();
+  if (ikKindCache && !(ikKindCache || []).some(function (k) { return k.enabled !== false; })) items.unshift({ id: 'itemkinds/start', label: t('nav.itemkinds/start') });
+  return items.map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
 }, reload: function () { return ikLoadKinds(true).then(function () { ikMounted = null; ikSchedule(); }); } };
 
 if (IK_HASH.test(location.hash)) {

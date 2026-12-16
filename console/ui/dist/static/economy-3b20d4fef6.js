@@ -38779,11 +38779,13 @@ function kButton(o) {
 }
 
 function kInput(attrs) {
-  return h('input', Object.assign({ class: 'k-input', type: 'text', autocomplete: 'off', spellcheck: 'false' }, attrs || {}));
+  attrs = attrs || {};
+  return h('input', Object.assign({ type: 'text', autocomplete: 'off', spellcheck: 'false' }, attrs, { class: 'k-input' + (attrs.class ? ' ' + attrs.class : '') }));
 }
 
 function kTextarea(attrs) {
-  return h('textarea', Object.assign({ class: 'k-input k-textarea', rows: 3 }, attrs || {}));
+  attrs = attrs || {};
+  return h('textarea', Object.assign({ rows: 3 }, attrs, { class: 'k-input k-textarea' + (attrs.class ? ' ' + attrs.class : '') }));
 }
 
 var kPopOpen = null;
@@ -39227,6 +39229,13 @@ function kModal(o) {
   (first || closeBtn).focus({ preventScroll: true });
   return { close: close, root: root, body: body, box: box };
 }
+
+window.NakamaKit = {
+  h: h, icon: kIcon, label: kLabel, button: kButton, input: kInput, textarea: kTextarea, select: kSelect, menu: kMenu, search: kSearch,
+  field: kField, toggle: kSwitch, check: kCheck, seg: kSeg, tag: kTag, notice: kNotice, empty: kEmpty, card: kCard, toolbar: kToolbar,
+  kpi: kKpi, table: kTable, pager: kPager, skeleton: kSkeleton, dialog: kDialog, modal: kModal,
+  fmtNum: fmtNum, fmtDate: fmtDate, digits: localDigits, text: i18nText, toast: toast
+};
 
 function kitText(fa, en) {
   return lang() === 'fa' ? fa : en;

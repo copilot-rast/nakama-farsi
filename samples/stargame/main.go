@@ -56,6 +56,9 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	}
 	createBoard(ctx, logger, nk)
 	env, _ := ctx.Value(runtime.RUNTIME_CTX_ENV).(map[string]string)
+	if demoKindsEnabled(env) {
+		installDemoKinds(ctx, logger, db)
+	}
 	if err := initializer.RegisterRpc("stargame_seed", rpcSeed(env)); err != nil {
 		return err
 	}

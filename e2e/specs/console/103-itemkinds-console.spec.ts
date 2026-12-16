@@ -46,12 +46,12 @@ test('admin adds, edits and removes a route from the router page', async ({ page
   await expect(p).toBeVisible();
   await p.locator('input[name=sourceType]').fill(SOURCE);
   await p.locator('textarea[name=match]').fill('{"category.$.$name": "Vehicle"}');
-  await p.locator('select[name=role]').selectOption('dependent');
+  await p.locator('select[name=role]').selectOption('dependent', { force: true });
   await p.locator('[data-ik-save=route]').click();
   await expect(p).toHaveCount(0);
   const row = root(page).locator(`[data-ik-row]`).filter({ hasText: SOURCE });
   await expect(row).toHaveCount(1);
-  await expect(row).toContainText('وابسته');
+  await expect(row).toContainText('به‌روز می‌کند');
   const stored = ((await base.get('/itemkinds/routes')).routes || []).find((r: any) => r.sourceType === SOURCE);
   expect(stored.match).toEqual({ 'category.$.$name': 'Vehicle' });
   expect(stored.origin).toBe('');
@@ -71,16 +71,17 @@ test('admin adds, edits and removes a route from the router page', async ({ page
 
   await root(page).locator(`[data-ik-row]`).filter({ hasText: SOURCE }).click();
   await p.locator(`[data-ik-route-delete="${edited.id}"]`).click();
-  await page.locator('[data-ik=confirm] [data-ik-confirm=ok]').click();
+  await page.locator('.k-dialog .k-dialog-foot button').last().click();
   await expect(root(page).locator(`[data-ik-row]`).filter({ hasText: SOURCE })).toHaveCount(0);
 });
 
 test('settings page saves router policies and rejects bad values', async ({ page }) => {
   await openPage(page, 'settings');
   const r = root(page);
-  await r.locator('select[name="routing.onDelete"]').selectOption('keep');
+  await r.locator('select[name="routing.onDelete"]').selectOption('keep', { force: true });
+  await r.locator('details.ik-tech summary').first().click();
   await r.locator('input[name="routing.keepRuns"]').fill('۲۰');
-  await r.locator('select[name="inventory.profile"]').selectOption('always');
+  await r.locator('select[name="inventory.profile"]').selectOption('always', { force: true });
   await r.locator('[data-ik-save="itemkinds/settings"]').click();
   await expect(page.locator('[data-ik=toasts]')).toContainText('ذخیره شد');
   const s = (await base.get('/itemkinds/settings')).settings;

@@ -10,7 +10,7 @@ const INDEX = path.join(DIST, 'index.html');
 const MANIFEST = path.join(ROOT, 'dist-manifest.json');
 export const START = '<!-- nakama-itemkinds:start -->';
 export const END = '<!-- nakama-itemkinds:end -->';
-export const SOURCES = ['i18n.js', 'core.js', 'form.js', 'kinds.js', 'routes.js', 'runs.js', 'settings.js', 'shell.js'];
+export const SOURCES = ['i18n.js', 'core.js', 'kinds.js', 'routes.js', 'runs.js', 'settings.js', 'shell.js'];
 
 function hash(content) {
   return crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);
