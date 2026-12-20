@@ -214,8 +214,12 @@ function rulesForm(src, opts) {
 
 function rulesSummary(r) {
   if (!r) return '';
-  var parts = [t('mode.' + (r.timing && r.timing.mode || 'window')), t('ru.bestOfN', { n: r.bestOf || 1 }), t('ru.capN', { n: r.capacity })];
-  if (r.entry && r.entry.fee && r.entry.fee.amount > 0) parts.push(tr('ru.feeV', null, { amount: fmtNum(r.entry.fee.amount), currency: r.entry.fee.currencyKey }));
+  var parts = [t('mode.' + (r.timing && r.timing.mode || 'window')), t('ru.sumBest', { n: r.bestOf || 1 }), t('ru.sumCap', { n: r.capacity })];
+  if (r.entry && r.entry.fee && r.entry.fee.amount > 0) {
+    var key = r.entry.fee.currencyKey;
+    var cur = refList('cups', 'currencies').filter(function (c) { return c.key === key; })[0];
+    parts.push(tr('ru.feeV', null, { amount: fmtNum(r.entry.fee.amount), currency: cur && cur.name ? cur.name : key }));
+  }
   else parts.push(t('ru.free'));
   return parts.join(' · ');
 }

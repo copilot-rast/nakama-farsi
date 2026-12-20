@@ -45,6 +45,7 @@ test.beforeAll(async () => {
   await cg.setSettings((s) => {
     plainCampaign(s);
     s.attempts.defaultMinSeconds = 0;
+    s.freeride = { ...s.freeride, tableEnabled: false };
     s.fields = { stage: stageFields, chapter: [{ key: 'offerEvery', label: { fa: 'فاصلهٔ پیشنهاد', en: 'Offer every' }, type: 'integer', default: 120, chapters: [CH] }] };
   });
   F.ch = await cg.post('/chapters', { key: CH, name: { fa: 'کلانتری ' + k }, isActive: true, sort: 1000,

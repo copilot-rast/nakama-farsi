@@ -96,7 +96,7 @@ var CU_TEXT = {
     'ru.pool': 'صندوق جایزه', 'ru.hint.pool': 'درصدی از ورودی‌ها به‌اضافهٔ مبلغ پایه، با همان ارز ورودی، بین برنده‌ها پخش می‌شود. سهم‌ها درصد صندوق هستند.',
     'ru.poolPercent': 'درصد از ورودی‌ها', 'ru.poolBase': 'مبلغ پایه',
     'ru.badNumber': '«{field}» باید عدد باشد.', 'ru.badJson': 'تنظیم بازی باید یک شیء JSON باشد.', 'ru.badReached': 'برای هر جایزهٔ دور، دور و جایزه را انتخاب کنید.',
-    'ru.capN': '{n} نفر', 'ru.free': 'رایگان', 'ru.feeV': 'ورودی {amount} {currency}',
+    'ru.capN': '{n} نفر', 'ru.sumBest': 'هر مسابقه {n} بازی', 'ru.sumCap': 'ظرفیت {n} نفر', 'ru.free': 'رایگان', 'ru.feeV': 'ورودی {amount} {currency}',
     'code.CUP_ALREADY_OVER': "این تورنمنت تمام شده است.",
     'code.CUP_ALREADY_SIGNED_UP': "قبلاً در این تورنمنت ثبت‌نام کرده‌ای.",
     'code.CUP_BAD_STATUS': "فیلتر فهرست تورنمنت‌ها درست نیست.",
@@ -245,7 +245,7 @@ var CU_TEXT = {
     'ru.pool': 'Prize pool', 'ru.hint.pool': 'A percent of the fees plus a base amount, in the fee currency, shared by the winners. Shares are percents of the pool.',
     'ru.poolPercent': 'Percent of fees', 'ru.poolBase': 'Base amount',
     'ru.badNumber': '«{field}» must be a number.', 'ru.badJson': 'Game options must be a JSON object.', 'ru.badReached': 'Pick a round and a prize for each round prize.',
-    'ru.capN': '{n} players', 'ru.free': 'Free', 'ru.feeV': 'Fee {amount} {currency}',
+    'ru.capN': '{n} players', 'ru.sumBest': 'Best of {n}', 'ru.sumCap': '{n} players', 'ru.free': 'Free', 'ru.feeV': 'Fee {amount} {currency}',
     'code.CUP_ALREADY_OVER': "This cup is already over.",
     'code.CUP_ALREADY_SIGNED_UP': "You are already signed up for this cup.",
     'code.CUP_BAD_STATUS': "Unknown cup list filter.",
@@ -1157,8 +1157,12 @@ function rulesForm(src, opts) {
 
 function rulesSummary(r) {
   if (!r) return '';
-  var parts = [t('mode.' + (r.timing && r.timing.mode || 'window')), t('ru.bestOfN', { n: r.bestOf || 1 }), t('ru.capN', { n: r.capacity })];
-  if (r.entry && r.entry.fee && r.entry.fee.amount > 0) parts.push(tr('ru.feeV', null, { amount: fmtNum(r.entry.fee.amount), currency: r.entry.fee.currencyKey }));
+  var parts = [t('mode.' + (r.timing && r.timing.mode || 'window')), t('ru.sumBest', { n: r.bestOf || 1 }), t('ru.sumCap', { n: r.capacity })];
+  if (r.entry && r.entry.fee && r.entry.fee.amount > 0) {
+    var key = r.entry.fee.currencyKey;
+    var cur = refList('cups', 'currencies').filter(function (c) { return c.key === key; })[0];
+    parts.push(tr('ru.feeV', null, { amount: fmtNum(r.entry.fee.amount), currency: cur && cur.name ? cur.name : key }));
+  }
   else parts.push(t('ru.free'));
   return parts.join(' · ');
 }
@@ -1200,7 +1204,7 @@ function cupsPage(root) {
   frame.content.appendChild(listBox);
   function reload() {
     clear(listBox).appendChild(skelTable());
-    Promise.all([api('GET', '/cups/list' + qs({ status: state.status, q: state.q, template: state.template, page: state.page, limit: state.limit })), loadLanguages()]).then(function (res) {
+    Promise.all([api('GET', '/cups/list' + qs({ status: state.status, q: state.q, template: state.template, page: state.page, limit: state.limit })), loadLanguages(), loadRefs('cups')]).then(function (res) {
       var d = res[0];
       state.total = d.total || 0;
       var items = d.items || [];
@@ -1211,7 +1215,7 @@ function cupsPage(root) {
       ], items.map(function (c) {
         var r = c.rules || {};
         return { id: c.id, item: c, cells: [
-          h('a', { href: viewHref(c.id), class: 'flex flex-col min-w-0', 'data-cup-open': c.id },
+          h('a', { href: viewHref(c.id), class: 'cu-name', 'data-cup-open': c.id },
             h('span', { class: 'font-medium eco-link', dir: 'auto', text: cupName(c) }),
             h('span', { class: 'text-xs text-secondary-500', text: rulesSummary(r) })),
           statusTag(c.status),
@@ -1646,7 +1650,7 @@ function templatesPage(root) {
   frame.content.appendChild(listBox);
   function reload() {
     clear(listBox).appendChild(skelTable());
-    Promise.all([api('GET', '/cups/templates'), loadLanguages()]).then(function (res) {
+    Promise.all([api('GET', '/cups/templates'), loadLanguages(), loadRefs('cups')]).then(function (res) {
       var items = res[0].items || [];
       clear(listBox);
       if (!items.length) { listBox.appendChild(emptyCard(t('tp.empty'))); return; }
@@ -1654,12 +1658,12 @@ function templatesPage(root) {
         { label: t('f.name') }, { label: t('f.state') }, { label: t('tp.schedule') }, { label: t('tp.nextStart') }, { label: t('tp.openCups') }, { label: t('f.updated') }
       ], items.map(function (x) {
         return { id: x.key, item: x, cells: [
-          h('div', { class: 'flex flex-col min-w-0' }, h('span', { class: 'font-medium', dir: 'auto', text: textOf(x.name, x.key) }), mono(x.key), h('span', { class: 'text-xs text-secondary-500', text: rulesSummary(x.rules) })),
+          h('div', { class: 'cu-name' }, h('span', { class: 'font-medium', dir: 'auto', text: textOf(x.name, x.key) }), mono(x.key), h('span', { class: 'text-xs text-secondary-500', text: rulesSummary(x.rules) })),
           tag(x.active ? t('active') : t('inactive'), x.active ? 'success' : 'secondary'),
           x.schedule ? mono(x.schedule) : h('span', { class: 'text-secondary-500', text: t('tp.manual') }),
           h('span', { class: 'text-xs', text: x.active && x.nextStart ? fmtDate(x.nextStart) : t('none') }),
           x.openCups ? h('a', { href: '#/cups/list?template=' + encodeURIComponent(x.key), class: 'eco-link tabular-nums', text: fmtNum(x.openCups) }) : h('span', { text: fmtNum(0) }),
-          h('span', { class: 'text-xs', dir: 'auto', text: (x.updatedBy ? x.updatedBy + ' · ' : '') + fmtDate(x.updatedAt) })
+          h('div', { class: 'cu-name' }, h('span', { class: 'text-xs', text: fmtDate(x.updatedAt) }), x.updatedBy ? h('span', { class: 'text-xs text-secondary-500', dir: 'auto', text: x.updatedBy }) : null)
         ] };
       }), function (x) { templateEditor(x, reload); })));
     }, function (err) { clear(listBox).appendChild(notice('error', cuErrText(err))); });

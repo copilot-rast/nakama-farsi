@@ -35,7 +35,7 @@ function cupsPage(root) {
   frame.content.appendChild(listBox);
   function reload() {
     clear(listBox).appendChild(skelTable());
-    Promise.all([api('GET', '/cups/list' + qs({ status: state.status, q: state.q, template: state.template, page: state.page, limit: state.limit })), loadLanguages()]).then(function (res) {
+    Promise.all([api('GET', '/cups/list' + qs({ status: state.status, q: state.q, template: state.template, page: state.page, limit: state.limit })), loadLanguages(), loadRefs('cups')]).then(function (res) {
       var d = res[0];
       state.total = d.total || 0;
       var items = d.items || [];
@@ -46,7 +46,7 @@ function cupsPage(root) {
       ], items.map(function (c) {
         var r = c.rules || {};
         return { id: c.id, item: c, cells: [
-          h('a', { href: viewHref(c.id), class: 'flex flex-col min-w-0', 'data-cup-open': c.id },
+          h('a', { href: viewHref(c.id), class: 'cu-name', 'data-cup-open': c.id },
             h('span', { class: 'font-medium eco-link', dir: 'auto', text: cupName(c) }),
             h('span', { class: 'text-xs text-secondary-500', text: rulesSummary(r) })),
           statusTag(c.status),
