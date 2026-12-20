@@ -126,11 +126,11 @@ function supportStats(s) {
   grid.appendChild(statCard(t('tk.stat.mine'), s.mine, null, hashFor('tickets', null, { status: 'waiting', assignee: 'me' })));
   grid.appendChild(card(h('div', { class: 'p-4 flex flex-col gap-1 h-full' },
     h('div', { class: 'font-medium text-secondary-700 dark:text-secondary-200', text: t('tk.stat.firstResponse') }),
-    h('div', { class: 'text-2xl font-semibold tabular-nums', text: minutesText(s.avgFirstResponseMinutes) }),
+    h('div', { class: 'text-3xl font-semibold tabular-nums', text: minutesText(s.avgFirstResponseMinutes) }),
     h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('tk.stat.30days') }))));
   grid.appendChild(card(h('div', { class: 'p-4 flex flex-col gap-1 h-full' },
     h('div', { class: 'font-medium text-secondary-700 dark:text-secondary-200', text: t('tk.stat.rating') }),
-    h('div', { class: 'text-2xl font-semibold tabular-nums', text: s.avgRating ? localDigits(s.avgRating) + ' / ' + localDigits(5) : '—' }),
+    h('div', { class: 'text-3xl font-semibold tabular-nums', text: s.avgRating ? localDigits(s.avgRating) + ' / ' + localDigits(5) : '—' }),
     h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('tk.stat.rated', { n: s.rated || 0 }) }))));
   return grid;
 }
@@ -432,7 +432,7 @@ function liveChatPage(container, id, query) {
   var frame = pageFrame(t('nav.live-chat'), t('desc.live-chat'), awayToggle);
   clear(container).appendChild(frame.el);
   var listBox = h('div', { class: 'eco-lc-list', 'data-lc-list': '' });
-  var tabs = segmented([{ value: 'queue', label: t('lc.queue') }, { value: 'mine', label: t('lc.mine') }, { value: 'all', label: t('lc.all') }, { value: 'closed', label: t('lc.closed') }], view, function (v) {
+  var tabs = segmented([{ value: 'queue', label: t('lc.seg.queue') }, { value: 'mine', label: t('lc.seg.mine') }, { value: 'all', label: t('lc.all') }, { value: 'closed', label: t('lc.seg.closed') }], view, function (v) {
     view = v;
     replaceHash(hashFor('live-chat', me.id, v === 'queue' && !me.id ? {} : { view: v }));
     loadList();

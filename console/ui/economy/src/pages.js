@@ -1,13 +1,13 @@
 var SECTIONS = {
   economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
   publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
-  moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
+  moderation: ['players-overview', 'players', 'community-overview', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'chat-messages', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
   system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
-var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
+var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
 var SECTION_ACL = { economy: 'HIRO_ECONOMY', publication: 'NOTIFICATION', system: 'SETTINGS' };
 var SHOP_TABS = [
   { id: 'products', lists: [['products', 'products']] },
@@ -112,6 +112,7 @@ var AREA_DEFS = [
     { id: 'notifications', lists: [['notifications', 'notifications'], ['#/notifications']] },
     { id: 'auto', lists: [['auto-rules', 'auto']] },
     { id: 'categories', lists: [['notify-categories', 'categories']] }] },
+  { id: 'talk', mode: 'community', section: 'moderation', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['community-overview', '']] }] },
   { id: 'flags', mode: 'community', section: 'moderation', icon: 'flag', tabs: [
     { id: 'reports', lists: [['reports', 'reports']] },
     { id: 'players', lists: [['player-reports', 'reports/players']] }], tools: [['report-titles', null], ['report-rules', null]] },
@@ -120,7 +121,7 @@ var AREA_DEFS = [
     { id: 'quota', lists: [['chat-quota', 'quota']], tools: [['chat-quota-report', 'quota/report'], ['chat-quota-settings', 'quota/settings']] },
     { id: 'stickers', lists: [['sticker-packs', 'stickers'], ['comm-settings', 'stickers/quick'], ['comm-channels', 'stickers/match']], tools: [['sticker-settings', 'stickers/settings']] },
     { id: 'voice', lists: [['voice-rooms', 'voice']], tools: [['voice', null]] },
-    { id: 'messages', icon: 'message', lists: [['#/chat']] }] },
+    { id: 'messages', icon: 'message', lists: [['chat-messages', 'messages']] }] },
   { id: 'desk', mode: 'community', section: 'support', icon: 'headset', tabs: [
     { id: 'tickets', lists: [['tickets', 'tickets']] },
     { id: 'live', lists: [['live-chat', 'live']] }], tools: [['support-departments', null], ['support-canned', null], ['support-settings', null]] },
@@ -156,7 +157,7 @@ var NAV = { economy: [], publication: [], moderation: [], support: [], system: [
 var hubLast = {};
 var CUSTOM_PAGES = {};
 var LIMIT = 20;
-var lastQuery = { comments: { status: 'pending' }, reports: { status: 'open' }, 'player-reports': { status: 'active' }, tickets: { status: 'waiting' } };
+var lastQuery = { comments: { status: 'pending' }, reports: { status: 'open' }, 'player-reports': { status: 'active' }, 'chat-messages': { from: 'player' }, tickets: { status: 'waiting' } };
 
 function sectionOf(page) {
   if (psSection(page)) return PS_ROUTE;

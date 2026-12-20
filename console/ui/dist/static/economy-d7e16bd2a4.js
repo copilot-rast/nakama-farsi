@@ -2106,6 +2106,90 @@ var MESSAGES = {
     'nav.reports': 'گزارش‌ها',
     'nav.restrictions': 'تعلیق و بی‌صدا',
     'nav.chat-words': 'فیلتر کلمات',
+    'nav.community-overview': 'نمای کلی گفتگو و پشتیبانی',
+    'nav.talk.area': 'نمای کلی',
+    'desc.community-overview': 'گفتگو و پشتیبانی در یک نگاه: پیام‌ها، گزارش‌ها، تیکت‌ها و کارهای منتظر.',
+    'cv.kpi.messages': 'پیام بازیکن‌ها امروز',
+    'cv.kpi.reports': 'گزارش باز',
+    'cv.kpi.reports.hint': '{n} گزارش در ۷ روز',
+    'cv.kpi.tickets': 'تیکت منتظر پاسخ',
+    'cv.kpi.tickets.hint': '{n} تیکت دیر شده',
+    'cv.kpi.chats': 'گفتگوی زنده در صف',
+    'cv.kpi.chats.hint': '{n} پشتیبان آنلاین',
+    'po.chart.messages': 'پیام‌ها',
+    'po.chart.reports': 'گزارش‌ها',
+    'po.chart.tickets': 'تیکت‌ها',
+    'po.chart.chats': 'گفتگوی زنده',
+    'po.chart.none.messages': 'در ۳۰ روز اخیر پیامی فرستاده نشده.',
+    'po.chart.none.reports': 'در ۳۰ روز اخیر گزارشی نیامده.',
+    'po.chart.none.tickets': 'در ۳۰ روز اخیر تیکتی ساخته نشده.',
+    'po.chart.none.chats': 'در ۳۰ روز اخیر گفتگوی زنده‌ای شروع نشده.',
+    'cv.results.answer': 'زمان اولین پاسخ',
+    'cv.results.answer.sub': 'میانگین {n} تیکت در ۳۰ روز',
+    'cv.results.handled': 'گزارش‌های بررسی‌شده',
+    'cv.results.senders': 'بازیکن‌هایی که پیام دادند',
+    'cv.min': '{n} دقیقه',
+    'cv.hour': '{n} ساعت',
+    'cv.part.reports': 'گزارش‌ها',
+    'cv.part.reports.sub': '{n} گزارش در ۷ روز',
+    'cv.part.words': 'فیلتر کلمات',
+    'cv.part.words.sub': '{n} کلمهٔ فعال',
+    'cv.part.quota': 'سهمیهٔ پیام خصوصی',
+    'cv.part.quota.sub': '{n} پیام رد شده در ۷ روز',
+    'cv.part.stickers': 'بسته‌های استیکر',
+    'cv.part.stickers.sub': '{n} بستهٔ فعال، {m} گفتگوی مسابقهٔ باز',
+    'cv.part.voice': 'اتاق‌های ویس',
+    'cv.part.voice.sub': 'اتاق‌هایی که الان باز هستند',
+    'cv.part.tickets': 'تیکت‌ها',
+    'cv.part.tickets.sub': '{n} تیکت باز',
+    'cv.part.chats': 'گفتگوی زنده',
+    'cv.part.chats.sub': '{n} گفتگو در ۷ روز',
+    'cv.todo.reports': 'گزارش پیام‌ها',
+    'cv.todo.players': 'گزارش بازیکن‌ها',
+    'cv.todo.overdue': 'تیکت‌های دیر شده',
+    'cv.todo.overdue.sub': 'از مهلت پاسخ گذشته‌اند',
+    'cv.todo.unassigned': 'تیکت‌های بی‌مسئول',
+    'cv.todo.chats': 'گفتگوهای در صف',
+    'nav.chat-messages': 'پیام‌ها',
+    'desc.chat-messages': 'پیام‌های بازیکن‌ها در اتاق‌های گفتگو، کلن‌ها و پیام خصوصی. پیام بد را از همین‌جا پاک کنید.',
+    'search.chat-messages': 'جست‌وجوی متن پیام، نام بازیکن یا کلن',
+    'empty.hint.chat-messages': 'هنوز پیامی فرستاده نشده.',
+    'col.sender': 'فرستنده',
+    'col.chatIn': 'کجا',
+    'col.sentAt': 'زمان',
+    'filter.chatKind': 'جا',
+    'filter.sender': 'فرستنده',
+    'cm.kind.room': 'اتاق گفتگو',
+    'cm.kind.group': 'گفتگوی کلن',
+    'cm.kind.direct': 'پیام خصوصی',
+    'cm.kind.other': 'دیگر',
+    'cm.from.player': 'بازیکن',
+    'cm.from.system': 'سیستم',
+    'cm.system': 'سیستم',
+    'cm.someone': 'یک بازیکن',
+    'cm.sys.created': '{name} کلن را ساخت',
+    'cm.sys.joined': '{name} به کلن پیوست',
+    'cm.sys.level': 'کلن به سطح {n} رسید',
+    'cm.sys.war_started': 'جنگ کلن شروع شد',
+    'cm.sys.war_ended': 'جنگ کلن تمام شد',
+    'cm.sys.other': 'پیام خودکار کلن',
+    'cm.empty': 'پیام خالی',
+    'cm.edited': 'ویرایش‌شده',
+    'cm.groupGone': 'کلن پاک‌شده',
+    'cm.delete.title': 'این پیام پاک شود؟',
+    'cm.delete.text': 'پیام برای همهٔ بازیکن‌ها پاک می‌شود و برنمی‌گردد.',
+    'cm.delete.ok': 'پاک کردن پیام',
+    'cm.delete.done': 'پیام پاک شد.',
+    'cm.purge.title': 'پاک کردن پیام‌های قدیمی',
+    'cm.purge.desc': 'همهٔ پیام‌های قبل از روزی که انتخاب می‌کنید پاک می‌شوند.',
+    'cm.purge.before': 'پیام‌های قبل از این روز',
+    'cm.purge.hint': 'پیام‌های خود این روز می‌مانند.',
+    'cm.purge.count': '{n} پیام پاک می‌شود. این کار برنمی‌گردد.',
+    'cm.purge.none': 'پیامی قبل از این روز نیست.',
+    'cm.purge.ok': 'پاک کردن',
+    'cm.purge.done': '{n} پیام پاک شد.',
+    'code.PURGE_DATE_REQUIRED': 'یک روز انتخاب کنید.',
+    'code.PURGE_DATE_FUTURE': 'روز باید گذشته باشد.',
     'desc.players': 'برچسب بازیکنان را ببینید، گروهی برچسب بزنید و بازیکنان معلق یا بی‌صدا را پیدا کنید.',
     'desc.reports': 'پیام‌هایی که بازیکنان گزارش کرده‌اند یا فیلتر علامت زده است.',
     'desc.restrictions': 'همهٔ تعلیق‌ها، بی‌صدا شدن‌ها و اخطارها، با امکان برداشتن زودتر از موعد.',
@@ -2118,6 +2202,7 @@ var MESSAGES = {
     'edit.report-titles': 'ویرایش عنوان گزارش',
     'empty.hint.players': 'هنوز بازیکنی ثبت‌نام نکرده است.',
     'empty.hint.reports': 'گزارش تازه‌ای نیست. گزارش‌ها اینجا نشان داده می‌شوند.',
+    'empty.hint.player-reports': 'گزارش تازه‌ای دربارهٔ بازیکن‌ها نیست.',
     'empty.hint.restrictions': 'هنوز کسی تعلیق یا بی‌صدا نشده است.',
     'empty.hint.chat-words': 'اولین کلمه را اضافه کنید تا گفتگو پاکیزه بماند.',
     'empty.hint.report-titles': 'یک عنوان بسازید تا بازیکنان بتوانند پیام‌ها را گزارش کنند.',
@@ -3130,9 +3215,9 @@ var MESSAGES = {
     'tk.stat.overdue': "دیر شده",
     'tk.stat.unassigned': "بی‌مسئول",
     'tk.stat.mine': "مال من",
-    'tk.stat.firstResponse': "میانگین اولین پاسخ",
+    'tk.stat.firstResponse': "اولین پاسخ",
     'tk.stat.30days': "در ۳۰ روز گذشته",
-    'tk.stat.rating': "میانگین رضایت",
+    'tk.stat.rating': "رضایت",
     'tk.stat.rated': "{n} امتیاز",
     'tk.new': "تیکت تازه",
     'tk.new.text': "برای بازیکنی که از راه دیگری تماس گرفته، تیکت بسازید. پیام شما اولین پیام تیکت است.",
@@ -3227,6 +3312,9 @@ var MESSAGES = {
     'size.mb': "{n} مگابایت",
     'lc.queue': "صف انتظار",
     'lc.mine': "گفتگوهای من",
+    'lc.seg.queue': "در صف",
+    'lc.seg.mine': "مال من",
+    'lc.seg.closed': "بسته",
     'lc.all': "همه",
     'lc.closed': "بسته‌شده‌ها",
     'lc.views': "نمایش گفتگوها",
@@ -9548,6 +9636,90 @@ var MESSAGES = {
     'nav.reports': 'Reports',
     'nav.restrictions': 'Suspensions & mutes',
     'nav.chat-words': 'Word filter',
+    'nav.community-overview': 'Chat and support overview',
+    'nav.talk.area': 'Overview',
+    'desc.community-overview': 'Chat and support at a glance: messages, reports, tickets and what is waiting.',
+    'cv.kpi.messages': 'Player messages today',
+    'cv.kpi.reports': 'Open reports',
+    'cv.kpi.reports.hint': '{n} reports in 7 days',
+    'cv.kpi.tickets': 'Tickets waiting',
+    'cv.kpi.tickets.hint': '{n} overdue',
+    'cv.kpi.chats': 'Live chats in queue',
+    'cv.kpi.chats.hint': '{n} agents online',
+    'po.chart.messages': 'Messages',
+    'po.chart.reports': 'Reports',
+    'po.chart.tickets': 'Tickets',
+    'po.chart.chats': 'Live chats',
+    'po.chart.none.messages': 'No messages in the last 30 days.',
+    'po.chart.none.reports': 'No reports in the last 30 days.',
+    'po.chart.none.tickets': 'No tickets in the last 30 days.',
+    'po.chart.none.chats': 'No live chats in the last 30 days.',
+    'cv.results.answer': 'First answer time',
+    'cv.results.answer.sub': 'Average of {n} tickets in 30 days',
+    'cv.results.handled': 'Reports handled',
+    'cv.results.senders': 'Players who chatted',
+    'cv.min': '{n} min',
+    'cv.hour': '{n} h',
+    'cv.part.reports': 'Reports',
+    'cv.part.reports.sub': '{n} reports in 7 days',
+    'cv.part.words': 'Word filter',
+    'cv.part.words.sub': '{n} active words',
+    'cv.part.quota': 'Private message quota',
+    'cv.part.quota.sub': '{n} messages refused in 7 days',
+    'cv.part.stickers': 'Sticker packs',
+    'cv.part.stickers.sub': '{n} active packs, {m} open match chats',
+    'cv.part.voice': 'Voice rooms',
+    'cv.part.voice.sub': 'Rooms open right now',
+    'cv.part.tickets': 'Tickets',
+    'cv.part.tickets.sub': '{n} open tickets',
+    'cv.part.chats': 'Live chat',
+    'cv.part.chats.sub': '{n} chats in 7 days',
+    'cv.todo.reports': 'Message reports',
+    'cv.todo.players': 'Player reports',
+    'cv.todo.overdue': 'Overdue tickets',
+    'cv.todo.overdue.sub': 'Past the answer deadline',
+    'cv.todo.unassigned': 'Unassigned tickets',
+    'cv.todo.chats': 'Chats in queue',
+    'nav.chat-messages': 'Messages',
+    'desc.chat-messages': 'Player messages in chat rooms, clans and private chats. Delete a bad message right here.',
+    'search.chat-messages': 'Search message text, player or clan',
+    'empty.hint.chat-messages': 'No messages sent yet.',
+    'col.sender': 'Sender',
+    'col.chatIn': 'Where',
+    'col.sentAt': 'Sent',
+    'filter.chatKind': 'Where',
+    'filter.sender': 'Sender',
+    'cm.kind.room': 'Chat room',
+    'cm.kind.group': 'Clan chat',
+    'cm.kind.direct': 'Private message',
+    'cm.kind.other': 'Other',
+    'cm.from.player': 'Player',
+    'cm.from.system': 'System',
+    'cm.system': 'System',
+    'cm.someone': 'A player',
+    'cm.sys.created': '{name} created the clan',
+    'cm.sys.joined': '{name} joined the clan',
+    'cm.sys.level': 'Clan reached level {n}',
+    'cm.sys.war_started': 'Clan war started',
+    'cm.sys.war_ended': 'Clan war ended',
+    'cm.sys.other': 'Automatic clan message',
+    'cm.empty': 'Empty message',
+    'cm.edited': 'Edited',
+    'cm.groupGone': 'Deleted clan',
+    'cm.delete.title': 'Delete this message?',
+    'cm.delete.text': 'The message is removed for every player and cannot be brought back.',
+    'cm.delete.ok': 'Delete message',
+    'cm.delete.done': 'Message deleted.',
+    'cm.purge.title': 'Delete old messages',
+    'cm.purge.desc': 'Every message sent before the day you pick is deleted.',
+    'cm.purge.before': 'Messages before this day',
+    'cm.purge.hint': 'Messages from that day itself stay.',
+    'cm.purge.count': '{n} messages will be deleted. This cannot be undone.',
+    'cm.purge.none': 'No messages before this day.',
+    'cm.purge.ok': 'Delete',
+    'cm.purge.done': '{n} messages deleted.',
+    'code.PURGE_DATE_REQUIRED': 'Pick a day.',
+    'code.PURGE_DATE_FUTURE': 'The day must be in the past.',
     'desc.players': 'See player tags, tag many players at once and find suspended or muted players.',
     'desc.reports': 'Messages that players reported or the filter flagged.',
     'desc.restrictions': 'Every suspension, mute and warning, with early lifting.',
@@ -9560,6 +9732,7 @@ var MESSAGES = {
     'edit.report-titles': 'Edit report reason',
     'empty.hint.players': 'No player has signed up yet.',
     'empty.hint.reports': 'No new reports. They show up here.',
+    'empty.hint.player-reports': 'No new player reports.',
     'empty.hint.restrictions': 'Nobody has been suspended or muted yet.',
     'empty.hint.chat-words': 'Add the first word to keep chat clean.',
     'empty.hint.report-titles': 'Create a reason so players can report messages.',
@@ -10572,9 +10745,9 @@ var MESSAGES = {
     'tk.stat.overdue': "Overdue",
     'tk.stat.unassigned': "Unassigned",
     'tk.stat.mine': "Mine",
-    'tk.stat.firstResponse': "Average first answer",
+    'tk.stat.firstResponse': "First answer",
     'tk.stat.30days': "In the last 30 days",
-    'tk.stat.rating': "Average rating",
+    'tk.stat.rating': "Rating",
     'tk.stat.rated': "{n} ratings",
     'tk.new': "New ticket",
     'tk.new.text': "Open a ticket for a player who reached you another way. Your message is the first message of the ticket.",
@@ -10669,6 +10842,9 @@ var MESSAGES = {
     'size.mb': "{n} MB",
     'lc.queue': "Queue",
     'lc.mine': "My chats",
+    'lc.seg.queue': "Queue",
+    'lc.seg.mine': "Mine",
+    'lc.seg.closed': "Closed",
     'lc.all': "All",
     'lc.closed': "Closed",
     'lc.views': "Chat views",
@@ -17622,13 +17798,13 @@ var RESOURCES = {
 var SECTIONS = {
   economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
   publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
-  moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
+  moderation: ['players-overview', 'players', 'community-overview', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'chat-messages', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
   system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
-var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
+var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
 var SECTION_ACL = { economy: 'HIRO_ECONOMY', publication: 'NOTIFICATION', system: 'SETTINGS' };
 var SHOP_TABS = [
   { id: 'products', lists: [['products', 'products']] },
@@ -17733,6 +17909,7 @@ var AREA_DEFS = [
     { id: 'notifications', lists: [['notifications', 'notifications'], ['#/notifications']] },
     { id: 'auto', lists: [['auto-rules', 'auto']] },
     { id: 'categories', lists: [['notify-categories', 'categories']] }] },
+  { id: 'talk', mode: 'community', section: 'moderation', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['community-overview', '']] }] },
   { id: 'flags', mode: 'community', section: 'moderation', icon: 'flag', tabs: [
     { id: 'reports', lists: [['reports', 'reports']] },
     { id: 'players', lists: [['player-reports', 'reports/players']] }], tools: [['report-titles', null], ['report-rules', null]] },
@@ -17741,7 +17918,7 @@ var AREA_DEFS = [
     { id: 'quota', lists: [['chat-quota', 'quota']], tools: [['chat-quota-report', 'quota/report'], ['chat-quota-settings', 'quota/settings']] },
     { id: 'stickers', lists: [['sticker-packs', 'stickers'], ['comm-settings', 'stickers/quick'], ['comm-channels', 'stickers/match']], tools: [['sticker-settings', 'stickers/settings']] },
     { id: 'voice', lists: [['voice-rooms', 'voice']], tools: [['voice', null]] },
-    { id: 'messages', icon: 'message', lists: [['#/chat']] }] },
+    { id: 'messages', icon: 'message', lists: [['chat-messages', 'messages']] }] },
   { id: 'desk', mode: 'community', section: 'support', icon: 'headset', tabs: [
     { id: 'tickets', lists: [['tickets', 'tickets']] },
     { id: 'live', lists: [['live-chat', 'live']] }], tools: [['support-departments', null], ['support-canned', null], ['support-settings', null]] },
@@ -17777,7 +17954,7 @@ var NAV = { economy: [], publication: [], moderation: [], support: [], system: [
 var hubLast = {};
 var CUSTOM_PAGES = {};
 var LIMIT = 20;
-var lastQuery = { comments: { status: 'pending' }, reports: { status: 'open' }, 'player-reports': { status: 'active' }, tickets: { status: 'waiting' } };
+var lastQuery = { comments: { status: 'pending' }, reports: { status: 'open' }, 'player-reports': { status: 'active' }, 'chat-messages': { from: 'player' }, tickets: { status: 'waiting' } };
 
 function sectionOf(page) {
   if (psSection(page)) return PS_ROUTE;
@@ -22172,6 +22349,236 @@ function publicationOverviewPage(container) {
 
 CUSTOM_PAGES['publication-overview'] = function (root) { publicationOverviewPage(root); };
 
+var CM_TEXT_KEYS = ['message', 'text', 'body', 'msg', 'content'];
+
+function cmText(it) {
+  var c = it.content;
+  if (typeof c === 'string') return c;
+  c = c || {};
+  if (c.type === 'clan_system') {
+    var key = 'cm.sys.' + c.event;
+    return has(key) ? t(key, { name: c.username || t('cm.someone'), n: localDigits(c.extra || '') }) : t('cm.sys.other');
+  }
+  for (var i = 0; i < CM_TEXT_KEYS.length; i++) if (typeof c[CM_TEXT_KEYS[i]] === 'string' && c[CM_TEXT_KEYS[i]]) return c[CM_TEXT_KEYS[i]];
+  var keys = Object.keys(c);
+  return keys.length ? JSON.stringify(c) : t('cm.empty');
+}
+
+function cmChannel(it) {
+  var kind = h('span', { class: 'text-xs text-secondary-500', text: t('cm.kind.' + it.kind) });
+  var name;
+  if (it.kind === 'group') name = it.groupId ? h('a', { href: '#/groups/' + encodeURIComponent(it.groupId), class: 'eco-link truncate', dir: 'auto', text: it.groupName || t('cm.groupGone') }) : h('span', { text: '—' });
+  else if (it.kind === 'direct') name = it.peerId ? playerLink(it.peerId, it.peerName || it.peerUsername || t('rp.gone')) : h('span', { text: '—' });
+  else name = h('span', { class: 'truncate', dir: 'auto', text: it.room || '—' });
+  return h('div', { class: 'flex flex-col items-start gap-1 min-w-0' }, name, kind);
+}
+
+function cmSender(it) {
+  if (it.system) return tag(t('cm.system'), 'secondary');
+  return it.senderId ? playerLink(it.senderId, it.senderName || it.senderUsername || t('rp.gone')) : h('span', { class: 'text-secondary-400', text: '—' });
+}
+
+function cmDelete(it) {
+  confirmModal({ title: t('cm.delete.title'), text: t('cm.delete.text'), ok: t('cm.delete.ok'), danger: true }).then(function (yes) {
+    if (!yes) return;
+    baseApi('DELETE', '/chat-messages/' + encodeURIComponent(it.id)).then(function () {
+      toast('success', t('cm.delete.done'));
+      if (listReloads['chat-messages']) listReloads['chat-messages']();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
+
+function cmRowAction(it) {
+  if (!aclCan('CHANNEL_MESSAGE', 1)) return null;
+  var b = kButton({ variant: 'ghost', size: 'sm', icon: 'trash', title: t('cm.delete.ok'), onclick: function (e) { e.preventDefault(); e.stopPropagation(); cmDelete(it); } });
+  b.setAttribute('data-cm-delete', it.id);
+  return b;
+}
+
+function cmPurge() {
+  var state = { day: null, count: null, seq: 0 };
+  var info = h('div', { 'data-cm-purge-count': '' });
+  var save = kButton({ variant: 'danger', label: t('cm.purge.ok'), disabled: true, onclick: function () {
+    if (!state.day || !state.count) return;
+    save.busy(true, t('saving'));
+    baseApi('POST', '/chat-messages/purge', { before: cmDayStart(state.day) }).then(function (res) {
+      m.close();
+      toast('success', t('cm.purge.done', { n: fmtNum((res && res.deleted) || 0) }));
+      if (listReloads['chat-messages']) listReloads['chat-messages']();
+    }, function (err) { save.busy(false); field.setError(errorText(err)); });
+  } });
+  save.setAttribute('data-cm-purge-ok', '');
+  function paint() {
+    clear(info);
+    save.disabled = !state.day || !state.count;
+    if (!state.day) return;
+    if (state.count === null) { info.appendChild(kSkeleton('60%', '16px')); return; }
+    info.appendChild(kNotice({ tone: state.count ? 'warn' : 'info', text: state.count ? t('cm.purge.count', { n: fmtNum(state.count) }) : t('cm.purge.none') }));
+  }
+  var picker = window.NakamaDate ? window.NakamaDate.input({ mode: 'date', zoneLine: false, max: new Date().toISOString().slice(0, 10), onchange: function (v) {
+    state.day = v || null;
+    state.count = null;
+    field.setError('');
+    paint();
+    if (!state.day) return;
+    var my = ++state.seq;
+    baseApi('POST', '/chat-messages/purge', { before: cmDayStart(state.day), dryRun: true }).then(function (res) {
+      if (my !== state.seq) return;
+      state.count = (res && res.count) || 0;
+      paint();
+    }, function (err) { if (my !== state.seq) return; state.day = null; paint(); field.setError(errorText(err)); });
+  } }) : h('span', {});
+  var field = kField({ label: t('cm.purge.before'), control: picker, hint: t('cm.purge.hint') });
+  var m = kModal({ id: 'chat-purge', title: t('cm.purge.title'), desc: t('cm.purge.desc'), closeLabel: t('close'),
+    body: h('div', { class: 'flex flex-col gap-4' }, field, info),
+    foot: [kButton({ variant: 'secondary', label: t('cancel'), onclick: function () { m.close(); } }), save] });
+  paint();
+}
+
+function cmDayStart(day) {
+  var p = String(day).split('-').map(function (x) { return parseInt(x, 10); });
+  return new Date(p[0], p[1] - 1, p[2]).toISOString();
+}
+
+LISTS['chat-messages'] = {
+  api: 'base',
+  noRow: true,
+  create: function () {
+    if (!aclCan('CHANNEL_MESSAGE', 1)) return null;
+    var b = button({ variant: 'secondary', size: 'page', icon: 'trash', label: t('cm.purge.title'), onclick: cmPurge });
+    b.setAttribute('data-cm-purge', '');
+    return b;
+  },
+  filters: [
+    { name: 'kind', label: 'filter.chatKind', options: function () { return ['room', 'group', 'direct'].map(function (k) { return { value: k, label: t('cm.kind.' + k) }; }); } },
+    { name: 'from', label: 'filter.sender', options: function () { return [{ value: 'player', label: t('cm.from.player') }, { value: 'system', label: t('cm.from.system') }]; } },
+    { name: 'senderId', label: 'filter.playerId', type: 'text' }
+  ],
+  columns: [
+    { label: 'col.message', render: function (it) {
+      return h('div', { class: 'flex flex-col items-start gap-1 min-w-0' },
+        h('span', { class: 'eco-clamp-2' + (it.system ? ' text-secondary-500' : ''), dir: 'auto', text: cmText(it) }),
+        it.code === 1 ? h('span', { class: 'text-xs text-secondary-500', text: t('cm.edited') }) : null);
+    }, skeleton: '70%' },
+    { label: 'col.sender', render: cmSender, width: 170 },
+    { label: 'col.chatIn', render: cmChannel, width: 190 },
+    { label: 'col.sentAt', render: function (it) { return dateCell(it.createdAt); }, width: 170 },
+    { label: 'col.actions', render: cmRowAction, width: 56 }
+  ]
+};
+
+function chatMessagesPage(container, query, ctx) {
+  var list = listPage(container, 'chat-messages', query, ctx);
+  listReloads['chat-messages'] = list.reload;
+  return list;
+}
+
+CUSTOM_PAGES['chat-messages'] = function (root, route, ctl, ctx) { ctl.list = chatMessagesPage(root, route.query, ctx); };
+
+function communityOverviewPage(container) {
+  var frame = pageFrame(t('nav.community-overview'), t('desc.community-overview'));
+  clear(container).appendChild(frame.el);
+  var body = h('div', { class: 'k-po', 'data-community-overview': '' });
+  frame.content.appendChild(body);
+  var state = { data: null, field: 'messages', first: true };
+
+  function skeleton() {
+    clear(body).setAttribute('aria-busy', 'true');
+    var kpis = h('div', { class: 'k-po-kpis' });
+    for (var i = 0; i < 4; i++) kpis.appendChild(h('div', { class: 'k-kpi k-po-skel-kpi' },
+      h('div', { class: 'k-kpi-top' }, kSkeleton('96px', '14px'), kSkeleton('32px', '32px')),
+      h('div', { class: 'k-kpi-value' }, kSkeleton('72px', '28px')),
+      h('div', { class: 'k-kpi-foot' }, kSkeleton('120px', '12px'))));
+    body.appendChild(kpis);
+    var chart = h('div', { class: 'k-po-chart k-po-chart--skel' }, h('div', { class: 'k-po-chart-bars' }, Array.apply(null, Array(30)).map(function (_, i) {
+      return h('div', { class: 'k-po-chart-col', style: '--v:' + (0.25 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(3) }, h('span', { class: 'k-po-chart-bar k-skel' }));
+    })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: kSkeleton('240px', '32px'), body: chart }),
+      kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' }, [0, 1, 2].map(function () { return h('div', { class: 'k-po-reach-item' }, kSkeleton('64px', '12px'), kSkeleton('48px', '24px')); })) })));
+    var list = function (n) { return h('div', { class: 'k-po-skel-list' }, Array.apply(null, Array(n)).map(function () { return h('div', { class: 'k-po-skel-row' }, kSkeleton('24px', '24px'), kSkeleton('45%', '12px'), kSkeleton('32px', '12px')); })); };
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: list(7) }),
+      kCard({ title: t('co.todo.title'), desc: t('co.todo.desc.none'), body: list(5) })));
+  }
+
+  function minutes(n) {
+    if (n === undefined || n === null) return '–';
+    return n < 60 ? t('cv.min', { n: poNum(n) }) : t('cv.hour', { n: poNum(Math.round(n / 6) / 10) });
+  }
+
+  function render() {
+    var d = state.data || {};
+    var c = d.counts || {};
+    var days = d.daily || [];
+    clear(body).removeAttribute('aria-busy');
+    if (state.first) body.classList.add('k-po-in');
+    var openReports = (c.openReports || 0) + (c.openPlayerReports || 0);
+
+    body.appendChild(h('div', { class: 'k-po-kpis', 'data-cv-kpis': '' },
+      poKpiLink(kKpi({ label: t('cv.kpi.messages'), value: poNum(c.messagesToday), icon: 'chat', delta: poDelta(c.messagesToday, c.messagesPrevDay), hint: t('po.kpi.yesterday', { n: poNum(c.messagesPrevDay) }) }), hashFor('chat-messages', null, { from: 'player' }), 'messages'),
+      poKpiLink(kKpi({ label: t('cv.kpi.reports'), value: poNum(openReports), icon: 'flag', hint: t('cv.kpi.reports.hint', { n: poNum(c.reports7) }) }), hashFor('reports', null, { status: 'open' }), 'reports'),
+      poKpiLink(kKpi({ label: t('cv.kpi.tickets'), value: poNum(c.waitingTickets), icon: 'mail', hint: t('cv.kpi.tickets.hint', { n: poNum(c.overdueTickets) }) }), hashFor('tickets', null, { status: 'waiting' }), 'tickets'),
+      poKpiLink(kKpi({ label: t('cv.kpi.chats'), value: poNum(c.waitingChats), icon: 'users', hint: t('cv.kpi.chats.hint', { n: poNum(d.agentsOnline || 0) }) }), hashFor('live-chat'), 'chats')));
+
+    var metrics = [{ value: 'messages', label: t('po.chart.messages') }, { value: 'reports', label: t('po.chart.reports') }, { value: 'tickets', label: t('po.chart.tickets') }, { value: 'chats', label: t('po.chart.chats') }];
+    var chartHost = h('div', { class: 'k-po-chart-host' }, poChart(days, state.field));
+    var seg = kSeg(metrics, state.field, function (v) {
+      state.field = v;
+      clear(chartHost).appendChild(poChart(days, v));
+    }, t('co.chart.title'));
+    seg.classList.add('k-seg--sm');
+    seg.setAttribute('data-cv-metric', '');
+    var dl = poDelta(c.senders7, c.sendersPrev7);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: seg, body: chartHost }),
+      kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' },
+        puResult('answer', t('cv.results.answer'), t('cv.results.answer.sub', { n: poNum(c.tickets30) }), minutes(d.avgFirstResponseMinutes)),
+        puResult('handled', t('cv.results.handled'), t('co.results.of', { a: poNum(c.resolved30), b: poNum(c.reports30) }), puRate(c.resolved30, c.reports30)),
+        puResult('senders', t('cv.results.senders'), dl ? t('co.results.vsWeek', { d: dl.text }) : t('co.results.prevWeek', { n: poNum(c.sendersPrev7) }), poNum(c.senders7))) })));
+
+    var parts = [
+      { key: 'reports', icon: 'flag', tone: 'warn', label: t('cv.part.reports'), n: c.reports, sub: t('cv.part.reports.sub', { n: poNum(c.reports7) }), href: hashFor('reports') },
+      { key: 'words', icon: 'filter', tone: 'info', label: t('cv.part.words'), n: c.words, sub: t('cv.part.words.sub', { n: poNum(c.activeWords) }), href: hashFor('chat-words') },
+      { key: 'quota', icon: 'chat', tone: 'info', label: t('cv.part.quota'), n: c.quotaRules, sub: t('cv.part.quota.sub', { n: poNum(c.quotaBlocked7) }), href: hashFor('chat-quota') },
+      { key: 'stickers', icon: 'image', tone: 'ok', label: t('cv.part.stickers'), n: c.stickerPacks, sub: t('cv.part.stickers.sub', { n: poNum(c.activeStickerPacks), m: poNum(c.matchChats) }), href: hashFor('sticker-packs') },
+      { key: 'voice', icon: 'activity', tone: 'ok', label: t('cv.part.voice'), n: c.voiceRooms, sub: t('cv.part.voice.sub'), href: hashFor('voice-rooms') },
+      { key: 'tickets', icon: 'mail', tone: 'info', label: t('cv.part.tickets'), n: c.tickets, sub: t('cv.part.tickets.sub', { n: poNum(c.openTickets) }), href: hashFor('tickets') },
+      { key: 'chats', icon: 'users', tone: 'info', label: t('cv.part.chats'), n: c.activeChats, sub: t('cv.part.chats.sub', { n: poNum(c.chats7) }), href: hashFor('live-chat') }
+    ];
+    var todo = [
+      { key: 'reports', icon: 'flag', tone: 'warn', label: t('cv.todo.reports'), n: c.openReports, href: hashFor('reports', null, { status: 'open' }) },
+      { key: 'players', icon: 'user', tone: 'warn', label: t('cv.todo.players'), n: c.openPlayerReports, href: hashFor('player-reports', null, { status: 'active' }) },
+      { key: 'overdue', icon: 'clock', tone: 'bad', label: t('cv.todo.overdue'), sub: t('cv.todo.overdue.sub'), n: c.overdueTickets, href: hashFor('tickets', null, { status: 'waiting', overdue: 'true' }) },
+      { key: 'unassigned', icon: 'mail', tone: 'warn', label: t('cv.todo.unassigned'), n: c.unassignedTickets, href: hashFor('tickets', null, { status: 'active', assignee: 'none' }) },
+      { key: 'chats', icon: 'users', tone: 'warn', label: t('cv.todo.chats'), n: c.waitingChats, href: hashFor('live-chat') }
+    ];
+    var waiting = todo.reduce(function (a, r) { return a + (Number(r.n) || 0); }, 0);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: coRows(parts, 'data-cv-part'), flush: true }),
+      kCard({ title: t('co.todo.title'), desc: waiting ? t('co.todo.desc.n', { n: poNum(waiting) }) : t('co.todo.desc.none'), body: coRows(todo, 'data-cv-todo'), flush: true })));
+    if (state.first) {
+      state.first = false;
+      setTimeout(function () { body.classList.remove('k-po-in'); }, 900);
+    }
+  }
+
+  function load() {
+    baseApi('GET', '/community/summary').then(function (d) {
+      state.data = d;
+      render();
+    }, function (err) {
+      clear(body).removeAttribute('aria-busy');
+      body.appendChild(errorBlock(err, function () { skeleton(); load(); }));
+    });
+  }
+
+  skeleton();
+  load();
+}
+
+CUSTOM_PAGES['community-overview'] = function (root) { communityOverviewPage(root); };
+
 var PT = { cur: null, curAt: 0, cats: null, catsAt: 0 };
 var PT_REASON = { chance_game: 'chance', chance_ticket: 'chance', currency_default: 'start', purchase: 'purchase', purchase_refund: 'refund', pack: 'purchase', block_purchase: 'purchase', friend_gift: 'gift', friend_gift_return: 'gift', gift: 'gift', task_reward: 'task', achievement_reward: 'achievement', stage_complete: 'stage', daily: 'daily', admin: 'admin', admin_grant: 'admin', username_change: 'rename', wallet_migration: 'migration', bot_wallet: 'bot', mail: 'mail' };
 
@@ -25212,11 +25619,11 @@ function supportStats(s) {
   grid.appendChild(statCard(t('tk.stat.mine'), s.mine, null, hashFor('tickets', null, { status: 'waiting', assignee: 'me' })));
   grid.appendChild(card(h('div', { class: 'p-4 flex flex-col gap-1 h-full' },
     h('div', { class: 'font-medium text-secondary-700 dark:text-secondary-200', text: t('tk.stat.firstResponse') }),
-    h('div', { class: 'text-2xl font-semibold tabular-nums', text: minutesText(s.avgFirstResponseMinutes) }),
+    h('div', { class: 'text-3xl font-semibold tabular-nums', text: minutesText(s.avgFirstResponseMinutes) }),
     h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('tk.stat.30days') }))));
   grid.appendChild(card(h('div', { class: 'p-4 flex flex-col gap-1 h-full' },
     h('div', { class: 'font-medium text-secondary-700 dark:text-secondary-200', text: t('tk.stat.rating') }),
-    h('div', { class: 'text-2xl font-semibold tabular-nums', text: s.avgRating ? localDigits(s.avgRating) + ' / ' + localDigits(5) : '—' }),
+    h('div', { class: 'text-3xl font-semibold tabular-nums', text: s.avgRating ? localDigits(s.avgRating) + ' / ' + localDigits(5) : '—' }),
     h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('tk.stat.rated', { n: s.rated || 0 }) }))));
   return grid;
 }
@@ -25518,7 +25925,7 @@ function liveChatPage(container, id, query) {
   var frame = pageFrame(t('nav.live-chat'), t('desc.live-chat'), awayToggle);
   clear(container).appendChild(frame.el);
   var listBox = h('div', { class: 'eco-lc-list', 'data-lc-list': '' });
-  var tabs = segmented([{ value: 'queue', label: t('lc.queue') }, { value: 'mine', label: t('lc.mine') }, { value: 'all', label: t('lc.all') }, { value: 'closed', label: t('lc.closed') }], view, function (v) {
+  var tabs = segmented([{ value: 'queue', label: t('lc.seg.queue') }, { value: 'mine', label: t('lc.seg.mine') }, { value: 'all', label: t('lc.all') }, { value: 'closed', label: t('lc.seg.closed') }], view, function (v) {
     view = v;
     replaceHash(hashFor('live-chat', me.id, v === 'queue' && !me.id ? {} : { view: v }));
     loadList();
@@ -28057,15 +28464,16 @@ function commChannelsPage(container, query) {
   var frame = pageFrame(t('nav.comm-channels'), t('desc.comm-channels'));
   clear(container).appendChild(frame.el);
   var state = { status: query.status || 'open', q: query.q || '', page: 1, limit: LIMIT, total: 0 };
-  var box = h('div', { class: 'flex flex-col gap-3' });
+  var box = h('div', {});
   var status = filterSelect(t('filter.status'), state.status, ['open', 'closed', 'all'].map(function (s) { return { value: s, label: t('cm.filter.' + s) }; }), function (v) { state.status = v || 'open'; state.page = 1; load(); });
   var timer = null;
   var search = searchInput(state.q, t('search.comm-channels'), function (e) { clearTimeout(timer); timer = setTimeout(function () { state.q = e.target.value.trim(); state.page = 1; load(); }, 250); });
   var pagerBox = h('div', { class: 'eco-pager-slot' });
   var countBox = h('div', { class: 'eco-count-slot' });
-  frame.content.appendChild(listToolbar({ search: search, filters: [status], meta: countBox, refresh: refreshButton(function () { load(); }) }));
-  frame.content.appendChild(box);
-  frame.content.appendChild(pagerBox);
+  frame.content.appendChild(h('div', { class: 'k-card k-list eco-list' },
+    h('div', { class: 'k-list-head' }, listToolbar({ search: search, filters: [status], meta: countBox, refresh: refreshButton(function () { load(); }) })),
+    box,
+    h('div', { class: 'k-list-foot' }, pagerBox)));
   var cols = [{ label: t('cm.col.match'), skeleton: '60%' }, { label: t('col.status'), width: 110 }, { label: t('cm.col.members'), skeleton: '50%' }, { label: t('cm.col.messages'), width: 90 }, { label: t('cm.col.expires'), width: 150 }, { label: '', width: 120 }];
   function load() {
     clear(box).appendChild(table(cols, skeletonRows(cols, 3)));
@@ -28114,11 +28522,12 @@ function voiceRoomsPage(container, query) {
   var frame = pageFrame(t('nav.voice-rooms'), t('desc.voice-rooms'));
   clear(container).appendChild(frame.el);
   var state = { q: query.q || '' };
-  var box = h('div', { class: 'flex flex-col gap-3' });
+  var box = h('div', {});
   var timer = null;
   var search = searchInput(state.q, t('search.voice-rooms'), function (e) { clearTimeout(timer); timer = setTimeout(function () { state.q = e.target.value.trim(); load(); }, 250); });
-  frame.content.appendChild(listToolbar({ search: search, refresh: refreshButton(function () { load(); }) }));
-  frame.content.appendChild(box);
+  frame.content.appendChild(h('div', { class: 'k-card k-list eco-list' },
+    h('div', { class: 'k-list-head' }, listToolbar({ search: search, refresh: refreshButton(function () { load(); }) })),
+    box));
   var cols = [{ label: t('vr.col.room'), skeleton: '50%' }, { label: t('vr.col.player'), skeleton: '40%' }, { label: t('vr.col.mic'), width: 150 }, { label: t('vr.col.expires'), width: 150 }, { label: '', width: 120 }];
   function load() {
     clear(box).appendChild(table(cols, skeletonRows(cols, 3)));
@@ -40312,6 +40721,7 @@ function captureRouter(app) {
     });
     router = r;
     r.beforeEach(satoriGuard);
+    r.beforeEach(function (to) { if (to.path === '/chat' || to.path === '/chat/') return hashFor('chat-messages').slice(1); });
     r.afterEach(function (to, from) { fireRoute(to, from); });
   } catch (e) {
     router = null;
@@ -40353,6 +40763,7 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
+  if (/^#\/chat\/?(\?.*)?$/.test(hash || '')) return hashFor('chat-messages');
   var bare = /^#\/(economy|publication|moderation|support|system)\/?(\?.*)?$/.exec(hash || '');
   if (bare) {
     var first = SECTIONS[bare[1]].filter(pageAllowed)[0] || SECTIONS[bare[1]][0];
@@ -40935,6 +41346,7 @@ window.NakamaConsole = {
   }
 };
 
+if (/^#\/chat\/?(\?.*)?$/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + hashFor('chat-messages'));
 if (legacyHash(location.hash) || /^#\/(economy|publication|moderation|support|system|project-settings)(\/|\?|$)/.test(location.hash)) {
   pendingHash = location.hash;
   history.replaceState(history.state, '', location.pathname + location.search + '#/');

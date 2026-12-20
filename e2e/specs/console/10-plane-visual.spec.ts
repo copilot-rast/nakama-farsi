@@ -56,7 +56,6 @@ const NATIVE: Record<string, Screen[]> = {
     { name: 'notifications', hash: '#/notifications' },
     { name: 'purchases', hash: '#/payments' },
     { name: 'subscriptions', hash: '#/payments/subscriptions' },
-    { name: 'chat', hash: '#/chat' },
     { name: 'runtime', hash: '#/runtime' },
     { name: 'audit-log', hash: '#/settings/audit-log' },
     { name: 'config', hash: '#/settings/config' },

@@ -96,7 +96,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shadow:nth-child(odd)::before {
+  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card):nth-child(odd)::before {
     display: none;
   }
 

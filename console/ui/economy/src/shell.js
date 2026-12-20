@@ -25,6 +25,7 @@ function captureRouter(app) {
     });
     router = r;
     r.beforeEach(satoriGuard);
+    r.beforeEach(function (to) { if (to.path === '/chat' || to.path === '/chat/') return hashFor('chat-messages').slice(1); });
     r.afterEach(function (to, from) { fireRoute(to, from); });
   } catch (e) {
     router = null;
@@ -66,6 +67,7 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
+  if (/^#\/chat\/?(\?.*)?$/.test(hash || '')) return hashFor('chat-messages');
   var bare = /^#\/(economy|publication|moderation|support|system)\/?(\?.*)?$/.exec(hash || '');
   if (bare) {
     var first = SECTIONS[bare[1]].filter(pageAllowed)[0] || SECTIONS[bare[1]][0];
@@ -648,6 +650,7 @@ window.NakamaConsole = {
   }
 };
 
+if (/^#\/chat\/?(\?.*)?$/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + hashFor('chat-messages'));
 if (legacyHash(location.hash) || /^#\/(economy|publication|moderation|support|system|project-settings)(\/|\?|$)/.test(location.hash)) {
   pendingHash = location.hash;
   history.replaceState(history.state, '', location.pathname + location.search + '#/');

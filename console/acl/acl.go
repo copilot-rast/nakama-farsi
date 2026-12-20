@@ -256,7 +256,7 @@ func baseChatQuotaPath(path string) bool {
 }
 
 func baseChatPath(path string) bool {
-	for _, prefix := range []string{"/v2/console/base/chat-words", "/v2/console/base/report-titles", "/v2/console/base/reports", "/v2/console/base/player-reports", "/v2/console/base/report-rules", "/v2/console/base/stickers"} {
+	for _, prefix := range []string{"/v2/console/base/chat-words", "/v2/console/base/report-titles", "/v2/console/base/reports", "/v2/console/base/player-reports", "/v2/console/base/chat-messages", "/v2/console/base/community", "/v2/console/base/report-rules", "/v2/console/base/stickers"} {
 		if strings.HasPrefix(path, prefix) {
 			return true
 		}

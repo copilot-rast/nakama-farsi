@@ -14,7 +14,7 @@ const MODES: [string, string, string][] = [
   ['economy', 'اقتصاد', '#/economy/overview'],
   ['compete', 'رقابت', '#/economy/compete'],
   ['publication', 'انتشار', '#/publication/summary'],
-  ['community', 'گفتگو و پشتیبانی', '#/moderation/flags/reports'],
+  ['community', 'گفتگو و پشتیبانی', '#/moderation/talk'],
   ['analytics', 'آنالیتیکس', '#/insights/overview'],
   ['system', 'سامانه و توسعه', '#/system/updates'],
 ];

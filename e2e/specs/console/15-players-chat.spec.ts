@@ -353,8 +353,8 @@ test.describe('players and chat: access', () => {
       await p.goto(CONSOLE_URL + '/#/moderation/flags/reports');
       await settle(p);
       const pages = await p.locator('.x-drawer [data-economy-nav="moderation"] a[data-economy-page]').evaluateAll((els) => els.map((e) => e.getAttribute('data-economy-page')));
-      expect(pages).toEqual(['flags', 'chat']);
-      await expect(p.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label')).toHaveText(['گزارش‌ها', 'گفتگو']);
+      expect(pages).toEqual(['talk', 'flags', 'chat']);
+      await expect(p.locator('.pl-side .pl-side-scroll a.pl-nav .pl-nav-label')).toHaveText(['نمای کلی', 'گزارش‌ها', 'گفتگو']);
       await expect(p.locator('.x-drawer [data-economy-nav="moderation"] a[data-economy-page="people"]')).toHaveCount(0);
       await p.goto(CONSOLE_URL + '/#/project-settings/report-titles');
       await expect(psWindow(p)).toBeVisible();

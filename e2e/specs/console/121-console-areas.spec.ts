@@ -14,7 +14,7 @@ const SIDE: Record<string, string[]> = {
   'اقتصاد': ['نمای کلی', 'فروشگاه', 'پیشرفت', 'جایزه‌ها', 'بازی‌ها', 'رشد'],
   'رقابت': ['نمای کلی', 'تورنمنت‌ها', 'جام و لیگ', 'کلن‌ها', 'جدول امتیاز', 'مرحله‌ها', 'آزمون‌ها'],
   'انتشار': ['نمای کلی', 'محتوا', 'تبلیغات', 'پیام به بازیکن'],
-  'گفتگو و پشتیبانی': ['گزارش‌ها', 'گفتگو', 'پشتیبانی'],
+  'گفتگو و پشتیبانی': ['نمای کلی', 'گزارش‌ها', 'گفتگو', 'پشتیبانی'],
   'آنالیتیکس': ['آنالیتیکس'],
   'سامانه و توسعه': ['به‌روزرسانی‌ها', 'ابزار سرور', 'داده و محتوای بازی', 'پکیج یونیتی', 'توسعه', 'ذخیره‌سازی', 'گروه‌ها', 'مسابقه‌ها'],
 };
@@ -130,7 +130,7 @@ async function checkStrip(page: Page, a: { title: string; tabs: string[]; curren
   if (a.tabs.length) {
     await expect(s.locator('a.eco-tab').first()).toBeVisible();
     expect((await s.locator('a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => a.tabs.includes(x))).toEqual(a.tabs);
-    await expect(s.locator('a.eco-tab[aria-current="page"]')).toHaveText(a.current);
+    await expect(s.locator('a.eco-tab[aria-current="page"]')).toHaveText(new RegExp('^' + a.current + '[۰-۹0-9]*$'));
   } else {
     await expect(s.locator('a.eco-tab')).toHaveCount(0);
   }
@@ -276,7 +276,7 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
       await page.locator('.pl-rail .pl-mode[data-pl-mode="compete"]').click();
       await expect(page.locator('.pl-side a.pl-nav', { hasText: 'مرحله‌ها' })).toHaveCount(0);
       await page.locator('.pl-rail .pl-mode[data-pl-mode="community"]').click();
-      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav')).toHaveText(['گزارش‌ها', 'گفتگو']);
+      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav')).toHaveText(['نمای کلی', /^گزارش‌ها[۰-۹0-9]*$/, 'گفتگو']);
       await hashGo(page, '#/economy/play/games');
       await expect(page.locator('.eco-hub a.eco-tab')).toHaveText(['بازی‌ها', 'بازی شانس']);
       await hashGo(page, '#/economy/play/bots');

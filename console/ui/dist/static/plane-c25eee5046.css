@@ -2564,7 +2564,7 @@ html.pl :is(#main, [data-economy]) .eco-stat-grid {
   box-shadow: var(--glass-shadow);
 }
 
-html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shadow {
+html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card) {
   position: relative;
   border: 0;
   border-radius: var(--r-card);
@@ -2573,7 +2573,7 @@ html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shado
   transition: background-color var(--d1) var(--ease), transform var(--d1) var(--ease);
 }
 
-html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shadow + :is(a, div).rounded-md.shadow::before {
+html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card) + :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card)::before {
   content: "";
   position: absolute;
   inset-block: 18px;
@@ -3563,7 +3563,7 @@ html.pl .ps-group:first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shadow:nth-child(odd)::before {
+  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card):nth-child(odd)::before {
     display: none;
   }
 

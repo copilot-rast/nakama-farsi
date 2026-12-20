@@ -3,6 +3,7 @@ import { expect, test } from '../../lib/fixtures';
 import { open, openSettings, root, rows, search, still } from '../../lib/console';
 import { base, consoleApi, eco } from '../../lib/api';
 import { restoreConfig } from '../../lib/db';
+import { CONSOLE_URL } from '../../lib/env';
 
 const LATIN_UI = /Confirm Deletion|Are you sure|Confirm interrupt|Confirm Action/;
 
@@ -141,7 +142,8 @@ test.describe('audit fixes', () => {
   test('the chat page does not fire a failing request and the Satori tab is hidden when Satori is off', async ({ page }) => {
     const bad: string[] = [];
     page.on('response', (r) => { if (r.status() >= 400 && /\/v2\/console\/(channel|satori)/.test(r.url())) bad.push(r.status() + ' ' + r.url()); });
-    await native(page, '#/chat');
+    await page.goto(CONSOLE_URL + '/#/chat');
+    await expect(page.locator('#economy-root .eco-list')).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(800);
     const ext = await consoleApi('GET', '/v2/console/extensions');
     if (!ext.data.satori) {
