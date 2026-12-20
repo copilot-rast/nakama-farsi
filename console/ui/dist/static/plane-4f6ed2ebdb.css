@@ -5665,7 +5665,7 @@ html.pl .k-mono {
 html.pl .k-page-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
 }
@@ -5678,7 +5678,7 @@ html.pl .k-page-heading {
 
 html.pl .k-page-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 28px;
   color: var(--ink-1);
@@ -10442,6 +10442,13 @@ html.pl.dark :is(#main, [data-economy]) .x-form label.x-checkbox .x-input-footer
 html.pl .ik-json-part {
   display: grid;
   gap: 8px;
+}
+
+@media (max-width: 640px) {
+  html.pl .k-page-title {
+    font-size: 17px;
+    line-height: 24px;
+  }
 }
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;

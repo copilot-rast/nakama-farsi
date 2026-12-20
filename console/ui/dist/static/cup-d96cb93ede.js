@@ -617,11 +617,12 @@ function table(columns, rows, onrow) {
 function pager(state, onpage) {
   var total = state.total || 0;
   var last = Math.max(1, Math.ceil(total / state.limit));
-  if (!total || !cuKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager') }); empty.hidden = !total; return empty; }
+  if (!total || !cuKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager'), 'data-total': total }); empty.hidden = !total; return empty; }
   var from = (state.page - 1) * state.limit + 1;
   var to = Math.min(total, state.page * state.limit);
   var nav = cuKit().pager({ page: state.page, pages: last, label: t('pager'), range: t('range', { from: from, to: to, total: total }), pageText: t('page.of', { page: state.page, pages: last }), prevLabel: t('prev'), nextLabel: t('next'), onpage: onpage });
   nav.classList.add('eco-pager');
+  nav.setAttribute('data-total', total);
   if (last <= 1) { var ctl = nav.querySelector('.k-pager-ctl'); if (ctl) ctl.hidden = true; }
   return nav;
 }
@@ -1918,6 +1919,7 @@ function cuKitify(scope) {
     lab.classList.add('sr-only');
     f.classList.add('cu-ffield');
   });
+  cuListify(scope);
 }
 
 function cuSchedule() {
@@ -1953,4 +1955,84 @@ if (CU_HASH.test(location.hash)) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cuBoot);
 else cuBoot();
+
+function cuListify(scope) {
+  var kit = window.NakamaKit;
+  if (!scope || !kit) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-table .k-btn--danger'), function (b) {
+    b.classList.remove('k-btn--danger', 'k-btn--md');
+    b.classList.add('k-btn--danger-ghost', 'k-btn--sm');
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-page-actions .k-btn--primary'), function (b) {
+    if (!b.querySelector('.k-ic')) b.insertBefore(kit.icon('plus'), b.firstChild);
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.cu-filters:not(.k-toolbar)'), function (bar) {
+    var card = h('div', { class: 'k-card k-list cu-list' });
+    var head = h('div', { class: 'k-list-head' });
+    var body = h('div', { class: 'cu-list-body' });
+    bar.parentNode.insertBefore(card, bar);
+    while (card.nextSibling) body.appendChild(card.nextSibling);
+    body.removeChild(bar);
+    card.appendChild(head);
+    card.appendChild(body);
+    bar.className = 'k-toolbar cu-filters';
+    bar.setAttribute('role', 'search');
+    var filters = h('div', { class: 'k-toolbar-filters' });
+    var search = null;
+    var end = null;
+    function place() {
+      var strays = Array.prototype.filter.call(bar.children, function (c) { return c !== search && c !== filters && c !== end; });
+      if (!strays.length) return;
+      strays.forEach(function (f) {
+        if (!f.matches('.k-field') && !f.querySelector('.k-field') && f.querySelector('.k-btn')) {
+          Array.prototype.forEach.call(f.querySelectorAll('.k-btn'), function (b) {
+            b.classList.remove('k-btn--md');
+            b.classList.add('k-btn--sm');
+            if (b.classList.contains('k-btn--danger')) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); }
+            end.insertBefore(b, end.firstChild);
+          });
+          f.remove();
+          return;
+        }
+        var inp = !search && !f.querySelector('.k-select-btn, .nd-field') ? f.querySelector('input.k-input') : null;
+        if (inp) {
+          search = h('label', { class: 'k-search cu-search' }, kit.icon('search'), inp);
+          f.remove();
+          return;
+        }
+        filters.appendChild(f);
+      });
+      if (search && search.parentNode !== bar) bar.insertBefore(search, bar.firstChild);
+      if (filters.children.length && filters.parentNode !== bar) bar.insertBefore(filters, end);
+    }
+    var count = h('span', { class: 'k-count', 'aria-live': 'polite', 'data-list-count': '' });
+    var refresh = kit.button({ variant: 'ghost', size: 'sm', icon: 'refresh', title: kit.text({ fa: 'تازه‌سازی', en: 'Refresh' }), class: 'k-refresh', onclick: function () {
+      refresh.classList.remove('k-spin-once');
+      void refresh.offsetWidth;
+      refresh.classList.add('k-spin-once');
+      var sel = bar.querySelector('select');
+      if (sel) { sel.dispatchEvent(new Event('change', { bubbles: true })); return; }
+      var inp = bar.querySelector('input');
+      if (inp) inp.dispatchEvent(new Event('input', { bubbles: true }));
+    } });
+    refresh.setAttribute('data-list-refresh', '');
+    end = h('div', { class: 'k-toolbar-end' }, count, refresh);
+    bar.appendChild(end);
+    place();
+    head.appendChild(bar);
+    new MutationObserver(function () {
+      if (!Array.prototype.some.call(bar.children, function (c) { return c !== search && c !== filters && c !== end; })) return;
+      cuKitify(scope);
+      place();
+    }).observe(bar, { childList: true });
+    function paint() {
+      var pg = body.querySelector('.k-pager[data-total]');
+      var n = body.querySelector('[aria-busy=true]') ? 0 : pg ? Number(pg.getAttribute('data-total')) || 0 : body.querySelectorAll('tbody > tr').length;
+      var txt = n ? kit.text({ fa: kit.fmtNum(n) + ' مورد', en: n + (n === 1 ? ' item' : ' items') }) : '';
+      if (count.textContent !== txt) count.textContent = txt;
+    }
+    new MutationObserver(paint).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'data-total'] });
+    paint();
+  });
+}
 })();

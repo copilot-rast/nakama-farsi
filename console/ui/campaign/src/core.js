@@ -267,11 +267,12 @@ function table(columns, rows, onrow) {
 function pager(state, onpage) {
   var total = state.total || 0;
   var last = Math.max(1, Math.ceil(total / state.limit));
-  if (!total || !cgKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager') }); empty.hidden = !total; return empty; }
+  if (!total || !cgKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager'), 'data-total': total }); empty.hidden = !total; return empty; }
   var from = (state.page - 1) * state.limit + 1;
   var to = Math.min(total, state.page * state.limit);
   var nav = cgKit().pager({ page: state.page, pages: last, label: t('pager'), range: t('range', { from: from, to: to, total: total }), pageText: t('page.of', { page: state.page, pages: last }), prevLabel: t('prev'), nextLabel: t('next'), onpage: onpage });
   nav.classList.add('eco-pager');
+  nav.setAttribute('data-total', total);
   if (last <= 1) { var ctl = nav.querySelector('.k-pager-ctl'); if (ctl) ctl.hidden = true; }
   return nav;
 }

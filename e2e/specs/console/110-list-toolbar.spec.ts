@@ -126,10 +126,14 @@ test('template bundle pager and toolbar (cups) use the same controls', async ({ 
   await page.goto('/#/cups/list');
   const bar = page.locator('.cu-filters');
   await bar.waitFor({ timeout: 20_000 });
-  await expect(bar).toHaveClass(/eco-toolbar/);
-  const f = await bar.locator('.k-field').first().boundingBox();
-  expect(Math.round(f!.height)).toBe(32);
+  await expect(bar).toHaveClass(/k-toolbar/);
+  await expect(page.locator('#cup-root .k-list .k-list-head .cu-filters')).toHaveCount(1);
+  await expect(bar.locator('.k-search .k-ic svg')).toHaveCount(1);
+  expect(Math.round((await bar.locator('.k-search input').boundingBox())!.height)).toBe(32);
+  expect(Math.round((await bar.locator('.k-toolbar-filters .k-field').first().boundingBox())!.height)).toBe(32);
   await expect(bar.locator('.k-field .k-field-hint')).toBeHidden();
+  await expect(bar.locator('[data-list-refresh]')).toBeVisible();
+  await expect(page.locator('#cup-root .k-page-actions .k-btn--primary .k-ic svg')).toHaveCount(1);
 });
 
 test('form hints sit 6px under the input with room between lines', async ({ page }) => {
