@@ -89,7 +89,7 @@ func (d itemDef) table() string {
 const itemJSON = `jsonb_build_object('id',t.id,'key',t.key,'typeId',t.type_id,'typeKey',(SELECT c.key FROM base_category c WHERE c.id=t.type_id),'typeName',(SELECT c.name FROM base_category c WHERE c.id=t.type_id),
 	'name',t.name,'description',t.description,'iconUrl',t.icon_url,'imageUrl',t.image_url,'soundUrl',t.sound_url,'categoryId',t.category_id,'categoryKey',COALESCE((SELECT c.key FROM base_category c WHERE c.id=t.category_id),''),
 	'tagIds',to_jsonb(t.tag_ids),'tags',COALESCE((SELECT jsonb_agg(g.key ORDER BY g.sort, g.key) FROM base_tag g WHERE g.id::text = ANY(t.tag_ids)),'[]'::jsonb),
-	'rarity',t.rarity,'parentKey',COALESCE(t.parent_key,''),'requiresKey',COALESCE(t.requires_key,''),'isStarter',t.is_starter,'levelTableId',t.level_table_id,'unlockLevel',t.unlock_level,
+	'rarity',t.rarity,'parentKey',COALESCE(t.parent_key,''),'requiresKey',COALESCE(t.requires_key,''),'parentName',(SELECT i.name FROM economy_item i WHERE i.key=t.parent_key),'requiresName',(SELECT i.name FROM economy_item i WHERE i.key=t.requires_key),'isStarter',t.is_starter,'levelTableId',t.level_table_id,'unlockLevel',t.unlock_level,
 	'price',t.price,'upgrades',t.upgrades,'services',t.services,'metadata',t.metadata,'sort',t.sort,'isActive',t.is_active,'giftable',t.giftable,'createdAt',t.created_at,'updatedAt',t.updated_at,
 	'owners',(SELECT count(*) FROM economy_user_item u WHERE u.item_id=t.id),'equippedBy',(SELECT count(*) FROM economy_user_item u WHERE u.item_id=t.id AND u.equipped))`
 

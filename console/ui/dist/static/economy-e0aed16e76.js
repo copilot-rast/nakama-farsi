@@ -838,6 +838,7 @@ var MESSAGES = {
     'method.stripe': 'استرایپ',
     'method.in_app': 'سکهٔ بازی',
     'status.pending': 'در انتظار',
+    'pay.user.gone': 'بازیکن حذف‌شده',
     'pay.outcome.paid': 'پول رسید',
     'pay.outcome.duplicate': 'تکراری، جایزه داده نشد',
     'pay.outcome.failed': 'ناموفق',
@@ -8185,6 +8186,7 @@ var MESSAGES = {
     'method.stripe': 'Stripe',
     'method.in_app': 'In-game coins',
     'status.pending': 'Pending',
+    'pay.user.gone': 'Deleted player',
     'pay.outcome.paid': 'Paid',
     'pay.outcome.duplicate': 'Duplicate, no prize given',
     'pay.outcome.failed': 'Failed',
@@ -16945,7 +16947,7 @@ function nameCell(it, withIcon) {
   var name = i18nText(it.name) || it.name || '';
   var text = h('div', { class: 'min-w-0' },
     h('div', { class: 'font-medium truncate', text: typeof name === 'string' ? name : '' }),
-    it.key || it.code ? h('div', { class: 'text-secondary-500' }, mono(it.key || it.code)) : null);
+    (it.key || it.code) && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(it.key || it.code) ? h('div', { class: 'text-secondary-500' }, mono(it.key || it.code)) : null);
   if (!withIcon) return text;
   var pic = h('div', { class: 'h-8 w-8 shrink-0 rounded-md bg-secondary-100 dark:bg-secondary-700 overflow-hidden flex items-center justify-center text-secondary-400' });
   if (it.iconUrl) pic.appendChild(img(it.iconUrl));
@@ -17013,11 +17015,18 @@ function keyNames() {
     ((res && res.items) || []).forEach(function (it) { out[it.key] = it.name; });
     return out;
   };
+  var allItems = function (page, acc) {
+    return api('GET', '/items?limit=100&page=' + page).then(function (res) {
+      Object.assign(acc, pick(res));
+      return ((res && res.items) || []).length === 100 && page < 10 ? allItems(page + 1, acc) : acc;
+    }, function () { return acc; });
+  };
   KEY_NAMES.promise = Promise.all([
     api('GET', '/currencies?limit=100').then(pick, function () { return {}; }),
-    api('GET', '/metas?limit=100').then(pick, function () { return {}; })
+    api('GET', '/metas?limit=100').then(pick, function () { return {}; }),
+    allItems(1, {})
   ]).then(function (r) {
-    KEY_NAMES.data = { currency: r[0], meta: r[1] };
+    KEY_NAMES.data = { currency: r[0], meta: r[1], item: r[2] };
     KEY_NAMES.at = Date.now();
     KEY_NAMES.promise = null;
     return KEY_NAMES.data;
@@ -17050,7 +17059,7 @@ function priceText(it) {
 function itemSummary(items) {
   return (items || []).map(function (r) {
     if (r.type === 'storage') return r.key;
-    if (r.type === 'item') return t('item.item') + ': ' + r.key;
+    if (r.type === 'item') return t('item.item') + ': ' + keyName('item', r.key);
     if (r.type === 'achievement') return t('item.achievement') + ': ' + r.key;
     if (r.type === 'tag') return t('item.tag') + ': ' + r.key + ' · ' + (Number(r.value) > 0 ? t('item.tag.forDays', { n: fmtNum(r.value) }) : t('item.tag.forever'));
     var sign = r.action === 'add' && Number(r.value) > 0 ? '+' : '';
@@ -17910,7 +17919,7 @@ var PAYMENT_LIST = {
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 170 },
-    { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.username || '' }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
+    { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, it.username ? h('div', { class: 'font-medium truncate', text: it.username }) : h('div', { class: 'text-secondary-500 truncate', 'data-pay-user-gone': '', text: t('pay.user.gone') }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
     { label: 'col.product', render: function (it) { var p = it.product || {}; return h('div', { class: 'min-w-0' }, h('div', { class: 'truncate', text: i18nText(p.name || it.productName) || '' }), h('div', { class: 'text-secondary-500' }, mono(p.key || it.productKey || ''))); }, skeleton: '45%' },
     { label: 'col.method', render: function (it) { return h('div', { class: 'flex flex-wrap gap-1' }, tag(t('method.' + it.method), 'secondary'), it.sandbox ? tag(t('pay.sandbox'), 'warning') : null); }, width: 150 },
     { label: 'col.amount', render: function (it) { return it.method === 'in_app' ? withKeyNames(function () { return h('span', { class: 'tabular-nums whitespace-nowrap', text: t('amount.of', { n: fmtNum(it.coinAmount), name: keyName('currency', it.coinCurrency || '') }) }); }) : h('span', { class: 'tabular-nums whitespace-nowrap', text: t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
@@ -18027,7 +18036,7 @@ function paymentDetail(container, id) {
       ['pay.coin', p.coinAmount != null && p.coinCurrency ? withKeyNames(function () { return h('span', { class: 'tabular-nums', text: t('amount.of', { n: fmtNum(p.coinAmount), name: keyName('currency', p.coinCurrency) }) }); }) : null]
     ])));
     grid.appendChild(section('pay.user', dl([
-      ['col.user', h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username || p.userId || '' })],
+      ['col.user', (user.username || p.username) ? h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username }) : h('span', { class: 'text-secondary-500', 'data-pay-user-gone': '', text: t('pay.user.gone') })],
       ['filter.user', mono(p.userId || user.id)],
       ['pay.product', h('div', {}, h('div', { text: i18nText(product.name) || '' }), product.key ? mono(product.key) : null)]
     ])));
@@ -26068,7 +26077,7 @@ function itemGetCell(it) {
     if (it.price) out.push(h('span', { class: 'tabular-nums whitespace-nowrap', text: priceLabel(it.price) }));
     if (it.unlockLevel) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('it.get.level', { n: fmtNum(it.unlockLevel) }) }));
     if (!it.isStarter && !it.price && !it.unlockLevel) out.push(h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: t('it.get.prize') }));
-    if (it.requiresKey || it.parentKey) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 truncate', text: t('it.get.requires', { key: it.requiresKey || it.parentKey }) }));
+    if (it.requiresKey || it.parentKey) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 truncate', text: t('it.get.requires', { key: i18nText(it.requiresKey ? it.requiresName : it.parentName) || it.requiresKey || it.parentKey }) }));
     if ((it.upgrades || []).length) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('it.upgradesN', { n: fmtNum(it.upgrades.length) }) }));
     return out;
   }));

@@ -133,7 +133,7 @@ test.describe('items: console', () => {
     made.prizes.push(prize.id);
     expect(prize.items).toEqual([{ type: 'item', key, action: 'give', value: 1 }]);
     await search(page, 'e2e_' + k + '_prize');
-    await expect(rows(page).first()).toContainText('آیتم: ' + key);
+    await expect(rows(page).first()).toContainText('آیتم: سبد آزمایشی ' + k);
 
     await go(page, '#/economy/products/new');
     await settlePanel(page);

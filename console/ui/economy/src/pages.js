@@ -486,7 +486,7 @@ var PAYMENT_LIST = {
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 170 },
-    { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.username || '' }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
+    { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, it.username ? h('div', { class: 'font-medium truncate', text: it.username }) : h('div', { class: 'text-secondary-500 truncate', 'data-pay-user-gone': '', text: t('pay.user.gone') }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
     { label: 'col.product', render: function (it) { var p = it.product || {}; return h('div', { class: 'min-w-0' }, h('div', { class: 'truncate', text: i18nText(p.name || it.productName) || '' }), h('div', { class: 'text-secondary-500' }, mono(p.key || it.productKey || ''))); }, skeleton: '45%' },
     { label: 'col.method', render: function (it) { return h('div', { class: 'flex flex-wrap gap-1' }, tag(t('method.' + it.method), 'secondary'), it.sandbox ? tag(t('pay.sandbox'), 'warning') : null); }, width: 150 },
     { label: 'col.amount', render: function (it) { return it.method === 'in_app' ? withKeyNames(function () { return h('span', { class: 'tabular-nums whitespace-nowrap', text: t('amount.of', { n: fmtNum(it.coinAmount), name: keyName('currency', it.coinCurrency || '') }) }); }) : h('span', { class: 'tabular-nums whitespace-nowrap', text: t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
@@ -603,7 +603,7 @@ function paymentDetail(container, id) {
       ['pay.coin', p.coinAmount != null && p.coinCurrency ? withKeyNames(function () { return h('span', { class: 'tabular-nums', text: t('amount.of', { n: fmtNum(p.coinAmount), name: keyName('currency', p.coinCurrency) }) }); }) : null]
     ])));
     grid.appendChild(section('pay.user', dl([
-      ['col.user', h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username || p.userId || '' })],
+      ['col.user', (user.username || p.username) ? h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username }) : h('span', { class: 'text-secondary-500', 'data-pay-user-gone': '', text: t('pay.user.gone') })],
       ['filter.user', mono(p.userId || user.id)],
       ['pay.product', h('div', {}, h('div', { text: i18nText(product.name) || '' }), product.key ? mono(product.key) : null)]
     ])));

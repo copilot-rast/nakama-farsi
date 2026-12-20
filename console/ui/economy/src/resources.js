@@ -53,7 +53,7 @@ function nameCell(it, withIcon) {
   var name = i18nText(it.name) || it.name || '';
   var text = h('div', { class: 'min-w-0' },
     h('div', { class: 'font-medium truncate', text: typeof name === 'string' ? name : '' }),
-    it.key || it.code ? h('div', { class: 'text-secondary-500' }, mono(it.key || it.code)) : null);
+    (it.key || it.code) && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(it.key || it.code) ? h('div', { class: 'text-secondary-500' }, mono(it.key || it.code)) : null);
   if (!withIcon) return text;
   var pic = h('div', { class: 'h-8 w-8 shrink-0 rounded-md bg-secondary-100 dark:bg-secondary-700 overflow-hidden flex items-center justify-center text-secondary-400' });
   if (it.iconUrl) pic.appendChild(img(it.iconUrl));
@@ -121,11 +121,18 @@ function keyNames() {
     ((res && res.items) || []).forEach(function (it) { out[it.key] = it.name; });
     return out;
   };
+  var allItems = function (page, acc) {
+    return api('GET', '/items?limit=100&page=' + page).then(function (res) {
+      Object.assign(acc, pick(res));
+      return ((res && res.items) || []).length === 100 && page < 10 ? allItems(page + 1, acc) : acc;
+    }, function () { return acc; });
+  };
   KEY_NAMES.promise = Promise.all([
     api('GET', '/currencies?limit=100').then(pick, function () { return {}; }),
-    api('GET', '/metas?limit=100').then(pick, function () { return {}; })
+    api('GET', '/metas?limit=100').then(pick, function () { return {}; }),
+    allItems(1, {})
   ]).then(function (r) {
-    KEY_NAMES.data = { currency: r[0], meta: r[1] };
+    KEY_NAMES.data = { currency: r[0], meta: r[1], item: r[2] };
     KEY_NAMES.at = Date.now();
     KEY_NAMES.promise = null;
     return KEY_NAMES.data;
@@ -158,7 +165,7 @@ function priceText(it) {
 function itemSummary(items) {
   return (items || []).map(function (r) {
     if (r.type === 'storage') return r.key;
-    if (r.type === 'item') return t('item.item') + ': ' + r.key;
+    if (r.type === 'item') return t('item.item') + ': ' + keyName('item', r.key);
     if (r.type === 'achievement') return t('item.achievement') + ': ' + r.key;
     if (r.type === 'tag') return t('item.tag') + ': ' + r.key + ' · ' + (Number(r.value) > 0 ? t('item.tag.forDays', { n: fmtNum(r.value) }) : t('item.tag.forever'));
     var sign = r.action === 'add' && Number(r.value) > 0 ? '+' : '';
