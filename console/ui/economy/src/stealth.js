@@ -97,7 +97,11 @@ function stealthBotsPage(container, query) {
   var body = h('div', {});
   frame.content.appendChild(head);
   frame.content.appendChild(body);
+  head.appendChild(bar('12rem', 'h-8'));
+  body.appendChild(card(h('div', { class: 'p-4', 'aria-busy': 'true' }, h('div', { class: 'mb-5' }, bar('10rem', 'h-5')), bar('70%', 'h-3 mb-4'), bar('100%', 'h-10'))));
   api('GET', '/game-stealth').then(function (res) {
+    clear(head);
+    clear(body);
     var items = (res && res.items) || [];
     if (!items.length) {
       body.appendChild(notice('info', t('sb.noGames'), h('a', { href: hashFor('games'), class: 'eco-link', text: t('nav.games') })));
@@ -121,7 +125,7 @@ function stealthBotsPage(container, query) {
     });
     body.appendChild(page.el);
     page.load();
-  }, function (err) { body.appendChild(errorBlock(err, function () { stealthBotsPage(container, query); })); });
+  }, function (err) { clear(head); clear(body); body.appendChild(errorBlock(err, function () { stealthBotsPage(container, query); })); });
 }
 
 function stealthSearchItems() {

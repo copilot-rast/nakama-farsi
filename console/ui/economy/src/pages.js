@@ -489,7 +489,7 @@ var PAYMENT_LIST = {
     { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.username || '' }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
     { label: 'col.product', render: function (it) { var p = it.product || {}; return h('div', { class: 'min-w-0' }, h('div', { class: 'truncate', text: i18nText(p.name || it.productName) || '' }), h('div', { class: 'text-secondary-500' }, mono(p.key || it.productKey || ''))); }, skeleton: '45%' },
     { label: 'col.method', render: function (it) { return h('div', { class: 'flex flex-wrap gap-1' }, tag(t('method.' + it.method), 'secondary'), it.sandbox ? tag(t('pay.sandbox'), 'warning') : null); }, width: 150 },
-    { label: 'col.amount', render: function (it) { return h('span', { class: 'tabular-nums whitespace-nowrap', text: it.method === 'in_app' ? fmtNum(it.coinAmount) + ' ' + (it.coinCurrency || '') : t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
+    { label: 'col.amount', render: function (it) { return it.method === 'in_app' ? withKeyNames(function () { return h('span', { class: 'tabular-nums whitespace-nowrap', text: t('amount.of', { n: fmtNum(it.coinAmount), name: keyName('currency', it.coinCurrency || '') }) }); }) : h('span', { class: 'tabular-nums whitespace-nowrap', text: t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
     { label: 'col.status', render: function (it) { return paymentStatus(it); }, width: 150 }
   ]
 };
@@ -587,7 +587,7 @@ function paymentDetail(container, id) {
       ['pay.reward', tag(p.rewardGranted ? t('pay.reward.granted') : t('pay.reward.notGranted'), p.rewardGranted ? 'success' : 'secondary')],
       ['pay.reward.error', p.rewardError ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.rewardError }) : null],
       ['pay.error', p.error ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.error }) : null],
-      ['pay.outcome', p.outcome ? mono(p.outcome) : null],
+      ['pay.outcome', p.outcome ? (t('pay.outcome.' + p.outcome) !== 'pay.outcome.' + p.outcome ? h('span', { text: t('pay.outcome.' + p.outcome) }) : mono(p.outcome)) : null],
       ['pay.renewalOf', p.renewalOf ? h('a', { href: hashFor('payments', p.renewalOf), class: 'eco-link', 'data-payment-renewal-of': '' }, mono(String(p.renewalOf).slice(0, 8))) : null],
       ['pay.subCheck', subscriptionCheckCell(p.subscriptionCheck)],
       ['pay.grantAttempts', p.status === 'success' && !p.rewardGranted ? h('span', { class: 'tabular-nums', text: fmtNum(p.grantAttempts || 0) }) : null],
@@ -600,7 +600,7 @@ function paymentDetail(container, id) {
       ['pay.final', p.finalToman != null ? h('span', { class: 'tabular-nums font-semibold', text: t('toman', { n: p.finalToman }) }) : null],
       ['pay.rial', p.amountRial ? h('span', { class: 'tabular-nums', text: fmtNum(p.amountRial) }) : null],
       ['pay.minor', p.amountMinor ? h('span', { class: 'tabular-nums', dir: 'ltr', text: fmtNum(p.amountMinor) + ' ' + String(p.currency || '').toUpperCase() }) : null],
-      ['pay.coin', p.coinAmount != null && p.coinCurrency ? h('span', { class: 'tabular-nums', text: fmtNum(p.coinAmount) + ' ' + p.coinCurrency }) : null]
+      ['pay.coin', p.coinAmount != null && p.coinCurrency ? withKeyNames(function () { return h('span', { class: 'tabular-nums', text: t('amount.of', { n: fmtNum(p.coinAmount), name: keyName('currency', p.coinCurrency) }) }); }) : null]
     ])));
     grid.appendChild(section('pay.user', dl([
       ['col.user', h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username || p.userId || '' })],

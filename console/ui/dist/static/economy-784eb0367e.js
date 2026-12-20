@@ -838,6 +838,13 @@ var MESSAGES = {
     'method.stripe': 'استرایپ',
     'method.in_app': 'سکهٔ بازی',
     'status.pending': 'در انتظار',
+    'pay.outcome.paid': 'پول رسید',
+    'pay.outcome.duplicate': 'تکراری، جایزه داده نشد',
+    'pay.outcome.failed': 'ناموفق',
+    'pay.outcome.expired': 'منقضی',
+    'pay.outcome.refunded': 'پول برگشت',
+    'pay.outcome.pending': 'در انتظار',
+    'pay.outcome.delivered': 'تحویل شد',
     'status.success': 'موفق',
     'status.failed': 'ناموفق',
     'status.expired': 'منقضی',
@@ -4014,6 +4021,17 @@ var MESSAGES = {
     'code.INVALID_ROTATE': "زمان چرخش باید بین ۰ و ۶۰ ثانیه باشد.",
     'code.TOO_MANY_REQUESTS': "درخواست‌ها زیاد شد؛ کمی بعد دوباره امتحان کن.",
     'nav.chance-games': "بازی شانس",
+    'new.tag-discounts': "تخفیف تازه",
+    'empty.hint.tag-discounts': "مثلاً: بازیکن\u200cهای VIP همهٔ آیتم\u200cها را ۲۰٪ ارزان\u200cتر بخرند.",
+    'empty.hint.chance-games': "مثلاً یک گردونهٔ روزانه با یک دور رایگان در روز.",
+    'empty.hint.prize-groups': "مثلاً یک جعبه که یکی از چند جایزه\u200cاش را به شانس می\u200cدهد.",
+    'empty.hint.auto-rules': "مثلاً وقتی دور رایگان بازیکن آماده شد، برایش پیام برود.",
+    'empty.hint.banner-lists': "مثلاً چرخ\u200cفلک صفحهٔ اصلی بازی.",
+    'empty.hint.notify-categories': "مثلاً «جایزه\u200cها» یا «دوستان»، تا بازیکن بتواند هر دسته را خاموش کند.",
+    'nav.app-versions': "نسخه\u200cهای اپ",
+    'nav.report-titles': "دلیل\u200cهای گزارش",
+    'nav.support-canned': "پاسخ\u200cهای آماده",
+    'nav.support-departments': "بخش\u200cهای پشتیبانی",
     'desc.chance-games': "گردونه، جعبهٔ شانس یا ماشین شانس. بازیکن بازی می‌کند و با شانس یکی از جایزه‌ها را می‌برد، شاید هم پوچ. هر بازی می‌تواند نوبت رایگان با فاصلهٔ زمانی داشته باشد یا با بلیت بازی شود.",
     'new.chance-games': "بازی شانس تازه",
     'edit.chance-games': "ویرایش بازی شانس",
@@ -8167,6 +8185,13 @@ var MESSAGES = {
     'method.stripe': 'Stripe',
     'method.in_app': 'In-game coins',
     'status.pending': 'Pending',
+    'pay.outcome.paid': 'Paid',
+    'pay.outcome.duplicate': 'Duplicate, no prize given',
+    'pay.outcome.failed': 'Failed',
+    'pay.outcome.expired': 'Expired',
+    'pay.outcome.refunded': 'Refunded',
+    'pay.outcome.pending': 'Pending',
+    'pay.outcome.delivered': 'Delivered',
     'status.success': 'Success',
     'status.failed': 'Failed',
     'status.expired': 'Expired',
@@ -11343,6 +11368,17 @@ var MESSAGES = {
     'code.INVALID_ROTATE': "Rotation must be between 0 and 60 seconds.",
     'code.TOO_MANY_REQUESTS': "Too many requests. Try again in a moment.",
     'nav.chance-games': "Chance games",
+    'new.tag-discounts': "New discount",
+    'empty.hint.tag-discounts': "For example: VIP players buy every item 20% cheaper.",
+    'empty.hint.chance-games': "For example, a daily wheel with one free turn a day.",
+    'empty.hint.prize-groups': "For example, a box that gives one of its prizes by chance.",
+    'empty.hint.auto-rules': "For example, a message when a player's free turn is ready.",
+    'empty.hint.banner-lists': "For example, the home screen carousel.",
+    'empty.hint.notify-categories': "For example, Prizes or Friends, so players can turn each one off.",
+    'nav.app-versions': "App versions",
+    'nav.report-titles': "Report reasons",
+    'nav.support-canned': "Ready replies",
+    'nav.support-departments': "Support departments",
     'desc.chance-games': "A wheel, a loot box or a slot machine. The player plays and wins one prize by chance, or nothing. A game can have a free turn every so often, a ticket price, or both.",
     'new.chance-games': "New chance game",
     'edit.chance-games': "Edit chance game",
@@ -17877,7 +17913,7 @@ var PAYMENT_LIST = {
     { label: 'col.user', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.username || '' }), h('div', { class: 'text-secondary-500 truncate' }, mono(it.userId))); }, skeleton: '50%' },
     { label: 'col.product', render: function (it) { var p = it.product || {}; return h('div', { class: 'min-w-0' }, h('div', { class: 'truncate', text: i18nText(p.name || it.productName) || '' }), h('div', { class: 'text-secondary-500' }, mono(p.key || it.productKey || ''))); }, skeleton: '45%' },
     { label: 'col.method', render: function (it) { return h('div', { class: 'flex flex-wrap gap-1' }, tag(t('method.' + it.method), 'secondary'), it.sandbox ? tag(t('pay.sandbox'), 'warning') : null); }, width: 150 },
-    { label: 'col.amount', render: function (it) { return h('span', { class: 'tabular-nums whitespace-nowrap', text: it.method === 'in_app' ? fmtNum(it.coinAmount) + ' ' + (it.coinCurrency || '') : t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
+    { label: 'col.amount', render: function (it) { return it.method === 'in_app' ? withKeyNames(function () { return h('span', { class: 'tabular-nums whitespace-nowrap', text: t('amount.of', { n: fmtNum(it.coinAmount), name: keyName('currency', it.coinCurrency || '') }) }); }) : h('span', { class: 'tabular-nums whitespace-nowrap', text: t('toman', { n: it.finalToman || 0 }) }); }, width: 150 },
     { label: 'col.status', render: function (it) { return paymentStatus(it); }, width: 150 }
   ]
 };
@@ -17975,7 +18011,7 @@ function paymentDetail(container, id) {
       ['pay.reward', tag(p.rewardGranted ? t('pay.reward.granted') : t('pay.reward.notGranted'), p.rewardGranted ? 'success' : 'secondary')],
       ['pay.reward.error', p.rewardError ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.rewardError }) : null],
       ['pay.error', p.error ? h('span', { class: 'text-error-600 dark:text-error-400', text: p.error }) : null],
-      ['pay.outcome', p.outcome ? mono(p.outcome) : null],
+      ['pay.outcome', p.outcome ? (t('pay.outcome.' + p.outcome) !== 'pay.outcome.' + p.outcome ? h('span', { text: t('pay.outcome.' + p.outcome) }) : mono(p.outcome)) : null],
       ['pay.renewalOf', p.renewalOf ? h('a', { href: hashFor('payments', p.renewalOf), class: 'eco-link', 'data-payment-renewal-of': '' }, mono(String(p.renewalOf).slice(0, 8))) : null],
       ['pay.subCheck', subscriptionCheckCell(p.subscriptionCheck)],
       ['pay.grantAttempts', p.status === 'success' && !p.rewardGranted ? h('span', { class: 'tabular-nums', text: fmtNum(p.grantAttempts || 0) }) : null],
@@ -17988,7 +18024,7 @@ function paymentDetail(container, id) {
       ['pay.final', p.finalToman != null ? h('span', { class: 'tabular-nums font-semibold', text: t('toman', { n: p.finalToman }) }) : null],
       ['pay.rial', p.amountRial ? h('span', { class: 'tabular-nums', text: fmtNum(p.amountRial) }) : null],
       ['pay.minor', p.amountMinor ? h('span', { class: 'tabular-nums', dir: 'ltr', text: fmtNum(p.amountMinor) + ' ' + String(p.currency || '').toUpperCase() }) : null],
-      ['pay.coin', p.coinAmount != null && p.coinCurrency ? h('span', { class: 'tabular-nums', text: fmtNum(p.coinAmount) + ' ' + p.coinCurrency }) : null]
+      ['pay.coin', p.coinAmount != null && p.coinCurrency ? withKeyNames(function () { return h('span', { class: 'tabular-nums', text: t('amount.of', { n: fmtNum(p.coinAmount), name: keyName('currency', p.coinCurrency) }) }); }) : null]
     ])));
     grid.appendChild(section('pay.user', dl([
       ['col.user', h('a', { href: '#/players/' + encodeURIComponent(p.userId || user.id || ''), class: 'eco-link', text: user.username || p.username || p.userId || '' })],
@@ -31343,7 +31379,11 @@ function stealthBotsPage(container, query) {
   var body = h('div', {});
   frame.content.appendChild(head);
   frame.content.appendChild(body);
+  head.appendChild(bar('12rem', 'h-8'));
+  body.appendChild(card(h('div', { class: 'p-4', 'aria-busy': 'true' }, h('div', { class: 'mb-5' }, bar('10rem', 'h-5')), bar('70%', 'h-3 mb-4'), bar('100%', 'h-10'))));
   api('GET', '/game-stealth').then(function (res) {
+    clear(head);
+    clear(body);
     var items = (res && res.items) || [];
     if (!items.length) {
       body.appendChild(notice('info', t('sb.noGames'), h('a', { href: hashFor('games'), class: 'eco-link', text: t('nav.games') })));
@@ -31367,7 +31407,7 @@ function stealthBotsPage(container, query) {
     });
     body.appendChild(page.el);
     page.load();
-  }, function (err) { body.appendChild(errorBlock(err, function () { stealthBotsPage(container, query); })); });
+  }, function (err) { clear(head); clear(body); body.appendChild(errorBlock(err, function () { stealthBotsPage(container, query); })); });
 }
 
 function stealthSearchItems() {
