@@ -1,5 +1,5 @@
 var SECTIONS = {
-  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
+  economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
   publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
@@ -71,6 +71,7 @@ var AREA_DEFS = [
     { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
     { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
   { id: 'kinds', mode: 'assets', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'compete', mode: 'compete', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['compete-overview', '']] }] },
   { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
     { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
     { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
@@ -1102,13 +1103,14 @@ function ovShortDay(day) {
   return new Intl.DateTimeFormat(locale(), dateOpts({ month: 'short', day: 'numeric' })).format(d);
 }
 
-function ovChart(daily, metric) {
-  var vals = daily.map(function (d) { return Number((metric === 'revenue' ? d.toman : d.payments) || 0); });
+function ovChart(daily, metric, spec) {
+  spec = spec || { value: function (d) { return metric === 'revenue' ? d.toman : d.payments; }, unit: metric === 'revenue' ? t('ov.chart.toman') : t('ov.chart.count'), money: metric === 'revenue', what: metric === 'revenue' ? t('ov.revenue') : t('ov.chart.payments'), empty: t('ov.chart.empty.' + metric) };
+  var vals = daily.map(function (d) { return Number(spec.value(d) || 0); });
   var total = vals.reduce(function (a, b) { return a + b; }, 0);
   var max = Math.max.apply(null, vals.concat([0]));
   var box = h('div', { class: 'eco-ov-chart', 'data-ov-chart': metric });
-  var unit = metric === 'revenue' ? t('ov.chart.toman') : t('ov.chart.count');
-  var fmt = function (v) { return fmtNum(v) + (metric === 'revenue' ? ' ' + t('ov.chart.toman') : ''); };
+  var unit = spec.unit;
+  var fmt = function (v) { return fmtNum(v) + (spec.money ? ' ' + spec.unit : ''); };
   var peak = vals.indexOf(max);
   box.appendChild(h('div', { class: 'eco-ov-chart-meta' },
     h('span', {}, h('span', { class: 'eco-ov-chart-total tabular-nums', text: fmtNum(total) }), h('span', { class: 'eco-ov-muted', text: ' ' + unit + ' · ' + t('ov.chart.days') })),
@@ -1118,7 +1120,7 @@ function ovChart(daily, metric) {
   var gap = 3;
   var bw = daily.length ? W / daily.length : W;
   var svg = h('svg:svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', class: 'eco-ov-bars', role: 'img',
-    'aria-label': max ? t('ov.chart.aria', { what: metric === 'revenue' ? t('ov.revenue') : t('ov.chart.payments'), total: fmt(total), peak: fmt(max), day: ovShortDay(daily[peak].day) }) : t('ov.chart.empty.' + metric) });
+    'aria-label': max ? t('ov.chart.aria', { what: spec.what, total: fmt(total), peak: fmt(max), day: ovShortDay(daily[peak].day) }) : spec.empty });
   [0.25, 0.5, 0.75].forEach(function (f) { svg.appendChild(h('svg:line', { x1: 0, x2: W, y1: (H * f).toFixed(1), y2: (H * f).toFixed(1), class: 'eco-ov-grid', 'vector-effect': 'non-scaling-stroke' })); });
   daily.forEach(function (d, i) {
     var v = vals[i];
@@ -1131,7 +1133,7 @@ function ovChart(daily, metric) {
     svg.appendChild(g);
   });
   var plot = h('div', { class: 'eco-ov-plot' }, svg);
-  if (!max) plot.appendChild(h('div', { class: 'eco-ov-plot-empty', text: t('ov.chart.empty.' + metric) }));
+  if (!max) plot.appendChild(h('div', { class: 'eco-ov-plot-empty', text: spec.empty }));
   box.appendChild(plot);
   if (daily.length) {
     box.appendChild(h('div', { class: 'eco-ov-axis eco-ov-muted' },

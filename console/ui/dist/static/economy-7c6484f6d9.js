@@ -155,6 +155,55 @@ var MESSAGES = {
     'hub.tab.people.activity': "فعالیت",
     'hub.tab.people.overview': "نمای کلی",
     'nav.players-overview': "نمای کلی بازیکنان",
+    "nav.compete-overview": "نمای کلی رقابت",
+    "nav.compete.area": "نمای کلی",
+    "desc.compete-overview": "رقابت‌های بازی در یک نگاه: تورنمنت‌ها، کلن‌ها، مرحله‌ها، آزمون‌ها و جدول‌ها.",
+    "co.kpi.cups": "تورنمنت‌های در جریان",
+    "co.kpi.cups.hint": "{n} در پیش رو",
+    "co.kpi.wars": "جنگ‌های کلن در جریان",
+    "co.kpi.wars.hint": "{n} کلن ساخته شده",
+    "co.kpi.stages": "بازی مرحله‌ها امروز",
+    "co.kpi.quiz": "آزمون‌های امروز",
+    "po.chart.stagePlays": "بازی مرحله‌ها",
+    "po.chart.quizPlays": "آزمون‌ها",
+    "po.chart.scores": "امتیازهای جدول",
+    "po.chart.none.stagePlays": "در ۳۰ روز گذشته هیچ مرحله‌ای بازی نشده است.",
+    "po.chart.none.quizPlays": "در ۳۰ روز گذشته هیچ آزمونی شروع نشده است.",
+    "po.chart.none.scores": "در ۳۰ روز گذشته هیچ امتیازی در جدول‌ها ثبت نشده است.",
+    "co.chart.title": "فعالیت ۳۰ روز گذشته",
+    "co.chart.desc": "تعداد هر روز. ستون آخر امروز است.",
+    "co.results.title": "نتیجه‌ها",
+    "co.results.desc": "در ۳۰ روز گذشته",
+    "co.results.stageWins": "برد در مرحله‌ها",
+    "co.results.quizPassed": "قبولی در آزمون‌ها",
+    "co.results.of": "{a} از {b}",
+    "co.results.boardPlayers": "بازیکن‌های جدول‌ها در ۷ روز",
+    "co.results.vsWeek": "{d} نسبت به هفتهٔ قبل",
+    "co.results.prevWeek": "هفتهٔ قبل {n}",
+    "co.parts.title": "بخش‌ها",
+    "co.parts.desc": "هر بخش را باز کنید تا جزئیاتش را ببینید.",
+    "co.part.cups": "تورنمنت‌ها",
+    "co.part.cups.sub": "{n} قالب تکراری",
+    "co.part.trophies": "لیگ‌های جام",
+    "co.part.trophies.sub": "{n} بازیکن جام دارند",
+    "co.part.clans": "کلن‌ها",
+    "co.part.clans.sub": "{n} قالب جنگ",
+    "co.part.boards": "جدول‌های امتیاز",
+    "co.part.boards.sub": "{n} بازیکن در ۷ روز",
+    "co.part.campaign": "مرحله‌ها",
+    "co.part.campaign.sub": "در {n} فصل",
+    "co.part.quiz": "پک‌های آزمون",
+    "co.part.quiz.sub": "{n} سوال · {d} دوئل باز",
+    "co.todo.title": "منتظر شما",
+    "co.todo.desc.n": "{n} مورد بررسی می‌خواهد",
+    "co.todo.desc.none": "فعلاً کاری منتظر شما نیست.",
+    "co.todo.uploads": "تصویرهای کلن برای بررسی",
+    "co.todo.reports": "گزارش‌های باز سوال‌ها",
+    "co.todo.cupPayouts": "جایزه‌های ناموفق تورنمنت",
+    "co.todo.clanPayouts": "جایزه‌های ناموفق کلن",
+    "co.todo.boardPayouts": "جایزه‌های ناموفق جدول‌ها",
+    "co.empty.title": "همهٔ بخش‌های رقابت خاموش‌اند",
+    "co.empty.hint": "از تنظیمات، بخش ماژول‌ها، روشنشان کنید.",
     'desc.players-overview': "بازیکنان بازی در یک نگاه: ورود، تازه\u200cواردها، پلتفرم\u200cها و ایمنی.",
     'po.unknown': "نامشخص",
     'po.today': "امروز",
@@ -7503,6 +7552,55 @@ var MESSAGES = {
     'hub.tab.people.activity': "Activity",
     'hub.tab.people.overview': "Overview",
     'nav.players-overview': "Players overview",
+    "nav.compete-overview": "Competition overview",
+    "nav.compete.area": "Overview",
+    "desc.compete-overview": "Competition at a glance: tournaments, clans, stages, quizzes and leaderboards.",
+    "co.kpi.cups": "Live tournaments",
+    "co.kpi.cups.hint": "{n} coming up",
+    "co.kpi.wars": "Live clan wars",
+    "co.kpi.wars.hint": "Clans: {n}",
+    "co.kpi.stages": "Stage plays today",
+    "co.kpi.quiz": "Quizzes today",
+    "po.chart.stagePlays": "Stage plays",
+    "po.chart.quizPlays": "Quizzes",
+    "po.chart.scores": "Leaderboard scores",
+    "po.chart.none.stagePlays": "No stage was played in the last 30 days.",
+    "po.chart.none.quizPlays": "No quiz was started in the last 30 days.",
+    "po.chart.none.scores": "No leaderboard score was sent in the last 30 days.",
+    "co.chart.title": "Last 30 days",
+    "co.chart.desc": "Count per day. The last bar is today.",
+    "co.results.title": "Results",
+    "co.results.desc": "In the last 30 days",
+    "co.results.stageWins": "Stage wins",
+    "co.results.quizPassed": "Quiz passes",
+    "co.results.of": "{a} of {b}",
+    "co.results.boardPlayers": "Leaderboard players, 7 days",
+    "co.results.vsWeek": "{d} vs last week",
+    "co.results.prevWeek": "Last week {n}",
+    "co.parts.title": "Sections",
+    "co.parts.desc": "Open a section to see its details.",
+    "co.part.cups": "Tournaments",
+    "co.part.cups.sub": "Recurring templates: {n}",
+    "co.part.trophies": "Trophy leagues",
+    "co.part.trophies.sub": "Players with trophies: {n}",
+    "co.part.clans": "Clans",
+    "co.part.clans.sub": "War templates: {n}",
+    "co.part.boards": "Leaderboards",
+    "co.part.boards.sub": "Players in 7 days: {n}",
+    "co.part.campaign": "Stages",
+    "co.part.campaign.sub": "Chapters: {n}",
+    "co.part.quiz": "Quiz packs",
+    "co.part.quiz.sub": "Questions: {n} · open duels: {d}",
+    "co.todo.title": "Waiting for you",
+    "co.todo.desc.n": "Needs a look: {n}",
+    "co.todo.desc.none": "Nothing is waiting for you.",
+    "co.todo.uploads": "Clan images to review",
+    "co.todo.reports": "Open question reports",
+    "co.todo.cupPayouts": "Failed tournament prizes",
+    "co.todo.clanPayouts": "Failed clan prizes",
+    "co.todo.boardPayouts": "Failed leaderboard prizes",
+    "co.empty.title": "Every competition section is off",
+    "co.empty.hint": "Turn them on in Settings, under Modules.",
     'desc.players-overview': "Your players at a glance: sign-ins, new players, platforms and safety.",
     'po.unknown': "Unknown",
     'po.today': "Today",
@@ -17432,7 +17530,7 @@ var RESOURCES = {
 };
 
 var SECTIONS = {
-  economy: ['overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
+  economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
   publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
@@ -17504,6 +17602,7 @@ var AREA_DEFS = [
     { id: 'events', lists: [['event-types', 'events'], ['event-rules', 'events/prizes']], tools: [['event-log', 'events/report'], ['events', null]] },
     { id: 'referrals', lists: [['referrals', 'referrals']], tools: [['referral-rules', null]] }] },
   { id: 'kinds', mode: 'assets', icon: 'package', mod: 'itemkinds', group: 'itemkinds', tabs: [], tools: [['#/itemkinds/routes'], ['#/itemkinds/runs'], ['#/itemkinds/settings']] },
+  { id: 'compete', mode: 'compete', section: 'economy', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['compete-overview', '']] }] },
   { id: 'cups', mode: 'compete', icon: 'medal', tabs: [
     { id: 'list', icon: 'medal', lists: [['#/cups/list']] },
     { id: 'templates', icon: 'repeat', lists: [['#/cups/templates']] }], tools: [['#/cups/settings']] },
@@ -18535,13 +18634,14 @@ function ovShortDay(day) {
   return new Intl.DateTimeFormat(locale(), dateOpts({ month: 'short', day: 'numeric' })).format(d);
 }
 
-function ovChart(daily, metric) {
-  var vals = daily.map(function (d) { return Number((metric === 'revenue' ? d.toman : d.payments) || 0); });
+function ovChart(daily, metric, spec) {
+  spec = spec || { value: function (d) { return metric === 'revenue' ? d.toman : d.payments; }, unit: metric === 'revenue' ? t('ov.chart.toman') : t('ov.chart.count'), money: metric === 'revenue', what: metric === 'revenue' ? t('ov.revenue') : t('ov.chart.payments'), empty: t('ov.chart.empty.' + metric) };
+  var vals = daily.map(function (d) { return Number(spec.value(d) || 0); });
   var total = vals.reduce(function (a, b) { return a + b; }, 0);
   var max = Math.max.apply(null, vals.concat([0]));
   var box = h('div', { class: 'eco-ov-chart', 'data-ov-chart': metric });
-  var unit = metric === 'revenue' ? t('ov.chart.toman') : t('ov.chart.count');
-  var fmt = function (v) { return fmtNum(v) + (metric === 'revenue' ? ' ' + t('ov.chart.toman') : ''); };
+  var unit = spec.unit;
+  var fmt = function (v) { return fmtNum(v) + (spec.money ? ' ' + spec.unit : ''); };
   var peak = vals.indexOf(max);
   box.appendChild(h('div', { class: 'eco-ov-chart-meta' },
     h('span', {}, h('span', { class: 'eco-ov-chart-total tabular-nums', text: fmtNum(total) }), h('span', { class: 'eco-ov-muted', text: ' ' + unit + ' · ' + t('ov.chart.days') })),
@@ -18551,7 +18651,7 @@ function ovChart(daily, metric) {
   var gap = 3;
   var bw = daily.length ? W / daily.length : W;
   var svg = h('svg:svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', class: 'eco-ov-bars', role: 'img',
-    'aria-label': max ? t('ov.chart.aria', { what: metric === 'revenue' ? t('ov.revenue') : t('ov.chart.payments'), total: fmt(total), peak: fmt(max), day: ovShortDay(daily[peak].day) }) : t('ov.chart.empty.' + metric) });
+    'aria-label': max ? t('ov.chart.aria', { what: spec.what, total: fmt(total), peak: fmt(max), day: ovShortDay(daily[peak].day) }) : spec.empty });
   [0.25, 0.5, 0.75].forEach(function (f) { svg.appendChild(h('svg:line', { x1: 0, x2: W, y1: (H * f).toFixed(1), y2: (H * f).toFixed(1), class: 'eco-ov-grid', 'vector-effect': 'non-scaling-stroke' })); });
   daily.forEach(function (d, i) {
     var v = vals[i];
@@ -18564,7 +18664,7 @@ function ovChart(daily, metric) {
     svg.appendChild(g);
   });
   var plot = h('div', { class: 'eco-ov-plot' }, svg);
-  if (!max) plot.appendChild(h('div', { class: 'eco-ov-plot-empty', text: t('ov.chart.empty.' + metric) }));
+  if (!max) plot.appendChild(h('div', { class: 'eco-ov-plot-empty', text: spec.empty }));
   box.appendChild(plot);
   if (daily.length) {
     box.appendChild(h('div', { class: 'eco-ov-axis eco-ov-muted' },
@@ -21726,6 +21826,148 @@ function poKpiLink(kpi, href, key) {
 }
 
 CUSTOM_PAGES['players-overview'] = function (root) { peopleOverviewPage(root); };
+
+var CO_MODS = { cups: 'cups', trophies: 'trophies', clans: 'clans', boards: 'leaderboardx', campaign: 'campaign', quiz: 'quiz' };
+
+function coOn(key) {
+  return moduleOn(CO_MODS[key]);
+}
+
+function coPct(part, whole) {
+  part = Number(part) || 0;
+  whole = Number(whole) || 0;
+  if (!whole) return '–';
+  return fmtNum(Math.round(part / whole * 100)) + ovPct();
+}
+
+function coRows(rows, attr) {
+  var box = h('ul', { class: 'k-po-list' });
+  rows.forEach(function (r) {
+    var n = Number(r.n) || 0;
+    var inner = [h('span', { class: 'k-po-list-ic k-po-tone--' + (n ? r.tone : 'mute') }, kIcon(r.icon)),
+      h('span', { class: 'k-po-list-text' }, kLabel(r.label, 'k-po-list-label'), r.sub ? h('span', { class: 'k-po-list-sub', text: r.sub }) : null),
+      h('b', { class: 'k-po-list-num' + (n ? '' : ' k-po-list-num--zero'), text: poNum(n) })];
+    if (r.href) inner.push(h('i', { class: 'k-ic k-po-list-go k-flip', html: kSvg('next') }));
+    var a = { class: 'k-po-list-row' };
+    a[attr] = r.key;
+    if (r.href) a.href = r.href;
+    box.appendChild(h('li', {}, h(r.href ? 'a' : 'div', a, inner)));
+  });
+  return box;
+}
+
+function competeOverviewPage(container) {
+  var frame = pageFrame(t('nav.compete-overview'), t('desc.compete-overview'));
+  clear(container).appendChild(frame.el);
+  var body = h('div', { class: 'k-po', 'data-compete-overview': '' });
+  frame.content.appendChild(body);
+  var state = { data: null, field: null, first: true };
+
+  function skeleton() {
+    clear(body).setAttribute('aria-busy', 'true');
+    var kpis = h('div', { class: 'k-po-kpis' });
+    for (var i = 0; i < 4; i++) kpis.appendChild(h('div', { class: 'k-kpi k-po-skel-kpi' },
+      h('div', { class: 'k-kpi-top' }, kSkeleton('96px', '14px'), kSkeleton('32px', '32px')),
+      h('div', { class: 'k-kpi-value' }, kSkeleton('72px', '28px')),
+      h('div', { class: 'k-kpi-foot' }, kSkeleton('120px', '12px'))));
+    body.appendChild(kpis);
+    var chart = h('div', { class: 'k-po-chart k-po-chart--skel' }, h('div', { class: 'k-po-chart-bars' }, Array.apply(null, Array(30)).map(function (_, i) {
+      return h('div', { class: 'k-po-chart-col', style: '--v:' + (0.25 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(3) }, h('span', { class: 'k-po-chart-bar k-skel' }));
+    })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: kSkeleton('240px', '32px'), body: chart }),
+      kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' }, [0, 1, 2].map(function () { return h('div', { class: 'k-po-reach-item' }, kSkeleton('64px', '12px'), kSkeleton('48px', '24px')); })) })));
+    var list = function (n) { return h('div', { class: 'k-po-skel-list' }, Array.apply(null, Array(n)).map(function () { return h('div', { class: 'k-po-skel-row' }, kSkeleton('24px', '24px'), kSkeleton('45%', '12px'), kSkeleton('32px', '12px')); })); };
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: list(6) }),
+      kCard({ title: t('co.todo.title'), desc: t('co.todo.desc.none'), body: list(5) })));
+  }
+
+  function render() {
+    var d = state.data || {};
+    var c = d.counts || {};
+    var days = d.daily || [];
+    clear(body).removeAttribute('aria-busy');
+    if (state.first) body.classList.add('k-po-in');
+
+    var kpis = h('div', { class: 'k-po-kpis', 'data-co-kpis': '' });
+    if (coOn('cups')) kpis.appendChild(poKpiLink(kKpi({ label: t('co.kpi.cups'), value: poNum(c.cupsLive), icon: 'medal', hint: t('co.kpi.cups.hint', { n: poNum(c.cupsUpcoming) }) }), '#/cups/list', 'cups'));
+    if (coOn('clans')) kpis.appendChild(poKpiLink(kKpi({ label: t('co.kpi.wars'), value: poNum(c.warsLive), icon: 'group', hint: t('co.kpi.wars.hint', { n: poNum(c.clans) }) }), '#/clans/rounds', 'wars'));
+    if (coOn('campaign')) kpis.appendChild(poKpiLink(kKpi({ label: t('co.kpi.stages'), value: poNum(c.stagePlaysToday), icon: 'flag', delta: poDelta(c.stagePlaysToday, c.stagePlaysPrevDay), hint: t('po.kpi.yesterday', { n: poNum(c.stagePlaysPrevDay) }) }), '#/campaign/report', 'stages'));
+    if (coOn('quiz')) kpis.appendChild(poKpiLink(kKpi({ label: t('co.kpi.quiz'), value: poNum(c.quizPlaysToday), icon: 'help', delta: poDelta(c.quizPlaysToday, c.quizPlaysPrevDay), hint: t('po.kpi.yesterday', { n: poNum(c.quizPlaysPrevDay) }) }), '#/quiz/stats', 'quiz'));
+    if (kpis.children.length) body.appendChild(kpis);
+
+    var metrics = [];
+    if (coOn('campaign')) metrics.push({ value: 'stagePlays', label: t('po.chart.stagePlays') });
+    if (coOn('quiz')) metrics.push({ value: 'quizPlays', label: t('po.chart.quizPlays') });
+    if (coOn('boards')) metrics.push({ value: 'scores', label: t('po.chart.scores') });
+    var reachItems = [];
+    if (coOn('campaign')) reachItems.push(h('div', { class: 'k-po-reach-item', 'data-co-result': 'stageWins' }, h('span', { class: 'k-co-reach-text' }, kLabel(t('co.results.stageWins'), 'k-po-reach-label'), h('span', { class: 'k-po-list-sub', text: t('co.results.of', { a: poNum(c.stageWins30), b: poNum(c.stagePlays30) }) })), h('b', { class: 'k-po-reach-num', text: coPct(c.stageWins30, c.stagePlays30) })));
+    if (coOn('quiz')) reachItems.push(h('div', { class: 'k-po-reach-item', 'data-co-result': 'quizPassed' }, h('span', { class: 'k-co-reach-text' }, kLabel(t('co.results.quizPassed'), 'k-po-reach-label'), h('span', { class: 'k-po-list-sub', text: t('co.results.of', { a: poNum(c.quizPassed30), b: poNum(c.quizPlays30) }) })), h('b', { class: 'k-po-reach-num', text: coPct(c.quizPassed30, c.quizPlays30) })));
+    if (coOn('boards')) {
+      var dl = poDelta(c.boardPlayers7, c.boardPlayersPrev7);
+      reachItems.push(h('div', { class: 'k-po-reach-item', 'data-co-result': 'boardPlayers' }, h('span', { class: 'k-co-reach-text' }, kLabel(t('co.results.boardPlayers'), 'k-po-reach-label'), h('span', { class: 'k-po-list-sub', text: dl ? t('co.results.vsWeek', { d: dl.text }) : t('co.results.prevWeek', { n: poNum(c.boardPlayersPrev7) }) })), h('b', { class: 'k-po-reach-num', text: poNum(c.boardPlayers7) })));
+    }
+    if (metrics.length) {
+      if (!state.field || !metrics.some(function (m) { return m.value === state.field; })) state.field = metrics[0].value;
+      var chartHost = h('div', { class: 'k-po-chart-host' }, poChart(days, state.field));
+      var seg = null;
+      if (metrics.length > 1) {
+        seg = kSeg(metrics, state.field, function (v) {
+          state.field = v;
+          clear(chartHost).appendChild(poChart(days, v));
+        }, t('co.chart.title'));
+        seg.classList.add('k-seg--sm');
+        seg.setAttribute('data-co-metric', '');
+      }
+      body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+        kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: seg, body: chartHost }),
+        kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' }, reachItems) })));
+    }
+
+    var parts = [];
+    if (coOn('cups')) parts.push({ key: 'cups', icon: 'medal', tone: 'info', label: t('co.part.cups'), n: c.cups, sub: t('co.part.cups.sub', { n: poNum(c.cupTemplates) }), href: '#/cups/list' });
+    if (coOn('trophies')) parts.push({ key: 'trophies', icon: 'trophy', tone: 'warn', label: t('co.part.trophies'), n: c.leagues, sub: t('co.part.trophies.sub', { n: poNum(c.trophyPlayers) }), href: '#/trophies/leagues' });
+    if (coOn('clans')) parts.push({ key: 'clans', icon: 'group', tone: 'ok', label: t('co.part.clans'), n: c.clans, sub: t('co.part.clans.sub', { n: poNum(c.warConfigs) }), href: '#/clans/list' });
+    if (coOn('boards')) parts.push({ key: 'boards', icon: 'ladder', tone: 'info', label: t('co.part.boards'), n: c.boards, sub: t('co.part.boards.sub', { n: poNum(c.boardPlayers7) }), href: '#/leaderboardx/boards' });
+    if (coOn('campaign')) parts.push({ key: 'campaign', icon: 'flag', tone: 'ok', label: t('co.part.campaign'), n: c.stages, sub: t('co.part.campaign.sub', { n: poNum(c.chapters) }), href: '#/campaign/stages' });
+    if (coOn('quiz')) parts.push({ key: 'quiz', icon: 'help', tone: 'warn', label: t('co.part.quiz'), n: c.packs, sub: t('co.part.quiz.sub', { n: poNum(c.questions), d: poNum(c.duelsLive) }), href: '#/quiz/packs' });
+
+    var todo = [];
+    if (coOn('clans')) todo.push({ key: 'uploads', icon: 'image', tone: 'warn', label: t('co.todo.uploads'), n: c.uploadsPending, href: '#/clans/uploads' });
+    if (coOn('quiz')) todo.push({ key: 'reports', icon: 'flag', tone: 'warn', label: t('co.todo.reports'), n: c.reportsOpen, href: '#/quiz/reports' });
+    if (coOn('cups')) todo.push({ key: 'cupPayouts', icon: 'warn', tone: 'bad', label: t('co.todo.cupPayouts'), n: c.cupPayoutsFailed, href: '#/cups/list' });
+    if (coOn('clans')) todo.push({ key: 'clanPayouts', icon: 'warn', tone: 'bad', label: t('co.todo.clanPayouts'), n: c.clanPayoutsFailed, href: '#/clans/rounds' });
+    if (coOn('boards')) todo.push({ key: 'boardPayouts', icon: 'warn', tone: 'bad', label: t('co.todo.boardPayouts'), n: c.boardPayoutsFailed, href: '#/leaderboardx/winners' });
+    var waiting = todo.reduce(function (a, r) { return a + (Number(r.n) || 0); }, 0);
+
+    if (parts.length) {
+      body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+        kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: coRows(parts, 'data-co-part'), flush: true }),
+        kCard({ title: t('co.todo.title'), desc: waiting ? t('co.todo.desc.n', { n: poNum(waiting) }) : t('co.todo.desc.none'), body: coRows(todo, 'data-co-todo'), flush: true })));
+    }
+    if (!body.children.length) body.appendChild(kEmpty({ icon: 'trophy', title: t('co.empty.title'), hint: t('co.empty.hint') }));
+    if (state.first) {
+      state.first = false;
+      setTimeout(function () { body.classList.remove('k-po-in'); }, 900);
+    }
+  }
+
+  function load() {
+    api('GET', '/compete/summary').then(function (d) {
+      state.data = d;
+      render();
+    }, function (err) {
+      clear(body).removeAttribute('aria-busy');
+      body.appendChild(errorBlock(err, function () { skeleton(); load(); }));
+    });
+  }
+
+  skeleton();
+  load();
+}
+
+CUSTOM_PAGES['compete-overview'] = function (root) { competeOverviewPage(root); };
 
 var PT = { cur: null, curAt: 0, cats: null, catsAt: 0 };
 var PT_REASON = { chance_game: 'chance', chance_ticket: 'chance', currency_default: 'start', purchase: 'purchase', purchase_refund: 'refund', pack: 'purchase', block_purchase: 'purchase', friend_gift: 'gift', friend_gift_return: 'gift', gift: 'gift', task_reward: 'task', achievement_reward: 'achievement', stage_complete: 'stage', daily: 'daily', admin: 'admin', admin_grant: 'admin', username_change: 'rename', wallet_migration: 'migration', bot_wallet: 'bot', mail: 'mail' };
@@ -38718,6 +38960,9 @@ function nativeTweaks() {
 }
 
 var K_ICON = {
+  medal: "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/>",
+  group: "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>",
+  ladder: "<path d=\"M5 21v-6\"/><path d=\"M12 21V9\"/><path d=\"M19 21V3\"/>",
   car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
   wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',

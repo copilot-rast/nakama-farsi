@@ -1245,3 +1245,5 @@ html.pl #economy-root .eco-tag{font-size:12px}
 html.pl .setup-body .brand-editor-main>.k-field{margin-bottom:14px}
 html.pl .setup-body .brand-editor-main>.setup-allopt{margin-bottom:6px}html.pl .setup-body{padding-bottom:12px}
 @media (min-width:1024px){html.pl .setup-body .setup-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}html.pl .setup-body .setup-method--open{grid-column:1/-1}}
+html.pl .k-po-list-num--zero{color:var(--ink-3);font-weight:500}
+html.pl .k-co-reach-text{display:flex;flex-direction:column;min-width:0;padding:6px 0}

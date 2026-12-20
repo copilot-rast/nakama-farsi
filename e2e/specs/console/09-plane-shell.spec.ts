@@ -12,7 +12,7 @@ async function visit(page: Page, hash: string) {
 const MODES: [string, string, string][] = [
   ['game', 'بازی', '#/'],
   ['economy', 'اقتصاد', '#/economy/overview'],
-  ['compete', 'رقابت', '#/cups/list'],
+  ['compete', 'رقابت', '#/economy/compete'],
   ['publication', 'انتشار', '#/publication/content/news'],
   ['community', 'گفتگو و پشتیبانی', '#/moderation/flags/reports'],
   ['analytics', 'آنالیتیکس', '#/insights/overview'],
