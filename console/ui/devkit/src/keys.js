@@ -33,7 +33,8 @@ function statusTag(s) {
 function keysPage(root) {
   var frame = pageFrame('api-keys', t('desc.api-keys'), [button({ label: t('key.new'), variant: 'primary', data: { 'devkit-action': 'new-key' }, onclick: function () { keyEditor(null); } })]);
   clear(root).appendChild(frame.el);
-  var list = h('div', { 'data-devkit-list': 'api-keys' });
+  var lc = listCard('api-keys');
+  var list = lc.body;
   var scopesBox = h('div', { 'data-devkit-list': 'api-scopes' });
   var status = select(keyQuery.status, [{ value: '', label: t('all') }, { value: 'active', label: t('key.status.active') }, { value: 'revoked', label: t('key.status.revoked') }, { value: 'expired', label: t('key.status.expired') }], { name: 'status', label: t('key.status') });
   status.addEventListener('change', function () { keyQuery.status = status.value; keyQuery.page = 1; load(); });
@@ -41,8 +42,9 @@ function keysPage(root) {
   var timer = null;
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { keyQuery.q = search.value.trim(); keyQuery.page = 1; load(); }, 250); });
   frame.content.appendChild(settingsCard('apiKeys', keysSettings));
-  frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx dk-filters' }, field(t('search'), search), field(t('key.status'), status)));
-  frame.content.appendChild(list);
+  lc.head.appendChild(h('div', { class: 'dk-filters' }, field(t('search'), search), field(t('key.status'), status)));
+  frame.content.appendChild(lc.el);
+  list.appendChild(skelTable(3));
   frame.content.appendChild(scopesBox);
 
   function load() {
@@ -63,9 +65,9 @@ function keysPage(root) {
           h('span', { text: digits(String(k.useCount)) }),
           actions] };
       });
-      clear(list).appendChild(h('div', { class: 'flex flex-col gap-2' },
-        rows.length ? table(cols, rows, function (k) { if (k.status !== 'revoked') keyEditor(k); }) : notice('secondary', t('empty')),
-        pager(d, function (p) { keyQuery.page = p; load(); })));
+      clear(list).appendChild(rows.length ? table(cols, rows, function (k) { if (k.status !== 'revoked') keyEditor(k); }) : emptyInline(t('key.empty')));
+      clear(lc.foot).appendChild(pager(d, function (p) { keyQuery.page = p; load(); }));
+      lc.foot.hidden = !d.total;
     }, function (err) { clear(list).appendChild(notice('error', t('error.load') + ' ' + errorText(err))); });
     loadScopes();
   }
@@ -86,11 +88,11 @@ function keysPage(root) {
             confirmBox(s.name, t('delete')).then(function (ok) { if (ok) api('DELETE', '/api-scopes/' + encodeURIComponent(s.name)).then(loadScopes, function (err) { toast('error', errorText(err)); }); });
           } })] };
       });
-      clear(scopesBox).appendChild(card(h('div', { class: 'p-4 flex flex-col gap-3' },
-        h('h2', { class: 'font-semibold', text: t('scope.title') }),
-        table([{ label: t('scope.name') }, { label: t('scope.desc') }, { label: t('scope.source') }, { label: t('scope.keys') }, { label: '' }], rows),
-        h('div', { class: 'flex flex-wrap gap-2 items-start' }, h('div', { class: 'w-56' }, name), h('div', { class: 'flex-1 min-w-[12rem]' }, desc), addBtn),
-        msg)));
+      clear(scopesBox).appendChild(h('div', { class: 'k-card k-list eco-list dk-list' },
+        h('div', { class: 'k-list-head' }, h('div', { class: 'flex flex-col gap-1' }, h('h2', { class: 'font-semibold', text: t('scope.title') }), h('p', { class: 'text-xs text-secondary-500', text: t('scope.hint') }))),
+        h('div', { class: 'dk-list-body' }, table([{ label: t('scope.name') }, { label: t('scope.desc') }, { label: t('scope.source') }, { label: t('scope.keys') }, { label: '' }], rows)),
+        h('div', { class: 'k-list-foot dk-scope-add' }, h('div', { class: 'dk-scope-name' }, name), h('div', { class: 'dk-scope-desc' }, desc), addBtn),
+        msg.firstChild ? msg : msg));
     }, function (err) { clear(scopesBox).appendChild(notice('error', errorText(err))); });
   }
 

@@ -14,6 +14,7 @@ const PAGES: [string, string, string][] = [
   ['community', '#/moderation/flags', 'گزارش‌ها'],
   ['community', '#/moderation/chat', 'گفتگو'],
   ['community', '#/support/desk', 'پشتیبانی'],
+  ['system', '#/system/home', 'نمای کلی سامانه'],
   ['system', '#/system/updates', 'به‌روزرسانی‌ها'],
   ['system', '#/system/tools', 'ابزار سرور'],
 ];

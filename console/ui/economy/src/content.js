@@ -471,7 +471,7 @@ function contentPacksPage(container, query) {
     var sel = selectInput(pv.platform, info.platforms.map(function (p) { return { value: p, label: p }; }), function (v) { pv.platform = v; }, { label: t('ct.f.platform'), placeholder: false });
     var ver = textInput('', { ltr: true, mono: true, label: t('ct.f.appVersion'), placeholder: '1.2.0', oninput: function (v) { pv.appVersion = toLatinDigits(v).trim(); } });
     ver.setAttribute('data-ct-preview', 'version');
-    var go = button({ variant: 'ghost', size: 'sm', label: t('ct.preview.go'), onclick: function () {
+    var go = button({ variant: 'secondary', icon: 'search', label: t('ct.preview.go'), onclick: function () {
       clear(out);
       baseApi('GET', '/content/packs/preview' + qs(pv)).then(function (res) {
         clear(out);

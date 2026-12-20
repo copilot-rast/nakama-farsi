@@ -1385,7 +1385,12 @@ html.pl .ps-group:first-child {
   }
 }
 
-html.pl[dir="rtl"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.sg-code):not(.text-center), textarea):placeholder-shown {
+html.pl[dir="rtl"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.sg-code):not(.text-center), textarea):placeholder-shown:not([placeholder^="http"]):not([placeholder^="#"]):not([placeholder^="/"]):not([placeholder^="{"]) {
   direction: rtl;
   text-align: right;
+}
+
+html.pl #main .text-xs {
+  font-size: 12px;
+  line-height: 16px;
 }

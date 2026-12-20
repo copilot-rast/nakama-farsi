@@ -97,8 +97,12 @@ function dkSync() {
   if (dkMounted !== key) {
     dkMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     DK_RENDER[page](root);
   }
+  dkKitify(document.getElementById(DK_ROOT));
+  dkListify(document.getElementById(DK_ROOT));
+  dkKitify(document.querySelector('[data-devkit="panel"]'));
 }
 
 function dkSchedule() {
@@ -129,3 +133,45 @@ if (DK_HASH.test(location.hash)) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dkBoot);
 else dkBoot();
+
+function dkKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.dk-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.dk-radio)'), function (el) { el.classList.add('dk-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.dk-rows .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.dk-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint) { hint.hidden = true; hint.style.display = 'none'; }
+      inp.placeholder = lab.textContent;
+      if (hint && hint.textContent) inp.title = hint.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('dk-ffield');
+  });
+}
+
+function dkListify(scope) {
+  var kit = window.NakamaKit;
+  if (!scope || !kit) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-table .k-btn--danger'), function (b) {
+    b.classList.remove('k-btn--danger', 'k-btn--md');
+    b.classList.add('k-btn--danger-ghost', 'k-btn--sm');
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-page-actions .k-btn--primary'), function (b) {
+    if (!b.querySelector('.k-ic')) b.insertBefore(kit.icon('plus'), b.firstChild);
+  });
+}

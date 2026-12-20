@@ -41,12 +41,11 @@ test.describe('unity sdk guide', () => {
     await expect(page).toHaveURL(/#\/system\/sdk$/);
   });
 
-  test('English, dark, 390px: icon-only header button and no sideways scroll', async ({ spawn }) => {
+  test('English, dark, 390px: header button folds away and no sideways scroll', async ({ spawn }) => {
     const m = await spawn({ signedIn: true, mobile: true, locale: 'en', mode: 'dark', width: 390, height: 844 });
     await open(m, '#/system/sdk');
     const btn = m.locator('a[data-pl-sdk]');
-    await expect(btn).toBeVisible();
-    await expect(btn.locator('.pl-sdk-label')).toBeHidden();
+    await expect(btn).toBeHidden();
     await expect(btn).toHaveAttribute('aria-label', 'Unity SDK install guide');
     await expect(root(m).locator('h1')).toHaveText('Unity SDK');
     await expect(root(m).locator('[data-sdk-step="2"]')).toContainText('Unity 2021.3 or newer');

@@ -773,3 +773,36 @@ html.pl #main .x-popover > .flex.items-center.text-secondary-500.py-0\.5:hover {
   border-color: var(--ink-3);
   background: var(--hover);
 }
+
+html.pl #main div.max-w-\[1600px\][data-pl-list] {
+  margin-block: 0;
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.pl #main div.max-w-\[1600px\][data-pl-list] > div.mb-4.relative {
+  margin-block: 12px 20px;
+}
+
+html.pl #main div.max-w-\[1600px\][data-pl-list] > div.flex-col.min-w-0 > div:not([class]) {
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-1), 0 1px 2px rgb(0 0 0 / .04);
+  overflow: hidden;
+}
+
+html.pl.dark #main div.max-w-\[1600px\][data-pl-list] > div.flex-col.min-w-0 > div:not([class]) {
+  box-shadow: 0 0 0 1px var(--line-1), inset 0 1px 0 rgb(255 255 255 / .04);
+}
+
+html.pl #main div.max-w-\[1600px\][data-pl-list] > div.flex-col.min-w-0 > div:not([class]) > div.pb-2:first-child {
+  padding: 16px 20px;
+}
+
+html.pl #main div.max-w-\[1600px\][data-pl-list] > div.flex-col.min-w-0 > div:not([class]) > div.py-4:last-child {
+  padding: 12px 20px;
+  border-top: 1px solid var(--line-1);
+}

@@ -407,6 +407,20 @@
         "#/players/00000000-0000-0000-0000-000000000000/storage"
       ],
       "min": 1
+    },
+    {
+      "id": "native-list-card",
+      "what": "native list page body (toolbar, table, pager) shown as one kit card under a page header",
+      "selector": "#main div[data-pl-list] > div.flex-col.min-w-0 > div > div.pb-2",
+      "classes": [
+        "pb-2",
+        "min-w-0",
+        "flex-col"
+      ],
+      "routes": [
+        "#/groups"
+      ],
+      "min": 1
     }
   ]
 }

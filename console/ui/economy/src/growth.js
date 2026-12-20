@@ -415,7 +415,7 @@ LISTS['remote-config'] = {
     { name: 'isActive', label: 'filter.active', options: function () { return [{ value: 'true', label: t('active') }, { value: 'false', label: t('inactive') }]; } }
   ],
   columns: [
-    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 truncate', dir: 'auto', text: it.description }) : null); }, skeleton: '50%' },
+    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 eco-clamp-2', dir: 'auto', title: it.description, text: it.description }) : null); }, skeleton: '50%' },
     { label: 'col.type', render: function (it) { return tag(t('cf.type.' + it.type), 'secondary'); }, width: 110 },
     { label: 'col.value', render: configValuePreview, width: 240 },
     { label: 'col.rules', render: function (it) { return it.ruleCount ? h('span', { class: 'tabular-nums', text: t('cf.rulesN', { n: it.ruleCount }) }) : h('span', { class: 'text-secondary-400', text: t('cf.everyone') }); }, width: 120 },
@@ -426,14 +426,14 @@ LISTS['remote-config'] = {
 
 function configPage(container, query, ctx) {
   var list = listPage(container, 'remote-config', query, ctx);
-  var recent = h('div', { class: 'mt-6', 'data-config-recent': '' });
-  container.appendChild(h('div', { class: 'px-4 md:px-6 max-w-[1600px] mx-auto w-full' }, recent));
+  var recent = h('div', { class: 'mt-4', 'data-config-recent': '' });
+  (list && list.content ? list.content : container).appendChild(recent);
   baseApi('GET', '/remote-config/history?limit=8').then(function (res) {
     var items = (res && res.items) || [];
     if (!items.length) return;
     var ol = h('ol', { class: 'flex flex-col' });
-    items.forEach(function (x) {
-      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2 border-b border-secondary-200 dark:border-secondary-700 text-sm' },
+    items.forEach(function (x, i) {
+      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm' + (i ? ' border-t border-secondary-200 dark:border-secondary-700' : '') },
         tag(t('cf.action.' + x.action), x.action === 'delete' ? 'error' : x.action === 'rollback' ? 'warning' : 'secondary'),
         x.exists ? h('a', { href: hashFor('remote-config', x.keyId), class: 'eco-link font-mono', dir: 'ltr', text: x.key }) : h('span', { class: 'font-mono', dir: 'ltr', text: x.key }),
         h('span', { class: 'tabular-nums text-secondary-500', text: t('cf.v', { n: x.version }) }),
@@ -441,8 +441,7 @@ function configPage(container, query, ctx) {
         h('span', { class: 'flex-1' }),
         h('span', { class: 'text-xs text-secondary-500', text: fmtDate(x.createdAt, true) })));
     });
-    recent.appendChild(h('h2', { class: 'text-lg font-medium mb-2', text: t('cf.recent') }));
-    recent.appendChild(card(ol));
+    recent.appendChild(h('div', { class: 'k-card k-list eco-list' }, h('div', { class: 'k-list-head' }, h('h2', { class: 'font-semibold', text: t('cf.recent') })), ol));
   }, function () { return null; });
   return list;
 }

@@ -74,15 +74,27 @@ test.describe('audit fixes', () => {
     await expect(form).toHaveCount(0);
   });
 
-  test('Monaco follows dark mode and joins Persian letters', async ({ spawn }) => {
+  test('Monaco follows dark mode, sits on its card colour without a minimap strip and joins Persian letters', async ({ spawn }) => {
     const page = await spawn({ signedIn: true, mode: 'dark' });
     await native(page, '#/storage', '#main tbody tr');
     await page.locator('#main tbody tr').first().click();
     const bg = page.locator('.monaco-editor .monaco-editor-background').first();
     await bg.waitFor();
-    const color = await bg.evaluate((el) => getComputedStyle(el).backgroundColor);
-    const [r, g, b] = (color.match(/\d+/g) || []).map(Number);
+    const color = await bg.evaluate((el) => {
+      let x: Element | null = el;
+      let c = '';
+      while (x) { c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) break; x = x.parentElement; }
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3));
+    });
+    const [r, g, b] = color;
     expect(0.2126 * r + 0.7152 * g + 0.0722 * b).toBeLessThan(60);
+    expect(await bg.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    await expect(page.locator('.monaco-editor .minimap').first()).toBeHidden();
+    const line = page.locator('.monaco-editor .view-overlays :is(.current-line, .current-line-exact)').first();
+    if (await line.count()) expect(await line.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe('rgba(0, 0, 0, 0)');
     const font = await page.locator('.monaco-editor .view-lines').first().evaluate((el) => getComputedStyle(el).fontFamily);
     expect(font).toMatch(/^"?Vazirmatn/);
     await page.keyboard.press('Escape');

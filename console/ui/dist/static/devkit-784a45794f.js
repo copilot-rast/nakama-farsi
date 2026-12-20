@@ -21,6 +21,8 @@ var DK_TEXT = {
     'refresh': 'تازه‌سازی',
     'loading': 'در حال بارگذاری…',
     'empty': 'موردی پیدا نشد',
+    'key.empty': 'هنوز کلیدی نساخته‌اید.',
+    'scope.hint': 'هر کلید فقط به دسترسی‌هایی می‌رسد که از این فهرست برایش انتخاب شده است.',
     'error.load': 'بارگذاری نشد',
     'retry': 'تلاش دوباره',
     'settings': 'تنظیمات',
@@ -157,6 +159,8 @@ var DK_TEXT = {
     'refresh': 'Refresh',
     'loading': 'Loading…',
     'empty': 'Nothing found',
+    'key.empty': 'No keys yet.',
+    'scope.hint': 'A key can only use the scopes picked for it from this list.',
     'error.load': 'Could not load',
     'retry': 'Try again',
     'settings': 'Settings',
@@ -306,8 +310,18 @@ function fmtDate(v) {
 }
 
 var DK_API = '/v2/console/base/devkit';
-var DK_INPUT = 'appearance-none block w-full placeholder-secondary-400 dark:placeholder-secondary-500 border-secondary-300 dark:border-secondary-700 border shadow-sm rounded-md bg-white dark:bg-secondary-800 text-secondary-700 dark:text-secondary-200 px-3 py-2 text-sm';
-var DK_BTN = 'dk-btn inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap rounded-md border text-sm py-1.5 px-3';
+var DK_INPUT = 'k-input';
+var DK_BTN = 'dk-btn k-btn k-btn--md';
+var DK_BTN_VAR = { primary: 'primary', danger: 'danger', ghost: 'secondary', secondary: 'secondary', link: 'ghost', quiet: 'ghost' };
+
+function dkBtnVar(v) {
+  v = v || 'ghost';
+  return ' dk-btn--' + v + ' k-btn--' + (DK_BTN_VAR[v] || 'secondary');
+}
+
+function dkKit() {
+  return window.NakamaKit || null;
+}
 
 function h(tag, props) {
   var el = document.createElement(tag);
@@ -389,8 +403,8 @@ function qs(params) {
 }
 
 function button(opts) {
-  var b = h('button', { type: opts.type || 'button', class: DK_BTN + ' dk-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.title, onclick: opts.onclick },
-    h('span', { text: opts.label }));
+  var b = h('button', { type: opts.type || 'button', class: DK_BTN + dkBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
+    h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
   return b;
 }
@@ -400,13 +414,20 @@ function busy(btn, on) {
   btn.classList.toggle('opacity-60', !!on);
 }
 
+var DK_TONE = { error: 'bad', success: 'ok', warning: 'warn', primary: 'info', info: 'info', secondary: 'mute' };
+
 function notice(kind, text) {
-  var color = kind === 'error' ? 'error' : kind === 'success' ? 'success' : kind === 'warning' ? 'warning' : 'secondary';
-  return h('div', { class: 'eco-notice eco-notice--' + color + ' flex items-center gap-2 rounded-md px-3 py-2 text-sm', role: kind === 'error' ? 'alert' : 'status' }, h('span', { class: 'flex-1', text: text }));
+  var tone = DK_TONE[kind] || 'info';
+  var el = dkKit() ? dkKit().notice({ tone: tone, text: text }) : h('div', { class: 'k-notice k-notice--' + tone, role: kind === 'error' ? 'alert' : 'status' }, h('p', { class: 'k-notice-text', text: text }));
+  el.classList.add('eco-notice');
+  return el;
 }
 
 function tag(text, color) {
-  return h('span', { class: 'eco-tag eco-tag--' + (color || 'secondary') + ' inline-flex leading-tight px-2 py-0.5 text-xs rounded-md whitespace-nowrap', text: text });
+  var tone = DK_TONE[color || 'secondary'] || 'mute';
+  var el = dkKit() ? dkKit().tag(text, tone) : h('span', { class: 'k-tag k-tag--' + tone, text: text });
+  el.classList.add('eco-tag');
+  return el;
 }
 
 function mono(text) {
@@ -432,15 +453,15 @@ function errorText(err) {
 }
 
 function card(children, cls) {
-  return h('div', { class: 'bg-white dark:bg-secondary-800 rounded-md shadow' + (cls ? ' ' + cls : '') }, children);
+  return h('div', { class: 'k-card dk-card' + (cls ? ' ' + cls : '') }, children);
 }
 
 function field(label, control, hint, extra) {
-  var err = h('p', { class: 'dk-field-error eco-tf-err text-xs text-error-600 dark:text-error-400', hidden: true });
-  var wrap = h('label', { class: 'dk-field eco-tbf block mb-4' + (extra ? ' ' + extra : '') },
-    label ? h('span', { class: 'block font-medium text-sm text-secondary-800 dark:text-secondary-200 eco-tf-label', text: label }) : null,
+  var err = h('p', { class: 'dk-field-error k-field-err', hidden: true });
+  var wrap = h('label', { class: 'dk-field k-field' + (extra ? ' ' + extra : '') },
+    label ? h('span', { class: 'k-field-label', text: label }) : null,
     control,
-    hint ? h('span', { class: 'block text-xs text-secondary-500 dark:text-secondary-400 eco-tf-hint', text: hint }) : null,
+    hint ? h('span', { class: 'k-field-hint', text: hint }) : null,
     err);
   wrap.setError = function (msg) { err.textContent = msg || ''; err.hidden = !msg; };
   if (label && control && control.tagName === 'INPUT' && control.getAttribute('placeholder') === label) wrap.classList.add('eco-tbf-q');
@@ -449,14 +470,14 @@ function field(label, control, hint, extra) {
 
 function input(value, opts) {
   opts = opts || {};
-  var el = h(opts.multiline ? 'textarea' : 'input', { class: DK_INPUT + (opts.mono ? ' font-mono' : ''), type: opts.multiline ? null : (opts.type || 'text'), dir: opts.ltr ? 'ltr' : 'auto', rows: opts.multiline ? (opts.rows || 3) : null, placeholder: opts.placeholder, name: opts.name, autocomplete: 'off', 'aria-label': opts.label });
+  var el = h(opts.multiline ? 'textarea' : 'input', { class: DK_INPUT + (opts.multiline ? ' k-textarea' : '') + (opts.mono ? ' k-mono' : ''), type: opts.multiline ? null : (opts.type || 'text'), dir: opts.ltr ? 'ltr' : 'auto', rows: opts.multiline ? (opts.rows || 3) : null, placeholder: opts.placeholder, name: opts.name, autocomplete: 'off', 'aria-label': opts.label });
   el.value = value == null ? '' : value;
   return el;
 }
 
 function select(value, options, opts) {
   opts = opts || {};
-  var el = h('select', { class: DK_INPUT + ' eco-select', name: opts.name, 'aria-label': opts.label });
+  var el = h('select', { class: DK_INPUT + ' dk-select', name: opts.name, 'aria-label': opts.label });
   options.forEach(function (o) {
     var opt = h('option', { value: o.value, text: o.label });
     if (String(o.value) === String(value == null ? '' : value)) opt.selected = true;
@@ -466,8 +487,8 @@ function select(value, options, opts) {
 }
 
 function check(checked, label, name) {
-  var box = h('input', { type: 'checkbox', class: 'dk-check', name: name, checked: !!checked });
-  var wrap = h('label', { class: 'dk-checkline flex items-start gap-2 mb-3 cursor-pointer text-sm text-secondary-800 dark:text-secondary-200' }, box, h('span', { text: label }));
+  var box = h('input', { type: 'checkbox', role: 'switch', class: 'dk-check', name: name, checked: !!checked });
+  var wrap = h('label', { class: 'dk-checkline' }, box, h('span', { class: 'k-label', text: label }));
   wrap.input = box;
   return wrap;
 }
@@ -484,89 +505,86 @@ function closePanel() {
   if (dkPanel) { dkPanel.remove(); dkPanel = null; document.removeEventListener('keydown', panelKey); }
 }
 
-function panelKey(e) { if (e.key === 'Escape') closePanel(); }
+function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
 
 function sidePanel(title, body, footer, name) {
   closePanel();
-  var holder = h('div', { class: 'dk-panel-holder' });
-  var panel = h('div', { class: 'dk-panel bg-white dark:bg-secondary-900 shadow-lg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-devkit-panel': name || '' },
-    h('div', { class: 'dk-panel-head flex items-center justify-between border-b px-6 py-3' },
-      h('h2', { class: 'text-lg font-semibold truncate', text: title }),
-      button({ label: '×', title: t('close'), onclick: closePanel, class: 'dk-close' })),
-    h('div', { class: 'dk-panel-body p-6' }, body),
-    footer ? h('div', { class: 'dk-panel-foot flex gap-2 justify-end bg-secondary-50 dark:bg-secondary-800 p-4' }, footer) : null);
-  holder.appendChild(panel);
+  var panel = h('div', { class: 'dk-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-devkit-panel': name || '' },
+    h('div', { class: 'k-modal-head' },
+      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
+      dkIconBtn('close', t('close'), closePanel, 'dk-close')),
+    h('div', { class: 'k-modal-body dk-panel-body' }, body),
+    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
+  var holder = h('div', { class: 'k-dialog-holder' }, panel);
   holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  dkPanel = h('div', { 'data-devkit': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'dk-shade' }), holder);
+  dkPanel = h('div', { class: 'k-layer', 'data-devkit': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(dkPanel);
   document.addEventListener('keydown', panelKey);
+  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
+  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
   return panel;
 }
 
 function confirmBox(text, okLabel) {
   return new Promise(function (resolve) {
     var root;
-    function done(v) { root.remove(); resolve(v); }
-    root = h('div', { 'data-devkit': 'confirm', 'data-l10n-skip': '', class: 'dk-confirm', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      h('div', { class: 'dk-confirm-box bg-white dark:bg-secondary-800 rounded-md shadow-lg p-5', role: 'alertdialog', 'aria-modal': 'true' },
-        h('h3', { class: 'font-semibold mb-2', text: t('confirm.title') }),
-        h('p', { class: 'text-sm mb-4', text: text }),
-        h('div', { class: 'flex gap-2 justify-end' },
-          button({ label: t('cancel'), onclick: function () { done(false); } }),
-          button({ label: okLabel || t('yes'), variant: 'danger', data: { 'devkit-confirm': 'ok' }, onclick: function () { done(true); } }))));
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); done(false); } }
+    function done(v) { document.removeEventListener('keydown', key, true); root.remove(); resolve(v); }
+    var ok = button({ label: okLabel || t('yes'), variant: 'danger', data: { 'devkit-confirm': 'ok' }, onclick: function () { done(true); } });
+    root = h('div', { 'data-devkit': 'confirm', 'data-l10n-skip': '', class: 'k-layer dk-confirm', dir: document.documentElement.getAttribute('dir') || 'ltr' },
+      h('div', { class: 'k-scrim' }),
+      h('div', { class: 'k-dialog-holder' },
+        h('div', { class: 'k-dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': t('confirm.title') },
+          h('div', { class: 'k-dialog-body' },
+            h('h2', { class: 'k-dialog-title', text: t('confirm.title') }),
+            h('p', { class: 'k-dialog-text', text: text })),
+          h('div', { class: 'k-dialog-foot' },
+            button({ label: t('cancel'), onclick: function () { done(false); } }),
+            ok))));
     document.body.appendChild(root);
+    document.addEventListener('keydown', key, true);
+    setTimeout(function () { ok.focus(); }, 0);
   });
 }
 
 function pageFrame(page, desc, actions) {
   var content = h('div', { class: 'flex flex-col gap-4' });
-  var el = h('div', { class: 'dk-page flex flex-col flex-1 px-4 md:px-6 pb-6 max-w-[1600px] w-full mx-auto', 'data-devkit-page': page },
-    h('div', { class: 'flex flex-col sm:flex-row gap-3 justify-between items-start mb-4' },
-      h('div', {},
-        h('h1', { class: 'text-xl font-semibold', text: t('nav.' + page) }),
-        h('p', { class: 'text-sm text-secondary-500 dark:text-secondary-400 mt-1 max-w-3xl', text: desc })),
-      h('div', { class: 'flex flex-wrap gap-2' }, actions || null)),
+  var el = h('div', { class: 'dk-page', 'data-devkit-page': page },
+    h('div', { class: 'k-page-head dk-page-head' },
+      h('div', { class: 'k-page-heading' },
+        h('h1', { class: 'k-page-title', text: t('nav.' + page) }),
+        h('p', { class: 'k-page-desc', text: desc || '' })),
+      h('div', { class: 'k-page-actions' }, actions || null)),
     content);
   return { el: el, content: content };
 }
 
 function table(columns, rows, onrow) {
-  var thead = h('thead', {}, h('tr', {}, columns.map(function (c) { return h('th', { class: 'p-2.5 text-start text-sm font-medium', text: c.label }); })));
+  var thead = h('thead', {}, h('tr', {}, columns.map(function (c) { return h('th', { scope: 'col', class: 'k-th', text: c.label }); })));
   var tbody = h('tbody', {});
   rows.forEach(function (row) {
-    var tr = h('tr', { class: 'border-b border-secondary-200 dark:border-secondary-700 hover:bg-secondary-50 dark:hover:bg-secondary-700' + (onrow ? ' cursor-pointer' : ''), 'data-devkit-row': row.id || '' });
+    var tr = h('tr', { class: 'k-tr' + (onrow ? ' k-tr--link' : ''), 'data-devkit-row': row.id || '' });
     if (onrow) {
       tr.tabIndex = 0;
       tr.addEventListener('click', function (e) { if (!e.target.closest('a,button,input,select,label')) onrow(row.item); });
-      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') onrow(row.item); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === tr) onrow(row.item); });
     }
-    row.cells.forEach(function (cell, i) { tr.appendChild(h('td', { class: 'px-3 py-2 align-middle text-sm', 'data-label': columns[i].label }, cell)); });
+    row.cells.forEach(function (cell, i) { tr.appendChild(h('td', { class: 'k-td' + (i === 0 ? ' k-td-main' : ''), 'data-label': columns[i].label }, cell)); });
     tbody.appendChild(tr);
   });
-  return h('div', { class: 'bg-white dark:bg-secondary-800 shadow rounded-md overflow-x-auto' }, h('table', { class: 'w-full eco-table dk-table' }, thead, tbody));
+  return h('div', { class: 'k-card k-table-card dk-tablecard' }, h('div', { class: 'k-table-wrap' }, h('table', { class: 'k-table dk-table' }, thead, tbody)));
 }
 
 function pager(state, onpage) {
   var total = state.total || 0;
-  var nav = h('nav', { class: 'eco-pager', 'aria-label': t('pager') });
-  if (!total) { nav.hidden = true; return nav; }
+  var last = Math.max(1, Math.ceil(total / state.limit));
+  if (!total || !dkKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager'), 'data-total': total }); empty.hidden = !total; return empty; }
   var from = (state.page - 1) * state.limit + 1;
   var to = Math.min(total, state.page * state.limit);
-  var last = Math.max(1, Math.ceil(total / state.limit));
-  function btn(name, path, label, disabled, go) {
-    var b = h('button', { type: 'button', class: 'eco-pager-btn', title: label, 'aria-label': label, disabled: !!disabled, onclick: go, 'data-page': name });
-    b.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true" data-l10n-icon="mirror">' + path + '</svg>';
-    return b;
-  }
-  nav.appendChild(h('span', { class: 'eco-pager-range tabular-nums', 'data-devkit-range': '', text: t('range', { from: from, to: to, total: total }) }));
-  if (last > 1) {
-    nav.appendChild(h('div', { class: 'eco-pager-nav' },
-      btn('first', '<path d="M7 6v12M17 18l-6-6 6-6"/>', t('page.first'), state.page <= 1, function () { onpage(1); }),
-      btn('prev', '<path d="M15 18l-6-6 6-6"/>', t('prev'), state.page <= 1, function () { onpage(state.page - 1); }),
-      h('span', { class: 'eco-pager-page tabular-nums', 'aria-current': 'page', text: t('page.of', { page: state.page, pages: last }) }),
-      btn('next', '<path d="M9 18l6-6-6-6"/>', t('next'), state.page >= last, function () { onpage(state.page + 1); }),
-      btn('last', '<path d="M17 6v12M7 18l6-6-6-6"/>', t('page.last'), state.page >= last, function () { onpage(last); })));
-  }
+  var nav = dkKit().pager({ page: state.page, pages: last, label: t('pager'), range: t('range', { from: from, to: to, total: total }), pageText: t('page.of', { page: state.page, pages: last }), prevLabel: t('prev'), nextLabel: t('next'), onpage: onpage });
+  nav.classList.add('eco-pager');
+  nav.setAttribute('data-total', total);
+  if (last <= 1) { var ctl = nav.querySelector('.k-pager-ctl'); if (ctl) ctl.hidden = true; }
   return nav;
 }
 
@@ -577,9 +595,10 @@ function loadSettings() {
 
 function settingsCard(section, build) {
   var open = false;
-  var body = h('div', { class: 'p-4 border-t border-secondary-200 dark:border-secondary-700', hidden: true });
-  var head = h('button', { type: 'button', class: 'dk-settings-toggle w-full flex items-center justify-between px-4 py-3 text-sm font-medium', 'aria-expanded': 'false', 'data-devkit-settings-toggle': section },
-    h('span', { text: t('set.' + section) }), h('span', { class: 'dk-caret', text: '▾' }));
+  var body = h('div', { class: 'dk-settings-body', hidden: true });
+  var kit = dkKit();
+  var head = h('button', { type: 'button', class: 'dk-settings-toggle', 'aria-expanded': 'false', 'data-devkit-settings-toggle': section },
+    kit ? kit.icon('gear') : null, h('span', { class: 'dk-settings-title', text: t('set.' + section) }), kit ? h('span', { class: 'dk-caret' }, kit.icon('chevron')) : h('span', { class: 'dk-caret', text: '▾' }));
   var box = card([head, body], 'dk-settings');
   box.setAttribute('data-devkit-settings', section);
   head.addEventListener('click', function () {
@@ -589,7 +608,7 @@ function settingsCard(section, build) {
     if (open && !body.firstChild) paint();
   });
   function paint() {
-    clear(body).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(body).appendChild(skelLines(3));
     loadSettings().then(function (d) {
       var cur = JSON.parse(JSON.stringify(d.settings));
       var fields = build(cur[section], d.defaults[section]);
@@ -609,11 +628,62 @@ function settingsCard(section, build) {
         });
       } });
       clear(body).appendChild(h('div', {}, fields.el, msg,
-        d.settings.updatedBy ? h('p', { class: 'text-xs text-secondary-500 mt-2', text: d.settings.updatedBy + ' · ' + fmtDate(d.settings.updatedAt) }) : null,
-        h('div', { class: 'flex justify-end mt-3' }, save)));
+        h('div', { class: 'dk-settings-foot' },
+          d.settings.updatedBy ? h('p', { class: 'text-xs text-secondary-500', text: d.settings.updatedBy + ' · ' + fmtDate(d.settings.updatedAt) }) : h('span'),
+          save)));
     }, function (err) { clear(body).appendChild(notice('error', errorText(err))); });
   }
   return box;
+}
+
+function dkIconBtn(icon, title, onclick, cls) {
+  if (dkKit()) { var b = dkKit().button({ variant: 'ghost', size: 'sm', icon: icon, title: title, onclick: onclick }); if (cls) b.classList.add(cls); return b; }
+  return h('button', { type: 'button', class: 'k-btn k-btn--ghost k-btn--sm' + (cls ? ' ' + cls : ''), title: title, 'aria-label': title, onclick: onclick, text: '×' });
+}
+
+function dkBar(w, hgt) {
+  return h('span', { class: 'k-skel dk-sk', style: 'width:' + w + ';height:' + (hgt || '12px') });
+}
+
+function skelTable(rows) {
+  var head = h('div', { class: 'dk-sk-head' }, dkBar('18%'), dkBar('12%'), dkBar('10%'), dkBar('14%'));
+  var body = [];
+  for (var i = 0; i < (rows || 6); i++) body.push(h('div', { class: 'dk-sk-row' }, dkBar((30 + (i * 7) % 25) + '%', '14px'), dkBar('14%'), dkBar('10%'), dkBar('8%', '20px')));
+  return h('div', { class: 'k-card dk-sk-table', 'aria-busy': 'true', 'aria-label': t('loading') }, head, body);
+}
+
+function skelLines(n) {
+  var out = h('div', { class: 'flex flex-col gap-3 py-2', 'aria-busy': 'true', 'aria-label': t('loading') });
+  for (var i = 0; i < (n || 3); i++) out.appendChild(dkBar((80 - i * 15) + '%', '14px'));
+  return out;
+}
+
+function skelPage(page) {
+  return h('div', { class: 'dk-page', 'aria-busy': 'true' },
+    h('div', { class: 'k-page-head' }, h('div', { class: 'k-page-heading flex flex-col gap-2' }, dkBar('10rem', '20px'), dkBar('22rem', '12px'))),
+    skelTable());
+}
+
+function emptyNote(name, text) {
+  var kit = dkKit();
+  var el = kit ? kit.card({ body: kit.empty({ icon: 'empty', title: text || t('empty') }) }) : h('p', { class: 'text-sm text-secondary-500', text: text || t('empty') });
+  el.setAttribute('data-devkit-empty', name || '');
+  return el;
+}
+
+function listCard(name) {
+  var head = h('div', { class: 'k-list-head dk-filters-row' });
+  var body = h('div', { class: 'dk-list-body', 'data-devkit-list': name });
+  var foot = h('div', { class: 'k-list-foot dk-list-foot' });
+  var el = h('div', { class: 'k-card k-list eco-list dk-list' }, head, body, foot);
+  return { el: el, head: head, body: body, foot: foot };
+}
+
+function emptyInline(text) {
+  var kit = dkKit();
+  var el = kit ? kit.empty({ icon: 'empty', title: text || t('empty') }) : h('p', { class: 'text-sm text-secondary-500 p-4', text: text || t('empty') });
+  el.setAttribute('data-devkit-empty', '');
+  return el;
 }
 
 var errorQuery = { q: '', module: '', state: '', missing: '', page: 1, limit: 25 };
@@ -647,11 +717,12 @@ function errorsPage(root, route) {
   var frame = pageFrame('errors', t('desc.errors'), [button({ label: t('err.new'), variant: 'primary', data: { 'devkit-action': 'new-error' }, onclick: function () { errorEditor(null); } })]);
   clear(root).appendChild(frame.el);
   var settingsBox = settingsCard('errors', errorsSettings);
-  var bar = h('div', { class: 'flex flex-wrap gap-2 items-end' });
-  var list = h('div', { 'data-devkit-list': 'errors' });
+  var lc = listCard('errors');
+  var bar = lc.head;
+  var list = lc.body;
   frame.content.appendChild(settingsBox);
-  frame.content.appendChild(bar);
-  frame.content.appendChild(list);
+  frame.content.appendChild(lc.el);
+  clear(list).appendChild(skelTable(6));
   var searchTimer = null;
 
   function toolbar() {
@@ -667,7 +738,7 @@ function errorsPage(root, route) {
     state.addEventListener('change', function () { errorQuery.state = state.value; errorQuery.page = 1; load(); });
     var miss = select(errorQuery.missing, [{ value: '', label: t('all') }].concat((errorsPage.languages || []).map(function (l) { return { value: l.code, label: l.name }; })), { name: 'missing', label: t('err.missing') });
     miss.addEventListener('change', function () { errorQuery.missing = miss.value; errorQuery.page = 1; load(); });
-    clear(bar).appendChild(h('div', { class: 'eco-toolbar eco-tbx dk-filters w-full' },
+    clear(bar).appendChild(h('div', { class: 'dk-filters' },
       field(t('search'), search), field(t('err.module'), mod), field(t('err.state'), state), field(t('err.missing'), miss)));
   }
 
@@ -697,9 +768,9 @@ function errorsPage(root, route) {
       cells.push(h('div', { class: 'flex flex-wrap gap-1' }, (e.modules || []).map(function (m) { return tag(m); })));
       return { id: e.code, item: e, cells: cells };
     });
-    clear(list).appendChild(h('div', { class: 'flex flex-col gap-2' },
-      rows.length ? table(cols, rows, function (e) { errorEditor(e); }) : notice('secondary', t('empty')),
-      pager(d, function (p) { errorQuery.page = p; load(); })));
+    clear(list).appendChild(rows.length ? table(cols, rows, function (e) { errorEditor(e); }) : emptyInline());
+    clear(lc.foot).appendChild(pager(d, function (p) { errorQuery.page = p; load(); }));
+    lc.foot.hidden = !d.total;
   }
 
   errorsPage.reload = load;
@@ -810,7 +881,8 @@ function statusTag(s) {
 function keysPage(root) {
   var frame = pageFrame('api-keys', t('desc.api-keys'), [button({ label: t('key.new'), variant: 'primary', data: { 'devkit-action': 'new-key' }, onclick: function () { keyEditor(null); } })]);
   clear(root).appendChild(frame.el);
-  var list = h('div', { 'data-devkit-list': 'api-keys' });
+  var lc = listCard('api-keys');
+  var list = lc.body;
   var scopesBox = h('div', { 'data-devkit-list': 'api-scopes' });
   var status = select(keyQuery.status, [{ value: '', label: t('all') }, { value: 'active', label: t('key.status.active') }, { value: 'revoked', label: t('key.status.revoked') }, { value: 'expired', label: t('key.status.expired') }], { name: 'status', label: t('key.status') });
   status.addEventListener('change', function () { keyQuery.status = status.value; keyQuery.page = 1; load(); });
@@ -818,8 +890,9 @@ function keysPage(root) {
   var timer = null;
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { keyQuery.q = search.value.trim(); keyQuery.page = 1; load(); }, 250); });
   frame.content.appendChild(settingsCard('apiKeys', keysSettings));
-  frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx dk-filters' }, field(t('search'), search), field(t('key.status'), status)));
-  frame.content.appendChild(list);
+  lc.head.appendChild(h('div', { class: 'dk-filters' }, field(t('search'), search), field(t('key.status'), status)));
+  frame.content.appendChild(lc.el);
+  list.appendChild(skelTable(3));
   frame.content.appendChild(scopesBox);
 
   function load() {
@@ -840,9 +913,9 @@ function keysPage(root) {
           h('span', { text: digits(String(k.useCount)) }),
           actions] };
       });
-      clear(list).appendChild(h('div', { class: 'flex flex-col gap-2' },
-        rows.length ? table(cols, rows, function (k) { if (k.status !== 'revoked') keyEditor(k); }) : notice('secondary', t('empty')),
-        pager(d, function (p) { keyQuery.page = p; load(); })));
+      clear(list).appendChild(rows.length ? table(cols, rows, function (k) { if (k.status !== 'revoked') keyEditor(k); }) : emptyInline(t('key.empty')));
+      clear(lc.foot).appendChild(pager(d, function (p) { keyQuery.page = p; load(); }));
+      lc.foot.hidden = !d.total;
     }, function (err) { clear(list).appendChild(notice('error', t('error.load') + ' ' + errorText(err))); });
     loadScopes();
   }
@@ -863,11 +936,11 @@ function keysPage(root) {
             confirmBox(s.name, t('delete')).then(function (ok) { if (ok) api('DELETE', '/api-scopes/' + encodeURIComponent(s.name)).then(loadScopes, function (err) { toast('error', errorText(err)); }); });
           } })] };
       });
-      clear(scopesBox).appendChild(card(h('div', { class: 'p-4 flex flex-col gap-3' },
-        h('h2', { class: 'font-semibold', text: t('scope.title') }),
-        table([{ label: t('scope.name') }, { label: t('scope.desc') }, { label: t('scope.source') }, { label: t('scope.keys') }, { label: '' }], rows),
-        h('div', { class: 'flex flex-wrap gap-2 items-start' }, h('div', { class: 'w-56' }, name), h('div', { class: 'flex-1 min-w-[12rem]' }, desc), addBtn),
-        msg)));
+      clear(scopesBox).appendChild(h('div', { class: 'k-card k-list eco-list dk-list' },
+        h('div', { class: 'k-list-head' }, h('div', { class: 'flex flex-col gap-1' }, h('h2', { class: 'font-semibold', text: t('scope.title') }), h('p', { class: 'text-xs text-secondary-500', text: t('scope.hint') }))),
+        h('div', { class: 'dk-list-body' }, table([{ label: t('scope.name') }, { label: t('scope.desc') }, { label: t('scope.source') }, { label: t('scope.keys') }, { label: '' }], rows)),
+        h('div', { class: 'k-list-foot dk-scope-add' }, h('div', { class: 'dk-scope-name' }, name), h('div', { class: 'dk-scope-desc' }, desc), addBtn),
+        msg.firstChild ? msg : msg));
     }, function (err) { clear(scopesBox).appendChild(notice('error', errorText(err))); });
   }
 
@@ -996,11 +1069,14 @@ function schemaPage(root) {
   } });
   var frame = pageFrame('rpc-schema', t('desc.rpc-schema'), [download]);
   clear(root).appendChild(frame.el);
-  var bar = h('div', { class: 'flex flex-wrap gap-2' });
-  var list = h('div', { 'data-devkit-list': 'rpc-schema', class: 'flex flex-col gap-2' });
+  var lc = listCard('rpc-schema');
+  var bar = lc.head;
+  var list = lc.body;
+  lc.foot.hidden = true;
   frame.content.appendChild(settingsCard('schema', schemaSettings));
-  frame.content.appendChild(bar);
-  frame.content.appendChild(list);
+  frame.content.appendChild(lc.el);
+  list.appendChild(skelLines(4));
+  var count = null;
 
   api('GET', '/rpc-schema').then(function (d) {
     doc = d;
@@ -1008,9 +1084,11 @@ function schemaPage(root) {
     d.rpcs.forEach(function (r) { mods[r.module] = true; });
     var search = input(schemaQuery.q, { placeholder: t('search'), name: 'q', label: t('search') });
     search.addEventListener('input', function () { schemaQuery.q = search.value.trim().toLowerCase(); paint(); });
-    var mod = select(schemaQuery.module, [{ value: '', label: t('sc.module') + ': ' + t('all') }].concat(Object.keys(mods).sort().map(function (m) { return { value: m, label: m }; })), { name: 'module', label: t('sc.module') });
-    mod.addEventListener('change', function () { schemaQuery.module = mod.value; paint(); });
-    clear(bar).appendChild(h('div', { class: 'flex flex-wrap gap-2 w-full' }, h('div', { class: 'flex-1 min-w-[12rem]' }, search), mod));
+    var mod2 = select(schemaQuery.module, [{ value: '', label: t('all') }].concat(Object.keys(mods).sort().map(function (m) { return { value: m, label: m }; })), { name: 'module', label: t('sc.module') });
+    mod2.addEventListener('change', function () { schemaQuery.module = mod2.value; paint(); });
+    count = h('span', { class: 'dk-count tabular-nums', 'data-devkit-count': '' });
+    clear(bar).appendChild(h('div', { class: 'dk-filters' }, field(t('search'), search), field(t('sc.module'), mod2)));
+    bar.appendChild(count);
     paint();
   }, function (err) { clear(list).appendChild(notice('error', t('error.load') + ' ' + errorText(err))); });
 
@@ -1018,9 +1096,11 @@ function schemaPage(root) {
     var items = doc.rpcs.filter(function (r) {
       return (!schemaQuery.module || r.module === schemaQuery.module) && (!schemaQuery.q || r.id.indexOf(schemaQuery.q) !== -1);
     });
-    clear(list).appendChild(h('p', { class: 'text-xs text-secondary-500', 'data-devkit-count': '', text: t('sc.count', { n: items.length }) }));
+    if (count) count.textContent = t('sc.count', { n: items.length });
+    clear(list);
+    if (!items.length) list.appendChild(emptyInline());
     items.forEach(function (r) {
-      var det = h('details', { class: 'dk-rpc bg-white dark:bg-secondary-800 rounded-md shadow', 'data-devkit-rpc': r.id },
+      var det = h('details', { class: 'dk-rpc', 'data-devkit-rpc': r.id },
         h('summary', { class: 'cursor-pointer px-4 py-2 flex flex-wrap items-center gap-2' }, mono(r.id), tag(r.module), tag(t('sc.format.' + r.errorFormat), r.errorFormat === 'envelope' ? 'success' : 'secondary')),
         h('div', { class: 'px-4 pb-4 grid md:grid-cols-2 gap-4' },
           h('div', {}, h('h3', { class: 'text-xs font-semibold mb-1', text: t('sc.request') }), h('pre', { class: 'dk-pre', dir: 'ltr', text: shape(r.request) })),
@@ -1131,8 +1211,12 @@ function dkSync() {
   if (dkMounted !== key) {
     dkMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     DK_RENDER[page](root);
   }
+  dkKitify(document.getElementById(DK_ROOT));
+  dkListify(document.getElementById(DK_ROOT));
+  dkKitify(document.querySelector('[data-devkit="panel"]'));
 }
 
 function dkSchedule() {
@@ -1163,4 +1247,46 @@ if (DK_HASH.test(location.hash)) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dkBoot);
 else dkBoot();
+
+function dkKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.dk-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.dk-radio)'), function (el) { el.classList.add('dk-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.dk-rows .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.dk-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint) { hint.hidden = true; hint.style.display = 'none'; }
+      inp.placeholder = lab.textContent;
+      if (hint && hint.textContent) inp.title = hint.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('dk-ffield');
+  });
+}
+
+function dkListify(scope) {
+  var kit = window.NakamaKit;
+  if (!scope || !kit) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-table .k-btn--danger'), function (b) {
+    b.classList.remove('k-btn--danger', 'k-btn--md');
+    b.classList.add('k-btn--danger-ghost', 'k-btn--sm');
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-page-actions .k-btn--primary'), function (b) {
+    if (!b.querySelector('.k-ic')) b.insertBefore(kit.icon('plus'), b.firstChild);
+  });
+}
 })();

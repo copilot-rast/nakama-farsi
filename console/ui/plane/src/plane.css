@@ -910,6 +910,7 @@ html.pl div.fixed.inset-0.flex.justify-end > .x-form {
   grid-template-columns: 40px minmax(0, 1fr);
   column-gap: 12px;
   align-items: start;
+  align-content: start;
 }
 
 .pl-eco-kpi > .pl-kpi-ic {

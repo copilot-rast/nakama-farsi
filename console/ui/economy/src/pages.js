@@ -3,11 +3,11 @@ var SECTIONS = {
   publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'community-overview', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'chat-messages', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
+  system: ['system-overview', 'updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
-var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
+var PAGE_ACL = { 'system-overview': 'SETTINGS', 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
 var SECTION_ACL = { economy: 'HIRO_ECONOMY', publication: 'NOTIFICATION', system: 'SETTINGS' };
 var SHOP_TABS = [
   { id: 'products', lists: [['products', 'products']] },
@@ -133,6 +133,7 @@ var AREA_DEFS = [
     { id: 'explore', icon: 'search', lists: [['#/insights/explore']] },
     { id: 'sessions', icon: 'activity', lists: [['#/insights/sessions'], ['insights-sessions', 'sessions']] },
     { id: 'heatmaps', lists: [['heatmaps', 'heatmaps']] }], tools: [['#/insights/catalog'], ['#/insights/storage'], ['#/insights/imports'], ['#/insights/context'], ['insights-settings', 'settings'], ['#/insights/settings']] },
+  { id: 'home', mode: 'system', section: 'system', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['system-overview', '']] }] },
   { id: 'updates', mode: 'system', section: 'system', icon: 'gitMerge', tabs: [{ id: 'updates', lists: [['updates', '']], tools: [['updates-source', null]] }] },
   { id: 'tools', mode: 'system', section: 'system', icon: 'sliders', tabs: [
     { id: 'rules', lists: [['server-rules', 'rules']] },
@@ -367,7 +368,7 @@ function listPage(container, name, query, ctx) {
   }
   load();
   if (def.mounted) def.mounted(query);
-  return { reload: load, name: name, selSlot: frame.content.querySelector('.eco-list-sel'), toolbar: toolbar };
+  return { reload: load, name: name, selSlot: frame.content.querySelector('.eco-list-sel'), toolbar: toolbar, content: frame.content };
 }
 
 function formSkeleton(def) {

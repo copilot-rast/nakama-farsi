@@ -16,7 +16,7 @@ const MODES: [string, string, string][] = [
   ['publication', 'انتشار', '#/publication/summary'],
   ['community', 'گفتگو و پشتیبانی', '#/moderation/talk'],
   ['analytics', 'آنالیتیکس', '#/insights/overview'],
-  ['system', 'سامانه و توسعه', '#/system/updates'],
+  ['system', 'سامانه و توسعه', '#/system/home'],
 ];
 
 test.describe('plane shell: look', () => {

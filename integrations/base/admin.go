@@ -128,6 +128,7 @@ func (s *service) registerConsoleHTTP(initializer runtime.Initializer) error {
 		{consolePrefix + "/report-rules", http.MethodGet, s.reportRulesGet},
 		{consolePrefix + "/report-rules", http.MethodPut, s.reportRulesPut},
 		{consolePrefix + "/community/summary", http.MethodGet, s.communitySummary},
+		{consolePrefix + "/system/summary", http.MethodGet, s.systemSummary},
 		{consolePrefix + "/chat-messages", http.MethodGet, s.chatMessageList},
 		{consolePrefix + "/chat-messages/purge", http.MethodPost, s.chatMessagePurge},
 		{consolePrefix + "/chat-messages/{id}", http.MethodDelete, s.chatMessageDelete},

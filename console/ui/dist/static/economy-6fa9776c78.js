@@ -2106,6 +2106,58 @@ var MESSAGES = {
     'nav.reports': 'گزارش‌ها',
     'nav.restrictions': 'تعلیق و بی‌صدا',
     'nav.chat-words': 'فیلتر کلمات',
+    'nav.system-overview': 'نمای کلی سامانه',
+    'nav.home.area': 'نمای کلی',
+    'desc.system-overview': 'سرور و ابزارهایش در یک نگاه: داده‌ها، پیکربندی، کلیدها و کارهای منتظر.',
+    'sv.kpi.storage': 'تغییر در ذخیره‌سازی',
+    'sv.kpi.storage.hint': '{n} شیء در کل؛ ۷ روز اخیر',
+    'sv.kpi.data': 'ویرایش داده‌های بازی',
+    'sv.kpi.data.hint': '{n} داده در کل؛ ۷ روز اخیر',
+    'sv.kpi.config': 'تغییر پیکربندی',
+    'sv.kpi.config.hint': '{n} کلید روشن؛ ۷ روز اخیر',
+    'sv.kpi.keys': 'کلید API فعال',
+    'sv.kpi.keys.hint': '{n} کلید تا ۷ روز دیگر تمام می‌شود',
+    'po.chart.storage': 'ذخیره‌سازی',
+    'po.chart.data': 'داده‌های بازی',
+    'po.chart.config': 'پیکربندی',
+    'po.chart.groups': 'گروه‌ها',
+    'po.chart.none.storage': 'در ۳۰ روز اخیر چیزی در ذخیره‌سازی عوض نشده.',
+    'po.chart.none.data': 'در ۳۰ روز اخیر داده‌ای ویرایش نشده.',
+    'po.chart.none.config': 'در ۳۰ روز اخیر پیکربندی عوض نشده.',
+    'po.chart.none.groups': 'در ۳۰ روز اخیر گروهی ساخته نشده.',
+    'sv.status.title': 'وضعیت سرور',
+    'sv.status.desc': 'به‌روزرسانی، بسته‌ها و انتقال تنظیمات',
+    'sv.status.update': 'تغییرهای تازهٔ ریپوی بالایی',
+    'sv.status.packs': 'بسته‌های در حال پخش',
+    'sv.status.packs.sub': '{n} بستهٔ آماده',
+    'sv.status.transfers': 'انتقال تنظیمات',
+    'sv.status.transfers.sub': 'در ۳۰ روز اخیر',
+    'sv.update.ahead': 'کامیت تازه برای ادغام هست',
+    'sv.update.current': 'سرور به‌روز است',
+    'sv.update.never': 'هنوز بررسی نشده',
+    'sv.update.noBase': 'کامیت پایه ثبت نشده',
+    'sv.update.problem': 'آخرین بررسی خطا داد',
+    'sv.part.updates': 'به‌روزرسانی‌ها',
+    'sv.part.config': 'پیکربندی بازی',
+    'sv.part.config.sub': '{n} کلید روشن',
+    'sv.part.data': 'داده‌های بازی',
+    'sv.part.data.sub': '{n} ویرایش در ۷ روز',
+    'sv.part.packs': 'بسته‌ها',
+    'sv.part.packs.sub': '{n} بستهٔ در حال پخش',
+    'sv.part.devkit': 'کلیدهای API',
+    'sv.part.devkit.sub': '{n} پیام خطای ویرایش‌شده',
+    'sv.part.storage': 'ذخیره‌سازی',
+    'sv.part.storage.sub': '{n} کالکشن',
+    'sv.part.groups': 'گروه‌ها',
+    'sv.part.groups.sub': '{n} گروه تازه در ۷ روز',
+    'sv.todo.update': 'به‌روزرسانی آماده',
+    'sv.todo.update.sub': 'کامیت‌های تازهٔ ریپوی بالایی',
+    'sv.todo.check': 'بررسی به‌روزرسانی',
+    'sv.todo.check.sub': 'آخرین بررسی کامل نشد',
+    'sv.todo.expiring': 'کلیدهای رو به پایان',
+    'sv.todo.expiring.sub': 'تا ۷ روز دیگر تمام می‌شوند',
+    'sv.todo.expired': 'کلیدهای تمام‌شده',
+    'sv.todo.expired.sub': 'تاریخشان گذشته ولی لغو نشده‌اند',
     'nav.community-overview': 'نمای کلی گفتگو و پشتیبانی',
     'nav.talk.area': 'نمای کلی',
     'desc.community-overview': 'گفتگو و پشتیبانی در یک نگاه: پیام‌ها، گزارش‌ها، تیکت‌ها و کارهای منتظر.',
@@ -9636,6 +9688,58 @@ var MESSAGES = {
     'nav.reports': 'Reports',
     'nav.restrictions': 'Suspensions & mutes',
     'nav.chat-words': 'Word filter',
+    'nav.system-overview': 'System overview',
+    'nav.home.area': 'Overview',
+    'desc.system-overview': 'The server and its tools at a glance: data, config, keys and what needs a look.',
+    'sv.kpi.storage': 'Storage changes',
+    'sv.kpi.storage.hint': '{n} objects in all; last 7 days',
+    'sv.kpi.data': 'Game data edits',
+    'sv.kpi.data.hint': '{n} entries in all; last 7 days',
+    'sv.kpi.config': 'Config changes',
+    'sv.kpi.config.hint': '{n} keys on; last 7 days',
+    'sv.kpi.keys': 'Active API keys',
+    'sv.kpi.keys.hint': '{n} end within 7 days',
+    'po.chart.storage': 'Storage',
+    'po.chart.data': 'Game data',
+    'po.chart.config': 'Config',
+    'po.chart.groups': 'Groups',
+    'po.chart.none.storage': 'Nothing changed in storage in the last 30 days.',
+    'po.chart.none.data': 'No data was edited in the last 30 days.',
+    'po.chart.none.config': 'The config did not change in the last 30 days.',
+    'po.chart.none.groups': 'No groups were made in the last 30 days.',
+    'sv.status.title': 'Server status',
+    'sv.status.desc': 'Updates, packs and config transfers',
+    'sv.status.update': 'New upstream commits',
+    'sv.status.packs': 'Live packs',
+    'sv.status.packs.sub': '{n} ready packs',
+    'sv.status.transfers': 'Config transfers',
+    'sv.status.transfers.sub': 'In the last 30 days',
+    'sv.update.ahead': 'New commits are ready to merge',
+    'sv.update.current': 'The server is up to date',
+    'sv.update.never': 'Not checked yet',
+    'sv.update.noBase': 'No base commit recorded',
+    'sv.update.problem': 'The last check failed',
+    'sv.part.updates': 'Updates',
+    'sv.part.config': 'Game config',
+    'sv.part.config.sub': '{n} keys on',
+    'sv.part.data': 'Game data',
+    'sv.part.data.sub': '{n} edits in 7 days',
+    'sv.part.packs': 'Packs',
+    'sv.part.packs.sub': '{n} live',
+    'sv.part.devkit': 'API keys',
+    'sv.part.devkit.sub': '{n} edited error messages',
+    'sv.part.storage': 'Storage',
+    'sv.part.storage.sub': '{n} collections',
+    'sv.part.groups': 'Groups',
+    'sv.part.groups.sub': '{n} new in 7 days',
+    'sv.todo.update': 'Update ready',
+    'sv.todo.update.sub': 'New upstream commits',
+    'sv.todo.check': 'Update check',
+    'sv.todo.check.sub': 'The last check did not finish',
+    'sv.todo.expiring': 'Keys ending soon',
+    'sv.todo.expiring.sub': 'End within 7 days',
+    'sv.todo.expired': 'Ended keys',
+    'sv.todo.expired.sub': 'Past their date but not revoked',
     'nav.community-overview': 'Chat and support overview',
     'nav.talk.area': 'Overview',
     'desc.community-overview': 'Chat and support at a glance: messages, reports, tickets and what is waiting.',
@@ -17800,11 +17904,11 @@ var SECTIONS = {
   publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'community-overview', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'chat-messages', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
-  system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
+  system: ['system-overview', 'updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
 };
 var SECTION_ORDER = ['economy', 'publication', 'moderation', 'support', 'system'];
 var SECTION_LABEL = { economy: 'section', publication: 'section.pub', moderation: 'section.mod', support: 'section.sup', system: 'section.sys' };
-var PAGE_ACL = { 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
+var PAGE_ACL = { 'system-overview': 'SETTINGS', 'players-overview': 'ACCOUNT', 'server-rules': 'SETTINGS', 'sample-data': 'SETTINGS', 'config-transfer': 'SETTINGS', players: 'ACCOUNT', restrictions: 'ACCOUNT', reports: 'CHANNEL_MESSAGE', 'player-reports': 'CHANNEL_MESSAGE', 'chat-words': 'CHANNEL_MESSAGE', 'chat-quota': 'CHANNEL_MESSAGE', 'chat-quota-settings': 'CHANNEL_MESSAGE', 'chat-quota-report': 'CHANNEL_MESSAGE', 'chat-messages': 'CHANNEL_MESSAGE', 'community-overview': 'CHANNEL_MESSAGE', 'sticker-packs': 'CHANNEL_MESSAGE', 'sticker-settings': 'CHANNEL_MESSAGE', 'comm-settings': 'CHANNEL_MESSAGE', 'comm-channels': 'CHANNEL_MESSAGE', 'voice-rooms': 'CHANNEL_MESSAGE', activity: 'ACCOUNT', tickets: 'ACCOUNT_NOTES', 'live-chat': 'ACCOUNT_NOTES', 'remote-config': 'SETTINGS' };
 var SECTION_ACL = { economy: 'HIRO_ECONOMY', publication: 'NOTIFICATION', system: 'SETTINGS' };
 var SHOP_TABS = [
   { id: 'products', lists: [['products', 'products']] },
@@ -17930,6 +18034,7 @@ var AREA_DEFS = [
     { id: 'explore', icon: 'search', lists: [['#/insights/explore']] },
     { id: 'sessions', icon: 'activity', lists: [['#/insights/sessions'], ['insights-sessions', 'sessions']] },
     { id: 'heatmaps', lists: [['heatmaps', 'heatmaps']] }], tools: [['#/insights/catalog'], ['#/insights/storage'], ['#/insights/imports'], ['#/insights/context'], ['insights-settings', 'settings'], ['#/insights/settings']] },
+  { id: 'home', mode: 'system', section: 'system', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['system-overview', '']] }] },
   { id: 'updates', mode: 'system', section: 'system', icon: 'gitMerge', tabs: [{ id: 'updates', lists: [['updates', '']], tools: [['updates-source', null]] }] },
   { id: 'tools', mode: 'system', section: 'system', icon: 'sliders', tabs: [
     { id: 'rules', lists: [['server-rules', 'rules']] },
@@ -18164,7 +18269,7 @@ function listPage(container, name, query, ctx) {
   }
   load();
   if (def.mounted) def.mounted(query);
-  return { reload: load, name: name, selSlot: frame.content.querySelector('.eco-list-sel'), toolbar: toolbar };
+  return { reload: load, name: name, selSlot: frame.content.querySelector('.eco-list-sel'), toolbar: toolbar, content: frame.content };
 }
 
 function formSkeleton(def) {
@@ -22579,6 +22684,114 @@ function communityOverviewPage(container) {
 
 CUSTOM_PAGES['community-overview'] = function (root) { communityOverviewPage(root); };
 
+function systemOverviewPage(container) {
+  var frame = pageFrame(t('nav.system-overview'), t('desc.system-overview'));
+  clear(container).appendChild(frame.el);
+  var body = h('div', { class: 'k-po', 'data-system-overview': '' });
+  frame.content.appendChild(body);
+  var state = { data: null, field: 'storage', first: true };
+
+  function skeleton() {
+    clear(body).setAttribute('aria-busy', 'true');
+    var kpis = h('div', { class: 'k-po-kpis' });
+    for (var i = 0; i < 4; i++) kpis.appendChild(h('div', { class: 'k-kpi k-po-skel-kpi' },
+      h('div', { class: 'k-kpi-top' }, kSkeleton('96px', '14px'), kSkeleton('32px', '32px')),
+      h('div', { class: 'k-kpi-value' }, kSkeleton('72px', '28px')),
+      h('div', { class: 'k-kpi-foot' }, kSkeleton('120px', '12px'))));
+    body.appendChild(kpis);
+    var chart = h('div', { class: 'k-po-chart k-po-chart--skel' }, h('div', { class: 'k-po-chart-bars' }, Array.apply(null, Array(30)).map(function (_, i) {
+      return h('div', { class: 'k-po-chart-col', style: '--v:' + (0.25 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(3) }, h('span', { class: 'k-po-chart-bar k-skel' }));
+    })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: kSkeleton('240px', '32px'), body: chart }),
+      kCard({ title: t('sv.status.title'), desc: t('sv.status.desc'), body: h('div', { class: 'k-po-reach' }, [0, 1, 2].map(function () { return h('div', { class: 'k-po-reach-item' }, kSkeleton('64px', '12px'), kSkeleton('48px', '24px')); })) })));
+    var list = function (n) { return h('div', { class: 'k-po-skel-list' }, Array.apply(null, Array(n)).map(function () { return h('div', { class: 'k-po-skel-row' }, kSkeleton('24px', '24px'), kSkeleton('45%', '12px'), kSkeleton('32px', '12px')); })); };
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: list(7) }),
+      kCard({ title: t('co.todo.title'), desc: t('co.todo.desc.none'), body: list(4) })));
+  }
+
+  function updateInfo(u) {
+    var ahead = Number(u.aheadBy) || 0;
+    if (u.status === 'ok') return { value: poNum(ahead), sub: ahead ? t('sv.update.ahead') : t('sv.update.current') };
+    if (u.status === 'never') return { value: '–', sub: t('sv.update.never') };
+    if (u.status === 'no_base') return { value: '–', sub: t('sv.update.noBase') };
+    return { value: '–', sub: t('sv.update.problem') };
+  }
+
+  function render() {
+    var d = state.data || {};
+    var c = d.counts || {};
+    var u = d.update || {};
+    var days = d.daily || [];
+    clear(body).removeAttribute('aria-busy');
+    if (state.first) body.classList.add('k-po-in');
+
+    body.appendChild(h('div', { class: 'k-po-kpis', 'data-sv-kpis': '' },
+      poKpiLink(kKpi({ label: t('sv.kpi.storage'), value: poNum(c.storage7), icon: 'database', delta: poDelta(c.storage7, c.storagePrev7), hint: t('sv.kpi.storage.hint', { n: poNum(c.storage) }) }), '#/storage', 'storage'),
+      poKpiLink(kKpi({ label: t('sv.kpi.data'), value: poNum(c.entryEdits7), icon: 'box', delta: poDelta(c.entryEdits7, c.entryEditsPrev7), hint: t('sv.kpi.data.hint', { n: poNum(c.entries) }) }), '#/assets/entries', 'data'),
+      poKpiLink(kKpi({ label: t('sv.kpi.config'), value: poNum(c.configChanges7), icon: 'sliders', delta: poDelta(c.configChanges7, c.configChangesPrev7), hint: t('sv.kpi.config.hint', { n: poNum(c.activeConfigKeys) }) }), hashFor('remote-config'), 'config'),
+      poKpiLink(kKpi({ label: t('sv.kpi.keys'), value: poNum(c.apiKeys), icon: 'key', hint: t('sv.kpi.keys.hint', { n: poNum(c.keysExpiring) }) }), '#/devkit/api-keys', 'keys')));
+
+    var metrics = [{ value: 'storage', label: t('po.chart.storage') }, { value: 'data', label: t('po.chart.data') }, { value: 'config', label: t('po.chart.config') }, { value: 'groups', label: t('po.chart.groups') }];
+    var chartHost = h('div', { class: 'k-po-chart-host' }, poChart(days, state.field));
+    var seg = kSeg(metrics, state.field, function (v) {
+      state.field = v;
+      clear(chartHost).appendChild(poChart(days, v));
+    }, t('co.chart.title'));
+    seg.classList.add('k-seg--sm');
+    seg.setAttribute('data-sv-metric', '');
+    var up = updateInfo(u);
+    var live = (c.liveDataPacks || 0) + (c.liveContentPacks || 0);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: seg, body: chartHost }),
+      kCard({ title: t('sv.status.title'), desc: t('sv.status.desc'), body: h('div', { class: 'k-po-reach' },
+        puResult('update', t('sv.status.update'), up.sub, up.value),
+        puResult('packs', t('sv.status.packs'), t('sv.status.packs.sub', { n: poNum((c.dataPacks || 0) + (c.contentPacks || 0)) }), poNum(live)),
+        puResult('transfers', t('sv.status.transfers'), t('sv.status.transfers.sub'), poNum(c.transfers30))) })));
+
+    var parts = [
+      { key: 'updates', icon: 'refresh', tone: 'info', label: t('sv.part.updates'), n: u.aheadBy, sub: up.sub, href: hashFor('updates') },
+      { key: 'config', icon: 'sliders', tone: 'info', label: t('sv.part.config'), n: c.configKeys, sub: t('sv.part.config.sub', { n: poNum(c.activeConfigKeys) }), href: hashFor('remote-config') },
+      { key: 'data', icon: 'box', tone: 'ok', label: t('sv.part.data'), n: c.entries, sub: t('sv.part.data.sub', { n: poNum(c.entryEdits7) }), href: '#/assets/entries' },
+      { key: 'packs', icon: 'upload', tone: 'ok', label: t('sv.part.packs'), n: (c.dataPacks || 0) + (c.contentPacks || 0), sub: t('sv.part.packs.sub', { n: poNum(live) }), href: '#/assets/packs' },
+      { key: 'devkit', icon: 'code', tone: 'info', label: t('sv.part.devkit'), n: c.apiKeys, sub: t('sv.part.devkit.sub', { n: poNum(c.customErrors) }), href: '#/devkit/api-keys' },
+      { key: 'storage', icon: 'database', tone: 'info', label: t('sv.part.storage'), n: c.storage, sub: t('sv.part.storage.sub', { n: poNum(c.collections) }), href: '#/storage' },
+      { key: 'groups', icon: 'users', tone: 'ok', label: t('sv.part.groups'), n: c.groups, sub: t('sv.part.groups.sub', { n: poNum(c.groups7) }), href: '#/groups' }
+    ];
+    var problem = u.status && ['ok', 'never', 'no_base'].indexOf(u.status) === -1 ? 1 : 0;
+    var todo = [
+      { key: 'update', icon: 'refresh', tone: 'warn', label: t('sv.todo.update'), sub: t('sv.todo.update.sub'), n: u.status === 'ok' ? u.aheadBy : 0, href: hashFor('updates') },
+      { key: 'check', icon: 'alert', tone: 'bad', label: t('sv.todo.check'), sub: t('sv.todo.check.sub'), n: problem, href: hashFor('updates') },
+      { key: 'expiring', icon: 'clock', tone: 'warn', label: t('sv.todo.expiring'), sub: t('sv.todo.expiring.sub'), n: c.keysExpiring, href: '#/devkit/api-keys' },
+      { key: 'expired', icon: 'key', tone: 'bad', label: t('sv.todo.expired'), sub: t('sv.todo.expired.sub'), n: c.keysExpired, href: '#/devkit/api-keys' }
+    ];
+    var waiting = todo.reduce(function (a, r) { return a + (Number(r.n) || 0); }, 0);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: coRows(parts, 'data-sv-part'), flush: true }),
+      kCard({ title: t('co.todo.title'), desc: waiting ? t('co.todo.desc.n', { n: poNum(waiting) }) : t('co.todo.desc.none'), body: coRows(todo, 'data-sv-todo'), flush: true })));
+    if (state.first) {
+      state.first = false;
+      setTimeout(function () { body.classList.remove('k-po-in'); }, 900);
+    }
+  }
+
+  function load() {
+    baseApi('GET', '/system/summary').then(function (d) {
+      state.data = d;
+      render();
+    }, function (err) {
+      clear(body).removeAttribute('aria-busy');
+      body.appendChild(errorBlock(err, function () { skeleton(); load(); }));
+    });
+  }
+
+  skeleton();
+  load();
+}
+
+CUSTOM_PAGES['system-overview'] = function (root) { systemOverviewPage(root); };
+
 var PT = { cur: null, curAt: 0, cats: null, catsAt: 0 };
 var PT_REASON = { chance_game: 'chance', chance_ticket: 'chance', currency_default: 'start', purchase: 'purchase', purchase_refund: 'refund', pack: 'purchase', block_purchase: 'purchase', friend_gift: 'gift', friend_gift_return: 'gift', gift: 'gift', task_reward: 'task', achievement_reward: 'achievement', stage_complete: 'stage', daily: 'daily', admin: 'admin', admin_grant: 'admin', username_change: 'rename', wallet_migration: 'migration', bot_wallet: 'bot', mail: 'mail' };
 
@@ -26655,7 +26868,7 @@ LISTS['remote-config'] = {
     { name: 'isActive', label: 'filter.active', options: function () { return [{ value: 'true', label: t('active') }, { value: 'false', label: t('inactive') }]; } }
   ],
   columns: [
-    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 truncate', dir: 'auto', text: it.description }) : null); }, skeleton: '50%' },
+    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 eco-clamp-2', dir: 'auto', title: it.description, text: it.description }) : null); }, skeleton: '50%' },
     { label: 'col.type', render: function (it) { return tag(t('cf.type.' + it.type), 'secondary'); }, width: 110 },
     { label: 'col.value', render: configValuePreview, width: 240 },
     { label: 'col.rules', render: function (it) { return it.ruleCount ? h('span', { class: 'tabular-nums', text: t('cf.rulesN', { n: it.ruleCount }) }) : h('span', { class: 'text-secondary-400', text: t('cf.everyone') }); }, width: 120 },
@@ -26666,14 +26879,14 @@ LISTS['remote-config'] = {
 
 function configPage(container, query, ctx) {
   var list = listPage(container, 'remote-config', query, ctx);
-  var recent = h('div', { class: 'mt-6', 'data-config-recent': '' });
-  container.appendChild(h('div', { class: 'px-4 md:px-6 max-w-[1600px] mx-auto w-full' }, recent));
+  var recent = h('div', { class: 'mt-4', 'data-config-recent': '' });
+  (list && list.content ? list.content : container).appendChild(recent);
   baseApi('GET', '/remote-config/history?limit=8').then(function (res) {
     var items = (res && res.items) || [];
     if (!items.length) return;
     var ol = h('ol', { class: 'flex flex-col' });
-    items.forEach(function (x) {
-      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2 border-b border-secondary-200 dark:border-secondary-700 text-sm' },
+    items.forEach(function (x, i) {
+      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm' + (i ? ' border-t border-secondary-200 dark:border-secondary-700' : '') },
         tag(t('cf.action.' + x.action), x.action === 'delete' ? 'error' : x.action === 'rollback' ? 'warning' : 'secondary'),
         x.exists ? h('a', { href: hashFor('remote-config', x.keyId), class: 'eco-link font-mono', dir: 'ltr', text: x.key }) : h('span', { class: 'font-mono', dir: 'ltr', text: x.key }),
         h('span', { class: 'tabular-nums text-secondary-500', text: t('cf.v', { n: x.version }) }),
@@ -26681,8 +26894,7 @@ function configPage(container, query, ctx) {
         h('span', { class: 'flex-1' }),
         h('span', { class: 'text-xs text-secondary-500', text: fmtDate(x.createdAt, true) })));
     });
-    recent.appendChild(h('h2', { class: 'text-lg font-medium mb-2', text: t('cf.recent') }));
-    recent.appendChild(card(ol));
+    recent.appendChild(h('div', { class: 'k-card k-list eco-list' }, h('div', { class: 'k-list-head' }, h('h2', { class: 'font-semibold', text: t('cf.recent') })), ol));
   }, function () { return null; });
   return list;
 }
@@ -34169,7 +34381,7 @@ function contentPacksPage(container, query) {
     var sel = selectInput(pv.platform, info.platforms.map(function (p) { return { value: p, label: p }; }), function (v) { pv.platform = v; }, { label: t('ct.f.platform'), placeholder: false });
     var ver = textInput('', { ltr: true, mono: true, label: t('ct.f.appVersion'), placeholder: '1.2.0', oninput: function (v) { pv.appVersion = toLatinDigits(v).trim(); } });
     ver.setAttribute('data-ct-preview', 'version');
-    var go = button({ variant: 'ghost', size: 'sm', label: t('ct.preview.go'), onclick: function () {
+    var go = button({ variant: 'secondary', icon: 'search', label: t('ct.preview.go'), onclick: function () {
       clear(out);
       baseApi('GET', '/content/packs/preview' + qs(pv)).then(function (res) {
         clear(out);
