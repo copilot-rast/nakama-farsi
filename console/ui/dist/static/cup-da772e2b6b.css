@@ -3,7 +3,7 @@
 .cu-table td{max-width:28rem}
 .cu-pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;background:rgb(var(--secondary-color-50));border-radius:.375rem;padding:.75rem;max-height:24rem;overflow:auto;text-align:left}
 .dark .cu-pre{background:rgb(var(--secondary-color-900))}
-.cu-page input[dir=ltr],.cu-page textarea[dir=ltr],[data-cup=panel] input[dir=ltr],[data-cup=panel] textarea[dir=ltr],[data-devkit=panel] input[dir=ltr],[data-devkit=panel] textarea[dir=ltr]{direction:ltr!important;text-align:left!important}
+.cu-page input[dir=ltr]:not(:placeholder-shown),.cu-page textarea[dir=ltr]:not(:placeholder-shown),[data-cup=panel] input[dir=ltr]:not(:placeholder-shown),[data-cup=panel] textarea[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] input[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] textarea[dir=ltr]:not(:placeholder-shown){direction:ltr!important;text-align:left!important}
 .cu-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.125rem .25rem .125rem .625rem;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-800))}
 [dir=rtl] .cu-chip{padding:.125rem .625rem .125rem .25rem}
 .dark .cu-chip{background:rgb(var(--secondary-color-700));color:rgb(var(--secondary-color-100))}

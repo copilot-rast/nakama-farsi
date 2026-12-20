@@ -9,7 +9,7 @@
 .cg-settings-toggle[aria-expanded=true] .cg-caret{transform:rotate(180deg)}
 .cg-rpc>summary{list-style:none}
 .cg-rpc>summary::-webkit-details-marker{display:none}
-.cg-page input[dir=ltr],.cg-page textarea[dir=ltr],[data-devkit=panel] input[dir=ltr],[data-devkit=panel] textarea[dir=ltr]{direction:ltr!important;text-align:left!important}
+.cg-page input[dir=ltr]:not(:placeholder-shown),.cg-page textarea[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] input[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] textarea[dir=ltr]:not(:placeholder-shown){direction:ltr!important;text-align:left!important}
 .cg-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.125rem .25rem .125rem .625rem;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-800))}
 [dir=rtl] .cg-chip{padding:.125rem .625rem .125rem .25rem}
 .dark .cg-chip{background:rgb(var(--secondary-color-700));color:rgb(var(--secondary-color-100))}

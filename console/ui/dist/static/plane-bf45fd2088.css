@@ -3483,6 +3483,11 @@ html.pl .ps-group:first-child {
     display: none;
   }
 }
+
+html.pl[dir="rtl"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.sg-code):not(.text-center), textarea):placeholder-shown {
+  direction: rtl;
+  text-align: right;
+}
 @media (max-width: 767px) {
   html.pl {
     --gap: 12px;

@@ -29,4 +29,4 @@
 .dk-rpc>summary{list-style:none}
 .dk-rpc>summary::-webkit-details-marker{display:none}
 @media (max-width:640px){.dk-table thead{display:none}.dk-table tr{display:block;padding:.5rem 0}.dk-table td{display:flex;gap:.5rem;max-width:none}.dk-table td::before{content:attr(data-label);font-weight:500;min-width:6rem;color:rgb(var(--secondary-color-500))}}
-.dk-page input[dir=ltr],.dk-page textarea[dir=ltr],[data-devkit=panel] input[dir=ltr],[data-devkit=panel] textarea[dir=ltr]{direction:ltr!important;text-align:left!important}
+.dk-page input[dir=ltr]:not(:placeholder-shown),.dk-page textarea[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] input[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] textarea[dir=ltr]:not(:placeholder-shown){direction:ltr!important;text-align:left!important}

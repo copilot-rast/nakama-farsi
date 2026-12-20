@@ -9,7 +9,7 @@
 .pq-settings-toggle[aria-expanded=true] .pq-caret{transform:rotate(180deg)}
 .pq-rpc>summary{list-style:none}
 .pq-rpc>summary::-webkit-details-marker{display:none}
-.pq-page input[dir=ltr],.pq-page textarea[dir=ltr],[data-devkit=panel] input[dir=ltr],[data-devkit=panel] textarea[dir=ltr]{direction:ltr!important;text-align:left!important}
+.pq-page input[dir=ltr]:not(:placeholder-shown),.pq-page textarea[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] input[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] textarea[dir=ltr]:not(:placeholder-shown){direction:ltr!important;text-align:left!important}
 .pq-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.125rem .25rem .125rem .625rem;font-size:.8125rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-800))}
 [dir=rtl] .pq-chip{padding:.125rem .625rem .125rem .25rem}
 .dark .pq-chip{background:rgb(var(--secondary-color-700));color:rgb(var(--secondary-color-100))}
