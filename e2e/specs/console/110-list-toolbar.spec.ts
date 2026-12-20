@@ -127,9 +127,9 @@ test('template bundle pager and toolbar (cups) use the same controls', async ({ 
   const bar = page.locator('.cu-filters');
   await bar.waitFor({ timeout: 20_000 });
   await expect(bar).toHaveClass(/eco-toolbar/);
-  const f = await bar.locator('.eco-tbf').first().boundingBox();
+  const f = await bar.locator('.k-field').first().boundingBox();
   expect(Math.round(f!.height)).toBe(32);
-  await expect(bar.locator('.eco-tbf .eco-tf-hint')).toBeHidden();
+  await expect(bar.locator('.k-field .k-field-hint')).toBeHidden();
 });
 
 test('form hints sit 6px under the input with room between lines', async ({ page }) => {

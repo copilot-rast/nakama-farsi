@@ -583,3 +583,13 @@ html.pl .dp__menu {
 html.pl .dp__today {
   border-color: var(--accent-line);
 }
+
+html[dir="rtl"] .nd-field .nd-box > .nd-input {
+  padding-left: 60px;
+  padding-right: 10px;
+}
+
+html[dir="ltr"] .nd-field .nd-box > .nd-input {
+  padding-right: 60px;
+  padding-left: 10px;
+}

@@ -11,7 +11,7 @@ function reportsPage(root) {
   statusSel.addEventListener('change', function () { state.status = statusSel.value; state.page = 1; reload(); });
   reasonSel.addEventListener('change', function () { state.reasonKey = reasonSel.value; state.page = 1; reload(); });
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/reports' + qs({ status: state.status, reasonKey: state.reasonKey, questionId: state.questionId, page: state.page, limit: state.limit })), api('GET', '/quiz/reasons'), loadLanguages()]).then(function (res) {
       var d = res[0];
       var reasons = res[1].items || [];
@@ -71,7 +71,7 @@ function reviewPanel(r, done) {
 }
 
 function reasonsPanel() {
-  var body = h('div', { 'data-quiz-form': 'reasons' }, h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  var body = h('div', { 'data-quiz-form': 'reasons' }, skelLines());
   sidePanel(t('rp.reasons'), body, [button({ label: t('close'), onclick: closePanel })], 'reasons');
   function paint() {
     Promise.all([api('GET', '/quiz/reasons'), loadLanguages()]).then(function (res) {

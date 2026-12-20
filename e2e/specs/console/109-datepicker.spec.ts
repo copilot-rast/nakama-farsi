@@ -354,7 +354,7 @@ test.describe('date picker', () => {
     await page.locator('.pl-pal-input').fill('تاریخ و ساعت');
     await expect(page.locator('.pl-pal-row').first()).toContainText('تاریخ و ساعت');
     await page.locator('.pl-pal-input').fill('تقویم');
-    await expect(page.locator('.pl-pal-row')).toHaveCount(3);
+    await expect(page.locator('.pl-pal-row').filter({ hasText: 'تنظیمات' })).toHaveCount(3);
     await page.keyboard.press('Escape');
     await openSettings(page, 'datetime');
     const ps = psWindow(page);

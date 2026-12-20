@@ -34,7 +34,7 @@ function cupsPage(root) {
     h('a', { href: '#/cups/list', class: 'eco-link', 'data-cup-clear-template': '', text: t('cu.allCups') })));
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(loading());
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/cups/list' + qs({ status: state.status, q: state.q, template: state.template, page: state.page, limit: state.limit })), loadLanguages()]).then(function (res) {
       var d = res[0];
       state.total = d.total || 0;
@@ -71,7 +71,7 @@ function soon(minutes) {
 function cupEditor(c, done) {
   var editing = !!(c && c.id);
   var open = !editing || c.status === 'draft' || c.status === 'upcoming' || c.status === 'signup';
-  var body = h('div', { 'data-cup-form': 'cup' }, loading());
+  var body = h('div', { 'data-cup-form': 'cup' }, skelLines());
   var save = button({ label: editing ? t('save') : t('cu.create'), variant: 'primary', data: { 'cup-action': 'save-cup' }, disabled: true });
   sidePanel(editing ? t('cu.edit') : t('cu.new'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'cup');
   Promise.all([loadRefs('cups', true), loadLanguages()]).then(function (res) {

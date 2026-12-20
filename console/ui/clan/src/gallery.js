@@ -65,9 +65,9 @@ function galleryPage(root) {
   var frame = pageFrame('clans/gallery', t('desc.clans/gallery'), [
     button({ label: t('ga.new'), variant: 'primary', data: { 'clan-action': 'new-art' }, onclick: function () { artEditor(null, state.kind || 'emblem', reload); } })]);
   clear(root).appendChild(frame.el);
-  var tabs = h('div', { class: 'cl-seg', role: 'tablist', 'aria-label': t('ga.kind') });
+  var tabs = h('div', { class: 'cl-seg k-seg', role: 'tablist', 'aria-label': t('ga.kind') });
   ['', 'emblem', 'cover'].forEach(function (k) {
-    var b = h('button', { type: 'button', role: 'tab', class: 'cl-seg-item', 'data-clan-kind': k || 'all', 'aria-selected': k === state.kind ? 'true' : 'false', text: k ? t('ga.kind.' + k) : t('all'), onclick: function () {
+    var b = h('button', { type: 'button', role: 'tab', class: 'cl-seg-item k-seg-btn', 'data-clan-kind': k || 'all', 'aria-selected': k === state.kind ? 'true' : 'false', text: k ? t('ga.kind.' + k) : t('all'), onclick: function () {
       state.kind = k;
       Array.prototype.forEach.call(tabs.children, function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       paint();
@@ -94,7 +94,7 @@ function galleryPage(root) {
     })));
   }
   function reload() {
-    clear(box).appendChild(loading());
+    clear(box).appendChild(skelTiles());
     Promise.all([loadArt(true), loadLanguages(), loadRefs('clans')]).then(paint, function (err) { clear(box).appendChild(notice('error', clErrText(err))); });
   }
   reload();

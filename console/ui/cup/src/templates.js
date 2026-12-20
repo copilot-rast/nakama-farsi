@@ -5,7 +5,7 @@ function templatesPage(root) {
   var listBox = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(loading());
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/cups/templates'), loadLanguages()]).then(function (res) {
       var items = res[0].items || [];
       clear(listBox);
@@ -29,7 +29,7 @@ function templatesPage(root) {
 
 function templateEditor(x, done) {
   var editing = !!(x && x.id);
-  var body = h('div', { 'data-cup-form': 'template' }, loading());
+  var body = h('div', { 'data-cup-form': 'template' }, skelLines());
   var save = button({ label: t('save'), variant: 'primary', data: { 'cup-action': 'save-template' }, disabled: true });
   var foot = [button({ label: t('cancel'), onclick: closePanel }), save];
   if (editing) {

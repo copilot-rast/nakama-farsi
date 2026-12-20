@@ -17,7 +17,7 @@ function leaguesPage(root) {
   var box = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(box);
   function reload() {
-    clear(box).appendChild(loading());
+    clear(box).appendChild(skelTable());
     Promise.all([loadLeagues(true), loadLanguages(), loadRefs('trophies')]).then(function (res) {
       var d = res[0];
       var items = d.items || [];

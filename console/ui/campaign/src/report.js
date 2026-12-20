@@ -18,7 +18,7 @@ function reportPage(root) {
       h('span', { class: 'text-xs whitespace-nowrap', 'data-campaign-rate': name, text: fmtNum(pct || 0) + '٪' }));
   }
   function reload() {
-    clear(body).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(body).appendChild(skelTable(4));
     Promise.all([api('GET', '/campaign/chapters'), api('GET', '/campaign/report' + qs({ days: state.days, chapterId: state.chapterId, lang: cgLang() }))]).then(function (res) {
       clear(chapterSel);
       [{ value: '', label: t('st.filter.chapter') }].concat((res[0].items || []).map(function (c) { return { value: c.id, label: textOf(c.name, c.key) }; })).forEach(function (o) {

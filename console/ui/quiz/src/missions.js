@@ -7,7 +7,7 @@ function missionsPage(root) {
   var listBox = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/missions'), loadLanguages(), loadRefs(true)]).then(function (res) {
       items = res[0].items || [];
       clear(listBox);

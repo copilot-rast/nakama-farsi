@@ -111,9 +111,41 @@ function cuSync() {
   if (cuMounted !== key) {
     cuMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     if (cuModOn('cups')) CU_RENDER[page](root);
     else window.NakamaConsole.modules.offPage(root, 'cups');
   }
+  cuKitify(document.getElementById(CU_ROOT));
+  cuKitify(document.querySelector('[data-cup="panel"]'));
+}
+
+function cuKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.cu-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.cu-radio)'), function (el) { el.classList.add('cu-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.cu-rows .k-btn--danger, .cu-row .k-btn--danger, .cu-track .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.cu-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint && hint.textContent) { inp.placeholder = hint.textContent; hint.hidden = true; hint.style.display = 'none'; }
+      else if (!inp.placeholder) inp.placeholder = lab.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('cu-ffield');
+  });
 }
 
 function cuSchedule() {

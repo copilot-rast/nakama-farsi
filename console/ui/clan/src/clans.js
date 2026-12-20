@@ -30,7 +30,7 @@ function clansPage(root) {
   frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx cl-filters' }, field(t('cl.search'), search, t('cl.hint.search')), field(t('cl.joinType'), jt), field(t('cl.sortL'), sort)));
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(loading());
+    clear(listBox).appendChild(skelTable());
     api('GET', '/clans/list' + qs({ q: state.q, joinType: state.joinType, sort: state.sort, page: state.page, limit: state.limit })).then(function (d) {
       state.total = d.total || 0;
       var items = d.items || [];
@@ -67,7 +67,7 @@ function badgeControl(list, value, name) {
 }
 
 function clanPanel(clanId, label, done) {
-  var body = h('div', { 'data-clan-detail': clanId }, loading());
+  var body = h('div', { 'data-clan-detail': clanId }, skelLines());
   var del = button({ label: t('cl.delete'), variant: 'danger', data: { 'clan-action': 'delete-clan' }, onclick: function () {
     confirmBox(t('cl.deleteConfirm', { name: label }), t('delete')).then(function (ok) {
       if (!ok) return;

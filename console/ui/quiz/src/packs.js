@@ -21,7 +21,7 @@ function packsPage(root) {
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); state.page = 1; reload(); }, 300); });
 
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/missions?kind=mission'), api('GET', '/quiz/packs' + qs({ missionId: state.missionId, q: state.q, page: state.page, limit: state.limit })), loadLanguages(), loadRefs(true), loadQzSettings()]).then(function (res) {
       missions = res[0].items || [];
       clear(missionSel);

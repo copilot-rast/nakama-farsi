@@ -2,7 +2,7 @@ function chaptersPage(root) {
   var frame = pageFrame('chapters', t('desc.chapters'), [button({ label: t('ch.new'), variant: 'primary', data: { 'campaign-action': 'new-chapter' }, onclick: function () { chapterEditor(null, reload); } })]);
   clear(root).appendChild(frame.el);
   function reload() {
-    clear(frame.content).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(frame.content).appendChild(skelTable());
     Promise.all([api('GET', '/campaign/chapters'), loadLanguages(), loadRefs(true)]).then(function (res) {
       var list = res[0].items || [];
       clear(frame.content);

@@ -117,9 +117,41 @@ function clSync() {
   if (clMounted !== key) {
     clMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     if (clModOn(page.split('/')[0])) CL_RENDER[page](root);
     else window.NakamaConsole.modules.offPage(root, page.split('/')[0]);
   }
+  clKitify(document.getElementById(CL_ROOT));
+  clKitify(document.querySelector('[data-clan="panel"]'));
+}
+
+function clKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.cl-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.cl-radio)'), function (el) { el.classList.add('cl-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.cl-rows .k-btn--danger, .cl-row .k-btn--danger, .cl-track .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.cl-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint && hint.textContent) { inp.placeholder = hint.textContent; hint.hidden = true; hint.style.display = 'none'; }
+      else if (!inp.placeholder) inp.placeholder = lab.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('cl-ffield');
+  });
 }
 
 function clSchedule() {

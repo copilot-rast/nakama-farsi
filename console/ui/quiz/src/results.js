@@ -5,7 +5,7 @@ function resultsPage(root) {
   var listBox = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/templates'), api('GET', '/quiz/missions'), loadRefs(true)]).then(function (res) {
       data = res[0];
       data.missions = res[1].items || [];
@@ -72,7 +72,7 @@ function templateEditor(x, data, done) {
 }
 
 function deliveriesPanel(x) {
-  var body = h('div', { 'data-quiz-deliveries-list': x.key }, h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  var body = h('div', { 'data-quiz-deliveries-list': x.key }, skelLines());
   sidePanel(t('rs.deliveries') + ' · ' + x.name, body, [button({ label: t('close'), onclick: closePanel })], 'deliveries');
   api('GET', '/quiz/templates/' + x.id + '/deliveries').then(function (d) {
     var items = d.items || [];

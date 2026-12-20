@@ -58,7 +58,7 @@ function cupViewPage(root) {
   clear(root).appendChild(frame.el);
   var head = frame.el.querySelector('h1');
   var descEl = frame.el.querySelector('h1 + p');
-  var actions = frame.el.querySelector('.flex.flex-wrap.gap-2');
+  var actions = frame.el.querySelector('.k-page-actions');
   var back = h('a', { href: '#/cups/list', class: 'eco-link text-sm mb-2 inline-block', 'data-cup-back': '', text: t('cu.back') });
   frame.el.insertBefore(back, frame.el.firstChild);
   if (!id) { frame.content.appendChild(notice('error', t('code.CUP_NOT_FOUND'))); return; }
@@ -68,7 +68,7 @@ function cupViewPage(root) {
   var playersBox = h('div', { 'data-cup-players-box': '' });
   var payoutsBox = h('div', { 'data-cup-payouts-box': '' });
   frame.content.appendChild(h('div', { class: 'flex flex-col gap-4' }, live, summary, bracketBox, playersBox, payoutsBox));
-  frame.content.appendChild(loading());
+  frame.content.appendChild(skelLines());
   var data = null;
   function busyUi() {
     return !!cuPanel || !!document.querySelector('[data-cup=confirm]');
@@ -77,11 +77,13 @@ function cupViewPage(root) {
     return api('GET', '/cups/list/' + encodeURIComponent(id)).then(function (d) {
       if (!root.isConnected) { stopPoll(); return; }
       data = d;
+      var sk = frame.content.querySelector(':scope > [aria-busy=true]');
+      if (sk) sk.remove();
       paint();
     }, function (err) {
       if (quiet) return;
-      var l = frame.content.querySelector('p.text-secondary-500:last-child');
-      if (l && l.textContent === t('loading')) l.remove();
+      var l = frame.content.querySelector(':scope > [aria-busy=true]');
+      if (l) l.remove();
       summary.appendChild(notice('error', cuErrText(err)));
     });
   }

@@ -16,7 +16,7 @@ function warsPage(root) {
   var box = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(box);
   function reload() {
-    clear(box).appendChild(loading());
+    clear(box).appendChild(skelTable());
     Promise.all([loadWarConfigs(true), loadLanguages(), loadRefs('clans')]).then(function (res) {
       var items = res[0];
       clear(box);

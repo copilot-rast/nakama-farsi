@@ -24,6 +24,7 @@ async function openQuiz(page: Page, sub: string) {
   await page.locator('.x-drawer a[href="#/players"]').first().waitFor({ state: 'attached', timeout: 20_000 });
   await expect(root(page).locator(`[data-quiz-page="${sub.split('?')[0]}"]`)).toBeVisible();
   await expect(root(page).getByText('در حال بارگذاری…')).toHaveCount(0);
+  await expect(root(page).locator('[aria-busy=true]')).toHaveCount(0);
 }
 
 test.beforeAll(async () => {

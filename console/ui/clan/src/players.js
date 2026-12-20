@@ -21,7 +21,7 @@ function trPlayersPage(root) {
     league.value = state.league;
   }, function () {});
   function reload() {
-    clear(listBox).appendChild(loading());
+    clear(listBox).appendChild(skelTable());
     var q = qs({ q: state.q, page: state.page, limit: state.limit, league: state.league !== '*' && state.league !== '-' ? state.league : null });
     if (state.league === '-') q += (q ? '&' : '?') + 'league=';
     Promise.all([api('GET', '/trophies/players' + q), loadLeagues()]).then(function (res) {
@@ -52,7 +52,7 @@ function trPlayersPage(root) {
 }
 
 function trophyPlayerPanel(userId, label, done) {
-  var body = h('div', { 'data-clan-player': userId }, loading());
+  var body = h('div', { 'data-clan-player': userId }, skelLines());
   sidePanel(label || userId.slice(0, 8), body, [button({ label: t('close'), onclick: closePanel })], 'trophy-player');
   function paint(d) {
     clear(body);
@@ -146,6 +146,6 @@ function seasonsPage(root) {
     }))));
     if (!items.length) frame.content.appendChild(emptyCard(t('ss.empty')));
   }
-  frame.content.appendChild(loading());
+  frame.content.appendChild(skelTable());
   api('GET', '/trophies/seasons').then(paint, function (err) { clear(frame.content).appendChild(notice('error', clErrText(err))); });
 }

@@ -16,20 +16,22 @@ function standingsPage(root) {
   var body = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(head);
   frame.content.appendChild(body);
+  body.appendChild(skelTable());
   var boards = [];
   function current() { return boards.filter(function (x) { return x.board.key === state.board; })[0]; }
   api('GET', '/leaderboardx/boards').then(function (d) {
     boards = d.items || [];
-    if (!boards.length) { body.appendChild(card(h('p', { class: 'p-4 text-sm text-secondary-500', text: t('sd.noBoards') }))); return; }
+    if (!boards.length) { clear(body).appendChild(card(h('p', { class: 'p-4 text-sm text-secondary-500', text: t('sd.noBoards') }))); return; }
     if (!current()) state.board = boards[0].board.key;
     var find = input('', { name: 'find', ltr: true, placeholder: t('sd.find') });
+    clear(body);
     find.addEventListener('keydown', function (e) { if (e.key === 'Enter') { state.find = find.value.trim(); state.cursor = ''; state.stack = []; load(); } });
     var closeBtn = button({ label: t('sd.close'), variant: 'danger', data: { 'lbx-action': 'close-period' }, onclick: closePeriod });
     head.appendChild(field(t('sd.board'), boardPicker(boards, state.board, function (v) { state.board = v; state.cursor = ''; state.stack = []; load(); })));
     head.appendChild(field(t('search'), find));
     head.appendChild(h('div', { class: 'mb-4' }, closeBtn));
     load();
-  }, function (err) { body.appendChild(notice('error', lbErrText(err))); });
+  }, function (err) { clear(body).appendChild(notice('error', lbErrText(err))); });
   function closePeriod() {
     var x = current();
     if (!x) return;
@@ -50,7 +52,7 @@ function standingsPage(root) {
   function load() {
     var x = current();
     if (!x) return;
-    clear(body).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(body).appendChild(skelTable());
     api('GET', '/leaderboardx/boards/' + x.board.id + '/standings' + qs({ limit: 50, cursor: state.cursor, q: state.find })).then(function (d) {
       clear(body);
       var b = d.board;
