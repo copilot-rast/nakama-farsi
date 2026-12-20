@@ -1247,3 +1247,7 @@ html.pl .setup-body .brand-editor-main>.setup-allopt{margin-bottom:6px}html.pl .
 @media (min-width:1024px){html.pl .setup-body .setup-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}html.pl .setup-body .setup-method--open{grid-column:1/-1}}
 html.pl .k-po-list-num--zero{color:var(--ink-3);font-weight:500}
 html.pl .k-co-reach-text{display:flex;flex-direction:column;min-width:0;padding:6px 0}
+
+.eco-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.eco-wrap{white-space:normal;min-width:10rem;max-width:18rem}
+@media (max-width:767px){.eco-wrap{min-width:0;max-width:none;text-align:end}}

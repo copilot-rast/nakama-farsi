@@ -66,6 +66,12 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
+  var bare = /^#\/(economy|publication|moderation|support|system)\/?(\?.*)?$/.exec(hash || '');
+  if (bare) {
+    var first = SECTIONS[bare[1]].filter(pageAllowed)[0] || SECTIONS[bare[1]][0];
+    var dest = hashFor(first) + (bare[2] || '');
+    return dest === hash ? null : dest;
+  }
   var m = /^#\/(economy|publication|moderation|support|system)\/([^/?]+)(?:\/([^?]*))?(\?.*)?$/.exec(hash || '');
   if (!m) return null;
   var sec = m[1];

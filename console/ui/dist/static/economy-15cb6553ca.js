@@ -156,6 +156,51 @@ var MESSAGES = {
     'hub.tab.people.overview': "نمای کلی",
     'nav.players-overview': "نمای کلی بازیکنان",
     "nav.compete-overview": "نمای کلی رقابت",
+    "nav.publication-overview": "نمای کلی انتشار",
+    "nav.summary.area": "نمای کلی",
+    "desc.publication-overview": "انتشار در یک نگاه: خبرها، بنرها، اسپانسرها و پیام‌هایی که به بازیکنان رسیده است.",
+    "pu.kpi.news": "خبرهای منتشرشده",
+    "pu.kpi.news.hint": "{n} خبر زمان‌بندی‌شده",
+    "pu.kpi.sent": "پیام‌های رسیده امروز",
+    "pu.kpi.views": "نمایش بنرها امروز",
+    "pu.kpi.comments": "کامنت‌های منتظر تأیید",
+    "pu.kpi.comments.hint": "{n} کامنت در ۷ روز",
+    "po.chart.sent": "پیام‌ها",
+    "po.chart.views": "نمایش بنر",
+    "po.chart.comments": "کامنت‌ها",
+    "po.chart.readers": "خوانندهٔ خبر",
+    "po.chart.none.sent": "در ۳۰ روز گذشته پیامی به بازیکنی نرسیده است.",
+    "po.chart.none.views": "در ۳۰ روز گذشته هیچ بنری دیده نشده است.",
+    "po.chart.none.comments": "در ۳۰ روز گذشته کامنتی ثبت نشده است.",
+    "po.chart.none.readers": "در ۳۰ روز گذشته کسی خبری نخوانده است.",
+    "pu.results.opened": "باز شدن پیام‌ها",
+    "pu.results.clicks": "کلیک روی بنرها",
+    "pu.results.readers": "خوانندهٔ خبرها در ۷ روز",
+    "pu.part.news": "خبرها",
+    "pu.part.news.sub": "{n} منبع فعال",
+    "pu.part.faqs": "سؤال‌های متداول",
+    "pu.part.faqs.sub": "{n} سؤال فعال",
+    "pu.part.comments": "کامنت‌ها",
+    "pu.part.comments.sub": "{n} واکنش در ۷ روز",
+    "pu.part.banners": "بنرها",
+    "pu.part.banners.sub": "{n} در حال نمایش، در {p} جایگاه",
+    "pu.part.sponsors": "اسپانسرها",
+    "pu.part.sponsors.sub": "{n} قرارداد فعال",
+    "pu.part.notifications": "اعلان‌ها",
+    "pu.part.notifications.sub": "{n} اعلان در ۷ روز",
+    "pu.part.auto": "اعلان‌های خودکار",
+    "pu.part.auto.sub": "{n} قانون روشن، {s} ارسال در ۷ روز",
+    "pu.part.categories": "دسته‌های اعلان",
+    "pu.part.categories.sub": "{n} گوشی برای پوش",
+    "pu.todo.review": "خبرهای صف بررسی",
+    "pu.todo.comments": "کامنت‌های منتظر تأیید",
+    "pu.todo.failed": "اعلان‌های ناموفق",
+    "pu.todo.ingest": "دریافت ناموفق خبر",
+    "pu.todo.ingest.sub": "در ۷ روز گذشته",
+    "pu.todo.banners": "بنرهای رو به پایان",
+    "pu.todo.banners.sub": "تمام می‌شوند تا ۳ روز دیگر",
+    "pu.todo.sponsors": "قرارداد اسپانسرهای رو به پایان",
+    "pu.todo.sponsors.sub": "تمام می‌شوند تا ۷ روز دیگر",
     "nav.compete.area": "نمای کلی",
     "desc.compete-overview": "رقابت‌های بازی در یک نگاه: تورنمنت‌ها، کلن‌ها، مرحله‌ها، آزمون‌ها و جدول‌ها.",
     "co.kpi.cups": "تورنمنت‌های در جریان",
@@ -7553,6 +7598,51 @@ var MESSAGES = {
     'hub.tab.people.overview': "Overview",
     'nav.players-overview': "Players overview",
     "nav.compete-overview": "Competition overview",
+    "nav.publication-overview": "Publishing overview",
+    "nav.summary.area": "Overview",
+    "desc.publication-overview": "Publishing at a glance: news, banners, sponsors and the messages that reached players.",
+    "pu.kpi.news": "Published news",
+    "pu.kpi.news.hint": "Scheduled: {n}",
+    "pu.kpi.sent": "Messages delivered today",
+    "pu.kpi.views": "Banner views today",
+    "pu.kpi.comments": "Comments to approve",
+    "pu.kpi.comments.hint": "Last 7 days: {n}",
+    "po.chart.sent": "Messages",
+    "po.chart.views": "Banner views",
+    "po.chart.comments": "Comments",
+    "po.chart.readers": "News readers",
+    "po.chart.none.sent": "No message reached a player in the last 30 days.",
+    "po.chart.none.views": "No banner was seen in the last 30 days.",
+    "po.chart.none.comments": "No comment in the last 30 days.",
+    "po.chart.none.readers": "Nobody read the news in the last 30 days.",
+    "pu.results.opened": "Messages opened",
+    "pu.results.clicks": "Banner clicks",
+    "pu.results.readers": "News readers in 7 days",
+    "pu.part.news": "News",
+    "pu.part.news.sub": "Active sources: {n}",
+    "pu.part.faqs": "FAQ",
+    "pu.part.faqs.sub": "Active: {n}",
+    "pu.part.comments": "Comments",
+    "pu.part.comments.sub": "Reactions in 7 days: {n}",
+    "pu.part.banners": "Banners",
+    "pu.part.banners.sub": "Live: {n} · Placements: {p}",
+    "pu.part.sponsors": "Sponsors",
+    "pu.part.sponsors.sub": "Active contracts: {n}",
+    "pu.part.notifications": "Notifications",
+    "pu.part.notifications.sub": "Last 7 days: {n}",
+    "pu.part.auto": "Automatic notifications",
+    "pu.part.auto.sub": "On: {n} · Sent in 7 days: {s}",
+    "pu.part.categories": "Notification categories",
+    "pu.part.categories.sub": "Push devices: {n}",
+    "pu.todo.review": "News waiting for review",
+    "pu.todo.comments": "Comments to approve",
+    "pu.todo.failed": "Failed notifications",
+    "pu.todo.ingest": "Failed news intake",
+    "pu.todo.ingest.sub": "Last 7 days",
+    "pu.todo.banners": "Banners ending soon",
+    "pu.todo.banners.sub": "Within 3 days",
+    "pu.todo.sponsors": "Sponsor contracts ending soon",
+    "pu.todo.sponsors.sub": "Within 7 days",
     "nav.compete.area": "Overview",
     "desc.compete-overview": "Competition at a glance: tournaments, clans, stages, quizzes and leaderboards.",
     "co.kpi.cups": "Live tournaments",
@@ -17531,7 +17621,7 @@ var RESOURCES = {
 
 var SECTIONS = {
   economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
-  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
+  publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
   system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
@@ -17631,6 +17721,7 @@ var AREA_DEFS = [
     { id: 'missions', icon: 'checklist', lists: [['#/quiz/missions']] },
     { id: 'duels', icon: 'users', lists: [['#/quiz/duels'], ['#/quiz/duel-categories']] },
     { id: 'reports', icon: 'flag', lists: [['#/quiz/reports'], ['#/quiz/results'], ['#/quiz/stats']] }], tools: [['#/quiz/import'], ['#/quiz/settings']] },
+  { id: 'summary', mode: 'publication', section: 'publication', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['publication-overview', '']] }] },
   { id: 'content', mode: 'publication', section: 'publication', icon: 'newspaper', tabs: [
     { id: 'news', lists: [['news', 'news'], ['news-review', 'news/review'], ['news-sources', 'news/sources']], tools: [['news-ingest', 'news/log'], ['news-reactions', 'news/reactions'], ['news-settings', 'news/settings']] },
     { id: 'faqs', lists: [['faqs', 'faqs']] },
@@ -21968,6 +22059,118 @@ function competeOverviewPage(container) {
 }
 
 CUSTOM_PAGES['compete-overview'] = function (root) { competeOverviewPage(root); };
+
+function puRate(part, whole) {
+  part = Number(part) || 0;
+  whole = Number(whole) || 0;
+  if (!whole) return '–';
+  var v = part / whole * 100;
+  return fmtNum(v < 10 && v > 0 ? Math.round(v * 10) / 10 : Math.round(v)) + ovPct();
+}
+
+function puResult(key, label, sub, value) {
+  return h('div', { class: 'k-po-reach-item', 'data-pu-result': key }, h('span', { class: 'k-co-reach-text' }, kLabel(label, 'k-po-reach-label'), h('span', { class: 'k-po-list-sub', text: sub })), h('b', { class: 'k-po-reach-num', text: value }));
+}
+
+function publicationOverviewPage(container) {
+  var frame = pageFrame(t('nav.publication-overview'), t('desc.publication-overview'));
+  clear(container).appendChild(frame.el);
+  var body = h('div', { class: 'k-po', 'data-publication-overview': '' });
+  frame.content.appendChild(body);
+  var state = { data: null, field: 'sent', first: true };
+
+  function skeleton() {
+    clear(body).setAttribute('aria-busy', 'true');
+    var kpis = h('div', { class: 'k-po-kpis' });
+    for (var i = 0; i < 4; i++) kpis.appendChild(h('div', { class: 'k-kpi k-po-skel-kpi' },
+      h('div', { class: 'k-kpi-top' }, kSkeleton('96px', '14px'), kSkeleton('32px', '32px')),
+      h('div', { class: 'k-kpi-value' }, kSkeleton('72px', '28px')),
+      h('div', { class: 'k-kpi-foot' }, kSkeleton('120px', '12px'))));
+    body.appendChild(kpis);
+    var chart = h('div', { class: 'k-po-chart k-po-chart--skel' }, h('div', { class: 'k-po-chart-bars' }, Array.apply(null, Array(30)).map(function (_, i) {
+      return h('div', { class: 'k-po-chart-col', style: '--v:' + (0.25 + 0.55 * Math.abs(Math.sin(i * 0.7))).toFixed(3) }, h('span', { class: 'k-po-chart-bar k-skel' }));
+    })));
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: kSkeleton('240px', '32px'), body: chart }),
+      kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' }, [0, 1, 2].map(function () { return h('div', { class: 'k-po-reach-item' }, kSkeleton('64px', '12px'), kSkeleton('48px', '24px')); })) })));
+    var list = function (n) { return h('div', { class: 'k-po-skel-list' }, Array.apply(null, Array(n)).map(function () { return h('div', { class: 'k-po-skel-row' }, kSkeleton('24px', '24px'), kSkeleton('45%', '12px'), kSkeleton('32px', '12px')); })); };
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: list(8) }),
+      kCard({ title: t('co.todo.title'), desc: t('co.todo.desc.none'), body: list(6) })));
+  }
+
+  function render() {
+    var d = state.data || {};
+    var c = d.counts || {};
+    var days = d.daily || [];
+    clear(body).removeAttribute('aria-busy');
+    if (state.first) body.classList.add('k-po-in');
+
+    body.appendChild(h('div', { class: 'k-po-kpis', 'data-pu-kpis': '' },
+      poKpiLink(kKpi({ label: t('pu.kpi.news'), value: poNum(c.publishedNews), icon: 'file', hint: t('pu.kpi.news.hint', { n: poNum(c.scheduledNews) }) }), '#/publication/content/news', 'news'),
+      poKpiLink(kKpi({ label: t('pu.kpi.sent'), value: poNum(c.sentToday), icon: 'send', delta: poDelta(c.sentToday, c.sentPrevDay), hint: t('po.kpi.yesterday', { n: poNum(c.sentPrevDay) }) }), '#/publication/messages/notifications', 'sent'),
+      poKpiLink(kKpi({ label: t('pu.kpi.views'), value: poNum(c.viewsToday), icon: 'eye', delta: poDelta(c.viewsToday, c.viewsPrevDay), hint: t('po.kpi.yesterday', { n: poNum(c.viewsPrevDay) }) }), '#/publication/ads/banners', 'views'),
+      poKpiLink(kKpi({ label: t('pu.kpi.comments'), value: poNum(c.pendingComments), icon: 'chat', hint: t('pu.kpi.comments.hint', { n: poNum(c.comments7) }) }), '#/publication/content/comments', 'comments')));
+
+    var metrics = [{ value: 'sent', label: t('po.chart.sent') }, { value: 'views', label: t('po.chart.views') }, { value: 'comments', label: t('po.chart.comments') }, { value: 'readers', label: t('po.chart.readers') }];
+    var chartHost = h('div', { class: 'k-po-chart-host' }, poChart(days, state.field));
+    var seg = kSeg(metrics, state.field, function (v) {
+      state.field = v;
+      clear(chartHost).appendChild(poChart(days, v));
+    }, t('co.chart.title'));
+    seg.classList.add('k-seg--sm');
+    seg.setAttribute('data-pu-metric', '');
+    var dl = poDelta(c.readers7, c.readersPrev7);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.chart.title'), desc: t('co.chart.desc'), actions: seg, body: chartHost }),
+      kCard({ title: t('co.results.title'), desc: t('co.results.desc'), body: h('div', { class: 'k-po-reach' },
+        puResult('opened', t('pu.results.opened'), t('co.results.of', { a: poNum(c.opened30), b: poNum(c.sent30) }), puRate(c.opened30, c.sent30)),
+        puResult('clicks', t('pu.results.clicks'), t('co.results.of', { a: poNum(c.clicks30), b: poNum(c.views30) }), puRate(c.clicks30, c.views30)),
+        puResult('readers', t('pu.results.readers'), dl ? t('co.results.vsWeek', { d: dl.text }) : t('co.results.prevWeek', { n: poNum(c.readersPrev7) }), poNum(c.readers7))) })));
+
+    var parts = [
+      { key: 'news', icon: 'file', tone: 'info', label: t('pu.part.news'), n: c.news, sub: t('pu.part.news.sub', { n: poNum(c.newsSources) }), href: '#/publication/content/news' },
+      { key: 'faqs', icon: 'help', tone: 'ok', label: t('pu.part.faqs'), n: c.faqs, sub: t('pu.part.faqs.sub', { n: poNum(c.activeFaqs) }), href: '#/publication/content/faqs' },
+      { key: 'comments', icon: 'chat', tone: 'info', label: t('pu.part.comments'), n: c.comments, sub: t('pu.part.comments.sub', { n: poNum(c.reactions7) }), href: '#/publication/content/comments' },
+      { key: 'banners', icon: 'image', tone: 'warn', label: t('pu.part.banners'), n: c.banners, sub: t('pu.part.banners.sub', { n: poNum(c.liveBanners), p: poNum(c.placements) }), href: '#/publication/ads/banners' },
+      { key: 'sponsors', icon: 'star', tone: 'warn', label: t('pu.part.sponsors'), n: c.sponsors, sub: t('pu.part.sponsors.sub', { n: poNum(c.liveSponsors) }), href: '#/publication/ads/sponsors' },
+      { key: 'notifications', icon: 'bell', tone: 'ok', label: t('pu.part.notifications'), n: c.notifications, sub: t('pu.part.notifications.sub', { n: poNum(c.notifications7d) }), href: '#/publication/messages/notifications' },
+      { key: 'auto', icon: 'bolt', tone: 'info', label: t('pu.part.auto'), n: c.allAutoRules, sub: t('pu.part.auto.sub', { n: poNum(c.autoRules), s: poNum(c.autoSent7) }), href: '#/publication/messages/auto' },
+      { key: 'categories', icon: 'list', tone: 'ok', label: t('pu.part.categories'), n: c.categories, sub: t('pu.part.categories.sub', { n: poNum(c.pushDevices) }), href: '#/publication/messages/categories' }
+    ];
+    var todo = [
+      { key: 'review', icon: 'file', tone: 'warn', label: t('pu.todo.review'), n: c.pendingNews, href: '#/publication/content/news/review' },
+      { key: 'comments', icon: 'chat', tone: 'warn', label: t('pu.todo.comments'), n: c.pendingComments, href: '#/publication/content/comments' },
+      { key: 'failed', icon: 'warn', tone: 'bad', label: t('pu.todo.failed'), n: c.failedNotices, href: '#/publication/messages/notifications' },
+      { key: 'ingest', icon: 'warn', tone: 'bad', label: t('pu.todo.ingest'), sub: t('pu.todo.ingest.sub'), n: c.ingestFailed7, href: '#/publication/content/news/log' },
+      { key: 'banners', icon: 'clock', tone: 'warn', label: t('pu.todo.banners'), sub: t('pu.todo.banners.sub'), n: c.bannersEnding, href: '#/publication/ads/banners' },
+      { key: 'sponsors', icon: 'clock', tone: 'warn', label: t('pu.todo.sponsors'), sub: t('pu.todo.sponsors.sub'), n: c.sponsorsEnding, href: '#/publication/ads/sponsors' }
+    ];
+    var waiting = todo.reduce(function (a, r) { return a + (Number(r.n) || 0); }, 0);
+    body.appendChild(h('div', { class: 'k-po-row k-po-row--main' },
+      kCard({ title: t('co.parts.title'), desc: t('co.parts.desc'), body: coRows(parts, 'data-pu-part'), flush: true }),
+      kCard({ title: t('co.todo.title'), desc: waiting ? t('co.todo.desc.n', { n: poNum(waiting) }) : t('co.todo.desc.none'), body: coRows(todo, 'data-pu-todo'), flush: true })));
+    if (state.first) {
+      state.first = false;
+      setTimeout(function () { body.classList.remove('k-po-in'); }, 900);
+    }
+  }
+
+  function load() {
+    pubApi('GET', '/summary').then(function (d) {
+      state.data = d;
+      render();
+    }, function (err) {
+      clear(body).removeAttribute('aria-busy');
+      body.appendChild(errorBlock(err, function () { skeleton(); load(); }));
+    });
+  }
+
+  skeleton();
+  load();
+}
+
+CUSTOM_PAGES['publication-overview'] = function (root) { publicationOverviewPage(root); };
 
 var PT = { cur: null, curAt: 0, cats: null, catsAt: 0 };
 var PT_REASON = { chance_game: 'chance', chance_ticket: 'chance', currency_default: 'start', purchase: 'purchase', purchase_refund: 'refund', pack: 'purchase', block_purchase: 'purchase', friend_gift: 'gift', friend_gift_return: 'gift', gift: 'gift', task_reward: 'task', achievement_reward: 'achievement', stage_complete: 'stage', daily: 'daily', admin: 'admin', admin_grant: 'admin', username_change: 'rename', wallet_migration: 'migration', bot_wallet: 'bot', mail: 'mail' };
@@ -29134,10 +29337,10 @@ RESOURCES['auto-rules'] = {
       return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.name || i18nText(it.title) || it.key }), h('div', { class: 'text-secondary-500' }, mono(it.key)));
     }, skeleton: '45%' },
     { label: 'col.ar.when', render: function (it) {
-      return h('div', { class: 'text-sm text-secondary-700 dark:text-secondary-200 eco-clamp', 'data-ar-when': '', text: arSentence(it) });
+      return h('div', { class: 'text-sm text-secondary-700 dark:text-secondary-200 eco-clamp-2 eco-wrap', 'data-ar-when': '', text: arSentence(it) });
     }, skeleton: '55%' },
     { label: 'col.ar.how', render: function (it) {
-      return h('div', { class: 'flex flex-col items-start gap-1 text-xs' }, tag(t('ch.' + it.channel), 'primary'),
+      return h('div', { class: 'flex flex-col items-start gap-1 text-xs eco-wrap' }, tag(t('ch.' + it.channel), 'primary'),
         h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: i18nText(it.categoryName) || it.categoryKey }),
         h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: arLimitText(it) }));
     }, width: 190 },
@@ -29370,11 +29573,12 @@ RESOURCES.news = {
         h('div', { class: 'min-w-0' },
           h('div', { class: 'font-medium flex items-center gap-1.5 min-w-0' }, it.isPinned ? h('span', { class: 'eco-text-warning', title: t('news.pinned') }, icon('pin', 'h-3.5 w-3.5')) : null, h('span', { class: 'eco-clamp', text: i18nText(it.title) })),
           h('div', { class: 'text-xs text-secondary-500 eco-clamp flex flex-wrap items-center eco-meta' },
-            it.slug ? h('span', { dir: 'auto', 'data-news-slug': '', text: '/' + it.slug }) : null,
+            it.slug && it.slug !== it.id && !SHAD_UUID_RE.test(it.slug) ? h('span', { dir: 'auto', 'data-news-slug': '', text: '/' + it.slug }) : null,
             it.source && it.source !== 'console' ? h('span', { 'data-news-source': it.source, text: it.source.replace('webhook:', t('news.from') + ' ') }) : null)));
     }, skeleton: '70%' },
     { label: 'col.category', render: function (it) {
-      return h('div', { class: 'flex flex-wrap gap-1' }, it.categoryName ? tag(i18nText(it.categoryName), 'secondary') : h('span', { class: 'text-secondary-400', text: t('none') }), taxonomyCell(it));
+      if (it.categoryName && !it.categoryId) return h('div', { class: 'flex flex-wrap gap-1' }, tag(i18nText(it.categoryName), 'secondary'), (it.tagIds || []).length ? taxonomyCell({ tagIds: it.tagIds }) : null);
+      return taxonomyCell(it);
     }, width: 160 },
     { label: 'col.comments', render: function (it) {
       var box = h('div', { class: 'flex flex-wrap items-center gap-1' });
@@ -40149,6 +40353,12 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
+  var bare = /^#\/(economy|publication|moderation|support|system)\/?(\?.*)?$/.exec(hash || '');
+  if (bare) {
+    var first = SECTIONS[bare[1]].filter(pageAllowed)[0] || SECTIONS[bare[1]][0];
+    var dest = hashFor(first) + (bare[2] || '');
+    return dest === hash ? null : dest;
+  }
   var m = /^#\/(economy|publication|moderation|support|system)\/([^/?]+)(?:\/([^?]*))?(\?.*)?$/.exec(hash || '');
   if (!m) return null;
   var sec = m[1];

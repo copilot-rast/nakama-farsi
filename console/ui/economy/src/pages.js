@@ -1,6 +1,6 @@
 var SECTIONS = {
   economy: ['overview', 'compete-overview', 'currencies', 'metas', 'meta-relations', 'prizes', 'products', 'offers', 'entry-offers', 'offer-preview', 'offer-report', 'offer-settings', 'tag-discounts', 'tag-discount-preview', 'tag-discount-settings', 'friend-gifts', 'friend-gift-rules', 'friend-gift-settings', 'friend-gift-report', 'items', 'avatar-categories', 'avatar-items', 'avatar-types', 'avatar-settings', 'achievements', 'chance-games', 'prize-groups', 'games', 'game-matches', 'bots', 'stealth-bots', 'gifts', 'event-types', 'event-rules', 'meta-rules', 'level-tables', 'streaks', 'tasks', 'task-groups', 'event-log', 'referrals', 'payments', 'payment-settings'],
-  publication: ['faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
+  publication: ['publication-overview', 'faqs', 'news', 'news-review', 'news-sources', 'news-ingest', 'news-reactions', 'news-settings', 'banners', 'banner-lists', 'sponsors', 'comments', 'notifications', 'auto-rules', 'notify-categories'],
   moderation: ['players-overview', 'players', 'reports', 'player-reports', 'restrictions', 'chat-words', 'chat-quota', 'chat-quota-settings', 'chat-quota-report', 'sticker-packs', 'sticker-settings', 'comm-settings', 'comm-channels', 'voice-rooms', 'activity'],
   support: ['tickets', 'live-chat'],
   system: ['updates', 'server-rules', 'remote-config', 'content-packs', 'content-settings', 'insights-overview', 'insights-sessions', 'heatmaps', 'insights-settings', 'sdk', 'sample-data', 'config-transfer', 'kit']
@@ -100,6 +100,7 @@ var AREA_DEFS = [
     { id: 'missions', icon: 'checklist', lists: [['#/quiz/missions']] },
     { id: 'duels', icon: 'users', lists: [['#/quiz/duels'], ['#/quiz/duel-categories']] },
     { id: 'reports', icon: 'flag', lists: [['#/quiz/reports'], ['#/quiz/results'], ['#/quiz/stats']] }], tools: [['#/quiz/import'], ['#/quiz/settings']] },
+  { id: 'summary', mode: 'publication', section: 'publication', icon: 'dashboard', tabs: [{ id: 'overview', icon: 'dashboard', lists: [['publication-overview', '']] }] },
   { id: 'content', mode: 'publication', section: 'publication', icon: 'newspaper', tabs: [
     { id: 'news', lists: [['news', 'news'], ['news-review', 'news/review'], ['news-sources', 'news/sources']], tools: [['news-ingest', 'news/log'], ['news-reactions', 'news/reactions'], ['news-settings', 'news/settings']] },
     { id: 'faqs', lists: [['faqs', 'faqs']] },

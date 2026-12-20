@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -238,6 +239,26 @@ func (s *service) consoleSummary(w http.ResponseWriter, r *http.Request) {
 		"pushDevices":     `SELECT count(*) FROM publication_push_device WHERE is_active`,
 		"autoRules":       `SELECT count(*) FROM publication_auto_rule WHERE is_active`,
 		"scheduled":       `SELECT count(*) FROM publication_notification WHERE status='scheduled'`,
+		"sentToday":       `SELECT COALESCE(sum(sent_count),0) FROM publication_notification WHERE created_at >= now() - interval '24 hours'`,
+		"sentPrevDay":     `SELECT COALESCE(sum(sent_count),0) FROM publication_notification WHERE created_at >= now() - interval '48 hours' AND created_at < now() - interval '24 hours'`,
+		"sent30":          `SELECT COALESCE(sum(sent_count),0) FROM publication_notification WHERE created_at >= now() - interval '30 days'`,
+		"opened30":        `SELECT COALESCE(sum(opened_count),0) FROM publication_notification WHERE created_at >= now() - interval '30 days'`,
+		"failedNotices":   `SELECT count(*) FROM publication_notification WHERE status='failed'`,
+		"viewsToday":      `SELECT COALESCE(sum(views),0) FROM publication_banner_day WHERE day = current_date`,
+		"viewsPrevDay":    `SELECT COALESCE(sum(views),0) FROM publication_banner_day WHERE day = current_date - 1`,
+		"views30":         `SELECT COALESCE(sum(views),0) FROM publication_banner_day WHERE day > current_date - 30`,
+		"clicks30":        `SELECT COALESCE(sum(clicks),0) FROM publication_banner_day WHERE day > current_date - 30`,
+		"readers7":        `SELECT count(DISTINCT user_id) FROM publication_news_seen WHERE seen_at >= now() - interval '7 days'`,
+		"readersPrev7":    `SELECT count(DISTINCT user_id) FROM publication_news_seen WHERE seen_at >= now() - interval '14 days' AND seen_at < now() - interval '7 days'`,
+		"comments7":       `SELECT count(*) FROM publication_news_comment WHERE created_at >= now() - interval '7 days'`,
+		"ingestFailed7":   `SELECT count(*) FROM publication_news_ingest_log WHERE NOT is_test AND created_at >= now() - interval '7 days' AND (status IN ('rejected','failed') OR failed_count > 0)`,
+		"bannersEnding":   `SELECT count(*) FROM publication_banner WHERE is_active AND ends_at > now() AND ends_at <= now() + interval '3 days'`,
+		"sponsorsEnding":  `SELECT count(*) FROM publication_sponsor WHERE is_active AND ends_at > now() AND ends_at <= now() + interval '7 days'`,
+		"placements":      `SELECT count(*) FROM publication_banner_list`,
+		"categories":      `SELECT count(*) FROM publication_notify_category`,
+		"allAutoRules":    `SELECT count(*) FROM publication_auto_rule`,
+		"autoSent7":       `SELECT count(*) FROM publication_auto_fire WHERE status='sent' AND created_at >= now() - interval '7 days'`,
+		"reactions7":      `SELECT count(*) FROM publication_news_reaction WHERE updated_at >= now() - interval '7 days'`,
 	} {
 		var n int64
 		if err := s.db.QueryRowContext(ctx, query).Scan(&n); err != nil {
@@ -274,5 +295,34 @@ func (s *service) consoleSummary(w http.ResponseWriter, r *http.Request) {
 		s.writeError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"counts": counts, "notificationsByStatus": byStatus, "notificationsByChannel": byChannel, "providers": providers})
+	daily, err := s.summaryDaily(ctx)
+	if err != nil {
+		s.writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"counts": counts, "notificationsByStatus": byStatus, "notificationsByChannel": byChannel, "providers": providers, "daily": daily})
+}
+
+func (s *service) summaryDaily(ctx context.Context) ([]map[string]any, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT to_char(d, 'YYYY-MM-DD'),
+		(SELECT COALESCE(sum(x.sent_count),0) FROM publication_notification x WHERE x.created_at >= d AND x.created_at < d + interval '1 day'),
+		(SELECT COALESCE(sum(x.views),0) FROM publication_banner_day x WHERE x.day = d::date),
+		(SELECT COALESCE(sum(x.clicks),0) FROM publication_banner_day x WHERE x.day = d::date),
+		(SELECT count(*) FROM publication_news_comment x WHERE x.created_at >= d AND x.created_at < d + interval '1 day'),
+		(SELECT count(DISTINCT x.user_id) FROM publication_news_seen x WHERE x.seen_at >= d AND x.seen_at < d + interval '1 day')
+		FROM generate_series(date_trunc('day', now()) - interval '29 days', date_trunc('day', now()), interval '1 day') d ORDER BY d`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []map[string]any{}
+	for rows.Next() {
+		var day string
+		var sent, views, clicks, comments, readers int64
+		if err := rows.Scan(&day, &sent, &views, &clicks, &comments, &readers); err != nil {
+			return nil, err
+		}
+		out = append(out, map[string]any{"day": day, "sent": sent, "views": views, "clicks": clicks, "comments": comments, "readers": readers})
+	}
+	return out, rows.Err()
 }

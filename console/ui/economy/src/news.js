@@ -93,11 +93,12 @@ RESOURCES.news = {
         h('div', { class: 'min-w-0' },
           h('div', { class: 'font-medium flex items-center gap-1.5 min-w-0' }, it.isPinned ? h('span', { class: 'eco-text-warning', title: t('news.pinned') }, icon('pin', 'h-3.5 w-3.5')) : null, h('span', { class: 'eco-clamp', text: i18nText(it.title) })),
           h('div', { class: 'text-xs text-secondary-500 eco-clamp flex flex-wrap items-center eco-meta' },
-            it.slug ? h('span', { dir: 'auto', 'data-news-slug': '', text: '/' + it.slug }) : null,
+            it.slug && it.slug !== it.id && !SHAD_UUID_RE.test(it.slug) ? h('span', { dir: 'auto', 'data-news-slug': '', text: '/' + it.slug }) : null,
             it.source && it.source !== 'console' ? h('span', { 'data-news-source': it.source, text: it.source.replace('webhook:', t('news.from') + ' ') }) : null)));
     }, skeleton: '70%' },
     { label: 'col.category', render: function (it) {
-      return h('div', { class: 'flex flex-wrap gap-1' }, it.categoryName ? tag(i18nText(it.categoryName), 'secondary') : h('span', { class: 'text-secondary-400', text: t('none') }), taxonomyCell(it));
+      if (it.categoryName && !it.categoryId) return h('div', { class: 'flex flex-wrap gap-1' }, tag(i18nText(it.categoryName), 'secondary'), (it.tagIds || []).length ? taxonomyCell({ tagIds: it.tagIds }) : null);
+      return taxonomyCell(it);
     }, width: 160 },
     { label: 'col.comments', render: function (it) {
       var box = h('div', { class: 'flex flex-wrap items-center gap-1' });
