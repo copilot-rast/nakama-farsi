@@ -109,9 +109,43 @@ function insSync() {
   if (insMounted !== key) {
     insMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     if (insModOn('insights')) INS_RENDER[page](root);
     else window.NakamaConsole.modules.offPage(root, 'insights');
   }
+  insKitify(document.getElementById(INS_ROOT));
+  insListify(document.getElementById(INS_ROOT));
+  insKitify(document.querySelector('[data-ins="panel"]'));
+}
+
+function insKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.ia-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.ia-radio)'), function (el) { el.classList.add('ia-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.ia-rows .k-btn--danger, .ia-row .k-btn--danger, .ia-track .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.ia-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint) { hint.hidden = true; hint.style.display = 'none'; }
+      inp.placeholder = lab.textContent;
+      if (hint && hint.textContent) inp.title = hint.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('ia-ffield');
+  });
 }
 
 function insSchedule() {
@@ -147,3 +181,15 @@ if (INS_HASH.test(location.hash)) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', insBoot);
 else insBoot();
+
+function insListify(scope) {
+  var kit = window.NakamaKit;
+  if (!scope || !kit) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-table .k-btn--danger'), function (b) {
+    b.classList.remove('k-btn--danger', 'k-btn--md');
+    b.classList.add('k-btn--danger-ghost', 'k-btn--sm');
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-page-actions .k-btn--primary'), function (b) {
+    if (!b.querySelector('.k-ic')) b.insertBefore(kit.icon('plus'), b.firstChild);
+  });
+}

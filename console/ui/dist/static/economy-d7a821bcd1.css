@@ -914,7 +914,7 @@ a.eco-ov-kpi:focus-visible,.eco-ov-tile:focus-visible,.eco-ov-legend-row:focus-v
 .in-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .in-chart .in-grid{stroke:rgb(var(--secondary-color-200));stroke-width:1}
 .dark .in-chart .in-grid{stroke:rgb(var(--secondary-color-700))}
-.in-chart .in-axis{fill:rgb(var(--secondary-color-500));font-size:10px}
+.in-chart .in-axis{fill:rgb(var(--secondary-color-500));font-size:12px}
 .in-chart .in-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .in-chart .in-cross{stroke:rgb(var(--secondary-color-400));stroke-width:1;stroke-dasharray:3 3}
 .in-tip{position:absolute;pointer-events:none;z-index:5;background:rgb(var(--secondary-color-900));color:#fff;border-radius:.375rem;padding:.4rem .6rem;font-size:12px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}

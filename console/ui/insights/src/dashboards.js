@@ -283,8 +283,8 @@ function sessionsPage(root) {
   var status = select(q.status || '', [{ value: '', label: t('all') }, { value: 'open', label: t('s.open') }, { value: 'ended', label: t('s.ended') }], { name: 'status', label: t('s.status') });
   var platform = input(q.platform || '', { ltr: true, name: 'platform', placeholder: t('f.any') });
   var body = h('div', { class: 'flex flex-col gap-3' });
-  frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx ia-filters' }, field(t('s.userId'), user), field(t('s.status'), status), field(t('f.platform'), platform),
-    button({ label: t('f.apply'), variant: 'primary', data: { 'ins-apply': '' }, onclick: function () { setQuery({ userId: user.value.trim(), status: status.value, platform: platform.value.trim(), page: '' }); } })));
+  frame.content.appendChild(card(h('div', { class: 'ia-filters p-3 flex flex-wrap items-end gap-3' }, field(t('s.userId'), user), field(t('s.status'), status), field(t('f.platform'), platform),
+    button({ label: t('f.apply'), variant: 'primary', data: { 'ins-apply': '' }, onclick: function () { setQuery({ userId: user.value.trim(), status: status.value, platform: platform.value.trim(), page: '' }); } }))));
   frame.content.appendChild(body);
   var page = Number(q.page) || 1;
   loadingInto(body);
@@ -294,13 +294,13 @@ function sessionsPage(root) {
       return { id: x.id, item: x, cells: [playerLink(x.userId, x.username || x.displayName), h('span', { dir: 'ltr', text: [x.platform, x.appVersion].filter(Boolean).join(' · ') || t('none') }), fmtDate(x.startedAt), fmtSeconds(x.seconds),
         tag(x.endedAt ? t('s.ended') : t('s.open'), x.endedAt ? 'secondary' : 'success')] };
     });
-    if (!rows.length) body.appendChild(h('p', { class: 'text-sm text-secondary-500', 'data-ins-empty': 'sessions', text: t('empty') }));
+    if (!rows.length) body.appendChild(emptyNote('sessions'));
     else {
       var tb = table([{ label: t('s.player') }, { label: t('f.platform') }, { label: t('s.started') }, { label: t('s.length') }, { label: t('s.status') }], rows, timelinePanel);
       tb.setAttribute('data-ins-table', 'sessions');
       body.appendChild(tb);
     }
-    body.appendChild(h('div', { class: 'flex justify-between items-center gap-2' },
+    if (rows.length) body.appendChild(h('div', { class: 'flex justify-between items-center gap-2' },
       csvButton('sessions', function () { return { columns: ['session', 'user', 'platform', 'version', 'started', 'seconds', 'ended'], rows: d.items.map(function (x) { return [x.sessionId, x.userId, x.platform, x.appVersion, x.startedAt, x.seconds == null ? '' : x.seconds, x.endedAt || '']; }) }; }),
       pager({ page: d.page, limit: d.limit, total: d.total }, function (p) { setQuery(Object.assign({}, q, { page: p })); })));
   }, function (err) { failInto(body, err); });

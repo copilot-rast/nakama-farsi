@@ -3465,6 +3465,24 @@ html.pl .ps-group:first-child {
     display: none;
   }
 }
+
+@media (min-width: 1024px) {
+  html.pl :is(#main, [data-economy]) .eco-stat-grid:has(> :nth-child(7)):not(:has(> :nth-child(9))) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  html.pl :is(#main, [data-economy]) .eco-stat-grid:has(> :nth-child(7)):not(:has(> :nth-child(9))) > :nth-child(4n+1)::before {
+    display: none;
+  }
+
+  html.pl :is(#main, [data-economy]) .eco-stat-grid:has(> :nth-child(9)):not(:has(> :nth-child(11))) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  html.pl :is(#main, [data-economy]) .eco-stat-grid:has(> :nth-child(9)):not(:has(> :nth-child(11))) > :nth-child(5n+1)::before {
+    display: none;
+  }
+}
 @media (max-width: 767px) {
   html.pl {
     --gap: 12px;
