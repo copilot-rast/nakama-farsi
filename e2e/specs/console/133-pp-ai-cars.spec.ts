@@ -98,7 +98,7 @@ test('the car list shows role, model and missions and flags a car without a role
   await expect(row).toContainText('E2E_AI_' + k);
   const loose = el.locator(`[data-pa-open="${LOOSE}"]`).locator('xpath=ancestor::tr');
   await expect(loose.locator('[data-pa-problems]')).toHaveAttribute('data-pa-problems', 'role,model,zones');
-  await page.locator('select[data-pg-path="filter-group"]').selectOption('Traffic');
+  await page.locator('select[data-pg-path="filter-group"]').selectOption('Traffic', { force: true });
   await expect(el.locator(`[data-pa-open="${CAR}"]`)).toHaveCount(0);
   await expect(el.locator(`[data-pa-open="${LOOSE}"]`)).toBeVisible();
 });

@@ -117,6 +117,17 @@ function pqSync() {
     PQ_RENDER[page](root);
     pgMemoOn = false;
   }
+  pqKitify(root);
+  pqKitify(document.querySelector('[data-pp="panel"]'));
+}
+
+function pqKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.pg-switch):not(.pq-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.pq-radio)'), function (el) { el.classList.add('pq-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
 }
 
 function pqSchedule() {

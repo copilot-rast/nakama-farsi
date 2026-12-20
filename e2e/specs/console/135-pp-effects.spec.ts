@@ -77,7 +77,7 @@ test('the effects list flags a doubled effect and the fix saves', async ({ page 
   await expect(el.locator(`[data-pf-open="${CRASH}"]`).locator('xpath=ancestor::tr')).toContainText('روشن');
   const it = await openPage(page, '#/pp/effects-item?id=' + FX, 'effects-item');
   await expect(it.locator('select:has(option[value="VehicleCollision"])').first().locator('option:checked')).toContainText('برخورد گلوله');
-  await it.locator('select:has(option[value="Heavy"])').nth(2).selectOption('Heavy');
+  await it.locator('select:has(option[value="Heavy"])').nth(2).selectOption('Heavy', { force: true });
   await page.locator('[data-pg-save]').click();
   await expect.poll(() => dataOf(FX)[B('Effects')][2][B('Intensity')]).toBe('Heavy');
   expect(dataOf(FX)[B('Effects')][2][B('Prefab')].path).toBe('Assets/E2E/Fx01.prefab');

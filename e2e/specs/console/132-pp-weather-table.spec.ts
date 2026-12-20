@@ -91,7 +91,7 @@ test('the table flags a cell whose shares are not 100% and fixes it in one click
 
 test('a slot can change weather, share and sky colour, and a new weather can be added', async ({ page }) => {
   const el = await openPage(page, '#/pp/environment-table?cell=Spring/Night', 'environment-table');
-  await el.locator('select[data-pg-path="slot-type-1"]').selectOption('Storm');
+  await el.locator('select[data-pg-path="slot-type-1"]').selectOption('Storm', { force: true });
   await el.locator('[data-pe-weight="1"]').fill('40');
   await el.locator('[data-pe-weight="0"]').fill('60');
   await el.locator('[data-pe-slot="0"] summary').click();

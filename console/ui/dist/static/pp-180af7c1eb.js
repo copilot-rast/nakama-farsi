@@ -254,8 +254,18 @@ function tr(key, vars, raw) {
 }
 
 var PQ_API = '/v2/console/base';
-var PQ_INPUT = 'appearance-none block w-full placeholder-secondary-400 dark:placeholder-secondary-500 border-secondary-300 dark:border-secondary-700 border shadow-sm rounded-md bg-white dark:bg-secondary-800 text-secondary-700 dark:text-secondary-200 px-3 py-2 text-sm';
-var PQ_BTN = 'pq-btn inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap rounded-md border text-sm py-1.5 px-3';
+var PQ_INPUT = 'k-input';
+var PQ_BTN = 'pq-btn k-btn k-btn--md';
+var PQ_BTN_VAR = { primary: 'primary', danger: 'danger', ghost: 'secondary', secondary: 'secondary', link: 'ghost', quiet: 'ghost' };
+
+function pqBtnVar(v) {
+  v = v || 'ghost';
+  return ' pq-btn--' + v + ' k-btn--' + (PQ_BTN_VAR[v] || 'secondary');
+}
+
+function pqKit() {
+  return window.NakamaKit || null;
+}
 
 function h(tag, props) {
   var el = document.createElement(tag);
@@ -337,8 +347,8 @@ function qs(params) {
 }
 
 function button(opts) {
-  var b = h('button', { type: opts.type || 'button', class: PQ_BTN + ' pq-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.title, onclick: opts.onclick },
-    h('span', { text: opts.label }));
+  var b = h('button', { type: opts.type || 'button', class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
+    h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
   return b;
 }
@@ -348,13 +358,18 @@ function busy(btn, on) {
   btn.classList.toggle('opacity-60', !!on);
 }
 
+var PQ_TONE = { error: 'bad', success: 'ok', warning: 'warn', primary: 'info', info: 'info', secondary: 'mute' };
+
 function notice(kind, text) {
-  var color = kind === 'error' ? 'error' : kind === 'success' ? 'success' : kind === 'warning' ? 'warning' : 'secondary';
-  return h('div', { class: 'eco-notice eco-notice--' + color + ' flex items-center gap-2 rounded-md px-3 py-2 text-sm', role: kind === 'error' ? 'alert' : 'status' }, h('span', { class: 'flex-1', text: text }));
+  var tone = PQ_TONE[kind] || 'info';
+  if (pqKit()) return pqKit().notice({ tone: tone, text: text });
+  return h('div', { class: 'k-notice k-notice--' + tone, role: kind === 'error' ? 'alert' : 'status' }, h('p', { class: 'k-notice-text', text: text }));
 }
 
 function tag(text, color) {
-  return h('span', { class: 'eco-tag eco-tag--' + (color || 'secondary') + ' inline-flex leading-tight px-2 py-0.5 text-xs rounded-md whitespace-nowrap', text: text });
+  var tone = PQ_TONE[color || 'secondary'] || 'mute';
+  if (pqKit()) return pqKit().tag(text, tone);
+  return h('span', { class: 'k-tag k-tag--' + tone, text: text });
 }
 
 function mono(text) {
@@ -368,7 +383,7 @@ function toast(kind, text) {
     document.body.appendChild(pqToastBox);
   }
   var el = notice(kind, text);
-  el.classList.add('shadow-lg');
+  el.classList.add('pq-toast');
   pqToastBox.appendChild(el);
   setTimeout(function () { el.remove(); }, kind === 'error' ? 6000 : 3000);
 }
@@ -380,15 +395,15 @@ function errorText(err) {
 }
 
 function card(children, cls) {
-  return h('div', { class: 'bg-white dark:bg-secondary-800 rounded-md shadow' + (cls ? ' ' + cls : '') }, children);
+  return h('div', { class: 'k-card pq-card' + (cls ? ' ' + cls : '') }, children);
 }
 
 function field(label, control, hint, extra) {
-  var err = h('p', { class: 'pq-field-error eco-tf-err text-xs text-error-600 dark:text-error-400', hidden: true });
-  var wrap = h('label', { class: 'pq-field eco-tbf block mb-4' + (extra ? ' ' + extra : '') },
-    label ? h('span', { class: 'block font-medium text-sm text-secondary-800 dark:text-secondary-200 eco-tf-label', text: label }) : null,
+  var err = h('p', { class: 'pq-field-error k-field-err', hidden: true });
+  var wrap = h('label', { class: 'pq-field k-field' + (extra ? ' ' + extra : '') },
+    label ? h('span', { class: 'k-field-label', text: label }) : null,
     control,
-    hint ? h('span', { class: 'block text-xs text-secondary-500 dark:text-secondary-400 eco-tf-hint', text: hint }) : null,
+    hint ? h('span', { class: 'k-field-hint', text: hint }) : null,
     err);
   wrap.setError = function (msg) { err.textContent = msg || ''; err.hidden = !msg; };
   if (label && control && control.tagName === 'INPUT' && control.getAttribute('placeholder') === label) wrap.classList.add('eco-tbf-q');
@@ -397,14 +412,14 @@ function field(label, control, hint, extra) {
 
 function input(value, opts) {
   opts = opts || {};
-  var el = h(opts.multiline ? 'textarea' : 'input', { class: PQ_INPUT + (opts.mono ? ' font-mono' : ''), type: opts.multiline ? null : (opts.type || 'text'), dir: opts.ltr ? 'ltr' : 'auto', rows: opts.multiline ? (opts.rows || 3) : null, placeholder: opts.placeholder, name: opts.name, autocomplete: 'off', 'aria-label': opts.label });
+  var el = h(opts.multiline ? 'textarea' : 'input', { class: PQ_INPUT + (opts.multiline ? ' k-textarea' : '') + (opts.mono ? ' k-mono' : ''), type: opts.multiline ? null : (opts.type || 'text'), dir: opts.ltr ? 'ltr' : 'auto', rows: opts.multiline ? (opts.rows || 3) : null, placeholder: opts.placeholder, name: opts.name, autocomplete: 'off', 'aria-label': opts.label });
   el.value = value == null ? '' : value;
   return el;
 }
 
 function select(value, options, opts) {
   opts = opts || {};
-  var el = h('select', { class: PQ_INPUT + ' eco-select', name: opts.name, 'aria-label': opts.label });
+  var el = h('select', { class: PQ_INPUT + ' pq-select', name: opts.name, 'aria-label': opts.label });
   options.forEach(function (o) {
     var opt = h('option', { value: o.value, text: o.label });
     if (String(o.value) === String(value == null ? '' : value)) opt.selected = true;
@@ -415,7 +430,7 @@ function select(value, options, opts) {
 
 function check(checked, label, name) {
   var box = h('input', { type: 'checkbox', role: 'switch', class: 'pq-check', name: name, checked: !!checked });
-  var wrap = h('label', { class: 'pq-checkline flex items-start gap-2 mb-3 cursor-pointer text-sm text-secondary-800 dark:text-secondary-200' }, box, h('span', { text: label }));
+  var wrap = h('label', { class: 'pq-checkline' }, box, h('span', { class: 'k-label', text: label }));
   wrap.input = box;
   return wrap;
 }
@@ -432,89 +447,90 @@ function closePanel() {
   if (pqPanel) { pqPanel.remove(); pqPanel = null; document.removeEventListener('keydown', panelKey); }
 }
 
-function panelKey(e) { if (e.key === 'Escape') closePanel(); }
+function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
 
 function sidePanel(title, body, footer, name) {
   closePanel();
-  var holder = h('div', { class: 'pq-panel-holder' });
-  var panel = h('div', { class: 'pq-panel bg-white dark:bg-secondary-900 shadow-lg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pp-panel': name || '' },
-    h('div', { class: 'pq-panel-head flex items-center justify-between border-b px-6 py-3' },
-      h('h2', { class: 'text-lg font-semibold truncate', text: title }),
-      button({ label: '×', title: t('close'), onclick: closePanel, class: 'pq-close' })),
-    h('div', { class: 'pq-panel-body p-6' }, body),
-    footer ? h('div', { class: 'pq-panel-foot flex gap-2 justify-end bg-secondary-50 dark:bg-secondary-800 p-4' }, footer) : null);
-  holder.appendChild(panel);
+  var panel = h('div', { class: 'pq-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pp-panel': name || '' },
+    h('div', { class: 'k-modal-head' },
+      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
+      pqIconBtn('close', t('close'), closePanel, 'pq-close')),
+    h('div', { class: 'k-modal-body pq-panel-body' }, body),
+    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
+  var holder = h('div', { class: 'k-dialog-holder' }, panel);
   holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  pqPanel = h('div', { 'data-pp': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'pq-shade' }), holder);
+  pqPanel = h('div', { class: 'k-layer', 'data-pp': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(pqPanel);
   document.addEventListener('keydown', panelKey);
+  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
+  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
   return panel;
+}
+
+function pqIconBtn(icon, title, onclick, cls) {
+  if (pqKit()) { var b = pqKit().button({ variant: 'ghost', size: 'sm', icon: icon, title: title, onclick: onclick }); if (cls) b.classList.add(cls); return b; }
+  return h('button', { type: 'button', class: 'k-btn k-btn--ghost k-btn--sm' + (cls ? ' ' + cls : ''), title: title, 'aria-label': title, onclick: onclick, text: '×' });
 }
 
 function confirmBox(text, okLabel) {
   return new Promise(function (resolve) {
     var root;
-    function done(v) { root.remove(); resolve(v); }
-    root = h('div', { 'data-pp': 'confirm', 'data-l10n-skip': '', class: 'pq-confirm', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      h('div', { class: 'pq-confirm-box bg-white dark:bg-secondary-800 rounded-md shadow-lg p-5', role: 'alertdialog', 'aria-modal': 'true' },
-        h('h3', { class: 'font-semibold mb-2', text: t('confirm.title') }),
-        h('p', { class: 'text-sm mb-4', text: text }),
-        h('div', { class: 'flex gap-2 justify-end' },
-          button({ label: t('cancel'), onclick: function () { done(false); } }),
-          button({ label: okLabel || t('yes'), variant: 'danger', data: { 'pp-confirm': 'ok' }, onclick: function () { done(true); } }))));
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); done(false); } }
+    function done(v) { document.removeEventListener('keydown', key, true); root.remove(); resolve(v); }
+    var ok = button({ label: okLabel || t('yes'), variant: 'danger', data: { 'pp-confirm': 'ok' }, onclick: function () { done(true); } });
+    root = h('div', { 'data-pp': 'confirm', 'data-l10n-skip': '', class: 'k-layer pq-confirm', dir: document.documentElement.getAttribute('dir') || 'ltr' },
+      h('div', { class: 'k-scrim' }),
+      h('div', { class: 'k-dialog-holder' },
+        h('div', { class: 'k-dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': t('confirm.title') },
+          h('div', { class: 'k-dialog-body' },
+            h('h2', { class: 'k-dialog-title', text: t('confirm.title') }),
+            h('p', { class: 'k-dialog-text', text: text })),
+          h('div', { class: 'k-dialog-foot' },
+            button({ label: t('cancel'), onclick: function () { done(false); } }),
+            ok))));
     document.body.appendChild(root);
+    document.addEventListener('keydown', key, true);
+    setTimeout(function () { ok.focus(); }, 0);
   });
 }
 
 function pageFrame(page, desc, actions) {
   var content = h('div', { class: 'flex flex-col gap-4' });
-  var el = h('div', { class: 'pq-page flex flex-col flex-1 px-4 md:px-6 pb-6 max-w-[1600px] w-full mx-auto', 'data-pp-page': page },
-    h('div', { class: 'flex flex-col sm:flex-row gap-3 justify-between items-start mb-4' },
-      h('div', {},
-        h('h1', { class: 'text-xl font-semibold', text: t('nav.' + page) }),
-        h('p', { class: 'text-sm text-secondary-500 dark:text-secondary-400 mt-1 max-w-3xl', text: desc })),
-      h('div', { class: 'flex flex-wrap gap-2' }, actions || null)),
+  var el = h('div', { class: 'pq-page', 'data-pp-page': page },
+    h('div', { class: 'k-page-head pq-page-head' },
+      h('div', { class: 'k-page-heading' },
+        h('h1', { class: 'k-page-title', text: t('nav.' + page) }),
+        desc ? h('p', { class: 'k-page-desc', text: desc }) : null),
+      actions ? h('div', { class: 'k-page-actions' }, actions) : null),
     content);
   return { el: el, content: content };
 }
 
 function table(columns, rows, onrow) {
-  var thead = h('thead', {}, h('tr', {}, columns.map(function (c) { return h('th', { class: 'p-2.5 text-start text-sm font-medium', text: c.label }); })));
+  var thead = h('thead', {}, h('tr', {}, columns.map(function (c) { return h('th', { scope: 'col', class: 'k-th', text: c.label }); })));
   var tbody = h('tbody', {});
   rows.forEach(function (row) {
-    var tr = h('tr', { class: 'border-b border-secondary-200 dark:border-secondary-700 hover:bg-secondary-50 dark:hover:bg-secondary-700' + (onrow ? ' cursor-pointer' : ''), 'data-pp-row': row.id || '' });
+    var tr = h('tr', { class: 'k-tr' + (onrow ? ' k-tr--link' : ''), 'data-pp-row': row.id || '' });
     if (onrow) {
       tr.tabIndex = 0;
       tr.addEventListener('click', function (e) { if (!e.target.closest('a,button,input,select,label')) onrow(row.item); });
-      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') onrow(row.item); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === tr) onrow(row.item); });
     }
-    row.cells.forEach(function (cell, i) { tr.appendChild(h('td', { class: 'px-3 py-2 align-middle text-sm', 'data-label': columns[i].label }, cell)); });
+    row.cells.forEach(function (cell, i) { tr.appendChild(h('td', { class: 'k-td' + (i === 0 ? ' k-td-main' : ''), 'data-label': columns[i].label }, cell)); });
     tbody.appendChild(tr);
   });
-  return h('div', { class: 'bg-white dark:bg-secondary-800 shadow rounded-md overflow-x-auto' }, h('table', { class: 'w-full eco-table pq-table' }, thead, tbody));
+  return h('div', { class: 'k-card k-table-card pq-tablecard' }, h('div', { class: 'k-table-wrap' }, h('table', { class: 'k-table pq-table' }, thead, tbody)));
 }
 
 function pager(state, onpage) {
   var total = state.total || 0;
-  var nav = h('nav', { class: 'eco-pager', 'aria-label': t('pager') });
-  if (!total) { nav.hidden = true; return nav; }
+  var last = Math.max(1, Math.ceil(total / state.limit));
+  if (!total || !pqKit()) { var empty = h('nav', { class: 'k-pager', 'aria-label': t('pager') }); empty.hidden = !total; return empty; }
   var from = (state.page - 1) * state.limit + 1;
   var to = Math.min(total, state.page * state.limit);
-  var last = Math.max(1, Math.ceil(total / state.limit));
-  function btn(name, path, label, disabled, go) {
-    var b = h('button', { type: 'button', class: 'eco-pager-btn', title: label, 'aria-label': label, disabled: !!disabled, onclick: go, 'data-page': name });
-    b.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true" data-l10n-icon="mirror">' + path + '</svg>';
-    return b;
-  }
-  nav.appendChild(h('span', { class: 'eco-pager-range tabular-nums', 'data-pp-range': '', text: t('range', { from: from, to: to, total: total }) }));
-  if (last > 1) {
-    nav.appendChild(h('div', { class: 'eco-pager-nav' },
-      btn('first', '<path d="M7 6v12M17 18l-6-6 6-6"/>', t('page.first'), state.page <= 1, function () { onpage(1); }),
-      btn('prev', '<path d="M15 18l-6-6 6-6"/>', t('prev'), state.page <= 1, function () { onpage(state.page - 1); }),
-      h('span', { class: 'eco-pager-page tabular-nums', 'aria-current': 'page', text: t('page.of', { page: state.page, pages: last }) }),
-      btn('next', '<path d="M9 18l6-6-6-6"/>', t('next'), state.page >= last, function () { onpage(state.page + 1); }),
-      btn('last', '<path d="M17 6v12M7 18l6-6-6-6"/>', t('page.last'), state.page >= last, function () { onpage(last); })));
-  }
+  var nav = pqKit().pager({ page: state.page, pages: last, label: t('pager'), range: t('range', { from: from, to: to, total: total }), pageText: t('page.of', { page: state.page, pages: last }), prevLabel: t('prev'), nextLabel: t('next'), onpage: onpage });
+  nav.classList.add('eco-pager');
+  if (last <= 1) { var ctl = nav.querySelector('.k-pager-ctl'); if (ctl) ctl.hidden = true; }
   return nav;
 }
 
@@ -595,8 +611,9 @@ function pqErrText(err) {
 }
 
 function section(title, children, name) {
-  return card(h('div', { class: 'p-4', 'data-pp-section': name || '' },
-    h('h2', { class: 'font-semibold mb-3', text: title }), children));
+  return h('section', { class: 'k-card pq-card', 'data-pp-section': name || '' },
+    h('header', { class: 'k-card-head' }, h('div', { class: 'k-card-heading' }, h('h2', { class: 'k-card-title', text: title }))),
+    h('div', { class: 'k-card-body k-card-pad' }, children));
 }
 
 function numInput(value, name, label) {
@@ -743,18 +760,18 @@ function pgIcon(name, cls) {
 
 function pgBtn(label, opts) {
   opts = opts || {};
-  var b = h('button', { type: 'button', class: PQ_BTN + ' pq-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title || null, onclick: opts.onclick });
+  var b = h('button', { type: 'button', class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title || null, onclick: opts.onclick });
   if (opts.icon) b.appendChild(pgIcon(opts.icon));
-  b.appendChild(h('span', { text: label }));
+  b.appendChild(h('span', { class: 'k-label', text: label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
   return b;
 }
 
 function pgLinkBtn(label, href, opts) {
   opts = opts || {};
-  var a = h('a', { href: href, class: PQ_BTN + ' pq-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : '') });
+  var a = h('a', { href: href, class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : '') });
   if (opts.icon) a.appendChild(pgIcon(opts.icon));
-  a.appendChild(h('span', { text: label }));
+  a.appendChild(h('span', { class: 'k-label', text: label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { a.setAttribute('data-' + k, opts.data[k]); });
   return a;
 }
@@ -1005,7 +1022,7 @@ function pgNumInput(value, onchange, opts) {
 
 function pgSelect(value, options, onchange, opts) {
   opts = opts || {};
-  var el = h('select', { class: PQ_INPUT + ' pg-select', 'aria-label': opts.label || null, disabled: !!opts.disabled, 'data-pg-path': opts.path || null });
+  var el = h('select', { class: 'k-input pg-select', 'aria-label': opts.label || null, disabled: !!opts.disabled, 'data-pg-path': opts.path || null });
   options.forEach(function (o) { el.appendChild(h('option', { value: o[0], text: o[1] })); });
   el.value = value == null ? '' : String(value);
   el.addEventListener('change', function () { onchange(el.value); });
@@ -1637,16 +1654,18 @@ function pgSaveBar(editors, onsaved, extra) {
 function pgDialog(title, body, actions, name) {
   var root;
   function close() { root.remove(); document.removeEventListener('keydown', key); }
-  function key(e) { if (e.key === 'Escape') close(); }
-  var box = h('div', { class: 'pg-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pg-dialog': name || '' },
-    h('div', { class: 'pg-dialog-head' }, h('h2', { text: title }), pgBtn('', { icon: 'x', title: gx('بستن', 'Close'), class: 'pg-icbtn', onclick: function () { close(); } })),
-    h('div', { class: 'pg-dialog-body' }, body),
-    h('div', { class: 'pg-dialog-foot' }, actions(close)));
-  root = h('div', { class: 'pg-dialog-shade', 'data-l10n-skip': '', 'data-pp': 'dialog', dir: document.documentElement.getAttribute('dir') || 'ltr' }, box);
-  root.addEventListener('mousedown', function (e) { if (e.target === root) close(); });
+  function key(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) close(); }
+  var box = h('div', { class: 'pg-dialog k-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pg-dialog': name || '' },
+    h('div', { class: 'k-modal-head' }, h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })), pqIconBtn('close', gx('بستن', 'Close'), function () { close(); }, 'pg-icbtn')),
+    h('div', { class: 'k-modal-body pg-dialog-body' }, body),
+    h('div', { class: 'k-modal-foot pg-dialog-foot' }, actions(close)));
+  var holder = h('div', { class: 'k-dialog-holder' }, box);
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) close(); });
+  root = h('div', { class: 'k-layer', 'data-l10n-skip': '', 'data-pp': 'dialog', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(root);
+  pqKitify(root);
   document.addEventListener('keydown', key);
-  var first = box.querySelector('input,select,textarea,button');
+  var first = box.querySelector('.k-modal-body input:not([type=hidden]), .k-modal-body .k-select-btn, .k-modal-body textarea');
   if (first) first.focus();
   return close;
 }
@@ -2592,7 +2611,8 @@ function pgSyncPage(root) {
   var body = h('div', { class: 'gc-stack' });
   el.appendChild(body);
   pgSyncSkeleton(body);
-  Promise.all([pgSchema(), gapi('GET', '/overview' + qs({ family: fam.key })).catch(function () { return { cars: [] }; })]).then(function (res) {
+  var vehicle = ['car', 'helicopter', 'weapon'].indexOf(fam.key) >= 0;
+  Promise.all([pgSchema(), vehicle ? gapi('GET', '/overview' + qs({ family: fam.key })).catch(function () { return { cars: [] }; }) : Promise.resolve({ cars: [] })]).then(function (res) {
     (res[1].cars || []).forEach(function (c) { pgCarNames[c.id] = c.persianName || c.englishName || c.id; });
     clear(body);
     pgSyncView(body, '', null, res[0]);
@@ -2645,7 +2665,7 @@ function pgPartsPage(root) {
   function skel() {
     clear(listBox);
     listBox.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' }, h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
-      h('div', { class: 'gc-sk-rows gc-sk-rows--table' }, [0, 1, 2, 3, 4, 5, 6, 7].map(function () { return h('span', { class: 'gc-sk gc-sk-input' }); }))));
+      h('div', { class: 'gc-sk-rows gc-sk-rows--table' }, [0, 1, 2, 3, 4, 5, 6, 7].map(function () { return h('div', { class: 'gc-sk-trow' }, h('span', { class: 'gc-sk gc-sk-box' }), h('span', { class: 'gc-sk gc-sk-h1' }), h('span', { class: 'gc-sk gc-sk-line' }), h('span', { class: 'gc-sk gc-sk-line' }), h('span', { class: 'gc-sk gc-sk-pill' })); }))));
   }
   function load() {
     var params = { family: fam.key, q: st.q, car: st.car, section: st.section, slot: st.slot, level: st.level, tag: st.tag, state: st.state, page: st.page, size: st.size };
@@ -2696,6 +2716,10 @@ function pgPartsPage(root) {
       drawBulk();
     }).catch(function (err) { clear(listBox); listBox.appendChild(notice('error', pgCodeText(err))); });
   }
+  secTabs.appendChild(h('span', { class: 'gc-sk gc-sk-seg', 'aria-hidden': 'true' }));
+  filters.appendChild(h('span', { class: 'gc-sk gc-sk-input', 'aria-hidden': 'true' }));
+  filters.appendChild(h('div', { class: 'gc-toolbar-end', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function () { return h('span', { class: 'gc-sk gc-sk-btn' }); })));
+  skel();
   gapi('GET', '/overview' + qs({ family: fam.key })).then(function (ov) { overview = ov; load(); }).catch(function () { load(); });
 }
 
@@ -2829,8 +2853,9 @@ function gcNote(text) { return h('p', { class: 'gc-status gc-status--info gc-not
 function gcFormSkeleton(el) {
   var b = function (cls) { return h('span', { class: 'gc-sk ' + cls }); };
   el.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' }, h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
-    h('div', { class: 'gc-head-row' }, b('gc-sk-h1')), h('div', { class: 'gc-row' }, [0, 1, 2, 3, 4].map(function () { return b('gc-sk-tab'); })),
-    h('div', { class: 'gc-panel gc-wizard' }, h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4, 5].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); })))));
+    h('div', { class: 'gc-head-row' }, b('gc-sk-h1'), b('gc-sk-btn')), h('div', { class: 'gc-row' }, [0, 1, 2, 3, 4].map(function () { return b('gc-sk-tab'); })),
+    h('div', { class: 'gc-panel gc-wizard gc-sk-pad' }, h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); }).concat([h('div', { class: 'gc-f gc-f--wide' }, b('gc-sk-label'), b('gc-sk-area'))]))),
+    h('div', { class: 'gc-row' }, b('gc-sk-btn'), b('gc-sk-btn'))));
 }
 
 function pgNewCarPage(root) {
@@ -3189,10 +3214,21 @@ function pgFoldersEditor(map, path, token) {
   return box;
 }
 
+function pgSettingsSkeleton(el) {
+  var b = function (cls) { return h('span', { class: 'gc-sk ' + cls }); };
+  el.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' },
+    h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
+    h('div', { class: 'gc-head-row' }, b('gc-sk-h1')),
+    h('div', { class: 'gc-spec' },
+      h('div', { class: 'gc-nav' }, [0, 1, 2, 3, 4, 5].map(function () { return b('gc-sk-navi'); })),
+      h('div', { class: 'gc-panel' }, h('div', { class: 'gc-sec' }, b('gc-sk-label'), h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); }))),
+        h('div', { class: 'gc-sec' }, b('gc-sk-label'), h('div', { class: 'gc-grid' }, [0, 1].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); })))))));
+}
+
 function pgSettingsPage(root) {
   var fam = pgFam();
   var el = pgFrame(root, fam.pfx + '-settings');
-  gcFormSkeleton(el);
+  pgSettingsSkeleton(el);
   gapi('GET', '/settings').then(function (res) {
     clear(el);
     var s = JSON.parse(JSON.stringify(res.settings));
@@ -5755,6 +5791,17 @@ function pqSync() {
     PQ_RENDER[page](root);
     pgMemoOn = false;
   }
+  pqKitify(root);
+  pqKitify(document.querySelector('[data-pp="panel"]'));
+}
+
+function pqKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.pg-switch):not(.pq-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.pq-radio)'), function (el) { el.classList.add('pq-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
 }
 
 function pqSchedule() {

@@ -134,7 +134,7 @@ test('the mission page puts its own mode first and a mode change shows in the le
   const el = await openPage(page, '#/pp/story-mission?id=' + MISSION + '&tab=modes', 'story-mission');
   await expect(el.locator('.gc-sec-title').first()).toContainText('دستگیری، نوع همین مأموریت');
   await openPage(page, '#/pp/story-mission?id=' + MISSION, 'story-mission');
-  await page.locator('select[data-pg-path="Mode"]').selectOption('Pursuit');
+  await page.locator('select[data-pg-path="Mode"]').selectOption('Pursuit', { force: true });
   await page.locator('[data-pg-save]').click();
   await expect.poll(() => dataOf(SETTINGS).Mode).toBe('Pursuit');
   expect(dataOf(MISSION).MissionObjects).toEqual([{ keepAtCutscene: 1 }]);

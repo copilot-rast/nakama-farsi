@@ -870,7 +870,8 @@ function pgSyncPage(root) {
   var body = h('div', { class: 'gc-stack' });
   el.appendChild(body);
   pgSyncSkeleton(body);
-  Promise.all([pgSchema(), gapi('GET', '/overview' + qs({ family: fam.key })).catch(function () { return { cars: [] }; })]).then(function (res) {
+  var vehicle = ['car', 'helicopter', 'weapon'].indexOf(fam.key) >= 0;
+  Promise.all([pgSchema(), vehicle ? gapi('GET', '/overview' + qs({ family: fam.key })).catch(function () { return { cars: [] }; }) : Promise.resolve({ cars: [] })]).then(function (res) {
     (res[1].cars || []).forEach(function (c) { pgCarNames[c.id] = c.persianName || c.englishName || c.id; });
     clear(body);
     pgSyncView(body, '', null, res[0]);
@@ -923,7 +924,7 @@ function pgPartsPage(root) {
   function skel() {
     clear(listBox);
     listBox.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' }, h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
-      h('div', { class: 'gc-sk-rows gc-sk-rows--table' }, [0, 1, 2, 3, 4, 5, 6, 7].map(function () { return h('span', { class: 'gc-sk gc-sk-input' }); }))));
+      h('div', { class: 'gc-sk-rows gc-sk-rows--table' }, [0, 1, 2, 3, 4, 5, 6, 7].map(function () { return h('div', { class: 'gc-sk-trow' }, h('span', { class: 'gc-sk gc-sk-box' }), h('span', { class: 'gc-sk gc-sk-h1' }), h('span', { class: 'gc-sk gc-sk-line' }), h('span', { class: 'gc-sk gc-sk-line' }), h('span', { class: 'gc-sk gc-sk-pill' })); }))));
   }
   function load() {
     var params = { family: fam.key, q: st.q, car: st.car, section: st.section, slot: st.slot, level: st.level, tag: st.tag, state: st.state, page: st.page, size: st.size };
@@ -974,6 +975,10 @@ function pgPartsPage(root) {
       drawBulk();
     }).catch(function (err) { clear(listBox); listBox.appendChild(notice('error', pgCodeText(err))); });
   }
+  secTabs.appendChild(h('span', { class: 'gc-sk gc-sk-seg', 'aria-hidden': 'true' }));
+  filters.appendChild(h('span', { class: 'gc-sk gc-sk-input', 'aria-hidden': 'true' }));
+  filters.appendChild(h('div', { class: 'gc-toolbar-end', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map(function () { return h('span', { class: 'gc-sk gc-sk-btn' }); })));
+  skel();
   gapi('GET', '/overview' + qs({ family: fam.key })).then(function (ov) { overview = ov; load(); }).catch(function () { load(); });
 }
 
@@ -1107,8 +1112,9 @@ function gcNote(text) { return h('p', { class: 'gc-status gc-status--info gc-not
 function gcFormSkeleton(el) {
   var b = function (cls) { return h('span', { class: 'gc-sk ' + cls }); };
   el.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' }, h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
-    h('div', { class: 'gc-head-row' }, b('gc-sk-h1')), h('div', { class: 'gc-row' }, [0, 1, 2, 3, 4].map(function () { return b('gc-sk-tab'); })),
-    h('div', { class: 'gc-panel gc-wizard' }, h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4, 5].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); })))));
+    h('div', { class: 'gc-head-row' }, b('gc-sk-h1'), b('gc-sk-btn')), h('div', { class: 'gc-row' }, [0, 1, 2, 3, 4].map(function () { return b('gc-sk-tab'); })),
+    h('div', { class: 'gc-panel gc-wizard gc-sk-pad' }, h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); }).concat([h('div', { class: 'gc-f gc-f--wide' }, b('gc-sk-label'), b('gc-sk-area'))]))),
+    h('div', { class: 'gc-row' }, b('gc-sk-btn'), b('gc-sk-btn'))));
 }
 
 function pgNewCarPage(root) {
@@ -1467,10 +1473,21 @@ function pgFoldersEditor(map, path, token) {
   return box;
 }
 
+function pgSettingsSkeleton(el) {
+  var b = function (cls) { return h('span', { class: 'gc-sk ' + cls }); };
+  el.appendChild(h('div', { class: 'gc-skel pg-skel', 'aria-busy': 'true', role: 'status' },
+    h('span', { class: 'pg-sr', text: gx('در حال بارگذاری', 'Loading') }),
+    h('div', { class: 'gc-head-row' }, b('gc-sk-h1')),
+    h('div', { class: 'gc-spec' },
+      h('div', { class: 'gc-nav' }, [0, 1, 2, 3, 4, 5].map(function () { return b('gc-sk-navi'); })),
+      h('div', { class: 'gc-panel' }, h('div', { class: 'gc-sec' }, b('gc-sk-label'), h('div', { class: 'gc-grid' }, [0, 1, 2, 3, 4].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); }))),
+        h('div', { class: 'gc-sec' }, b('gc-sk-label'), h('div', { class: 'gc-grid' }, [0, 1].map(function () { return h('div', { class: 'gc-f' }, b('gc-sk-label'), b('gc-sk-input')); })))))));
+}
+
 function pgSettingsPage(root) {
   var fam = pgFam();
   var el = pgFrame(root, fam.pfx + '-settings');
-  gcFormSkeleton(el);
+  pgSettingsSkeleton(el);
   gapi('GET', '/settings').then(function (res) {
     clear(el);
     var s = JSON.parse(JSON.stringify(res.settings));

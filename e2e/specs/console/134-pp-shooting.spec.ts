@@ -129,7 +129,7 @@ test('the weapon look and sound tabs edit the linked cards', async ({ page }) =>
   const el = await openPage(page, '#/pp/weapon-item?id=' + GUN + '&tab=look', 'weapon-item');
   await expect.poll(() => el.locator('[data-pg-tab]').evaluateAll((xs) => xs.map((x) => x.getAttribute('data-pg-tab')))).toEqual(['spec', 'look', 'sound', 'upgrades', 'sale', 'sync', 'history']);
   await expect(el.locator(`select[data-pg-path="${B('HitEffectTier')}"] option:checked`)).toContainText('متوسط');
-  await el.locator(`select[data-pg-path="${B('MissEffectTier')}"]`).selectOption('Heavy');
+  await el.locator(`select[data-pg-path="${B('MissEffectTier')}"]`).selectOption('Heavy', { force: true });
   await page.locator('[data-pg-save]').click();
   await expect.poll(() => dataOf(VIS)[B('MissEffectTier')]).toBe('Heavy');
   expect(dataOf(VIS)[B('TargetHitEffect')].path).toBe('Assets/E2E/Hit.prefab');

@@ -120,18 +120,18 @@ function pgIcon(name, cls) {
 
 function pgBtn(label, opts) {
   opts = opts || {};
-  var b = h('button', { type: 'button', class: PQ_BTN + ' pq-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title || null, onclick: opts.onclick });
+  var b = h('button', { type: 'button', class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title || null, onclick: opts.onclick });
   if (opts.icon) b.appendChild(pgIcon(opts.icon));
-  b.appendChild(h('span', { text: label }));
+  b.appendChild(h('span', { class: 'k-label', text: label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
   return b;
 }
 
 function pgLinkBtn(label, href, opts) {
   opts = opts || {};
-  var a = h('a', { href: href, class: PQ_BTN + ' pq-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : '') });
+  var a = h('a', { href: href, class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : '') });
   if (opts.icon) a.appendChild(pgIcon(opts.icon));
-  a.appendChild(h('span', { text: label }));
+  a.appendChild(h('span', { class: 'k-label', text: label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { a.setAttribute('data-' + k, opts.data[k]); });
   return a;
 }
@@ -382,7 +382,7 @@ function pgNumInput(value, onchange, opts) {
 
 function pgSelect(value, options, onchange, opts) {
   opts = opts || {};
-  var el = h('select', { class: PQ_INPUT + ' pg-select', 'aria-label': opts.label || null, disabled: !!opts.disabled, 'data-pg-path': opts.path || null });
+  var el = h('select', { class: 'k-input pg-select', 'aria-label': opts.label || null, disabled: !!opts.disabled, 'data-pg-path': opts.path || null });
   options.forEach(function (o) { el.appendChild(h('option', { value: o[0], text: o[1] })); });
   el.value = value == null ? '' : String(value);
   el.addEventListener('change', function () { onchange(el.value); });
@@ -1014,16 +1014,18 @@ function pgSaveBar(editors, onsaved, extra) {
 function pgDialog(title, body, actions, name) {
   var root;
   function close() { root.remove(); document.removeEventListener('keydown', key); }
-  function key(e) { if (e.key === 'Escape') close(); }
-  var box = h('div', { class: 'pg-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pg-dialog': name || '' },
-    h('div', { class: 'pg-dialog-head' }, h('h2', { text: title }), pgBtn('', { icon: 'x', title: gx('بستن', 'Close'), class: 'pg-icbtn', onclick: function () { close(); } })),
-    h('div', { class: 'pg-dialog-body' }, body),
-    h('div', { class: 'pg-dialog-foot' }, actions(close)));
-  root = h('div', { class: 'pg-dialog-shade', 'data-l10n-skip': '', 'data-pp': 'dialog', dir: document.documentElement.getAttribute('dir') || 'ltr' }, box);
-  root.addEventListener('mousedown', function (e) { if (e.target === root) close(); });
+  function key(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) close(); }
+  var box = h('div', { class: 'pg-dialog k-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pg-dialog': name || '' },
+    h('div', { class: 'k-modal-head' }, h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })), pqIconBtn('close', gx('بستن', 'Close'), function () { close(); }, 'pg-icbtn')),
+    h('div', { class: 'k-modal-body pg-dialog-body' }, body),
+    h('div', { class: 'k-modal-foot pg-dialog-foot' }, actions(close)));
+  var holder = h('div', { class: 'k-dialog-holder' }, box);
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) close(); });
+  root = h('div', { class: 'k-layer', 'data-l10n-skip': '', 'data-pp': 'dialog', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(root);
+  pqKitify(root);
   document.addEventListener('keydown', key);
-  var first = box.querySelector('input,select,textarea,button');
+  var first = box.querySelector('.k-modal-body input:not([type=hidden]), .k-modal-body .k-select-btn, .k-modal-body textarea');
   if (first) first.focus();
   return close;
 }

@@ -203,7 +203,7 @@ test('history restores the value before a change', async ({ page }) => {
 
 test('a new car is made from a template and waits hidden for Unity', async ({ page }) => {
   const el = await openPage(page, '#/pp/garage-new-car', 'garage-new-car');
-  await el.locator('select[aria-label="ماشین الگو"]').selectOption(CAR);
+  await el.locator('select[aria-label="ماشین الگو"]').selectOption(CAR, { force: true });
   await el.locator('[data-pg-new-id]').fill(CAR_B);
   for (let i = 0; i < 4; i++) await el.locator('[data-pg-next]').click();
   await expect(el.locator('.pg-dl')).toContainText(CAR_B);

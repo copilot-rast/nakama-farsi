@@ -85,7 +85,7 @@ test('the dialogue list sits under game assets, shows the mission that plays it,
   await expect(row.locator(`[data-pd-use="${MISSION}"]`)).toHaveText('E2E_Dlg_' + k);
   await expect(row).toContainText('مرحلهٔ گفت‌وگو');
   await expect(el.locator(`[data-pp-row="${SPARE}"]`)).toContainText('در هیچ مأموریتی نیست');
-  await page.locator('select[data-pg-path="filter-state"]').selectOption('unused');
+  await page.locator('select[data-pg-path="filter-state"]').selectOption('unused', { force: true });
   await expect(el.locator(`[data-pp-row="${DLG}"]`)).toHaveCount(0);
   await expect(el.locator(`[data-pp-row="${SPARE}"]`)).toBeVisible();
   await page.keyboard.press('Control+k');
@@ -112,7 +112,7 @@ test('editing, adding and reordering lines saves them and keeps audio and unknow
   await el.locator('[data-pd-text="1"]').fill('موقعیت دقیق؟');
   await el.locator('[data-pd-add]').click();
   await el.locator('[data-pd-text="2"]').fill('شرق روستا ' + k);
-  await el.locator('select[data-pg-path="line-who-2"]').selectOption('Farhad');
+  await el.locator('select[data-pg-path="line-who-2"]').selectOption('Farhad', { force: true });
   await el.locator('[data-pd-line="2"] input').fill('۴');
   await el.locator('[data-pd-line="1"] button[title="بالا"]').click();
   await page.locator('[data-pg-save]').click();
@@ -132,7 +132,7 @@ test('the settings tab shows only what the chosen type uses', async ({ page }) =
   await openPage(page, '#/pp/dialogue-item?id=' + DLG + '&tab=settings', 'dialogue-item');
   await expect(page.locator('input[data-pg-path="time"]')).toBeVisible();
   await expect(page.locator('input[data-pg-path="triggerLocationRef"]')).toHaveCount(0);
-  await page.locator('select[data-pg-path="' + B('Type') + '"]').selectOption('Triggered');
+  await page.locator('select[data-pg-path="' + B('Type') + '"]').selectOption('Triggered', { force: true });
   await expect(page.locator('input[data-pg-path="time"]')).toHaveCount(0);
   await page.locator('input[data-pg-path="triggerLocationRef"]').fill('Trigger_' + k);
   await page.locator('[data-pg-save]').click();

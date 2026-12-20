@@ -208,7 +208,7 @@ test('history restores the value before a change', async ({ page }) => {
 
 test('a new helicopter is made from a template and stays off until Unity sends the model', async ({ page }) => {
   const el = await openPage(page, '#/pp/heli-new', 'heli-new');
-  await el.locator('select[aria-label="هلی‌کوپتر الگو"]').selectOption(HELI);
+  await el.locator('select[aria-label="هلی‌کوپتر الگو"]').selectOption(HELI, { force: true });
   await el.locator('[data-pg-new-id]').fill(HELI_NEW);
   for (let i = 0; i < 4; i++) await el.locator('[data-pg-next]').click();
   await expect(el.locator('.pg-dl')).toContainText(HELI_NEW);

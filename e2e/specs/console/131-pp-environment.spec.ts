@@ -106,7 +106,7 @@ test('the traffic and cutscene tables show density, the mission and problems', a
   await expect(cs.locator(`[data-pp-row="${CUT}"]`)).toContainText('برد');
   await expect(cs.locator(`[data-pp-row="${CUT}"]`)).toContainText('روی صحنهٔ زنده');
   await expect(cs.locator(`[data-pp-row="${SPARE}"] [data-pe-problems="trigger"]`)).toBeVisible();
-  await page.locator('select[data-pg-path="filter-state"]').selectOption('unused');
+  await page.locator('select[data-pg-path="filter-state"]').selectOption('unused', { force: true });
   await expect(cs.locator(`[data-pp-row="${CUT}"]`)).toHaveCount(0);
   await expect(cs.locator(`[data-pp-row="${SPARE}"]`)).toBeVisible();
 });
@@ -132,7 +132,7 @@ test('a cutscene shows its live scene in its own tab and links to the mission', 
   const lv = await openPage(page, '#/pp/environment-item?id=' + CUT + '&tab=live', 'environment-item');
   const focus = lv.locator('select[data-pg-path="focus"]');
   await expect(focus.locator('option:checked')).toContainText('به نوبت');
-  await focus.selectOption('Hostile');
+  await focus.selectOption('Hostile', { force: true });
   await page.locator('[data-pg-save]').click();
   await expect.poll(() => dataOf(LIVE).focus).toBe('Hostile');
   expect(dataOf(LIVE).playerSpeed).toBe(30);

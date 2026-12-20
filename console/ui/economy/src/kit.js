@@ -191,6 +191,65 @@ function kSelect(options, value, onchange, attrs) {
   return wrap;
 }
 
+function kAdoptSelect(native) {
+  if (native.kAdopted) return native.kAdopted;
+  var label = kLabel('');
+  var btn = h('button', { type: 'button', class: 'k-input k-select-btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-label': native.getAttribute('aria-label') || null },
+    label, h('i', { class: 'k-ic k-select-ic', html: kSvg('chevron') }));
+  var wrap = h('span', { class: 'k-select' });
+  if (native.parentNode) native.parentNode.insertBefore(wrap, native);
+  wrap.appendChild(native);
+  wrap.appendChild(btn);
+  native.classList.remove('k-input');
+  native.classList.add('k-select-native');
+  native.tabIndex = -1;
+  native.setAttribute('aria-hidden', 'true');
+  var proto = HTMLSelectElement.prototype;
+  function paint() {
+    var o = native.options[native.selectedIndex];
+    var txt = o ? o.textContent : '';
+    label.textContent = txt;
+    label.classList.toggle('k-fa', kFa(txt));
+    btn.disabled = native.disabled;
+    btn.setAttribute('aria-invalid', native.getAttribute('aria-invalid') || 'false');
+  }
+  ['value', 'selectedIndex'].forEach(function (k) {
+    var d = Object.getOwnPropertyDescriptor(proto, k);
+    Object.defineProperty(native, k, { configurable: true, get: function () { return d.get.call(native); }, set: function (v) { d.set.call(native, v); paint(); } });
+  });
+  function open() {
+    if (btn.disabled) return;
+    kPopSeq += 1;
+    var base = 'k-pop' + kPopSeq;
+    var list = h('div', { class: 'k-list', role: 'listbox', tabindex: '-1', id: base, 'aria-label': native.getAttribute('aria-label') || label.textContent });
+    var opts = Array.prototype.slice.call(native.options);
+    var rows = opts.map(function (o, k) {
+      var row = h('div', { class: 'k-opt', role: 'option', id: base + '-' + k, 'aria-selected': k === native.selectedIndex ? 'true' : 'false', 'aria-disabled': o.disabled ? 'true' : null }, kLabel(o.textContent), h('i', { class: 'k-ic k-opt-check', html: kSvg('check') }));
+      list.appendChild(row);
+      return row;
+    });
+    var pop = kPop(btn, list, { match: true });
+    kRoving(list, rows, function (k) {
+      pop.close(true);
+      if (k === native.selectedIndex || opts[k].disabled) return;
+      native.selectedIndex = k;
+      native.dispatchEvent(new Event('input', { bubbles: true }));
+      native.dispatchEvent(new Event('change', { bubbles: true }));
+    }, Math.max(0, native.selectedIndex));
+    list.focus({ preventScroll: true });
+  }
+  native.addEventListener('change', paint);
+  btn.addEventListener('click', function () { if (btn.getAttribute('aria-expanded') === 'true') { if (kPopOpen) kPopOpen.close(true); } else open(); });
+  btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); open(); } });
+  new MutationObserver(paint).observe(native, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'aria-invalid'] });
+  paint();
+  native.kAdopted = wrap;
+  wrap.input = btn;
+  wrap.select = native;
+  wrap.paint = paint;
+  return wrap;
+}
+
 function kMenu(anchor, items) {
   kPopSeq += 1;
   var base = 'k-pop' + kPopSeq;
@@ -498,7 +557,7 @@ function kModal(o) {
 }
 
 window.NakamaKit = {
-  h: h, icon: kIcon, label: kLabel, button: kButton, input: kInput, textarea: kTextarea, select: kSelect, menu: kMenu, search: kSearch,
+  h: h, icon: kIcon, label: kLabel, button: kButton, input: kInput, textarea: kTextarea, select: kSelect, adoptSelect: kAdoptSelect, menu: kMenu, search: kSearch,
   field: kField, toggle: kSwitch, check: kCheck, seg: kSeg, tag: kTag, notice: kNotice, empty: kEmpty, card: kCard, toolbar: kToolbar,
   kpi: kKpi, table: kTable, pager: kPager, skeleton: kSkeleton, dialog: kDialog, modal: kModal,
   fmtNum: fmtNum, fmtDate: fmtDate, digits: localDigits, text: i18nText, toast: toast
