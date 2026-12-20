@@ -150,4 +150,9 @@ html.pl .ia-filters .ia-ffield .k-select,html.pl .ia-filters .ia-ffield .k-selec
 html.pl .ia-filters .k-select-btn .k-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 @media (max-width:640px){#ins-root .ia-filters{flex-direction:column;align-items:stretch}#ins-root .ia-filters>*{width:100%;max-width:100%}#ins-root .ia-filters .ia-ffield input{min-width:0;width:100%}#ins-root .ia-filters .k-select-btn--chip{width:100%}}
-@media (min-width:641px){#ins-root .ia-filters .ia-range{min-width:15rem}}
+@media (min-width:641px){#ins-root .ia-filters .ia-range{min-width:18rem}}
+#ins-root .ia-filters{align-items:flex-start}
+#ins-root .ia-filters :is(.k-input,.k-select-btn--chip,.k-btn){height:36px;min-height:36px;box-sizing:border-box}
+#ins-root .ia-filters .ia-ffield input.k-input{min-width:12rem}
+#ins-root .ia-filters .ia-checkline{min-height:36px;margin:0}
+#ins-root .ia-split{align-items:start}#ins-root .ia-split>.k-card:first-child [data-ins-funnels]>p{padding:.5rem}

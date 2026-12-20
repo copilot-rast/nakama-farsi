@@ -1188,7 +1188,7 @@ function funnelsPage(root) {
       list.appendChild(h('a', { href: '#/insights/funnels?' + filterQS(q, { funnel: f.id }).slice(1), class: 'ia-navitem rounded-md px-3 py-2 text-sm' + (q.funnel === f.id ? ' ia-navitem--on' : ''), 'data-ins-funnel': f.id, dir: 'auto', text: f.name }));
     });
     var fn = d.items.filter(function (f) { return f.id === q.funnel; })[0];
-    if (!fn) { clear(body).appendChild(card(h('p', { class: 'p-4 text-sm text-secondary-500', text: t('fn.pick') }))); return; }
+    if (!fn) { clear(body).appendChild(emptyNote('funnel', t('fn.pick'))); return; }
     loadingInto(body);
     api('GET', '/insights/funnels/' + fn.id + '/run' + filterQS(q)).then(function (r) {
       clear(body);
