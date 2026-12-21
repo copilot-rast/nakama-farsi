@@ -68,51 +68,62 @@ function soon(minutes) {
   return d.toISOString();
 }
 
+function cupSteps(first) {
+  return [first,
+    { id: 'game', title: t('steps.game'), sub: t('steps.game.sub'), desc: t('steps.game.desc') },
+    { id: 'format', title: t('steps.format'), sub: t('steps.format.sub'), desc: t('steps.format.desc') },
+    { id: 'timing', title: t('steps.timing'), sub: t('steps.timing.sub'), desc: t('steps.timing.desc') },
+    { id: 'entry', title: t('steps.entry'), sub: t('steps.entry.sub'), desc: t('steps.entry.desc') },
+    { id: 'prizes', title: t('steps.prizes'), sub: t('steps.prizes.sub'), desc: t('steps.prizes.desc') }
+  ].map(function (s) { s.body = skelLines(4); return s; });
+}
+
+function fillRules(sp, rules) {
+  ['game', 'format', 'timing', 'entry', 'prizes'].forEach(function (k) { sp.fill(k, rules.parts[k]); });
+}
+
 function cupEditor(c, done) {
   var editing = !!(c && c.id);
   var open = !editing || c.status === 'draft' || c.status === 'upcoming' || c.status === 'signup';
-  var body = h('div', { 'data-cup-form': 'cup' }, skelLines());
   var save = button({ label: editing ? t('save') : t('cu.create'), variant: 'primary', data: { 'cup-action': 'save-cup' }, disabled: true });
-  sidePanel(editing ? t('cu.edit') : t('cu.new'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'cup');
+  var sp = stepPanel(editing ? t('cu.edit') : t('cu.new'), editing ? t('steps.editDesc') : t('steps.newDesc'),
+    cupSteps({ id: 'basics', title: t('steps.basics'), sub: t('steps.basics.sub'), desc: t('steps.basics.desc') }), { name: 'cup', save: save, editing: editing });
+  var form = sp.panel;
+  form.setAttribute('data-cup-form', 'cup');
   Promise.all([loadRefs('cups', true), loadLanguages()]).then(function (res) {
     var refs = res[0];
-    clear(body);
-    var name = translated(t('f.name'), 'name', c && c.name);
-    var desc = translated(t('f.description'), 'description', c && c.description, { multiline: true });
+    var lt = langTabs([{ label: t('f.name'), name: 'name', value: c && c.name }, { label: t('f.description'), name: 'description', value: c && c.description, multiline: true }]);
+    var name = lt.readers[0], desc = lt.readers[1];
     var icon = input(c && c.iconUrl || '', { name: 'iconUrl', ltr: true, placeholder: 'https://' });
     var signupAt = localInput(c ? c.signupAt : soon(0), 'signupAt');
     var startsAt = localInput(c ? c.startsAt : soon(60), 'startsAt');
     var announceAt = localInput(c ? c.announceAt : null, 'announceAt');
     var publish = editing ? null : check(false, t('cu.publish'), 'publish');
     var rules = rulesForm(c ? c.rules : refs.defaults, { locked: !open });
-    var msg = h('div', { 'data-cup-msg': '' });
-    body.appendChild(name);
-    body.appendChild(desc);
-    body.appendChild(field(t('f.icon'), icon));
-    var times = grid(field(t('cu.signupAt'), signupAt, t('cu.hint.signupAt')), field(t('cu.startsAt'), startsAt, t('cu.hint.startsAt')));
-    body.appendChild(times);
-    body.appendChild(field(t('cu.announceAt'), announceAt, t('cu.hint.announceAt')));
-    if (!open) {
-      [signupAt, startsAt, announceAt].forEach(function (x) { x.disabled = true; });
-      body.appendChild(notice('warning', t('cu.lockedRules')));
-      body.appendChild(h('div', { class: 'h-3' }));
-    }
-    if (publish) body.appendChild(publish);
-    rules.el.forEach(function (s) { body.appendChild(s); body.appendChild(h('div', { class: 'h-3' })); });
-    body.appendChild(msg);
+    if (!open) [signupAt, startsAt, announceAt].forEach(function (x) { x.disabled = true; });
+    sp.fill('basics', [
+      !open ? notice('warning', t('cu.lockedRules')) : null,
+      stepGroup(t('steps.identity'), null, [lt.el, grid(field(t('f.icon'), icon))], lt.tabs),
+      stepGroup(t('steps.dates'), t('steps.dates.hint'), [
+        grid(field(t('cu.signupAt'), signupAt, t('cu.hint.signupAt')), field(t('cu.startsAt'), startsAt, t('cu.hint.startsAt'))),
+        grid(field(t('cu.announceAt'), announceAt, t('cu.hint.announceAt'))),
+        publish])
+    ]);
+    fillRules(sp, rules);
     save.disabled = false;
+    sp.ready();
     save.addEventListener('click', function () {
-      clear(msg);
+      clear(sp.msg);
       var payload = { name: name.read(), description: desc.read(), iconUrl: icon.value.trim() };
-      if (!Object.keys(payload.name).length) { msg.appendChild(notice('error', t('cu.needName'))); return; }
+      if (!Object.keys(payload.name).length) { sp.fail(lt.el, t('cu.needName')); return; }
       if (open) {
         var rr = rules.read();
-        if (rr.error) { msg.appendChild(notice('error', rr.error)); return; }
+        if (rr.error) { sp.fail(rr.target, rr.error); return; }
         payload.rules = rr.rules;
         payload.signupAt = signupAt.read();
         payload.startsAt = startsAt.read();
         payload.announceAt = announceAt.read();
-        if (!payload.signupAt || !payload.startsAt) { msg.appendChild(notice('error', t('cu.needTimes'))); return; }
+        if (!payload.signupAt || !payload.startsAt) { sp.fail(signupAt, t('cu.needTimes')); return; }
       }
       if (publish) payload.publish = publish.input.checked;
       busy(save, true);
@@ -120,7 +131,7 @@ function cupEditor(c, done) {
         closePanel();
         toast('success', editing ? t('saved') : t('cu.created'));
         if (done) done(out.cup, out);
-      }, function (err) { busy(save, false); fieldError(msg, err); });
+      }, function (err) { busy(save, false); sp.serverFail(err); });
     });
-  }, function (err) { clear(body).appendChild(notice('error', cuErrText(err))); });
+  }, function (err) { sp.fail(null, cuErrText(err)); });
 }

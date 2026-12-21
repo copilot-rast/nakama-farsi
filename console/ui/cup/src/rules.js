@@ -139,56 +139,48 @@ function rulesForm(src, opts) {
   third.input.addEventListener('change', paintThird);
   paintThird();
   var locked = !!opts.locked;
-  var el = [
-    section(t('ru.s.game'), [
-      field(t('ru.game'), game, t('ru.hint.game')), rated,
-      field(t('ru.gameOptions'), gameOptions, t('ru.hint.gameOptions'))
-    ], 'game'),
-    section(t('ru.s.players'), [
-      grid(field(t('ru.capacity'), capacity, t('ru.hint.capacity')), field(t('ru.minPlayers'), minPlayers, t('ru.hint.minPlayers'))),
-      grid(field(t('ru.underfill'), underfill, t('ru.hint.underfill')), field(t('ru.seeding'), seeding, t('ru.hint.seeding'))),
-      third
-    ], 'players'),
-    section(t('ru.s.bestOf'), [
-      field(t('ru.bestOf'), bestOf, t('ru.hint.bestOf')),
-      group(t('ru.roundBestOf'), roundBestOf, t('ru.hint.roundBestOf'))
-    ], 'bestOf'),
-    section(t('ru.s.timing'), [
-      field(t('ru.mode'), mode), modeHint, windowBox, liveBox,
-      grid(field(t('ru.joinSeconds'), joinSeconds, t('ru.hint.joinSeconds')), field(t('ru.gameMinutes'), gameMinutes, t('ru.hint.gameMinutes'))),
-      grid(field(t('ru.noShow'), noShow, t('ru.hint.noShow')), field(t('ru.unplayed'), unplayed, t('ru.hint.unplayed')))
-    ], 'timing'),
-    section(t('ru.s.draw'), [field(t('ru.drawRule'), drawRule), replayBox, gameDecides], 'draw'),
-    section(t('ru.s.entry'), [
-      grid(field(t('ru.feeCurrency'), feeCur, t('ru.hint.fee')), field(t('ru.feeAmount'), feeAmount)),
-      field(t('ru.withdrawRefund'), refund, t('ru.hint.withdrawRefund')),
-      grid(field(t('ru.minTrophies'), minTrophies, t('hint.zero')), field(t('ru.maxTrophies'), maxTrophies, t('hint.zero'))),
-      group(t('ru.leagues'), leagues, t('ru.hint.leagues')),
-      group(t('ru.tagIds'), tagIds), field(t('ru.tagsMode'), tagsMode),
-      group(t('ru.excludeTagIds'), excludeTagIds)
-    ], 'entry'),
-    section(t('ru.s.prizes'), [
-      grid(field(t('pl.champion'), pChampion), field(t('pl.runnerUp'), pRunner)),
-      semiPrize, thirdPrizes,
-      group(t('ru.reached'), reached, t('ru.hint.reached')),
-      h('h3', { class: 'font-medium text-sm mt-2 mb-2', text: t('ru.pool') }),
-      h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('ru.hint.pool') }),
-      grid(field(t('ru.poolPercent'), poolPercent), field(t('ru.poolBase'), poolBase)),
-      grid3(field(t('pl.champion'), shChampion), field(t('pl.runnerUp'), shRunner), field(t('pl.semi'), shSemi)),
-      grid(field(t('pl.third'), shThird), field(t('pl.fourth'), shFourth))
-    ], 'prizes')
-  ];
+  var parts = {
+    game: [
+      stepGroup(t('ru.s.game'), null, [grid(field(t('ru.game'), game, t('ru.hint.game')), field(t('ru.gameOptions'), gameOptions, t('ru.hint.gameOptions'))), rated]),
+      stepGroup(t('ru.s.players'), null, [
+        grid(field(t('ru.capacity'), capacity, t('ru.hint.capacity')), field(t('ru.minPlayers'), minPlayers, t('ru.hint.minPlayers'))),
+        grid(field(t('ru.underfill'), underfill, t('ru.hint.underfill')), field(t('ru.seeding'), seeding, t('ru.hint.seeding'))),
+        third])
+    ],
+    format: [
+      stepGroup(t('ru.s.bestOf'), null, [grid(field(t('ru.bestOf'), bestOf, t('ru.hint.bestOf'))), group(t('ru.roundBestOf'), roundBestOf, t('ru.hint.roundBestOf'))]),
+      stepGroup(t('ru.s.draw'), null, [grid(field(t('ru.drawRule'), drawRule)), replayBox, gameDecides])
+    ],
+    timing: [
+      stepGroup(t('ru.s.timing'), null, [grid(field(t('ru.mode'), mode)), modeHint, windowBox, liveBox,
+        grid(field(t('ru.joinSeconds'), joinSeconds, t('ru.hint.joinSeconds')), field(t('ru.gameMinutes'), gameMinutes, t('ru.hint.gameMinutes')))]),
+      stepGroup(t('steps.absent'), t('steps.absent.hint'), [grid(field(t('ru.noShow'), noShow, t('ru.hint.noShow')), field(t('ru.unplayed'), unplayed, t('ru.hint.unplayed')))])
+    ],
+    entry: [
+      stepGroup(t('steps.fee'), null, [grid(field(t('ru.feeCurrency'), feeCur, t('ru.hint.fee')), field(t('ru.feeAmount'), feeAmount)), grid(field(t('ru.withdrawRefund'), refund, t('ru.hint.withdrawRefund')))]),
+      stepGroup(t('steps.who'), null, [grid(field(t('ru.minTrophies'), minTrophies, t('hint.zero')), field(t('ru.maxTrophies'), maxTrophies, t('hint.zero'))), group(t('ru.leagues'), leagues, t('ru.hint.leagues'))]),
+      stepGroup(t('steps.tags'), null, [group(t('ru.tagIds'), tagIds), grid(field(t('ru.tagsMode'), tagsMode)), group(t('ru.excludeTagIds'), excludeTagIds)])
+    ],
+    prizes: [
+      stepGroup(t('steps.ranks'), null, [grid(field(t('pl.champion'), pChampion), field(t('pl.runnerUp'), pRunner)), grid(semiPrize), thirdPrizes]),
+      stepGroup(t('ru.reached'), t('ru.hint.reached'), [reached]),
+      stepGroup(t('ru.pool'), t('ru.hint.pool'), [
+        grid(field(t('ru.poolPercent'), poolPercent), field(t('ru.poolBase'), poolBase)),
+        h('div', { class: 'k-steps-shares' }, field(t('pl.champion'), shChampion), field(t('pl.runnerUp'), shRunner), field(t('pl.semi'), shSemi), field(t('pl.third'), shThird), field(t('pl.fourth'), shFourth))])
+    ]
+  };
+  var el = [].concat(parts.game, parts.format, parts.timing, parts.entry, parts.prizes);
   if (locked) el.forEach(function (s) { Array.prototype.forEach.call(s.querySelectorAll('input,select,textarea,button'), function (x) { x.disabled = true; }); });
   function read() {
     for (var i = 0; i < nums.length; i++) {
       var n = numberValue(nums[i].el);
-      if (n === null || isNaN(n)) return { error: t('ru.badNumber', { field: nums[i].label }) };
+      if (n === null || isNaN(n)) return { error: t('ru.badNumber', { field: nums[i].label }), target: nums[i].el };
     }
     var go = gameOptions.read();
-    if (go === undefined) return { error: t('ru.badJson') };
+    if (go === undefined) return { error: t('ru.badJson'), target: gameOptions };
     var rb = roundBestOf.read();
     var rc = reached.read();
-    for (var j = 0; j < rc.length; j++) if (!rc[j].round || !rc[j].prizeKey) return { error: t('ru.badReached') };
+    for (var j = 0; j < rc.length; j++) if (!rc[j].round || !rc[j].prizeKey) return { error: t('ru.badReached'), target: reached };
     var out = JSON.parse(JSON.stringify(src || {}));
     out.game = game.value;
     out.rated = rated.input.checked;
@@ -209,7 +201,7 @@ function rulesForm(src, opts) {
       reached: rc, pool: { percent: numberValue(poolPercent), base: numberValue(poolBase), shares: { champion: numberValue(shChampion), runnerUp: numberValue(shRunner), semi: numberValue(shSemi), third: numberValue(shThird), fourth: numberValue(shFourth) } } };
     return { rules: out };
   }
-  return { el: el, read: read };
+  return { el: el, parts: parts, read: read };
 }
 
 function rulesSummary(r) {

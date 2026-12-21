@@ -455,3 +455,172 @@ function skelPage(page) {
     h('div', { class: 'k-page-head' }, h('div', { class: 'k-page-heading flex flex-col gap-2' }, cuBar('10rem', '20px'), cuBar('22rem', '12px'))),
     /settings$/.test(page) ? skelForm() : skelTable());
 }
+
+function stepGroup(title, hint, children, aside) {
+  return h('div', { class: 'k-steps-group', role: 'group', 'aria-label': title },
+    title ? h('div', { class: 'k-steps-group-head' }, h('div', { class: 'k-steps-group-heading' }, h('h4', { class: 'k-steps-group-title', text: title }), hint ? h('p', { class: 'k-steps-group-hint', text: hint }) : null), aside || null) : null,
+    h('div', { class: 'k-steps-group-body' }, children));
+}
+
+function stepPanel(title, desc, steps, opts) {
+  closePanel();
+  opts = opts || {};
+  var kit = cuKit();
+  var cur = 0;
+  var seen = {};
+  var bad = {};
+  var msg = h('div', { class: 'k-steps-msg', 'data-cup-msg': '' });
+  var rail = h('ol', { class: 'k-steps-list' });
+  var pages = [];
+  var marks = [];
+  steps.forEach(function (s, i) {
+    var dot = h('span', { class: 'k-step-dot', 'aria-hidden': 'true' });
+    var btn = h('button', { type: 'button', class: 'k-step', 'data-step': s.id, onclick: function () { go(i); } },
+      dot,
+      h('span', { class: 'k-step-text' }, h('span', { class: 'k-step-title', text: s.title }), s.sub ? h('span', { class: 'k-step-sub', text: s.sub }) : null));
+    marks.push({ btn: btn, dot: dot });
+    rail.appendChild(h('li', { class: 'k-steps-item' }, btn));
+    var alert = h('div', { class: 'k-steps-alert' });
+    var page = h('section', { class: 'k-steps-page', 'data-step-page': s.id, 'data-cup-section': s.id, hidden: true, 'aria-labelledby': 'k-step-h-' + s.id },
+      h('header', { class: 'k-steps-page-head' },
+        h('p', { class: 'k-steps-count', text: t('steps.count', { n: i + 1, m: steps.length }) }),
+        h('h3', { class: 'k-steps-page-title', id: 'k-step-h-' + s.id, text: s.title }),
+        s.desc ? h('p', { class: 'k-steps-page-desc', text: s.desc }) : null),
+      alert,
+      h('div', { class: 'k-steps-page-body' }, s.body));
+    page.alert = alert;
+    page.body = page.lastChild;
+    pages.push(page);
+  });
+  var pane = h('div', { class: 'k-steps-pane' }, pages);
+  var prev = button({ label: t('prev'), data: { 'cup-step': 'prev' }, onclick: function () { go(cur - 1); } });
+  var next = button({ label: t('next'), variant: 'primary', data: { 'cup-step': 'next' }, onclick: function () { go(cur + 1); } });
+  var save = opts.save;
+  var footStart = h('div', { class: 'k-modal-foot-start' }, opts.extra || []);
+  var panel = h('div', { class: 'cu-panel k-modal k-modal--steps', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-cup-panel': opts.name || '' },
+    h('div', { class: 'k-modal-head' },
+      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title }), desc ? h('p', { class: 'k-modal-desc', text: desc }) : null),
+      cuIconBtn('close', t('close'), closePanel, 'cu-close')),
+    h('div', { class: 'k-steps' }, h('nav', { class: 'k-steps-rail', 'aria-label': t('steps.nav') }, rail), pane),
+    h('div', { class: 'k-modal-foot' }, footStart, button({ label: t('cancel'), onclick: closePanel }), prev, next, save));
+  function paint() {
+    marks.forEach(function (m, i) {
+      var state = i === cur ? 'current' : bad[i] ? 'error' : seen[i] ? 'done' : 'todo';
+      m.btn.setAttribute('data-state', state);
+      if (i === cur) { m.btn.setAttribute('aria-current', 'step'); if (m.btn.isConnected) m.btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else m.btn.removeAttribute('aria-current');
+      clear(m.dot);
+      if (state === 'done' && kit) m.dot.appendChild(kit.icon('check'));
+      else if (state === 'error') m.dot.textContent = '!';
+      else m.dot.textContent = fmtNum(i + 1);
+    });
+    var last = cur === steps.length - 1;
+    prev.hidden = cur === 0;
+    next.hidden = last;
+    if (save) save.hidden = !opts.editing && !last;
+  }
+  function go(i, keep) {
+    if (i < 0 || i >= steps.length) return;
+    seen[cur] = true;
+    pages[cur].hidden = true;
+    cur = i;
+    pages[cur].hidden = false;
+    if (!keep) { delete bad[cur]; clear(msg); }
+    pages[cur].alert.appendChild(msg);
+    pane.scrollTop = 0;
+    paint();
+    if (!keep) {
+      var first = pages[cur].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+    }
+  }
+  function stepOf(target) {
+    var el = typeof target === 'string' ? panel.querySelector('[name="' + target + '"]') : target;
+    if (!el) return { i: -1, el: null };
+    var page = el.closest('[data-step-page]');
+    return { i: pages.indexOf(page), el: el };
+  }
+  function fail(target, text) {
+    var at = stepOf(target);
+    if (at.i >= 0) { bad[at.i] = true; go(at.i, true); }
+    clear(msg).appendChild(notice('error', text));
+    paint();
+    var focus = at.el && (at.el.matches('input,textarea,select') ? at.el : at.el.querySelector('input,textarea,.k-select-btn'));
+    if (focus) {
+      var sel = focus.tagName === 'SELECT' && focus.nextElementSibling && focus.nextElementSibling.classList.contains('k-select-btn') ? focus.nextElementSibling : focus;
+      setTimeout(function () { sel.focus({ preventScroll: false }); }, 0);
+    }
+  }
+  function fill(id, nodes) {
+    var page = pages[steps.findIndex(function (s) { return s.id === id; })];
+    clear(page.body);
+    (Array.isArray(nodes) ? nodes : [nodes]).forEach(function (n) { if (n) page.body.appendChild(n); });
+  }
+  function ready() {
+    var f = pages[cur].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+    if (f) f.focus({ preventScroll: true });
+  }
+  function serverFail(err) {
+    fail(err && err.field ? err.field : null, cuErrText(err));
+  }
+  var holder = h('div', { class: 'k-dialog-holder' }, panel);
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
+  cuPanel = h('div', { class: 'k-layer', 'data-cup': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
+  document.body.appendChild(cuPanel);
+  document.addEventListener('keydown', panelKey);
+  pages[0].hidden = false;
+  pages[0].alert.appendChild(msg);
+  paint();
+  var first = pages[0].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+  return { panel: panel, go: go, fail: fail, serverFail: serverFail, msg: msg, fill: fill, ready: ready };
+}
+
+function langTabs(items) {
+  var langs = cuLanguages || [];
+  var inputs = items.map(function () { return {}; });
+  var tabs = h('div', { class: 'k-steps-langs', role: 'tablist', 'aria-label': t('steps.langs') });
+  var panes = h('div', { class: 'k-steps-lang-panes' });
+  var btns = [];
+  function mark() {
+    langs.forEach(function (l, li) {
+      var filled = items.some(function (it, ii) { return inputs[ii][l.code].value.trim(); });
+      btns[li].setAttribute('data-filled', filled ? '1' : '0');
+    });
+  }
+  function show(li) {
+    btns.forEach(function (b, i) { b.setAttribute('aria-selected', i === li ? 'true' : 'false'); b.tabIndex = i === li ? 0 : -1; });
+    Array.prototype.forEach.call(panes.children, function (p, i) { p.hidden = i !== li; });
+  }
+  langs.forEach(function (l, li) {
+    var pane = h('div', { class: 'k-steps-lang', role: 'tabpanel', 'data-lang': l.code, 'aria-label': l.name });
+    items.forEach(function (it, ii) {
+      var el = input(it.value && it.value[l.code] || '', { name: it.name + '-' + l.code, multiline: it.multiline, rows: 3 });
+      el.setAttribute('dir', l.direction === 'rtl' ? 'rtl' : 'ltr');
+      el.addEventListener('input', mark);
+      inputs[ii][l.code] = el;
+      pane.appendChild(field(it.label, el, it.hint));
+    });
+    panes.appendChild(pane);
+    var b = h('button', { type: 'button', class: 'k-steps-lang-tab', role: 'tab', 'data-lang-tab': l.code, onclick: function () { show(li); } }, h('span', { text: l.name }), h('span', { class: 'k-steps-lang-dot', 'aria-hidden': 'true' }));
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+      if (document.documentElement.getAttribute('dir') !== 'rtl') d = -d;
+      if (!d) return;
+      e.preventDefault();
+      var n = (li + d + langs.length) % langs.length;
+      show(n);
+      btns[n].focus();
+    });
+    btns.push(b);
+    tabs.appendChild(b);
+  });
+  show(0);
+  mark();
+  return {
+    tabs: tabs,
+    el: panes,
+    readers: items.map(function (it, ii) {
+      return { read: function () { var out = {}; Object.keys(inputs[ii]).forEach(function (k) { var v = inputs[ii][k].value.trim(); if (v) out[k] = v; }); return out; } };
+    })
+  };
+}

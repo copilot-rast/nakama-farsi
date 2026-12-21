@@ -57,6 +57,19 @@ var CU_TEXT = {
     'cu.payouts': 'جایزه‌ها', 'cu.kind': 'برای', 'cu.amounts': 'مبلغ از صندوق', 'cu.retry': 'تلاش دوباره برای جایزه‌های ناموفق', 'cu.retried': '{n} جایزه دوباره در صف رفت',
     'tp.new': 'قالب تازه', 'tp.edit': 'ویرایش قالب', 'tp.empty': 'هنوز قالب تکراری ندارید.', 'tp.schedule': 'زمان‌بندی (CRON)', 'tp.nextStart': 'شروع بعدی', 'tp.openCups': 'تورنمنت باز', 'tp.manual': 'دستی',
     'tp.active': 'فعال باشد و تورنمنت‌ها را خودش بسازد', 'tp.signupMinutes': 'ثبت‌نام (دقیقه)', 'tp.announceMinutes': 'نمایش زودتر (دقیقه)',
+    'steps.count': 'مرحلهٔ {n} از {m}', 'steps.nav': 'مرحله‌ها', 'steps.langs': 'زبان متن',
+    'steps.newDesc': 'تورنمنت را در شش مرحله بسازید. هر وقت خواستید از فهرست کنار به مرحلهٔ دیگری بروید.', 'steps.editDesc': 'هر مرحله را باز کنید و تغییر دهید. ذخیره در همهٔ مرحله‌ها هست.',
+    'steps.basics': 'نام و زمان‌ها', 'steps.basics.sub': 'نام، توضیح، تاریخ‌ها', 'steps.basics.desc': 'بازیکن‌ها این نام و توضیح را در بازی می‌بینند. زمان ثبت‌نام و شروع را هم همین‌جا بگذارید.',
+    'steps.identity': 'معرفی', 'steps.dates': 'تقویم', 'steps.dates.hint': 'ترتیب زمان‌ها: نمایش، ثبت‌نام، شروع.',
+    'steps.game': 'بازی و بازیکن‌ها', 'steps.game.sub': 'بازی، ظرفیت، چیدمان', 'steps.game.desc': 'مسابقه‌ها در کدام بازی انجام شود و چند نفر در جدول باشند.',
+    'steps.format': 'قالب مسابقه', 'steps.format.sub': 'تعداد بازی، مساوی', 'steps.format.desc': 'هر مسابقه چند بازی دارد و اگر بازی مساوی شد چه شود.',
+    'steps.timing': 'زمان‌بندی بازی‌ها', 'steps.timing.sub': 'پنجره یا زنده، غیبت', 'steps.timing.desc': 'بازیکن‌ها چقدر وقت دارند بازی کنند و اگر نیامدند چه شود.',
+    'steps.absent': 'غیبت', 'steps.absent.hint': 'وقتی یک یا هر دو بازیکن بازی نکنند.',
+    'steps.entry': 'شرط ورود', 'steps.entry.sub': 'ورودیه، جام، تگ‌ها', 'steps.entry.desc': 'چه کسی می‌تواند ثبت‌نام کند و چقدر می‌پردازد.',
+    'steps.fee': 'ورودیه', 'steps.who': 'جام و لیگ', 'steps.tags': 'تگ‌های بازیکن',
+    'steps.prizes': 'جایزه‌ها', 'steps.prizes.sub': 'رتبه‌ها، دورها، صندوق', 'steps.prizes.desc': 'به برنده‌ها و کسانی که تا دور مشخصی بالا می‌آیند چه می‌رسد.',
+    'steps.ranks': 'رتبه‌های آخر',
+    'steps.repeat': 'قالب و تکرار', 'steps.repeat.sub': 'کلید، نام، زمان‌بندی', 'steps.repeat.desc': 'هر بار که زمان‌بندی برسد، تورنمنت تازه‌ای با همین قانون‌ها ساخته می‌شود.', 'steps.when': 'زمان تکرار',
     'tp.hint': 'در هر زمان زمان‌بندی، تورنمنت تازه‌ای با همین قانون‌ها ساخته می‌شود. ثبت‌نام آن چند دقیقه پیش از شروع باز می‌شود.',
     'tp.hint.schedule': 'پنج بخش: دقیقه ساعت روز ماه روز‌هفته، به وقت سرور. مثال: 0 18 * * 5 یعنی هر جمعه ساعت ۱۸.', 'tp.hint.signup': 'چند دقیقه پیش از شروع ثبت‌نام باز شود.',
     'tp.hint.announce': 'چند دقیقه پیش از ثبت‌نام در فهرست دیده شود.', 'tp.runNow': 'ساختن یکی همین حالا', 'tp.runConfirm': 'یک تورنمنت از این قالب همین حالا ساخته شود؟',
@@ -206,6 +219,19 @@ var CU_TEXT = {
     'cu.payouts': 'Prizes', 'cu.kind': 'For', 'cu.amounts': 'From the pool', 'cu.retry': 'Retry failed prizes', 'cu.retried': '{n} prizes queued again',
     'tp.new': 'New template', 'tp.edit': 'Edit template', 'tp.empty': 'No recurring templates yet.', 'tp.schedule': 'Schedule (CRON)', 'tp.nextStart': 'Next start', 'tp.openCups': 'Open tournaments', 'tp.manual': 'Manual',
     'tp.active': 'Active, creates tournaments by itself', 'tp.signupMinutes': 'Sign-up (minutes)', 'tp.announceMinutes': 'Show earlier (minutes)',
+    'steps.count': 'Step {n} of {m}', 'steps.nav': 'Steps', 'steps.langs': 'Text language',
+    'steps.newDesc': 'Build the tournament in six steps. Jump to any step from the list at the side.', 'steps.editDesc': 'Open any step and change it. Save works on every step.',
+    'steps.basics': 'Name and dates', 'steps.basics.sub': 'Name, description, dates', 'steps.basics.desc': 'Players see this name and description in the game. Set the sign-up and start times here too.',
+    'steps.identity': 'About', 'steps.dates': 'Calendar', 'steps.dates.hint': 'Order: shown, sign-up, start.',
+    'steps.game': 'Game and players', 'steps.game.sub': 'Game, capacity, seeding', 'steps.game.desc': 'Which game the matches use and how many players fit the bracket.',
+    'steps.format': 'Match format', 'steps.format.sub': 'Games per match, draws', 'steps.format.desc': 'How many games each match has and what happens on a draw.',
+    'steps.timing': 'Game timing', 'steps.timing.sub': 'Window or live, no-shows', 'steps.timing.desc': 'How long players have to play and what happens if they do not show up.',
+    'steps.absent': 'No-shows', 'steps.absent.hint': 'When one or both players do not play.',
+    'steps.entry': 'Entry rules', 'steps.entry.sub': 'Fee, trophies, tags', 'steps.entry.desc': 'Who can sign up and what it costs.',
+    'steps.fee': 'Entry fee', 'steps.who': 'Trophies and leagues', 'steps.tags': 'Player tags',
+    'steps.prizes': 'Prizes', 'steps.prizes.sub': 'Places, rounds, pool', 'steps.prizes.desc': 'What winners and players who reach a given round receive.',
+    'steps.ranks': 'Final places',
+    'steps.repeat': 'Template and schedule', 'steps.repeat.sub': 'Key, name, schedule', 'steps.repeat.desc': 'Each time the schedule fires, a new tournament with these rules is created.', 'steps.when': 'Repeat time',
     'tp.hint': 'At each scheduled time a new tournament with these rules is created. Its sign-up opens some minutes before the start.',
     'tp.hint.schedule': 'Five parts: minute hour day month weekday, server time. Example: 0 18 * * 5 means every Friday at 18:00.', 'tp.hint.signup': 'How many minutes before the start sign-up opens.',
     'tp.hint.announce': 'How many minutes before sign-up it shows in the list.', 'tp.runNow': 'Create one now', 'tp.runConfirm': 'Create a tournament from this template now?',
@@ -805,6 +831,175 @@ function skelPage(page) {
     /settings$/.test(page) ? skelForm() : skelTable());
 }
 
+function stepGroup(title, hint, children, aside) {
+  return h('div', { class: 'k-steps-group', role: 'group', 'aria-label': title },
+    title ? h('div', { class: 'k-steps-group-head' }, h('div', { class: 'k-steps-group-heading' }, h('h4', { class: 'k-steps-group-title', text: title }), hint ? h('p', { class: 'k-steps-group-hint', text: hint }) : null), aside || null) : null,
+    h('div', { class: 'k-steps-group-body' }, children));
+}
+
+function stepPanel(title, desc, steps, opts) {
+  closePanel();
+  opts = opts || {};
+  var kit = cuKit();
+  var cur = 0;
+  var seen = {};
+  var bad = {};
+  var msg = h('div', { class: 'k-steps-msg', 'data-cup-msg': '' });
+  var rail = h('ol', { class: 'k-steps-list' });
+  var pages = [];
+  var marks = [];
+  steps.forEach(function (s, i) {
+    var dot = h('span', { class: 'k-step-dot', 'aria-hidden': 'true' });
+    var btn = h('button', { type: 'button', class: 'k-step', 'data-step': s.id, onclick: function () { go(i); } },
+      dot,
+      h('span', { class: 'k-step-text' }, h('span', { class: 'k-step-title', text: s.title }), s.sub ? h('span', { class: 'k-step-sub', text: s.sub }) : null));
+    marks.push({ btn: btn, dot: dot });
+    rail.appendChild(h('li', { class: 'k-steps-item' }, btn));
+    var alert = h('div', { class: 'k-steps-alert' });
+    var page = h('section', { class: 'k-steps-page', 'data-step-page': s.id, 'data-cup-section': s.id, hidden: true, 'aria-labelledby': 'k-step-h-' + s.id },
+      h('header', { class: 'k-steps-page-head' },
+        h('p', { class: 'k-steps-count', text: t('steps.count', { n: i + 1, m: steps.length }) }),
+        h('h3', { class: 'k-steps-page-title', id: 'k-step-h-' + s.id, text: s.title }),
+        s.desc ? h('p', { class: 'k-steps-page-desc', text: s.desc }) : null),
+      alert,
+      h('div', { class: 'k-steps-page-body' }, s.body));
+    page.alert = alert;
+    page.body = page.lastChild;
+    pages.push(page);
+  });
+  var pane = h('div', { class: 'k-steps-pane' }, pages);
+  var prev = button({ label: t('prev'), data: { 'cup-step': 'prev' }, onclick: function () { go(cur - 1); } });
+  var next = button({ label: t('next'), variant: 'primary', data: { 'cup-step': 'next' }, onclick: function () { go(cur + 1); } });
+  var save = opts.save;
+  var footStart = h('div', { class: 'k-modal-foot-start' }, opts.extra || []);
+  var panel = h('div', { class: 'cu-panel k-modal k-modal--steps', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-cup-panel': opts.name || '' },
+    h('div', { class: 'k-modal-head' },
+      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title }), desc ? h('p', { class: 'k-modal-desc', text: desc }) : null),
+      cuIconBtn('close', t('close'), closePanel, 'cu-close')),
+    h('div', { class: 'k-steps' }, h('nav', { class: 'k-steps-rail', 'aria-label': t('steps.nav') }, rail), pane),
+    h('div', { class: 'k-modal-foot' }, footStart, button({ label: t('cancel'), onclick: closePanel }), prev, next, save));
+  function paint() {
+    marks.forEach(function (m, i) {
+      var state = i === cur ? 'current' : bad[i] ? 'error' : seen[i] ? 'done' : 'todo';
+      m.btn.setAttribute('data-state', state);
+      if (i === cur) { m.btn.setAttribute('aria-current', 'step'); if (m.btn.isConnected) m.btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else m.btn.removeAttribute('aria-current');
+      clear(m.dot);
+      if (state === 'done' && kit) m.dot.appendChild(kit.icon('check'));
+      else if (state === 'error') m.dot.textContent = '!';
+      else m.dot.textContent = fmtNum(i + 1);
+    });
+    var last = cur === steps.length - 1;
+    prev.hidden = cur === 0;
+    next.hidden = last;
+    if (save) save.hidden = !opts.editing && !last;
+  }
+  function go(i, keep) {
+    if (i < 0 || i >= steps.length) return;
+    seen[cur] = true;
+    pages[cur].hidden = true;
+    cur = i;
+    pages[cur].hidden = false;
+    if (!keep) { delete bad[cur]; clear(msg); }
+    pages[cur].alert.appendChild(msg);
+    pane.scrollTop = 0;
+    paint();
+    if (!keep) {
+      var first = pages[cur].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+    }
+  }
+  function stepOf(target) {
+    var el = typeof target === 'string' ? panel.querySelector('[name="' + target + '"]') : target;
+    if (!el) return { i: -1, el: null };
+    var page = el.closest('[data-step-page]');
+    return { i: pages.indexOf(page), el: el };
+  }
+  function fail(target, text) {
+    var at = stepOf(target);
+    if (at.i >= 0) { bad[at.i] = true; go(at.i, true); }
+    clear(msg).appendChild(notice('error', text));
+    paint();
+    var focus = at.el && (at.el.matches('input,textarea,select') ? at.el : at.el.querySelector('input,textarea,.k-select-btn'));
+    if (focus) {
+      var sel = focus.tagName === 'SELECT' && focus.nextElementSibling && focus.nextElementSibling.classList.contains('k-select-btn') ? focus.nextElementSibling : focus;
+      setTimeout(function () { sel.focus({ preventScroll: false }); }, 0);
+    }
+  }
+  function fill(id, nodes) {
+    var page = pages[steps.findIndex(function (s) { return s.id === id; })];
+    clear(page.body);
+    (Array.isArray(nodes) ? nodes : [nodes]).forEach(function (n) { if (n) page.body.appendChild(n); });
+  }
+  function ready() {
+    var f = pages[cur].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+    if (f) f.focus({ preventScroll: true });
+  }
+  function serverFail(err) {
+    fail(err && err.field ? err.field : null, cuErrText(err));
+  }
+  var holder = h('div', { class: 'k-dialog-holder' }, panel);
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
+  cuPanel = h('div', { class: 'k-layer', 'data-cup': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
+  document.body.appendChild(cuPanel);
+  document.addEventListener('keydown', panelKey);
+  pages[0].hidden = false;
+  pages[0].alert.appendChild(msg);
+  paint();
+  var first = pages[0].querySelector('input:not([type=hidden]):not([type=checkbox]), textarea, .k-select-btn');
+  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
+  return { panel: panel, go: go, fail: fail, serverFail: serverFail, msg: msg, fill: fill, ready: ready };
+}
+
+function langTabs(items) {
+  var langs = cuLanguages || [];
+  var inputs = items.map(function () { return {}; });
+  var tabs = h('div', { class: 'k-steps-langs', role: 'tablist', 'aria-label': t('steps.langs') });
+  var panes = h('div', { class: 'k-steps-lang-panes' });
+  var btns = [];
+  function mark() {
+    langs.forEach(function (l, li) {
+      var filled = items.some(function (it, ii) { return inputs[ii][l.code].value.trim(); });
+      btns[li].setAttribute('data-filled', filled ? '1' : '0');
+    });
+  }
+  function show(li) {
+    btns.forEach(function (b, i) { b.setAttribute('aria-selected', i === li ? 'true' : 'false'); b.tabIndex = i === li ? 0 : -1; });
+    Array.prototype.forEach.call(panes.children, function (p, i) { p.hidden = i !== li; });
+  }
+  langs.forEach(function (l, li) {
+    var pane = h('div', { class: 'k-steps-lang', role: 'tabpanel', 'data-lang': l.code, 'aria-label': l.name });
+    items.forEach(function (it, ii) {
+      var el = input(it.value && it.value[l.code] || '', { name: it.name + '-' + l.code, multiline: it.multiline, rows: 3 });
+      el.setAttribute('dir', l.direction === 'rtl' ? 'rtl' : 'ltr');
+      el.addEventListener('input', mark);
+      inputs[ii][l.code] = el;
+      pane.appendChild(field(it.label, el, it.hint));
+    });
+    panes.appendChild(pane);
+    var b = h('button', { type: 'button', class: 'k-steps-lang-tab', role: 'tab', 'data-lang-tab': l.code, onclick: function () { show(li); } }, h('span', { text: l.name }), h('span', { class: 'k-steps-lang-dot', 'aria-hidden': 'true' }));
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+      if (document.documentElement.getAttribute('dir') !== 'rtl') d = -d;
+      if (!d) return;
+      e.preventDefault();
+      var n = (li + d + langs.length) % langs.length;
+      show(n);
+      btns[n].focus();
+    });
+    btns.push(b);
+    tabs.appendChild(b);
+  });
+  show(0);
+  mark();
+  return {
+    tabs: tabs,
+    el: panes,
+    readers: items.map(function (it, ii) {
+      return { read: function () { var out = {}; Object.keys(inputs[ii]).forEach(function (k) { var v = inputs[ii][k].value.trim(); if (v) out[k] = v; }); return out; } };
+    })
+  };
+}
+
 var cuRefs = {};
 function loadRefs(kind, force) {
   if (cuRefs[kind] && !force) return Promise.resolve(cuRefs[kind]);
@@ -1082,56 +1277,48 @@ function rulesForm(src, opts) {
   third.input.addEventListener('change', paintThird);
   paintThird();
   var locked = !!opts.locked;
-  var el = [
-    section(t('ru.s.game'), [
-      field(t('ru.game'), game, t('ru.hint.game')), rated,
-      field(t('ru.gameOptions'), gameOptions, t('ru.hint.gameOptions'))
-    ], 'game'),
-    section(t('ru.s.players'), [
-      grid(field(t('ru.capacity'), capacity, t('ru.hint.capacity')), field(t('ru.minPlayers'), minPlayers, t('ru.hint.minPlayers'))),
-      grid(field(t('ru.underfill'), underfill, t('ru.hint.underfill')), field(t('ru.seeding'), seeding, t('ru.hint.seeding'))),
-      third
-    ], 'players'),
-    section(t('ru.s.bestOf'), [
-      field(t('ru.bestOf'), bestOf, t('ru.hint.bestOf')),
-      group(t('ru.roundBestOf'), roundBestOf, t('ru.hint.roundBestOf'))
-    ], 'bestOf'),
-    section(t('ru.s.timing'), [
-      field(t('ru.mode'), mode), modeHint, windowBox, liveBox,
-      grid(field(t('ru.joinSeconds'), joinSeconds, t('ru.hint.joinSeconds')), field(t('ru.gameMinutes'), gameMinutes, t('ru.hint.gameMinutes'))),
-      grid(field(t('ru.noShow'), noShow, t('ru.hint.noShow')), field(t('ru.unplayed'), unplayed, t('ru.hint.unplayed')))
-    ], 'timing'),
-    section(t('ru.s.draw'), [field(t('ru.drawRule'), drawRule), replayBox, gameDecides], 'draw'),
-    section(t('ru.s.entry'), [
-      grid(field(t('ru.feeCurrency'), feeCur, t('ru.hint.fee')), field(t('ru.feeAmount'), feeAmount)),
-      field(t('ru.withdrawRefund'), refund, t('ru.hint.withdrawRefund')),
-      grid(field(t('ru.minTrophies'), minTrophies, t('hint.zero')), field(t('ru.maxTrophies'), maxTrophies, t('hint.zero'))),
-      group(t('ru.leagues'), leagues, t('ru.hint.leagues')),
-      group(t('ru.tagIds'), tagIds), field(t('ru.tagsMode'), tagsMode),
-      group(t('ru.excludeTagIds'), excludeTagIds)
-    ], 'entry'),
-    section(t('ru.s.prizes'), [
-      grid(field(t('pl.champion'), pChampion), field(t('pl.runnerUp'), pRunner)),
-      semiPrize, thirdPrizes,
-      group(t('ru.reached'), reached, t('ru.hint.reached')),
-      h('h3', { class: 'font-medium text-sm mt-2 mb-2', text: t('ru.pool') }),
-      h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('ru.hint.pool') }),
-      grid(field(t('ru.poolPercent'), poolPercent), field(t('ru.poolBase'), poolBase)),
-      grid3(field(t('pl.champion'), shChampion), field(t('pl.runnerUp'), shRunner), field(t('pl.semi'), shSemi)),
-      grid(field(t('pl.third'), shThird), field(t('pl.fourth'), shFourth))
-    ], 'prizes')
-  ];
+  var parts = {
+    game: [
+      stepGroup(t('ru.s.game'), null, [grid(field(t('ru.game'), game, t('ru.hint.game')), field(t('ru.gameOptions'), gameOptions, t('ru.hint.gameOptions'))), rated]),
+      stepGroup(t('ru.s.players'), null, [
+        grid(field(t('ru.capacity'), capacity, t('ru.hint.capacity')), field(t('ru.minPlayers'), minPlayers, t('ru.hint.minPlayers'))),
+        grid(field(t('ru.underfill'), underfill, t('ru.hint.underfill')), field(t('ru.seeding'), seeding, t('ru.hint.seeding'))),
+        third])
+    ],
+    format: [
+      stepGroup(t('ru.s.bestOf'), null, [grid(field(t('ru.bestOf'), bestOf, t('ru.hint.bestOf'))), group(t('ru.roundBestOf'), roundBestOf, t('ru.hint.roundBestOf'))]),
+      stepGroup(t('ru.s.draw'), null, [grid(field(t('ru.drawRule'), drawRule)), replayBox, gameDecides])
+    ],
+    timing: [
+      stepGroup(t('ru.s.timing'), null, [grid(field(t('ru.mode'), mode)), modeHint, windowBox, liveBox,
+        grid(field(t('ru.joinSeconds'), joinSeconds, t('ru.hint.joinSeconds')), field(t('ru.gameMinutes'), gameMinutes, t('ru.hint.gameMinutes')))]),
+      stepGroup(t('steps.absent'), t('steps.absent.hint'), [grid(field(t('ru.noShow'), noShow, t('ru.hint.noShow')), field(t('ru.unplayed'), unplayed, t('ru.hint.unplayed')))])
+    ],
+    entry: [
+      stepGroup(t('steps.fee'), null, [grid(field(t('ru.feeCurrency'), feeCur, t('ru.hint.fee')), field(t('ru.feeAmount'), feeAmount)), grid(field(t('ru.withdrawRefund'), refund, t('ru.hint.withdrawRefund')))]),
+      stepGroup(t('steps.who'), null, [grid(field(t('ru.minTrophies'), minTrophies, t('hint.zero')), field(t('ru.maxTrophies'), maxTrophies, t('hint.zero'))), group(t('ru.leagues'), leagues, t('ru.hint.leagues'))]),
+      stepGroup(t('steps.tags'), null, [group(t('ru.tagIds'), tagIds), grid(field(t('ru.tagsMode'), tagsMode)), group(t('ru.excludeTagIds'), excludeTagIds)])
+    ],
+    prizes: [
+      stepGroup(t('steps.ranks'), null, [grid(field(t('pl.champion'), pChampion), field(t('pl.runnerUp'), pRunner)), grid(semiPrize), thirdPrizes]),
+      stepGroup(t('ru.reached'), t('ru.hint.reached'), [reached]),
+      stepGroup(t('ru.pool'), t('ru.hint.pool'), [
+        grid(field(t('ru.poolPercent'), poolPercent), field(t('ru.poolBase'), poolBase)),
+        h('div', { class: 'k-steps-shares' }, field(t('pl.champion'), shChampion), field(t('pl.runnerUp'), shRunner), field(t('pl.semi'), shSemi), field(t('pl.third'), shThird), field(t('pl.fourth'), shFourth))])
+    ]
+  };
+  var el = [].concat(parts.game, parts.format, parts.timing, parts.entry, parts.prizes);
   if (locked) el.forEach(function (s) { Array.prototype.forEach.call(s.querySelectorAll('input,select,textarea,button'), function (x) { x.disabled = true; }); });
   function read() {
     for (var i = 0; i < nums.length; i++) {
       var n = numberValue(nums[i].el);
-      if (n === null || isNaN(n)) return { error: t('ru.badNumber', { field: nums[i].label }) };
+      if (n === null || isNaN(n)) return { error: t('ru.badNumber', { field: nums[i].label }), target: nums[i].el };
     }
     var go = gameOptions.read();
-    if (go === undefined) return { error: t('ru.badJson') };
+    if (go === undefined) return { error: t('ru.badJson'), target: gameOptions };
     var rb = roundBestOf.read();
     var rc = reached.read();
-    for (var j = 0; j < rc.length; j++) if (!rc[j].round || !rc[j].prizeKey) return { error: t('ru.badReached') };
+    for (var j = 0; j < rc.length; j++) if (!rc[j].round || !rc[j].prizeKey) return { error: t('ru.badReached'), target: reached };
     var out = JSON.parse(JSON.stringify(src || {}));
     out.game = game.value;
     out.rated = rated.input.checked;
@@ -1152,7 +1339,7 @@ function rulesForm(src, opts) {
       reached: rc, pool: { percent: numberValue(poolPercent), base: numberValue(poolBase), shares: { champion: numberValue(shChampion), runnerUp: numberValue(shRunner), semi: numberValue(shSemi), third: numberValue(shThird), fourth: numberValue(shFourth) } } };
     return { rules: out };
   }
-  return { el: el, read: read };
+  return { el: el, parts: parts, read: read };
 }
 
 function rulesSummary(r) {
@@ -1237,51 +1424,62 @@ function soon(minutes) {
   return d.toISOString();
 }
 
+function cupSteps(first) {
+  return [first,
+    { id: 'game', title: t('steps.game'), sub: t('steps.game.sub'), desc: t('steps.game.desc') },
+    { id: 'format', title: t('steps.format'), sub: t('steps.format.sub'), desc: t('steps.format.desc') },
+    { id: 'timing', title: t('steps.timing'), sub: t('steps.timing.sub'), desc: t('steps.timing.desc') },
+    { id: 'entry', title: t('steps.entry'), sub: t('steps.entry.sub'), desc: t('steps.entry.desc') },
+    { id: 'prizes', title: t('steps.prizes'), sub: t('steps.prizes.sub'), desc: t('steps.prizes.desc') }
+  ].map(function (s) { s.body = skelLines(4); return s; });
+}
+
+function fillRules(sp, rules) {
+  ['game', 'format', 'timing', 'entry', 'prizes'].forEach(function (k) { sp.fill(k, rules.parts[k]); });
+}
+
 function cupEditor(c, done) {
   var editing = !!(c && c.id);
   var open = !editing || c.status === 'draft' || c.status === 'upcoming' || c.status === 'signup';
-  var body = h('div', { 'data-cup-form': 'cup' }, skelLines());
   var save = button({ label: editing ? t('save') : t('cu.create'), variant: 'primary', data: { 'cup-action': 'save-cup' }, disabled: true });
-  sidePanel(editing ? t('cu.edit') : t('cu.new'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'cup');
+  var sp = stepPanel(editing ? t('cu.edit') : t('cu.new'), editing ? t('steps.editDesc') : t('steps.newDesc'),
+    cupSteps({ id: 'basics', title: t('steps.basics'), sub: t('steps.basics.sub'), desc: t('steps.basics.desc') }), { name: 'cup', save: save, editing: editing });
+  var form = sp.panel;
+  form.setAttribute('data-cup-form', 'cup');
   Promise.all([loadRefs('cups', true), loadLanguages()]).then(function (res) {
     var refs = res[0];
-    clear(body);
-    var name = translated(t('f.name'), 'name', c && c.name);
-    var desc = translated(t('f.description'), 'description', c && c.description, { multiline: true });
+    var lt = langTabs([{ label: t('f.name'), name: 'name', value: c && c.name }, { label: t('f.description'), name: 'description', value: c && c.description, multiline: true }]);
+    var name = lt.readers[0], desc = lt.readers[1];
     var icon = input(c && c.iconUrl || '', { name: 'iconUrl', ltr: true, placeholder: 'https://' });
     var signupAt = localInput(c ? c.signupAt : soon(0), 'signupAt');
     var startsAt = localInput(c ? c.startsAt : soon(60), 'startsAt');
     var announceAt = localInput(c ? c.announceAt : null, 'announceAt');
     var publish = editing ? null : check(false, t('cu.publish'), 'publish');
     var rules = rulesForm(c ? c.rules : refs.defaults, { locked: !open });
-    var msg = h('div', { 'data-cup-msg': '' });
-    body.appendChild(name);
-    body.appendChild(desc);
-    body.appendChild(field(t('f.icon'), icon));
-    var times = grid(field(t('cu.signupAt'), signupAt, t('cu.hint.signupAt')), field(t('cu.startsAt'), startsAt, t('cu.hint.startsAt')));
-    body.appendChild(times);
-    body.appendChild(field(t('cu.announceAt'), announceAt, t('cu.hint.announceAt')));
-    if (!open) {
-      [signupAt, startsAt, announceAt].forEach(function (x) { x.disabled = true; });
-      body.appendChild(notice('warning', t('cu.lockedRules')));
-      body.appendChild(h('div', { class: 'h-3' }));
-    }
-    if (publish) body.appendChild(publish);
-    rules.el.forEach(function (s) { body.appendChild(s); body.appendChild(h('div', { class: 'h-3' })); });
-    body.appendChild(msg);
+    if (!open) [signupAt, startsAt, announceAt].forEach(function (x) { x.disabled = true; });
+    sp.fill('basics', [
+      !open ? notice('warning', t('cu.lockedRules')) : null,
+      stepGroup(t('steps.identity'), null, [lt.el, grid(field(t('f.icon'), icon))], lt.tabs),
+      stepGroup(t('steps.dates'), t('steps.dates.hint'), [
+        grid(field(t('cu.signupAt'), signupAt, t('cu.hint.signupAt')), field(t('cu.startsAt'), startsAt, t('cu.hint.startsAt'))),
+        grid(field(t('cu.announceAt'), announceAt, t('cu.hint.announceAt'))),
+        publish])
+    ]);
+    fillRules(sp, rules);
     save.disabled = false;
+    sp.ready();
     save.addEventListener('click', function () {
-      clear(msg);
+      clear(sp.msg);
       var payload = { name: name.read(), description: desc.read(), iconUrl: icon.value.trim() };
-      if (!Object.keys(payload.name).length) { msg.appendChild(notice('error', t('cu.needName'))); return; }
+      if (!Object.keys(payload.name).length) { sp.fail(lt.el, t('cu.needName')); return; }
       if (open) {
         var rr = rules.read();
-        if (rr.error) { msg.appendChild(notice('error', rr.error)); return; }
+        if (rr.error) { sp.fail(rr.target, rr.error); return; }
         payload.rules = rr.rules;
         payload.signupAt = signupAt.read();
         payload.startsAt = startsAt.read();
         payload.announceAt = announceAt.read();
-        if (!payload.signupAt || !payload.startsAt) { msg.appendChild(notice('error', t('cu.needTimes'))); return; }
+        if (!payload.signupAt || !payload.startsAt) { sp.fail(signupAt, t('cu.needTimes')); return; }
       }
       if (publish) payload.publish = publish.input.checked;
       busy(save, true);
@@ -1289,9 +1487,9 @@ function cupEditor(c, done) {
         closePanel();
         toast('success', editing ? t('saved') : t('cu.created'));
         if (done) done(out.cup, out);
-      }, function (err) { busy(save, false); fieldError(msg, err); });
+      }, function (err) { busy(save, false); sp.serverFail(err); });
     });
-  }, function (err) { clear(body).appendChild(notice('error', cuErrText(err))); });
+  }, function (err) { sp.fail(null, cuErrText(err)); });
 }
 
 var CU_MATCH_COLOR = { pending: 'secondary', waiting: 'primary', open: 'primary', playing: 'warning', finished: 'success', bye: 'secondary', void: 'secondary' };
@@ -1673,7 +1871,6 @@ function templatesPage(root) {
 
 function templateEditor(x, done) {
   var editing = !!(x && x.id);
-  var body = h('div', { 'data-cup-form': 'template' }, skelLines());
   var save = button({ label: t('save'), variant: 'primary', data: { 'cup-action': 'save-template' }, disabled: true });
   var foot = [button({ label: t('cancel'), onclick: closePanel }), save];
   if (editing) {
@@ -1690,13 +1887,14 @@ function templateEditor(x, done) {
       });
     } }));
   }
-  sidePanel(editing ? t('tp.edit') : t('tp.new'), body, foot, 'template');
+  var sp = stepPanel(editing ? t('tp.edit') : t('tp.new'), t('tp.hint'),
+    cupSteps({ id: 'repeat', title: t('steps.repeat'), sub: t('steps.repeat.sub'), desc: t('steps.repeat.desc') }), { name: 'template', save: save, editing: editing, extra: foot.slice(0, foot.length - 2) });
+  sp.panel.setAttribute('data-cup-form', 'template');
   Promise.all([loadRefs('cups', true), loadLanguages()]).then(function (res) {
     var refs = res[0];
-    clear(body);
     var key = input(x ? x.key : '', { name: 'key', ltr: true, mono: true, placeholder: 'weekly_cup' });
-    var name = translated(t('f.name'), 'name', x && x.name);
-    var desc = translated(t('f.description'), 'description', x && x.description, { multiline: true });
+    var lt = langTabs([{ label: t('f.name'), name: 'name', value: x && x.name }, { label: t('f.description'), name: 'description', value: x && x.description, multiline: true }]);
+    var name = lt.readers[0], desc = lt.readers[1];
     var icon = input(x && x.iconUrl || '', { name: 'iconUrl', ltr: true, placeholder: 'https://' });
     var active = check(x ? x.active : false, t('tp.active'), 'active');
     var schedule = input(x ? x.schedule : '0 18 * * 5', { name: 'schedule', ltr: true, mono: true, placeholder: '0 18 * * 5' });
@@ -1704,30 +1902,29 @@ function templateEditor(x, done) {
     var announce = numInput(x ? x.announceMinutes : 0, 'announceMinutes', t('tp.announceMinutes'));
     var sort = numInput(x ? x.sort : 0, 'sort', t('f.sort'));
     var rules = rulesForm(x ? x.rules : refs.defaults);
-    var msg = h('div', { 'data-cup-msg': '' });
-    body.appendChild(h('p', { class: 'text-sm text-secondary-500 mb-4', text: t('tp.hint') }));
-    body.appendChild(field(t('f.key'), key, t('hint.key')));
-    body.appendChild(name);
-    body.appendChild(desc);
-    body.appendChild(field(t('f.icon'), icon));
-    body.appendChild(active);
-    body.appendChild(field(t('tp.schedule'), schedule, t('tp.hint.schedule')));
-    body.appendChild(grid3(field(t('tp.signupMinutes'), signup, t('tp.hint.signup')), field(t('tp.announceMinutes'), announce, t('tp.hint.announce')), field(t('f.sort'), sort)));
-    rules.el.forEach(function (s) { body.appendChild(s); body.appendChild(h('div', { class: 'h-3' })); });
-    body.appendChild(msg);
-    save.disabled = false;
+    var msg = sp.msg;
+    sp.fill('repeat', [
+      stepGroup(t('steps.identity'), null, [lt.el, grid(field(t('f.key'), key, t('hint.key')), field(t('f.icon'), icon))], lt.tabs),
+      stepGroup(t('steps.when'), null, [
+        grid(field(t('tp.schedule'), schedule, t('tp.hint.schedule'))),
+        grid3(field(t('tp.signupMinutes'), signup, t('tp.hint.signup')), field(t('tp.announceMinutes'), announce, t('tp.hint.announce')), field(t('f.sort'), sort)),
+        active])
+    ]);
+    fillRules(sp, rules);
     save.addEventListener('click', function () {
       clear(msg);
       var rr = rules.read();
-      if (rr.error) { msg.appendChild(notice('error', rr.error)); return; }
+      if (rr.error) { sp.fail(rr.target, rr.error); return; }
       var n = [signup, announce, sort].map(function (el) { return numberValue(el); });
-      if (n.some(function (v) { return v === null || isNaN(v); })) { msg.appendChild(notice('error', t('ru.badNumber', { field: t('tp.signupMinutes') }))); return; }
+      if (n.some(function (v) { return v === null || isNaN(v); })) { sp.fail(signup, t('ru.badNumber', { field: t('tp.signupMinutes') })); return; }
       var payload = { key: key.value.trim(), name: name.read(), description: desc.read(), iconUrl: icon.value.trim(), active: active.input.checked, schedule: schedule.value.trim(),
         signupMinutes: n[0], announceMinutes: n[1], sort: n[2], rules: rr.rules };
       busy(save, true);
-      api(editing ? 'PUT' : 'POST', '/cups/templates' + (editing ? '/' + x.id : ''), payload).then(function () { closePanel(); toast('success', t('saved')); done(); }, function (err) { busy(save, false); fieldError(msg, err); });
+      api(editing ? 'PUT' : 'POST', '/cups/templates' + (editing ? '/' + x.id : ''), payload).then(function () { closePanel(); toast('success', t('saved')); done(); }, function (err) { busy(save, false); sp.serverFail(err); });
     });
-  }, function (err) { clear(body).appendChild(notice('error', cuErrText(err))); });
+    save.disabled = false;
+    sp.ready();
+  }, function (err) { sp.fail(null, cuErrText(err)); });
 }
 
 function cupSettingsPage(root) {
