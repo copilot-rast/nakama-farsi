@@ -191,49 +191,68 @@ function numberValue(el) {
 }
 
 var cuPanel = null;
+var cuDirty = false;
 function closePanel() {
+  cuDirty = false;
   if (cuPanel) { cuPanel.remove(); cuPanel = null; document.removeEventListener('keydown', panelKey); }
 }
 
-function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
+function askClose() {
+  if (!cuPanel || document.querySelector('[data-cup="confirm"]')) return;
+  if (!cuDirty) { closePanel(); return; }
+  confirmBox(t('discard.text'), t('discard.ok'), { title: t('discard.title'), cancel: t('discard.keep') }).then(function (ok) { if (ok) closePanel(); });
+}
+
+function watchDirty(panel) {
+  cuDirty = false;
+  function on(e) { if (e.isTrusted && !e.target.closest('[data-cup-step], .k-steps-lang-tab, .k-step')) cuDirty = true; }
+  panel.addEventListener('input', on);
+  panel.addEventListener('change', on);
+  panel.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest('[data-cup-add], [data-cup-remove]')) cuDirty = true; });
+}
+
+function panelKey(e) { if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.k-pop-layer')) askClose(); }
 
 function sidePanel(title, body, footer, name) {
   closePanel();
   var panel = h('div', { class: 'cu-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-cup-panel': name || '' },
     h('div', { class: 'k-modal-head' },
       h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
-      cuIconBtn('close', t('close'), closePanel, 'cu-close')),
+      cuIconBtn('close', t('close'), askClose, 'cu-close')),
     h('div', { class: 'k-modal-body cu-panel-body' }, body),
     footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
   var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) askClose(); });
   cuPanel = h('div', { class: 'k-layer', 'data-cup': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(cuPanel);
   document.addEventListener('keydown', panelKey);
+  watchDirty(panel);
   var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
   if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
   return panel;
 }
 
-function confirmBox(text, okLabel) {
+function confirmBox(text, okLabel, o) {
+  o = o || {};
   return new Promise(function (resolve) {
     var root;
-    function key(e) { if (e.key === 'Escape') { e.preventDefault(); done(false); } }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); } }
     function done(v) { document.removeEventListener('keydown', key, true); root.remove(); resolve(v); }
     var ok = button({ label: okLabel || t('yes'), variant: 'danger', data: { 'cup-confirm': 'ok' }, onclick: function () { done(true); } });
+    var keep = button({ label: o.cancel || t('cancel'), data: { 'cup-confirm': 'cancel' }, onclick: function () { done(false); } });
     root = h('div', { 'data-cup': 'confirm', 'data-l10n-skip': '', class: 'k-layer cu-confirm', dir: document.documentElement.getAttribute('dir') || 'ltr' },
       h('div', { class: 'k-scrim' }),
       h('div', { class: 'k-dialog-holder' },
-        h('div', { class: 'k-dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': t('confirm.title') },
+        h('div', { class: 'k-dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': o.title || t('confirm.title') },
           h('div', { class: 'k-dialog-body' },
-            h('h2', { class: 'k-dialog-title', text: t('confirm.title') }),
+            h('h2', { class: 'k-dialog-title', text: o.title || t('confirm.title') }),
             h('p', { class: 'k-dialog-text', text: text })),
           h('div', { class: 'k-dialog-foot' },
-            button({ label: t('cancel'), onclick: function () { done(false); } }),
+            keep,
             ok))));
     document.body.appendChild(root);
     document.addEventListener('keydown', key, true);
-    setTimeout(function () { ok.focus(); }, 0);
+    setTimeout(function () { (o.cancel ? keep : ok).focus(); }, 0);
   });
 }
 
@@ -500,9 +519,9 @@ function stepPanel(title, desc, steps, opts) {
   var panel = h('div', { class: 'cu-panel k-modal k-modal--steps', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-cup-panel': opts.name || '' },
     h('div', { class: 'k-modal-head' },
       h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title }), desc ? h('p', { class: 'k-modal-desc', text: desc }) : null),
-      cuIconBtn('close', t('close'), closePanel, 'cu-close')),
+      cuIconBtn('close', t('close'), askClose, 'cu-close')),
     h('div', { class: 'k-steps' }, h('nav', { class: 'k-steps-rail', 'aria-label': t('steps.nav') }, rail), pane),
-    h('div', { class: 'k-modal-foot' }, footStart, button({ label: t('cancel'), onclick: closePanel }), prev, next, save));
+    h('div', { class: 'k-modal-foot' }, footStart, button({ label: t('cancel'), data: { 'cup-step': 'cancel' }, onclick: askClose }), prev, next, save));
   function paint() {
     marks.forEach(function (m, i) {
       var state = i === cur ? 'current' : bad[i] ? 'error' : seen[i] ? 'done' : 'todo';
@@ -563,10 +582,11 @@ function stepPanel(title, desc, steps, opts) {
     fail(err && err.field ? err.field : null, cuErrText(err));
   }
   var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
+  holder.addEventListener('mousedown', function (e) { if (e.target === holder) askClose(); });
   cuPanel = h('div', { class: 'k-layer', 'data-cup': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
   document.body.appendChild(cuPanel);
   document.addEventListener('keydown', panelKey);
+  watchDirty(panel);
   pages[0].hidden = false;
   pages[0].alert.appendChild(msg);
   paint();

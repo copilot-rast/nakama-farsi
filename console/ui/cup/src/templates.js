@@ -30,7 +30,7 @@ function templatesPage(root) {
 function templateEditor(x, done) {
   var editing = !!(x && x.id);
   var save = button({ label: t('save'), variant: 'primary', data: { 'cup-action': 'save-template' }, disabled: true });
-  var foot = [button({ label: t('cancel'), onclick: closePanel }), save];
+  var foot = [button({ label: t('cancel'), onclick: askClose }), save];
   if (editing) {
     foot.unshift(button({ label: t('tp.runNow'), data: { 'cup-action': 'run-template' }, onclick: function () {
       confirmBox(t('tp.runConfirm'), t('tp.runNow')).then(function (ok) {

@@ -252,6 +252,36 @@ test.describe('cup console', () => {
     expect((await cup.raw('GET', '/list/' + F.cancel)).status).toBe(404);
   });
 
+  test('closing a step modal with typed text asks first; an untouched one closes at once', async ({ page }) => {
+    await openPage(page, 'cups/list');
+    const open = root(page).locator('[data-cup-action="new-cup"]');
+    const p = panel(page);
+    const ask = page.locator('[data-cup="confirm"] [role=alertdialog]');
+    await open.click();
+    await expect(p.locator('input[name="name-fa"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(p).toHaveCount(0);
+    await open.click();
+    await p.locator('input[name="name-fa"]').fill('پیش‌نویس ' + part);
+    await p.locator('.k-step[data-step="prizes"]').click();
+    await page.mouse.click(8, 300);
+    await expect(ask).toContainText('بدون ذخیره بسته شود؟');
+    await expect(page.locator('[data-cup-confirm="cancel"]')).toBeFocused();
+    await page.locator('[data-cup-confirm="cancel"]').click();
+    await expect(ask).toHaveCount(0);
+    await expect(p).toBeVisible();
+    await p.locator('.k-step[data-step="basics"]').click();
+    await expect(p.locator('input[name="name-fa"]')).toHaveValue('پیش‌نویس ' + part);
+    await page.keyboard.press('Escape');
+    await expect(ask).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(ask).toHaveCount(0);
+    await expect(p).toBeVisible();
+    await p.locator('[data-cup-step="cancel"]').click();
+    await page.locator('[data-cup-confirm="ok"]').click();
+    await expect(p).toHaveCount(0);
+  });
+
   test('recurring template: create, run now, delete', async ({ page }) => {
     await openPage(page, 'cups/templates');
     await root(page).locator('[data-cup-action="new-template"]').click();
