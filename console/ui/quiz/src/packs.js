@@ -129,7 +129,7 @@ function packEditor(p, missions, done) {
     } });
     var footer = [button({ label: t('cancel'), onclick: closePanel }), save];
     if (!creating) footer.unshift(h('a', { class: QZ_BTN + ' qz-btn qz-btn--ghost', href: '#/quiz/questions?packId=' + p.id, onclick: closePanel, text: t('pk.openQuestions') }));
-    sidePanel(creating ? t('pk.new') : textOf(p.name, p.key), body, footer, 'pack');
+    sidePanel(creating ? t('pk.new') : textOf(p.name, p.key), body, footer, 'pack', { creating: creating });
   };
   if (creating) { show(null); return; }
   api('GET', '/quiz/packs/' + p.id).then(function (d) { p = d.pack; show(d.stats); }, function (err) { toast('error', qzErrText(err)); });

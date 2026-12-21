@@ -177,7 +177,7 @@ function bannerPreviewField() {
     seg.setAttribute('data-bn-langs', '');
     var meta = h('p', { class: 'text-xs text-secondary-600 dark:text-secondary-300 mt-2', 'data-bn-preview-action': '' });
     var layout = 'carousel';
-    var frame = h('div', { class: 'eco-bn-preview', 'data-bn-preview': '' }, h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mb-2' },
+    var frame = h('div', { class: 'eco-bn-preview', 'data-bn-preview': '', 'data-step-aside': '' }, h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mb-2' },
       h('span', { class: 'text-sm font-medium', text: t('bn.preview') }), seg), stage, meta);
     function paint() {
       clear(stage).appendChild(bnPreviewCard(v, code, layout));

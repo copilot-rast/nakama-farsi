@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
 import { deleteUser, devicePlayer, rpc, uid, type Player } from '../../lib/api';
 import { cln, createClan, rawSettings, removeClan, restoreSettings } from '../../lib/clan';
@@ -35,6 +35,7 @@ async function openClan(page: Page) {
   await openPage(page, 'clans/list');
   await root(page).locator('input[name="q"]').fill('e2e' + short);
   await root(page).locator(`tr[data-clan-row="${F.clan}"]`).click();
+  await reveal(panel(page).locator('[data-clan-form="look"]'));
   await expect(panel(page).locator('[data-clan-form="look"]')).toBeVisible();
 }
 

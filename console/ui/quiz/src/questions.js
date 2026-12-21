@@ -197,7 +197,7 @@ function questionEditor(x, packs, done, packId, categoryKey) {
         if (creating) { closePanel(); questionEditor(d.question, packs, done); } else closePanel();
       }, function (err) { busy(save, false); msg.appendChild(notice('error', qzErrText(err))); });
     } });
-    sidePanel(creating ? t('qs.new') : t('qs.edit'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'question');
+    sidePanel(creating ? t('qs.new') : t('qs.edit'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'question', { creating: creating });
   };
   if (creating) { show(null); return; }
   api('GET', '/quiz/questions/' + x.id).then(function (d) { x = d.question; show(d.stats); }, function (err) { toast('error', qzErrText(err)); });

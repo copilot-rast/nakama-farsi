@@ -1,6 +1,6 @@
 import { expect, test } from '../../lib/fixtures';
 import { base, eco, uid } from '../../lib/api';
-import { field, fillTranslated, go, open, panel, pickRef, root, rows, savePanel, search, settle, settlePanel, toasts, translated } from '../../lib/console';
+import { field, fillTranslated, go, open, panel, pickRef, root, rows, savePanel, search, settle, settlePanel, toasts, translated, dropPanel } from '../../lib/console';
 
 const created = { categories: [] as string[], tags: [] as string[], prizes: [] as string[], langs: [] as string[] };
 
@@ -50,8 +50,7 @@ test.describe('base: languages', () => {
     await go(page, '#/project-settings/categories/new');
     await settlePanel(page);
     await expect(translated(panel(page), 'name').locator(`[role="tab"][data-lang="${code}"]`)).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
 
     await go(page, '#/project-settings/languages?q=' + code);
     const row2 = rows(page).filter({ hasText: code });
@@ -215,8 +214,7 @@ test.describe('base: categories and tags', () => {
     await expect(tagField.locator('[role="option"]', { hasText: 'تگ محصول ' + k })).toHaveCount(0);
     await tagField.locator('[role="option"]', { hasText: 'تگ جایزه ' + k }).click();
     await expect(tagField.locator('.eco-tag', { hasText: 'تگ جایزه ' + k })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
 
     await go(page, '#/economy/products/new');
     await settlePanel(page);
@@ -228,7 +226,7 @@ test.describe('base: categories and tags', () => {
     await expect(ptags.locator('[role="option"]', { hasText: 'تگ محصول ' + k })).toBeVisible();
     await expect(ptags.locator('[role="option"]', { hasText: 'تگ جایزه ' + k })).toHaveCount(0);
     await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
+    await dropPanel(page);
 
     await go(page, '#/project-settings/tags?q=' + k + '_pt');
     await rows(page).first().locator('td').first().click();

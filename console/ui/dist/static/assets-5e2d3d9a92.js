@@ -252,6 +252,7 @@ function button(opts) {
   var b = h('button', { type: opts.type || 'button', class: AS_BTN + ' as-btn--' + (opts.variant || 'ghost') + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.title, onclick: opts.onclick },
     h('span', { text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
+  if (opts.onclick === closePanel) b.setAttribute('data-panel-close', '');
   return b;
 }
 
@@ -341,26 +342,17 @@ function numberValue(el) {
 
 var asPanel = null;
 function closePanel() {
-  if (asPanel) { asPanel.remove(); asPanel = null; document.removeEventListener('keydown', panelKey); }
+  if (asPanel) { var p = asPanel; asPanel = null; p.close(); }
 }
 
-function panelKey(e) { if (e.key === 'Escape') closePanel(); }
-
-function sidePanel(title, body, footer, name) {
+function sidePanel(title, body, footer, name, o) {
   closePanel();
-  var holder = h('div', { class: 'as-panel-holder' });
-  var panel = h('div', { class: 'as-panel bg-white dark:bg-secondary-900 shadow-lg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-assets-panel': name || '' },
-    h('div', { class: 'as-panel-head flex items-center justify-between border-b px-6 py-3' },
-      h('h2', { class: 'text-lg font-semibold truncate', text: title }),
-      button({ label: '×', title: t('close'), onclick: closePanel, class: 'as-close' })),
-    h('div', { class: 'as-panel-body p-6' }, body),
-    footer ? h('div', { class: 'as-panel-foot flex gap-2 justify-end bg-secondary-50 dark:bg-secondary-800 p-4' }, footer) : null);
-  holder.appendChild(panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  asPanel = h('div', { 'data-assets': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'as-shade' }), holder);
-  document.body.appendChild(asPanel);
-  document.addEventListener('keydown', panelKey);
-  return panel;
+  o = o || {};
+  var m = window.NakamaKit.panelSteps({ title: title, body: body, footer: footer, name: name, creating: o.creating,
+    attr: { 'data-assets': 'panel' }, boxAttr: { 'data-assets-panel': name || '' }, cls: 'as-steps', msgSel: '[data-assets-msg]',
+    onclose: function () { asPanel = null; } });
+  asPanel = m;
+  return m.box;
 }
 
 function confirmBox(text, okLabel) {
@@ -719,7 +711,7 @@ function entryForm(item, history, done) {
   var content = h('div', {}, meta,
     h('div', { class: 'grid sm:grid-cols-2 gap-x-4' }, field(t('f.assetId'), idIn), field(t('f.type'), typeIn), field(t('f.folder'), folderIn), field(t('f.name'), nameIn)),
     field(t('f.data'), dataIn), msg, hist);
-  sidePanel(isNew ? t('en.create') : tr('en.edit', {}, { id: item.assetId }), content, [del, h('div', { class: 'flex-1' }), button({ label: t('cancel'), onclick: closePanel }), save], 'entry');
+  sidePanel(isNew ? t('en.create') : tr('en.edit', {}, { id: item.assetId }), content, [del, h('div', { class: 'flex-1' }), button({ label: t('cancel'), onclick: closePanel }), save], 'entry', { creating: isNew });
 }
 
 function conflictNotice(err, reload) {

@@ -81,7 +81,7 @@ function duelCategoryEditor(c, done) {
       closePanel(); toast('success', t('saved')); qzRefs = null; done();
     }, function (err) { busy(save, false); fieldError(msg, err); });
   } });
-  sidePanel(creating ? t('dc.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'duel-category');
+  sidePanel(creating ? t('dc.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'duel-category', { creating: creating });
 }
 
 function duelStatusTag(s) {

@@ -1,5 +1,5 @@
 import { expect, test } from '../../lib/fixtures';
-import { go, noHorizontalScroll, open, panel, root, settle, settlePanel } from '../../lib/console';
+import { go, noHorizontalScroll, open, panel, root, settle, settlePanel, dropPanel } from '../../lib/console';
 
 const REDIRECTS: [string, string, string][] = [
   ['#/economy/meta-rules', '#/economy/progress/metas/rules', '[data-hub-list="meta-rules"]'],
@@ -59,8 +59,7 @@ test.describe('navigation: one link per area, tabbed pages and old links', () =>
     await go(page, '#/economy/rewards/groups/new');
     await settlePanel(page);
     await expect(tabs.nth(1)).toHaveAttribute('aria-current', 'page');
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
     await expect(page).toHaveURL(exact('#/economy/rewards/groups'));
     await open(page, '#/economy/growth/events/report?source=server');
     await expect(root(page).locator('[data-economy-tabs="growth"] a.eco-tab')).toHaveText(['رویدادها', 'کدهای معرف']);

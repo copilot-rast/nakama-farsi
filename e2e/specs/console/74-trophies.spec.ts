@@ -2,7 +2,7 @@ import { expect, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
 import { deleteUser, devicePlayer, uid, type Player } from '../../lib/api';
 import { rawSettings, removeTrophyPart, removeTrophyPlayer, restoreSettings, tro } from '../../lib/clan';
-import { noHorizontalScroll } from '../../lib/console';
+import { confirmDiscard, noHorizontalScroll } from '../../lib/console';
 import { CONSOLE_URL } from '../../lib/env';
 
 const k = uid().replace(/_/g, '');
@@ -81,6 +81,7 @@ test.describe('trophy console', () => {
     await p.locator('[data-clan-action="save-league"]').click();
     await expect(p.locator('.eco-notice')).toContainText('· key');
     await p.getByRole('button', { name: 'انصراف' }).click();
+    await confirmDiscard(page);
 
     await row.click();
     p = panel(page);

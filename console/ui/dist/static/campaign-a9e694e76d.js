@@ -344,6 +344,7 @@ function button(opts) {
   var b = h('button', { type: opts.type || 'button', class: CG_BTN + cgBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
     h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
+  if (opts.onclick === closePanel) b.setAttribute('data-panel-close', '');
   return b;
 }
 
@@ -440,27 +441,17 @@ function numberValue(el) {
 
 var cgPanel = null;
 function closePanel() {
-  if (cgPanel) { cgPanel.remove(); cgPanel = null; document.removeEventListener('keydown', panelKey); }
+  if (cgPanel) { var p = cgPanel; cgPanel = null; p.close(); }
 }
 
-function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
-
-function sidePanel(title, body, footer, name) {
+function sidePanel(title, body, footer, name, o) {
   closePanel();
-  var panel = h('div', { class: 'cg-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-campaign-panel': name || '' },
-    h('div', { class: 'k-modal-head' },
-      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
-      cgIconBtn('close', t('close'), closePanel, 'cg-close')),
-    h('div', { class: 'k-modal-body cg-panel-body' }, body),
-    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
-  var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  cgPanel = h('div', { class: 'k-layer', 'data-campaign': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
-  document.body.appendChild(cgPanel);
-  document.addEventListener('keydown', panelKey);
-  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
-  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
-  return panel;
+  o = o || {};
+  var m = window.NakamaKit.panelSteps({ title: title, body: body, footer: footer, name: name, creating: o.creating,
+    attr: { 'data-campaign': 'panel' }, boxAttr: { 'data-campaign-panel': name || '' }, cls: 'cg-panel', msgSel: '[data-campaign-msg]',
+    onclose: function () { cgPanel = null; } });
+  cgPanel = m;
+  return m.box;
 }
 
 function confirmBox(text, okLabel) {
@@ -1114,7 +1105,7 @@ function chapterForm(c, done, cfgRes) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
   } });
-  sidePanel(creating ? t('ch.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'chapter');
+  sidePanel(creating ? t('ch.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'chapter', { creating: creating });
 }
 
 var cgSettingsCache = null;
@@ -1320,7 +1311,7 @@ function stageEditor(s, chapters, done, chapterId) {
         closePanel(); toast('success', t('saved')); done();
       }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
     } });
-    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage');
+    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage', { creating: creating });
     paint();
   }, function (err) { toast('error', cgErrText(err)); });
 }
@@ -1390,7 +1381,7 @@ function freerideEditor(f, done) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
   } });
-  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride');
+  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride', { creating: creating });
 }
 
 function reportPage(root) {

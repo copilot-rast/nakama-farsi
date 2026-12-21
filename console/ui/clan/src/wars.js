@@ -164,5 +164,5 @@ function warEditor(c, done) {
       clWarConfigs = null; closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); fieldError(msg, err); });
   } });
-  sidePanel(creating ? t('wr.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'war');
+  sidePanel(creating ? t('wr.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'war', { creating: creating });
 }

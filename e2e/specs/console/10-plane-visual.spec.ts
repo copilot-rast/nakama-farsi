@@ -218,10 +218,10 @@ test.describe('plane visual: our pages', () => {
 
   test('product editor: language tabs as a full-width segment, payment methods as chips, centered modal', async ({ page }) => {
     await show(page, '#/economy/products/new', '[data-economy="panel"] form');
-    const form = page.locator('[data-economy="panel"] .x-form');
+    const form = page.locator('[data-economy="panel"] .k-modal--steps');
     await still(page);
     const w = await form.evaluate((e) => ({ width: e.getBoundingClientRect().width, radius: getComputedStyle(e).borderTopLeftRadius }));
-    expect(w.width).toBeLessThanOrEqual(682);
+    expect(w.width).toBeGreaterThan(900);
     expect(w.radius).toBe('14px');
     const tabs = form.locator('[data-translated="name"] .eco-tr-tabs');
     const tb = await tabs.boundingBox();

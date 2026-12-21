@@ -118,7 +118,7 @@ function errorEditor(entry) {
   if (entry && entry.custom) footer.push(button({ label: t('delete'), variant: 'danger', data: { 'devkit-action': 'delete-error' }, onclick: reset }));
   footer.push(button({ label: t('cancel'), onclick: closePanel }));
   footer.push(save);
-  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error');
+  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error', { creating: creating });
 
   function fail(err) {
     busy(save, false);

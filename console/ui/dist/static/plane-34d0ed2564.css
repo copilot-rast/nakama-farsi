@@ -10664,7 +10664,7 @@ html.pl .k-steps-pane {
 }
 
 html.pl .k-steps-page:not([hidden]) {
-  animation: k-step-in 200ms var(--ease) both;
+  animation: k-step-in 200ms var(--ease);
 }
 
 @keyframes k-step-in {
@@ -10699,11 +10699,8 @@ html.pl .k-steps-page-desc {
   color: var(--ink-3);
 }
 
-html.pl .k-steps-msg:empty {
-  display: none;
-}
-
-html.pl .k-steps-msg {
+html.pl .k-steps-note:not(:empty),
+html.pl .k-steps-dock > :not(:empty) {
   margin-bottom: 16px;
 }
 
@@ -10736,6 +10733,21 @@ html.pl .k-steps-group-head {
 
 html.pl .k-steps-group-heading {
   min-width: 0;
+}
+
+html.pl .k-steps-langblock {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+html.pl .k-steps-langblock-head {
+  display: flex;
+  justify-content: flex-start;
+}
+
+html.pl .k-steps-langblock .k-steps-lang .k-field:last-child {
+  margin-bottom: 0;
 }
 
 html.pl .k-steps-langs {
@@ -10911,6 +10923,119 @@ html.pl .k-modal--steps .k-modal-foot-start {
   html.pl .k-steps-page:not([hidden]) {
     animation: none;
   }
+}
+
+html.pl .k-modal.k-modal--steps.k-modal--steps-single {
+  max-width: 760px;
+  height: auto;
+  max-height: min(880px, calc(100vh - 48px));
+}
+
+html.pl .k-modal--steps-single .k-steps {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.pl .k-modal--steps-single .k-steps-pane {
+  padding: 24px 28px 28px;
+}
+
+html.pl .k-steps-pane > form.k-steps-form--aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: start;
+  column-gap: 28px;
+}
+
+html.pl .k-steps-form--aside > .k-steps-page {
+  grid-column: 1;
+}
+
+html.pl .k-steps-aside {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+}
+
+html.pl .k-steps-aside .eco-field {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  html.pl .k-steps-pane > form.k-steps-form--aside {
+    display: block;
+  }
+
+  html.pl .k-steps-aside {
+    position: static;
+    margin-top: 16px;
+  }
+}
+
+html.pl .k-steps-pane > form {
+  display: block;
+  min-width: 0;
+}
+
+html.pl .k-steps-group-body > :last-child {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 767px) {
+  html.pl .k-modal.k-modal--steps.k-modal--steps-single {
+    height: 100dvh;
+    max-height: none;
+  }
+
+  html.pl .k-modal--steps-single .k-steps {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  html.pl .k-modal--steps-single .k-steps-pane {
+    padding: 20px 16px 28px;
+  }
+}
+
+html.pl .k-steps-group--same > .k-steps-group-head {
+  display: none;
+}
+
+html.pl .k-steps-page-body > section.k-card.k-steps-card {
+  margin: 0;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-card, 12px);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+html.pl .k-steps-card > .k-card-head {
+  min-height: 0;
+  padding: 18px 20px 0;
+  border: 0;
+  background: none;
+}
+
+html.pl .k-steps-card > .k-card-head .k-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+html.pl .k-steps-card > .k-card-body.k-card-pad {
+  padding: 14px 20px 4px;
+}
+
+html.pl .k-steps-card--same > .k-card-head {
+  display: none;
+}
+
+html.pl .k-steps-card--same > .k-card-body.k-card-pad {
+  padding-top: 18px;
+}
+
+:where(html.pl .k-steps-page-body) :where(.k-field) {
+  margin-bottom: 16px;
 }
 html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
   visibility: hidden !important;

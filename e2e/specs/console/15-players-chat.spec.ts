@@ -244,7 +244,7 @@ test.describe('chat: word filter', () => {
     await settlePanel(page);
     await field(panel(page), 'کلمه یا عبارت').locator('input').fill('ﺍﺣﻤﻖ');
     await field(panel(page), 'چه شود؟').locator('select').selectOption('mask');
-    await panel(page).locator('.x-form > div:last-child button.eco-btn').last().click();
+    await panel(page).locator('[data-steps-save]').click();
     await expect(field(panel(page), 'کلمه یا عبارت')).toContainText('این مقدار قبلاً استفاده شده است.');
   });
 });

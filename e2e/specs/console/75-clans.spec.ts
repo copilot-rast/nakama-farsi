@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
 import { deleteUser, devicePlayer, uid, type Player } from '../../lib/api';
 import { cln, createClan, joinClan, rawSettings, removeClan, removeWarPart, restoreSettings } from '../../lib/clan';
@@ -170,6 +170,7 @@ test.describe('clan console', () => {
     await p.locator('input[name="key"]').fill(WD);
     await p.locator('input[name="name-fa"]').fill('جنگ دوئل ' + short);
     await p.locator('select[name="mode"]').selectOption('duel');
+    await reveal(p.locator('[data-clan-rules="duel"]'));
     await expect(p.locator('[data-clan-rules="duel"]')).toBeVisible();
     await expect(p.locator('[data-clan-rules="points"]')).toBeHidden();
     await expect(p.locator('input[name="duel.wonField"]')).toHaveValue('won');

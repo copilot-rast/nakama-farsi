@@ -95,6 +95,7 @@ function button(opts) {
   var b = h('button', { type: opts.type || 'button', class: PQ_BTN + pqBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
     h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
+  if (opts.onclick === closePanel) b.setAttribute('data-panel-close', '');
   return b;
 }
 
@@ -189,27 +190,17 @@ function numberValue(el) {
 
 var pqPanel = null;
 function closePanel() {
-  if (pqPanel) { pqPanel.remove(); pqPanel = null; document.removeEventListener('keydown', panelKey); }
+  if (pqPanel) { var p = pqPanel; pqPanel = null; p.close(); }
 }
 
-function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
-
-function sidePanel(title, body, footer, name) {
+function sidePanel(title, body, footer, name, o) {
   closePanel();
-  var panel = h('div', { class: 'pq-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-pp-panel': name || '' },
-    h('div', { class: 'k-modal-head' },
-      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
-      pqIconBtn('close', t('close'), closePanel, 'pq-close')),
-    h('div', { class: 'k-modal-body pq-panel-body' }, body),
-    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
-  var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  pqPanel = h('div', { class: 'k-layer', 'data-pp': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
-  document.body.appendChild(pqPanel);
-  document.addEventListener('keydown', panelKey);
-  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
-  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
-  return panel;
+  o = o || {};
+  var m = window.NakamaKit.panelSteps({ title: title, body: body, footer: footer, name: name, creating: o.creating,
+    attr: { 'data-pp': 'panel' }, boxAttr: { 'data-pp-panel': name || '' }, cls: 'pq-panel', msgSel: '[data-pp-msg]',
+    onclose: function () { pqPanel = null; } });
+  pqPanel = m;
+  return m.box;
 }
 
 function pqIconBtn(icon, title, onclick, cls) {

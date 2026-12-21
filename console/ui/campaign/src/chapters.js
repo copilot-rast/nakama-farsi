@@ -96,5 +96,5 @@ function chapterForm(c, done, cfgRes) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
   } });
-  sidePanel(creating ? t('ch.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'chapter');
+  sidePanel(creating ? t('ch.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'chapter', { creating: creating });
 }

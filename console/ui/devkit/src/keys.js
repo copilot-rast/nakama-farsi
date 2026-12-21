@@ -149,7 +149,7 @@ function keyEditor(k) {
   var msg = h('div', {});
   var body = h('div', {}, f.name, f.desc, f.scopes, cfg.allowWildcards || !cfg.catalogScopesOnly ? f.extra : null, f.ips, f.expiry, daysField, dateField, msg);
   var save = button({ label: t('save'), variant: 'primary', data: { 'devkit-action': 'save-key' }, onclick: submit });
-  sidePanel(creating ? t('key.newTitle') : t('key.editTitle', { name: k.name }), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'key');
+  sidePanel(creating ? t('key.newTitle') : t('key.editTitle', { name: k.name }), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'key', { creating: creating });
 
   function submit() {
     var list = Object.keys(picked).filter(function (s) { return picked[s]; });

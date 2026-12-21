@@ -73,5 +73,5 @@ function missionEditor(m, kind, all, done) {
       closePanel(); toast('success', t('saved')); qzRefs = null; done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', qzErrText(err))); });
   } });
-  sidePanel(creating ? t(m.kind === 'game' ? 'ms.newGame' : 'ms.new') : textOf(m.name, m.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'mission');
+  sidePanel(creating ? t(m.kind === 'game' ? 'ms.newGame' : 'ms.new') : textOf(m.name, m.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'mission', { creating: creating });
 }

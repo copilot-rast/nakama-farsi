@@ -65,13 +65,14 @@ function leagueEditor(l, done) {
   var meta = jsonInput(l.metadata, 'metadata');
   var msg = h('div', {});
   var body = h('div', { 'data-clan-form': 'league' },
-    h('p', { class: 'text-sm text-secondary-500 mb-3', text: t('lg.hint') }),
-    field(t('f.key'), key, t('hint.key')), name, desc,
-    grid(field(t('f.icon'), icon), field(t('f.color'), color)),
-    grid(field(t('lg.min'), min, t('lg.hint.min')), field(t('lg.reset'), reset, t('lg.hint.reset'))),
-    floor, h('p', { class: 'text-xs text-secondary-500 -mt-2 mb-3', text: t('lg.hint.floor') }),
-    field(t('lg.prize'), prize, t('lg.hint.prize')), active,
-    field(t('f.metadata'), meta, t('hint.json')), msg);
+    msg,
+    section(t('lg.sec.look'), [h('p', { class: 'text-sm text-secondary-500 mb-3', text: t('lg.hint') }),
+      field(t('f.key'), key, t('hint.key')), name, desc,
+      grid(field(t('f.icon'), icon), field(t('f.color'), color))], 'look'),
+    section(t('lg.sec.rules'), [grid(field(t('lg.min'), min, t('lg.hint.min')), field(t('lg.reset'), reset, t('lg.hint.reset'))),
+      floor, h('p', { class: 'text-xs text-secondary-500 -mt-2 mb-3', text: t('lg.hint.floor') }),
+      field(t('lg.prize'), prize, t('lg.hint.prize')), active,
+      field(t('f.metadata'), meta, t('hint.json'))], 'rules'));
   var save = button({ label: t('save'), variant: 'primary', data: { 'clan-action': 'save-league' }, onclick: function () {
     clear(msg);
     var m = meta.read();
@@ -84,5 +85,5 @@ function leagueEditor(l, done) {
       clLeagues = d; closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); fieldError(msg, err); });
   } });
-  sidePanel(creating ? t('lg.new') : textOf(l.name, l.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'league');
+  sidePanel(creating ? t('lg.new') : textOf(l.name, l.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'league', { creating: creating });
 }

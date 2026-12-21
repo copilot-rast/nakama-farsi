@@ -110,7 +110,7 @@ test.describe('tasks: console', () => {
     await expect(rows(page).filter({ hasText: 'ترکیبی ' + k })).toContainText('۲ زیرتسک');
     await rows(page).filter({ hasText: 'ترکیبی ' + k }).locator('td').first().click();
     await settlePanel(page);
-    await panel(page).locator('.x-form > div:last-child').getByRole('button', { name: 'حذف' }).click();
+    await panel(page).locator('[data-steps-delete]').getByRole('button', { name: 'حذف' }).click();
     await panel(page).getByRole('button', { name: 'بله، حذف شود' }).click();
     await expect(panel(page).getByRole('alert')).toContainText('زیرتسک دارد');
     await page.keyboard.press('Escape');

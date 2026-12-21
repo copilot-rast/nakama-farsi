@@ -983,7 +983,7 @@ function buildForm(fields, values, ctx) {
       return;
     }
     if (f.type === 'heading') {
-      var hd = h('div', { class: 'text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-3 mt-1 pt-4 border-t border-secondary-200 dark:border-secondary-700', text: t(f.label) });
+      var hd = h('div', { class: 'text-sm font-semibold text-secondary-800 dark:text-secondary-200 mb-3 mt-1 pt-4 border-t border-secondary-200 dark:border-secondary-700', 'data-form-heading': f.label, text: t(f.label) });
       entries.push({ def: f, el: hd, row: true });
       parent.appendChild(hd);
       return;

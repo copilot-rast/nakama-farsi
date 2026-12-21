@@ -102,7 +102,7 @@ test.describe('private chat quota: hub, settings and rules', () => {
     const p = panel(page);
     await field(p, 'نام قانون').locator('input').fill('e2e_' + k + ' ویژه');
     await pickRef(p, 'برچسب‌های بازیکن', 'e2e_' + k + '_cqv', /گفتگوی ویژه/);
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(p).toContainText('دست‌کم یک سقف بگذارید');
     await p.locator('.x-toggle', { hasText: 'پیام خصوصی بی‌سقف' }).click();
     await expect(field(p, 'پیام رایگان در روز')).toBeHidden();

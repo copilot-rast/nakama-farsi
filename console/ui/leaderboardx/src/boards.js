@@ -210,5 +210,5 @@ function boardEditor(b, done) {
     });
   }
   var save = button({ label: t('save'), variant: 'primary', data: { 'lbx-action': 'save-board' }, onclick: function () { send(); } });
-  sidePanel(creating ? t('new') : textOf(b.name, b.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'board');
+  sidePanel(creating ? t('new') : textOf(b.name, b.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'board', { creating: creating });
 }

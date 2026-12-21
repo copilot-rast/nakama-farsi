@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import { consoleApi, deleteUser, devicePlayer, eco, rpc, uid, updateAccount, type Player } from '../../lib/api';
 import { sql } from '../../lib/db';
 import { field, fillTranslated, go, noHorizontalScroll, open, panel, root, rows, savePanel, search, settlePanel } from '../../lib/console';
@@ -87,7 +87,7 @@ test.describe('games: console', () => {
     await expect(settings.locator('[data-setting="firstMove"] select')).toHaveValue('random');
     await expect(settings.locator('[data-setting="waitSeconds"]')).toContainText('کمترین ۱۰');
     await settings.locator('[data-setting="waitSeconds"] input').fill('5');
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(settings.locator('[data-setting="waitSeconds"]')).toContainText('یک عدد معتبر');
     const bad = await consoleApi('PUT', '/v2/console/economy/games/' + (await byKey('stargame_tictactoe')).id, Object.assign({}, await byKey('stargame_tictactoe'), { settings: { waitSeconds: 5 } }));
     expect(bad.status).toBe(400);
@@ -105,12 +105,13 @@ test.describe('games: console', () => {
     await expect(p).toContainText('تنظیم بازی تازه');
     await field(p, 'کلید بازی').locator('input').fill(boardKey);
     await expect(p.locator('[data-gm-reg="missing"]')).toBeVisible();
+    await reveal(p.locator('[data-gm-noschema]'));
     await expect(p.locator('[data-gm-noschema]')).toBeVisible();
     await fillTranslated(p, 'name', { fa: 'تخته ' + k, en: 'Board ' + k });
     await fillTranslated(p, 'maintenance', { fa: 'تخته در تعمیر است', en: 'Board is under repair' });
     await field(p, 'کمترین بازیکن').locator('input').fill('3');
     await field(p, 'بیشترین بازیکن').locator('input').fill('2');
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(field(p, 'بیشترین بازیکن')).toContainText('بیشترین بازیکن از کمترین کمتر است');
     await field(p, 'کمترین بازیکن').locator('input').fill('2');
     await field(p, 'زمان هر نوبت (ثانیه)').locator('input').fill('12');
@@ -120,7 +121,7 @@ test.describe('games: console', () => {
     await expect(rooms.nth(0).locator('[data-col="key"] input')).toHaveValue('bronze');
     await expect(rooms.nth(1).locator('[data-col="key"] input')).toHaveValue('silver');
     await rooms.nth(1).locator('[data-col="key"] input').fill('bronze');
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(rooms.nth(1)).toContainText('کلید هر اتاق باید یکتا باشد');
     await rooms.nth(1).locator('[data-col="key"] input').fill('silver');
     const r0 = rooms.nth(0);

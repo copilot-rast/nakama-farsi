@@ -406,6 +406,7 @@ function button(opts) {
   var b = h('button', { type: opts.type || 'button', class: DK_BTN + dkBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
     h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
+  if (opts.onclick === closePanel) b.setAttribute('data-panel-close', '');
   return b;
 }
 
@@ -502,27 +503,17 @@ function numberValue(el) {
 
 var dkPanel = null;
 function closePanel() {
-  if (dkPanel) { dkPanel.remove(); dkPanel = null; document.removeEventListener('keydown', panelKey); }
+  if (dkPanel) { var p = dkPanel; dkPanel = null; p.close(); }
 }
 
-function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
-
-function sidePanel(title, body, footer, name) {
+function sidePanel(title, body, footer, name, o) {
   closePanel();
-  var panel = h('div', { class: 'dk-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-devkit-panel': name || '' },
-    h('div', { class: 'k-modal-head' },
-      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
-      dkIconBtn('close', t('close'), closePanel, 'dk-close')),
-    h('div', { class: 'k-modal-body dk-panel-body' }, body),
-    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
-  var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  dkPanel = h('div', { class: 'k-layer', 'data-devkit': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
-  document.body.appendChild(dkPanel);
-  document.addEventListener('keydown', panelKey);
-  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
-  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
-  return panel;
+  o = o || {};
+  var m = window.NakamaKit.panelSteps({ title: title, body: body, footer: footer, name: name, creating: o.creating,
+    attr: { 'data-devkit': 'panel' }, boxAttr: { 'data-devkit-panel': name || '' }, cls: 'dk-panel', msgSel: '[data-devkit-msg]',
+    onclose: function () { dkPanel = null; } });
+  dkPanel = m;
+  return m.box;
 }
 
 function confirmBox(text, okLabel) {
@@ -806,7 +797,7 @@ function errorEditor(entry) {
   if (entry && entry.custom) footer.push(button({ label: t('delete'), variant: 'danger', data: { 'devkit-action': 'delete-error' }, onclick: reset }));
   footer.push(button({ label: t('cancel'), onclick: closePanel }));
   footer.push(save);
-  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error');
+  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error', { creating: creating });
 
   function fail(err) {
     busy(save, false);
@@ -997,7 +988,7 @@ function keyEditor(k) {
   var msg = h('div', {});
   var body = h('div', {}, f.name, f.desc, f.scopes, cfg.allowWildcards || !cfg.catalogScopesOnly ? f.extra : null, f.ips, f.expiry, daysField, dateField, msg);
   var save = button({ label: t('save'), variant: 'primary', data: { 'devkit-action': 'save-key' }, onclick: submit });
-  sidePanel(creating ? t('key.newTitle') : t('key.editTitle', { name: k.name }), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'key');
+  sidePanel(creating ? t('key.newTitle') : t('key.editTitle', { name: k.name }), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'key', { creating: creating });
 
   function submit() {
     var list = Object.keys(picked).filter(function (s) { return picked[s]; });

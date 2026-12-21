@@ -144,5 +144,5 @@ function artEditor(a, kind, done) {
     } });
     foot = [del, h('div', { class: 'flex-1' })].concat(foot);
   }
-  sidePanel(creating ? t('ga.new') : textOf(a.name, a.key), body, foot, 'art');
+  sidePanel(creating ? t('ga.new') : textOf(a.name, a.key), body, foot, 'art', { creating: creating });
 }

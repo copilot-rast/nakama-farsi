@@ -96,6 +96,7 @@ function button(opts) {
   var b = h('button', { type: opts.type || 'button', class: CL_BTN + clBtnVar(opts.variant) + (opts.class ? ' ' + opts.class : ''), disabled: !!opts.disabled, title: opts.title, 'aria-label': opts.label ? null : opts.title, onclick: opts.onclick },
     h('span', { class: 'k-label', text: opts.label }));
   if (opts.data) Object.keys(opts.data).forEach(function (k) { b.setAttribute('data-' + k, opts.data[k]); });
+  if (opts.onclick === closePanel) b.setAttribute('data-panel-close', '');
   return b;
 }
 
@@ -192,27 +193,17 @@ function numberValue(el) {
 
 var clPanel = null;
 function closePanel() {
-  if (clPanel) { clPanel.remove(); clPanel = null; document.removeEventListener('keydown', panelKey); }
+  if (clPanel) { var p = clPanel; clPanel = null; p.close(); }
 }
 
-function panelKey(e) { if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) closePanel(); }
-
-function sidePanel(title, body, footer, name) {
+function sidePanel(title, body, footer, name, o) {
   closePanel();
-  var panel = h('div', { class: 'cl-panel k-modal k-modal--wide', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, 'data-clan-panel': name || '' },
-    h('div', { class: 'k-modal-head' },
-      h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', text: title })),
-      clIconBtn('close', t('close'), closePanel, 'cl-close')),
-    h('div', { class: 'k-modal-body cl-panel-body' }, body),
-    footer ? h('div', { class: 'k-modal-foot' }, footer) : null);
-  var holder = h('div', { class: 'k-dialog-holder' }, panel);
-  holder.addEventListener('mousedown', function (e) { if (e.target === holder) closePanel(); });
-  clPanel = h('div', { class: 'k-layer', 'data-clan': 'panel', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, h('div', { class: 'k-scrim' }), holder);
-  document.body.appendChild(clPanel);
-  document.addEventListener('keydown', panelKey);
-  var first = panel.querySelector('.k-modal-body input, .k-modal-body textarea, .k-modal-body .k-select-btn');
-  if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 0);
-  return panel;
+  o = o || {};
+  var m = window.NakamaKit.panelSteps({ title: title, body: body, footer: footer, name: name, creating: o.creating,
+    attr: { 'data-clan': 'panel' }, boxAttr: { 'data-clan-panel': name || '' }, cls: 'cl-panel', msgSel: '[data-clan-msg]',
+    onclose: function () { clPanel = null; } });
+  clPanel = m;
+  return m.box;
 }
 
 function confirmBox(text, okLabel) {

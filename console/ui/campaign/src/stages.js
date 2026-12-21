@@ -201,7 +201,7 @@ function stageEditor(s, chapters, done, chapterId) {
         closePanel(); toast('success', t('saved')); done();
       }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
     } });
-    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage');
+    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage', { creating: creating });
     paint();
   }, function (err) { toast('error', cgErrText(err)); });
 }

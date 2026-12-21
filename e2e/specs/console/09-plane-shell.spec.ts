@@ -233,7 +233,7 @@ test.describe('plane switch', () => {
 test.describe('plane motion', () => {
   test('no transform on #main or the app root while an editor is open; transitions stay short', async ({ page }) => {
     await visit(page, '#/economy/products/new');
-    await page.locator('[data-economy="panel"] .x-form').waitFor();
+    await page.locator('[data-economy="panel"] .k-modal--steps').waitFor();
     const bad = await page.evaluate(() => ['#main', '#app', 'body'].filter((s) => { const n = document.querySelector(s); return n && getComputedStyle(n).transform !== 'none'; }));
     expect(bad).toEqual([]);
     const d = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--d3').trim());

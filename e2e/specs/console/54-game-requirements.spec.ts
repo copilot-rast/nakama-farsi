@@ -106,7 +106,7 @@ test.describe('game room entry requirements', () => {
     await whole.locator('[data-gm-req-toggle]').click();
     await pickRef(whole, 'برچسب‌های ممنوع', 'e2e_' + k + '_bad');
     await pickRef(whole, 'برچسب‌های لازم بازیکن', 'e2e_' + k + '_bad');
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(whole).toContainText('یک برچسب نمی‌تواند هم لازم باشد هم ممنوع');
     await whole.locator('.eco-chip-x').first().click();
     await savePanel(page);

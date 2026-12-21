@@ -122,7 +122,7 @@ function entryForm(item, history, done) {
   var content = h('div', {}, meta,
     h('div', { class: 'grid sm:grid-cols-2 gap-x-4' }, field(t('f.assetId'), idIn), field(t('f.type'), typeIn), field(t('f.folder'), folderIn), field(t('f.name'), nameIn)),
     field(t('f.data'), dataIn), msg, hist);
-  sidePanel(isNew ? t('en.create') : tr('en.edit', {}, { id: item.assetId }), content, [del, h('div', { class: 'flex-1' }), button({ label: t('cancel'), onclick: closePanel }), save], 'entry');
+  sidePanel(isNew ? t('en.create') : tr('en.edit', {}, { id: item.assetId }), content, [del, h('div', { class: 'flex-1' }), button({ label: t('cancel'), onclick: closePanel }), save], 'entry', { creating: isNew });
 }
 
 function conflictNotice(err, reload) {

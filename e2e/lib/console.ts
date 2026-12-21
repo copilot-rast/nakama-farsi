@@ -99,9 +99,21 @@ export async function pickRef(scope: Locator, label: string | RegExp, search: st
   await opt.click();
 }
 
+export async function confirmDiscard(page: Page) {
+  const ask = page.locator('[role="alertdialog"]').filter({ hasText: /بستن بدون ذخیره|Close without saving/ });
+  if (await ask.waitFor({ timeout: 1500 }).then(() => true, () => false)) await ask.getByRole('button', { name: /بستن بدون ذخیره|Close without saving/ }).click();
+}
+
+export async function dropPanel(page: Page) {
+  await page.keyboard.press('Escape');
+  const ask = page.locator('[role="alertdialog"]').filter({ hasText: /بستن بدون ذخیره|Close without saving/ });
+  if (await ask.waitFor({ timeout: 1500 }).then(() => true, () => false)) await ask.getByRole('button', { name: /بستن بدون ذخیره|Close without saving/ }).click();
+  await expect(panel(page)).toHaveCount(0);
+}
+
 export async function savePanel(page: Page) {
   const p = panel(page);
-  await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+  await p.locator('[data-steps-save]').click();
   const bad = p.locator('.eco-invalid p.text-error-600:not([hidden]), [role="alert"]:not([hidden]), .eco-row-invalid .eco-items-err:not([hidden])');
   await expect.poll(async () => (await p.count()) === 0 || (await bad.count()) > 0, { timeout: 15_000 }).toBe(true);
   if (await p.count()) throw new Error('form not saved: ' + (await bad.evaluateAll((els) => els.map((e) => (e.textContent || '').trim() || e.outerHTML.slice(0, 240)))).join(' | '));

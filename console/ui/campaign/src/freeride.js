@@ -63,5 +63,5 @@ function freerideEditor(f, done) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
   } });
-  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride');
+  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride', { creating: creating });
 }

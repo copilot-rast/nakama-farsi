@@ -4,6 +4,67 @@ import { AUTH_FILE, CHROME, CONSOLE_URL } from './env';
 
 export type PageOpts = { locale?: string; mode?: 'light' | 'dark'; mobile?: boolean; signedIn?: boolean; width?: number; height?: number; scale?: number };
 
+const STEP_ACTIONS = ['fill', 'click', 'check', 'uncheck', 'setChecked', 'selectOption', 'press', 'pressSequentially', 'type', 'focus', 'setInputFiles', 'dblclick', 'hover', 'clear', 'scrollIntoViewIfNeeded'];
+let stepsPatched = false;
+
+async function revealStep(loc: any) {
+  try {
+    const here = await loc.first().waitFor({ state: 'attached', timeout: 4000 }).then(() => true, () => false);
+    if (!here) {
+      const page = loc.page();
+      const rail = page.locator('.k-modal--steps .k-steps-item:not([hidden]) .k-step');
+      const n = await rail.count();
+      if (!n) return;
+      const start = await page.locator('.k-modal--steps .k-step[aria-current=step]').getAttribute('data-step').catch(() => null);
+      for (let i = 0; i < n; i++) {
+        const btn = rail.nth(i);
+        if ((await btn.getAttribute('data-step')) === start) continue;
+        await btn.evaluate((b: HTMLElement) => b.click());
+        if (await loc.count()) return;
+      }
+      if (start) await page.locator(`.k-modal--steps .k-step[data-step="${start}"]`).evaluate((b: HTMLElement) => b.click());
+      return;
+    }
+    await loc.first().evaluate((el: Element) => {
+      const box0 = el.closest('[role=dialog]');
+      if (box0 && (el as HTMLElement).hidden && el.matches('[data-steps-save]')) {
+        const all = Array.from(box0.querySelectorAll('.k-steps-item:not([hidden]) .k-step')) as HTMLElement[];
+        if (all.length) all[all.length - 1].click();
+        return;
+      }
+      const p = el.closest('[data-step-page]') as HTMLElement | null;
+      if (p && p.hidden) {
+        const box = p.closest('[role=dialog]');
+        const btn = box && box.querySelector(`.k-step[data-step="${p.getAttribute('data-step-page')}"]`) as HTMLElement | null;
+        if (btn) btn.click();
+      }
+      const lp = el.closest('[data-lang-pane]') as HTMLElement | null;
+      if (lp && lp.hidden) {
+        const tab = lp.parentElement && lp.parentElement.querySelector(`[data-lang-tab="${lp.getAttribute('data-lang-pane')}"]`) as HTMLElement | null;
+        if (tab) tab.click();
+      }
+    }, undefined, { timeout: 2000 });
+  } catch (e) {}
+}
+
+export async function reveal(loc: any) {
+  await revealStep(loc);
+}
+
+function patchSteps(page: Page) {
+  if (stepsPatched) return;
+  stepsPatched = true;
+  const proto = Object.getPrototypeOf(page.locator('body'));
+  for (const name of STEP_ACTIONS) {
+    const orig = proto[name];
+    if (typeof orig !== 'function') continue;
+    proto[name] = async function (this: any, ...args: any[]) {
+      await revealStep(this);
+      return orig.apply(this, args);
+    };
+  }
+}
+
 async function launch(): Promise<Browser> {
   return chromium.launch({ executablePath: CHROME, headless: true });
 }
@@ -36,6 +97,7 @@ async function makePage(browser: Browser, opts: PageOpts): Promise<{ ctx: Browse
     } catch (e) {}
   }, [opts.locale || 'fa-IR', opts.mode || 'light', new URL(CONSOLE_URL).origin, saved] as [string, string, string, Record<string, string>]);
   const page = await ctx.newPage();
+  patchSteps(page);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(page.url() + ' → ' + e.message));
   (page as any).__errors = errors;

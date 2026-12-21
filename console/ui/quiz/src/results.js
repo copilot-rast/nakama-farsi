@@ -68,7 +68,7 @@ function templateEditor(x, data, done) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', qzErrText(err))); });
   } });
-  sidePanel(creating ? t('rs.new') : x.name, body, [button({ label: t('cancel'), onclick: closePanel }), save], 'template');
+  sidePanel(creating ? t('rs.new') : x.name, body, [button({ label: t('cancel'), onclick: closePanel }), save], 'template', { creating: creating });
 }
 
 function deliveriesPanel(x) {
