@@ -322,7 +322,10 @@ func (s *service) otpLimit(ctx context.Context, key string, limit int, window ti
 		return err
 	}
 	if !d.Allowed {
-		return fail(http.StatusTooManyRequests, code, "phone", "try again in "+strconv.Itoa(int(d.RetryAfter.Seconds())+1)+" seconds")
+		e := fail(http.StatusTooManyRequests, code, "phone", "try again in "+strconv.Itoa(int(d.RetryAfter.Seconds())+1)+" seconds")
+		e.RetryAfter = int(d.RetryAfter.Seconds()) + 1
+		e.Meta = map[string]any{"windowSeconds": int(window.Seconds())}
+		return e
 	}
 	return nil
 }
@@ -500,7 +503,9 @@ func (s *service) checkOTP(ctx context.Context, tx *sql.Tx, phone, code string) 
 		if status == "failed" {
 			return &otpVerdict{badRequest("OTP_TOO_MANY_ATTEMPTS", "code", "too many wrong codes; ask for a new one")}
 		}
-		return &otpVerdict{badRequest("OTP_INVALID_CODE", "code", strconv.Itoa(row.MaxAttempts-row.Attempts)+" tries left")}
+		e := badRequest("OTP_INVALID_CODE", "code", strconv.Itoa(row.MaxAttempts-row.Attempts)+" tries left")
+		e.Meta = map[string]any{"triesLeft": row.MaxAttempts - row.Attempts}
+		return &otpVerdict{e}
 	}
 	_, err = tx.ExecContext(ctx, `UPDATE publication_otp_code SET status='verified', attempts=attempts+1, verified_at=now() WHERE id=$1`, row.ID)
 	return err

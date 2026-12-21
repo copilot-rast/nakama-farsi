@@ -16,10 +16,12 @@ import (
 )
 
 type appError struct {
-	Code    string
-	Message string
-	Field   string
-	Status  int
+	Code       string
+	Message    string
+	Field      string
+	Status     int
+	RetryAfter int
+	Meta       map[string]any
 }
 
 func (e *appError) Error() string {

@@ -15,6 +15,7 @@ import (
 
 	"github.com/heroiclabs/nakama-common/runtime"
 	"github.com/heroiclabs/nakama/v3/internal/objectstore"
+	"github.com/heroiclabs/nakama/v3/internal/phoneotp"
 	"github.com/heroiclabs/nakama/v3/internal/secretbox"
 )
 
@@ -102,6 +103,7 @@ func InitModule(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	}
 	svc.setupImageStore(env)
 	inapp.SetSender(svc.inappSender())
+	phoneotp.Set(svc.phoneOTPProvider())
 	mailer.SetSender(svc.mailSender())
 	go svc.workerLoop(ctx)
 	go svc.otpSweepLoop(ctx)
