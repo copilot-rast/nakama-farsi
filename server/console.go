@@ -686,7 +686,7 @@ func checkAuth(ctx context.Context, logger *zap.Logger, config Config, auth, pat
 			// Malformed id
 			return ctx, status.Error(codes.Unauthenticated, "Token invalid.")
 		}
-		if !sessionCache.IsValidSession(userId, exp, tokenStr) {
+		if !sessionCache.IsValidSession(userId, exp, 0, tokenStr) {
 			return ctx, status.Error(codes.Unauthenticated, "Token invalid.")
 		}
 
@@ -775,7 +775,7 @@ func checkAuthCustom(r *http.Request, logger *zap.Logger, config Config, auth, m
 			// Malformed id
 			return r, false, http.StatusUnauthorized, `{"error":"Token invalid.","message":"Token invalid.","code":16}`
 		}
-		if !sessionCache.IsValidSession(userId, exp, tokenStr) {
+		if !sessionCache.IsValidSession(userId, exp, 0, tokenStr) {
 			return r, false, http.StatusUnauthorized, `{"error":"Token invalid.","message":"Token invalid.","code":16}`
 		}
 

@@ -142,6 +142,7 @@ services:
         --cluster.matchmaker_shard_property "$$NAKAMA_CLUSTER_MATCHMAKER_SHARD_PROPERTY"
         --logger.level DEBUG
         --session.token_expiry_sec 7200
+        --session.refresh_token_expiry_sec "$${NAKAMA_SESSION_REFRESH_TOKEN_EXPIRY_SEC:-31536000}"
         --metrics.prometheus_port 9100
         --socket.server_key "$$NAKAMA_SERVER_KEY"
         --session.encryption_key "$$NAKAMA_SESSION_ENCRYPTION_KEY"

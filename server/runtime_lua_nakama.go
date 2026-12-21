@@ -2425,7 +2425,7 @@ func (n *RuntimeLuaNakamaModule) authenticateTokenGenerate(l *lua.LState) int {
 	exp := l.OptInt64(3, 0)
 	if exp == 0 {
 		// If expiry is 0 or not set, use standard configured expiry.
-		exp = time.Now().UTC().Add(time.Duration(n.config.GetSession().TokenExpirySec) * time.Second).Unix()
+		exp = time.Now().UTC().Add(time.Duration(sessionAccessSec(n.config)) * time.Second).Unix()
 	}
 
 	vars := l.OptTable(4, nil)

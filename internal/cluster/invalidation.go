@@ -27,6 +27,7 @@ type InvalidationLog struct {
 	rdb    redis.UniversalClient
 	key    string
 	keep   time.Duration
+	keepFn func() time.Duration
 	origin string
 }
 
@@ -37,8 +38,20 @@ func NewInvalidationLog(logger *zap.Logger, rdb redis.UniversalClient, key strin
 	return &InvalidationLog{logger: logger, rdb: rdb, key: key, keep: keep, origin: origin}
 }
 
+func (l *InvalidationLog) SetKeep(fn func() time.Duration) {
+	l.keepFn = fn
+}
+
+func (l *InvalidationLog) retention() time.Duration {
+	keep := l.keep
+	if l.keepFn != nil {
+		keep = max(keep, l.keepFn())
+	}
+	return keep
+}
+
 func (l *InvalidationLog) Append(ctx context.Context, inv Invalidation) error {
-	minID := strconv.FormatInt(time.Now().Add(-l.keep).UnixMilli(), 10)
+	minID := strconv.FormatInt(time.Now().Add(-l.retention()).UnixMilli(), 10)
 	values := map[string]any{
 		"op":   inv.Op,
 		"o":    l.origin,
@@ -98,7 +111,7 @@ func parseInvalidation(msg redis.XMessage) Invalidation {
 }
 
 func (l *InvalidationLog) Replay(ctx context.Context, apply func(Invalidation)) string {
-	start := strconv.FormatInt(time.Now().Add(-l.keep).UnixMilli(), 10)
+	start := strconv.FormatInt(time.Now().Add(-l.retention()).UnixMilli(), 10)
 	last := "0"
 	if msgs, err := l.rdb.XRange(ctx, l.key, start, "+").Result(); err == nil {
 		for _, m := range msgs {

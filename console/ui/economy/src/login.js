@@ -95,4 +95,99 @@ function loginSettingsPage(container) {
   frame.content.appendChild(head);
   frame.content.appendChild(page.el);
   page.load();
+  var session = sessionLifetimeCard();
+  session.el.classList.add('mt-6');
+  frame.content.appendChild(session.el);
+  session.load();
+}
+
+function slRound(v, step) {
+  return Math.round(v / step) * step;
+}
+
+function slHours(sec) {
+  return sec ? slRound(sec / 3600, 0.01) : null;
+}
+
+function slDays(sec) {
+  return sec ? slRound(sec / 86400, 0.01) : null;
+}
+
+function slSpan(sec) {
+  sec = Number(sec) || 0;
+  if (sec >= 86400 && sec % 86400 === 0) return t('sl.span.days', { n: fmtNum(sec / 86400) });
+  if (sec >= 86400) return t('sl.span.days', { n: fmtNum(slRound(sec / 86400, 0.1)) });
+  if (sec >= 3600) return t('sl.span.hours', { n: fmtNum(slRound(sec / 3600, 0.1)) });
+  if (sec >= 60) return t('sl.span.minutes', { n: fmtNum(Math.round(sec / 60)) });
+  return t('sl.span.seconds', { n: fmtNum(sec) });
+}
+
+function sessionLifetimeFields(meta) {
+  var cfg = meta.config || {};
+  return [
+    { type: 'row', fields: [
+      { name: 'accessHours', type: 'number', label: 'f.sl.access', hint: 'f.sl.access.hint', int: false, optional: true, min: 1 / 60, max: 720 },
+      { name: 'refreshDays', type: 'number', label: 'f.sl.refresh', hint: 'f.sl.refresh.hint', int: false, optional: true, min: 1 / 24, max: 730,
+        check: function (v, vals) {
+          var a = vals.accessHours != null && vals.accessHours !== '' ? Number(vals.accessHours) * 3600 : Number(cfg.accessSec || 0);
+          var r = v != null && v !== '' ? Number(v) * 86400 : Number(cfg.refreshSec || 0);
+          return r && a && r < a ? t('code.REFRESH_BELOW_ACCESS') : null;
+        } }
+    ] }
+  ];
+}
+
+function sessionLifetimeInfo(meta, reset) {
+  var eff = meta.effective || {};
+  function line(label, sec, source) {
+    return h('div', { class: 'flex flex-wrap items-center gap-2 text-sm', 'data-sl-effective': label },
+      h('span', { class: 'text-secondary-500 dark:text-secondary-400', text: t('sl.effective.' + label) }),
+      h('span', { class: 'font-medium tabular-nums text-secondary-800 dark:text-secondary-100', text: slSpan(sec) }),
+      h('span', { class: 'eco-badge text-xs rounded-md px-2 py-0.5 bg-secondary-100 dark:bg-secondary-700 text-secondary-600 dark:text-secondary-300', 'data-sl-source': source, text: t('sl.source.' + source) }));
+  }
+  var custom = eff.accessSource === 'console' || eff.refreshSource === 'console';
+  return h('div', { class: 'flex flex-col gap-2 border-t border-secondary-200 dark:border-secondary-700 pt-4 mb-2', 'data-sl-info': '' },
+    line('access', eff.accessSec, eff.accessSource || 'config'),
+    line('refresh', eff.refreshSec, eff.refreshSource || 'config'),
+    h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('sl.note') }),
+    custom ? h('div', { class: 'flex' }, button({ variant: 'link', size: 'sm', icon: 'refresh', label: t('sl.reset'), onclick: reset })) : null);
+}
+
+function sessionLifetimeCard() {
+  var meta = {};
+  var page;
+  function toForm(res) {
+    meta = res || {};
+    var st = meta.settings || {};
+    return { accessHours: slHours(st.accessSec), refreshDays: slDays(st.refreshSec) };
+  }
+  function call(method, path, body) {
+    if (method === 'PUT') {
+      var payload = {
+        accessSec: body.accessHours == null || body.accessHours === '' ? 0 : Math.round(Number(body.accessHours) * 3600),
+        refreshSec: body.refreshDays == null || body.refreshDays === '' ? 0 : Math.round(Number(body.refreshDays) * 86400)
+      };
+      return baseApi('PUT', path, payload).then(toForm, function (err) {
+        if (err && err.field === 'accessSec') err.field = 'accessHours';
+        if (err && err.field === 'refreshSec') err.field = 'refreshDays';
+        throw err;
+      });
+    }
+    return baseApi(method, path, body).then(toForm);
+  }
+  function reset() {
+    confirmModal({ title: t('sl.reset.title'), text: t('sl.reset.text'), ok: t('sl.reset') }).then(function (ok) {
+      if (!ok) return;
+      baseApi('DELETE', '/session-lifetime').then(function () {
+        toast('success', t('saved'));
+        page.load();
+      }, function (err) { toast('error', errorText(err)); });
+    });
+  }
+  page = apiPage(call, '/session-lifetime', 'sl.title', function () { return sessionLifetimeFields(meta); }, {
+    id: 'session-lifetime',
+    desc: 'sl.desc',
+    onchange: function (v, extra) { clear(extra).appendChild(sessionLifetimeInfo(meta, reset)); }
+  });
+  return page;
 }

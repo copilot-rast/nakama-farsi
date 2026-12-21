@@ -831,7 +831,7 @@ func NewSessionConfig() *SessionConfig {
 		EncryptionKey:         "defaultencryptionkey",
 		TokenExpirySec:        60,
 		RefreshEncryptionKey:  "defaultrefreshencryptionkey",
-		RefreshTokenExpirySec: 3600,
+		RefreshTokenExpirySec: 31536000,
 	}
 }
 

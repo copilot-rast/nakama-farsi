@@ -86,7 +86,7 @@ func (s *ApiServer) RpcFuncHttp(w http.ResponseWriter, r *http.Request) {
 			requestCtx = context.WithValue(requestCtx, ctxTokenIssuedAtKey{}, tokenIssuedAt)
 			requestCtx = context.WithValue(requestCtx, ctxVarsKey{}, vars)
 
-			if !isTokenAuth || !s.sessionCache.IsValidSession(userID, expiry, tokenId) {
+			if !isTokenAuth || !s.sessionCache.IsValidSession(userID, expiry, tokenIssuedAt, tokenId) {
 				// Auth token not valid or expired.
 				w.Header().Set("content-type", "application/json")
 				w.WriteHeader(http.StatusUnauthorized)

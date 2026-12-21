@@ -17,20 +17,20 @@ func TestClusterLogoutBanDisconnectAndStreamJoinAcrossNodes(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	user := uuid.Must(uuid.NewV4())
 	exp := time.Now().Add(time.Hour).Unix()
-	if !b.cache.IsValidSession(user, exp, "tok1") {
+	if !b.cache.IsValidSession(user, exp, 0, "tok1") {
 		t.Fatal("token must start valid")
 	}
 	a.cache.Remove(user, exp, "tok1", 0, "")
-	clusterEventually(t, 2*time.Second, func() bool { return !b.cache.IsValidSession(user, exp, "tok1") }, "logout on a did not reach b")
-	if !b.cache.IsValidSession(user, exp, "tok2") {
+	clusterEventually(t, 2*time.Second, func() bool { return !b.cache.IsValidSession(user, exp, 0, "tok1") }, "logout on a did not reach b")
+	if !b.cache.IsValidSession(user, exp, 0, "tok2") {
 		t.Fatal("another token of the same user must stay valid")
 	}
 	other := uuid.Must(uuid.NewV4())
 	a.cache.Ban([]uuid.UUID{other})
-	clusterEventually(t, 2*time.Second, func() bool { return !b.cache.IsValidSession(other, time.Now().Add(-time.Second).Unix()+3600, "x") }, "ban on a did not reach b")
+	clusterEventually(t, 2*time.Second, func() bool { return !b.cache.IsValidSession(other, time.Now().Add(-time.Second).Unix()+3600, 0, "x") }, "ban on a did not reach b")
 
 	late := newClusterTestNode(t, "lc", prefix)
-	if late.cache.IsValidSession(user, exp, "tok1") {
+	if late.cache.IsValidSession(user, exp, 0, "tok1") {
 		t.Fatal("a node started later must replay earlier logouts")
 	}
 

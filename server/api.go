@@ -465,7 +465,7 @@ func securityInterceptorFunc(logger *zap.Logger, config Config, sessionCache Ses
 			// Value of "authorization" or "grpc-authorization" was malformed or expired.
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
-		if !sessionCache.IsValidSession(userID, exp, tokenId) {
+		if !sessionCache.IsValidSession(userID, exp, tokenIssuedAt, tokenId) {
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
 		if !sessionUserAllowed(ctx, logger, userID) {
@@ -496,7 +496,7 @@ func securityInterceptorFunc(logger *zap.Logger, config Config, sessionCache Ses
 			// Value of "authorization" or "grpc-authorization" was malformed or expired.
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
-		if !sessionCache.IsValidSession(userID, exp, tokenId) {
+		if !sessionCache.IsValidSession(userID, exp, tokenIssuedAt, tokenId) {
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
 		if !sessionUserAllowed(ctx, logger, userID) {

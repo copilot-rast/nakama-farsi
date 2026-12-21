@@ -470,7 +470,7 @@ func (n *RuntimeGoNakamaModule) AuthenticateTokenGenerate(userID, username strin
 
 	if expiresAt == 0 {
 		// If expiry is 0 or not set, use standard configured expiry.
-		expiresAt = time.Now().UTC().Add(time.Duration(n.config.GetSession().TokenExpirySec) * time.Second).Unix()
+		expiresAt = time.Now().UTC().Add(time.Duration(sessionAccessSec(n.config)) * time.Second).Unix()
 	}
 
 	tokenId := uuid.Must(uuid.NewV4()).String()

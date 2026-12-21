@@ -31,6 +31,7 @@ import (
 	"github.com/gofrs/uuid/v5"
 	"github.com/heroiclabs/nakama/v3/console"
 	"github.com/heroiclabs/nakama/v3/internal/matchmakerkit"
+	"github.com/heroiclabs/nakama/v3/internal/sessionlife"
 	"github.com/heroiclabs/nakama/v3/migrate"
 	"github.com/heroiclabs/nakama/v3/se"
 	"github.com/heroiclabs/nakama/v3/server"
@@ -182,7 +183,14 @@ func main() {
 	metrics := server.NewLocalMetrics(logger, startupLogger, db, config)
 	clusterNode := server.NewCluster(logger, startupLogger, config, jsonpbMarshaler, jsonpbUnmarshaler)
 	sessionRegistry := clusterNode.SessionRegistry(server.NewLocalSessionRegistry(metrics))
-	sessionCache := clusterNode.SessionCache(server.NewLocalSessionCache(config.GetSession().TokenExpirySec, config.GetSession().RefreshTokenExpirySec), false)
+	sessionlife.SetConfig(config.GetSession().TokenExpirySec, config.GetSession().RefreshTokenExpirySec)
+	if err := sessionlife.Reload(ctx, db); err != nil {
+		startupLogger.Warn("Session lifetime setting not read, using server config", zap.Error(err))
+	}
+	sessionlife.Watch(ctx, db, sessionlife.ReloadEvery, func(err error) {
+		logger.Warn("Session lifetime setting not reloaded", zap.Error(err))
+	})
+	sessionCache := clusterNode.SessionCache(server.NewPlayerSessionCache(config.GetSession().TokenExpirySec, config.GetSession().RefreshTokenExpirySec), false)
 	consoleSessionCache := clusterNode.SessionCache(server.NewLocalSessionCache(config.GetConsole().TokenExpirySec, 0), true)
 	loginAttemptCache := server.NewLocalLoginAttemptCache()
 	statusRegistry := clusterNode.StatusRegistry(server.NewLocalStatusRegistry(logger, config, sessionRegistry, jsonpbMarshaler))

@@ -36,7 +36,7 @@ func SessionRefresh(ctx context.Context, logger *zap.Logger, db *sql.DB, config 
 	if !ok {
 		return uuid.Nil, "", nil, "", 0, status.Error(codes.Unauthenticated, "Refresh token invalid or expired.")
 	}
-	if !sessionCache.IsValidRefresh(userID, exp, tokenId) {
+	if !sessionCache.IsValidRefresh(userID, exp, tokenIssuedAt, tokenId) {
 		return uuid.Nil, "", nil, "", 0, status.Error(codes.Unauthenticated, "Refresh token invalid or expired.")
 	}
 
