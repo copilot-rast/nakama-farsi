@@ -3731,7 +3731,11 @@ func (ri *RuntimeGoInitializer) RegisterFleetManagerByName(name string, fleetMan
 // @param fn(type=function) The function to execute on server shutdown.
 // @return error(error) An optional error value if an error occurred.
 func (ri *RuntimeGoInitializer) RegisterShutdown(fn func(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.NakamaModule)) error {
+	previous := ri.shutdownFunction
 	ri.shutdownFunction = func(ctx context.Context) {
+		if previous != nil {
+			previous(ctx)
+		}
 		ctx = NewRuntimeGoContext(ctx, ri.node, ri.version, ri.env, RuntimeExecutionModeShutdown, nil, nil, "", 0, "", "", nil, "", "", "", "")
 		fn(ctx, ri.logger.WithField("mode", RuntimeExecutionModeShutdown.String()), ri.db, ri.nk)
 	}

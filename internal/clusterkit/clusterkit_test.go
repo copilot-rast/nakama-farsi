@@ -99,6 +99,31 @@ func TestLeaseOneHolderAtATime(t *testing.T) {
 	}
 }
 
+func TestClaimLeaseTakesOverOnlyFromAnEarlierRunOfTheSameNode(t *testing.T) {
+	db := openDB(t)
+	ctx := context.Background()
+	name := fmt.Sprintf("test-claim-%d", time.Now().UnixNano())
+	t.Cleanup(func() { _, _ = db.Exec(`DELETE FROM cluster_lease WHERE name=$1`, name) })
+	if ok, err := AcquireLease(ctx, db, name, "node-a/old00001", time.Minute); !ok || err != nil {
+		t.Fatalf("first holder %v %v", ok, err)
+	}
+	if ok, _ := ClaimLease(ctx, db, name, "node-b/new00002", time.Minute); ok {
+		t.Fatal("another node claimed a live lease")
+	}
+	if ok, _ := ClaimLease(ctx, db, name, "node-a/sub/x0000003", time.Minute); ok {
+		t.Fatal("a node with a longer name claimed the lease")
+	}
+	if ok, err := ClaimLease(ctx, db, name, "node-a/new00002", time.Minute); !ok || err != nil {
+		t.Fatalf("restarted node did not claim its lease: %v %v", ok, err)
+	}
+	if ok, _ := AcquireLease(ctx, db, name, "node-a/old00001", time.Minute); ok {
+		t.Fatal("the old run renewed after the claim")
+	}
+	if ok, _ := ClaimLease(ctx, db, name, "node-a/new00002", time.Minute); !ok {
+		t.Fatal("holder cannot renew through claim")
+	}
+}
+
 func TestRateLimitIsSharedAndAtomic(t *testing.T) {
 	db := openDB(t)
 	ctx := context.Background()

@@ -57,6 +57,28 @@ func AcquireLease(ctx context.Context, q Queryer, name, holder string, ttl time.
 	return got == holder, nil
 }
 
+func ClaimLease(ctx context.Context, q Queryer, name, holder string, ttl time.Duration) (bool, error) {
+	ok, err := AcquireLease(ctx, q, name, holder, ttl)
+	if err != nil || ok {
+		return ok, err
+	}
+	cut := strings.LastIndex(holder, "/")
+	if cut <= 0 {
+		return false, nil
+	}
+	var got string
+	err = q.QueryRowContext(ctx, `UPDATE cluster_lease SET holder = $2, expires_at = now() + $3::INT8 * INTERVAL '1 millisecond', updated_at = now()
+		WHERE name = $1 AND holder <> $2 AND starts_with(holder, $4) AND strpos(substr(holder, length($4) + 1), '/') = 0
+		RETURNING holder`, name, holder, millis(ttl), holder[:cut+1]).Scan(&got)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return got == holder, nil
+}
+
 func ReleaseLease(ctx context.Context, q Queryer, name, holder string) error {
 	_, err := q.ExecContext(ctx, `DELETE FROM cluster_lease WHERE name = $1 AND holder = $2`, name, holder)
 	return err
