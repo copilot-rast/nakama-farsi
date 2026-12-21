@@ -3206,6 +3206,12 @@
       "publication"
     ]
   },
+  "MATCHMAKING_DISABLED": {
+    "status": 403,
+    "modules": [
+      "economy"
+    ]
+  },
   "MATCH_CANCELLED": {
     "status": 409,
     "modules": [

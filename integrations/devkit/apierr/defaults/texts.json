@@ -2183,6 +2183,10 @@
     "en": "This sign-in method is turned off.",
     "fa": "این روش ورود خاموش است."
   },
+  "MATCHMAKING_DISABLED": {
+    "en": "Quick play is off for this game.",
+    "fa": "بازی سریع برای این بازی خاموش است."
+  },
   "MATCH_CANCELLED": {
     "en": "The match was cancelled.",
     "fa": "مسابقه لغو شد."

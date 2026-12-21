@@ -81,6 +81,9 @@ func (s *service) rpcGameQueue(ctx context.Context, userID, payload string) (any
 	if err != nil {
 		return nil, err
 	}
+	if !gameSettingBool(g, "matchmaking", true) {
+		return nil, fail(http.StatusForbidden, "MATCHMAKING_DISABLED", "key", "quick play is off for this game")
+	}
 	room, err := g.liveRoom(t.Room)
 	if err != nil {
 		return nil, err
