@@ -78,7 +78,7 @@ function cgPlayerCard() {
   if (existing && existing.contains(document.activeElement) && existing.parentNode === grid) return;
   if (existing) existing.remove();
   var body = h('div', { class: 'px-4 py-3' }, h('h2', { id: 'campaign-player-title', class: 'font-medium mb-3', text: t('pc.title') }));
-  body.appendChild(d ? cgPlayerBody(id, d) : h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  body.appendChild(d ? cgPlayerBody(id, d) : skelLines());
   grid.appendChild(h('section', { class: 'flex flex-col dark:bg-secondary-800 rounded-md shadow bg-white', 'data-campaign-player': '', 'data-key': key, 'data-l10n-skip': '',
     'aria-labelledby': 'campaign-player-title', dir: document.documentElement.getAttribute('dir') || 'ltr' }, body));
 }

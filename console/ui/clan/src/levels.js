@@ -1,7 +1,7 @@
 function levelsPage(root) {
   var frame = pageFrame('clans/levels', t('desc.clans/levels'));
   clear(root).appendChild(frame.el);
-  frame.content.appendChild(loading());
+  frame.content.appendChild(skelForm(1));
   function paint(d) {
     clear(frame.content);
     var rows = [];

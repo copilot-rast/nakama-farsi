@@ -1,0 +1,1680 @@
+[
+ {
+  "key": "car",
+  "itemType": "vehicle",
+  "label": {
+   "en": "Cars",
+   "fa": "ماشین‌ها"
+  },
+  "icon": "car",
+  "order": 10,
+  "schemaVersion": 1,
+  "fields": [
+   {
+    "key": "gameId",
+    "label": {
+     "en": "Unity id (VehicleCard.Id)",
+     "fa": "شناسهٔ یونیتی (VehicleCard.Id)"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "carName",
+    "label": {
+     "en": "Name in VehicleSettings",
+     "fa": "نام در VehicleSettings"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "carClass",
+    "label": {
+     "en": "Car class",
+     "fa": "کلاس ماشین"
+    },
+    "type": "select",
+    "options": [
+     "SUV",
+     "Pickup",
+     "Sedan",
+     "Van",
+     "Truck",
+     "Classic"
+    ],
+    "readOnly": true
+   },
+   {
+    "key": "unlockGem",
+    "label": {
+     "en": "Gems to unlock early",
+     "fa": "جم باز کردن زودتر"
+    },
+    "type": "int",
+    "min": 0,
+    "readOnly": true
+   },
+   {
+    "key": "performance",
+    "label": {
+     "en": "Base stats (VehiclePerformance)",
+     "fa": "آمار پایه (VehiclePerformance)"
+    },
+    "type": "group",
+    "fields": [
+     {
+      "key": "maxSpeedKmh",
+      "label": {
+       "en": "maxSpeedKmh",
+       "fa": "maxSpeedKmh"
+      },
+      "type": "number"
+     },
+     {
+      "key": "maxSpeedVisualCoefficient",
+      "label": {
+       "en": "maxSpeedVisualCoefficient",
+       "fa": "maxSpeedVisualCoefficient"
+      },
+      "type": "number"
+     },
+     {
+      "key": "runtimeSpeedMultiplier",
+      "label": {
+       "en": "runtimeSpeedMultiplier",
+       "fa": "runtimeSpeedMultiplier"
+      },
+      "type": "number"
+     },
+     {
+      "key": "runtimeAccelerattionMultiplier",
+      "label": {
+       "en": "runtimeAccelerattionMultiplier",
+       "fa": "runtimeAccelerattionMultiplier"
+      },
+      "type": "number"
+     },
+     {
+      "key": "nitroMaxSpeed",
+      "label": {
+       "en": "nitroMaxSpeed",
+       "fa": "nitroMaxSpeed"
+      },
+      "type": "number"
+     },
+     {
+      "key": "nitroDuration",
+      "label": {
+       "en": "nitroDuration",
+       "fa": "nitroDuration"
+      },
+      "type": "number"
+     },
+     {
+      "key": "offroadPerformance",
+      "label": {
+       "en": "offroadPerformance",
+       "fa": "offroadPerformance"
+      },
+      "type": "number"
+     },
+     {
+      "key": "maxSteerAngleDegree",
+      "label": {
+       "en": "maxSteerAngleDegree",
+       "fa": "maxSteerAngleDegree"
+      },
+      "type": "number"
+     },
+     {
+      "key": "steerSpeed",
+      "label": {
+       "en": "steerSpeed",
+       "fa": "steerSpeed"
+      },
+      "type": "number"
+     },
+     {
+      "key": "maxBrakeTorque",
+      "label": {
+       "en": "maxBrakeTorque",
+       "fa": "maxBrakeTorque"
+      },
+      "type": "number"
+     },
+     {
+      "key": "wheelWidth",
+      "label": {
+       "en": "wheelWidth",
+       "fa": "wheelWidth"
+      },
+      "type": "number"
+     },
+     {
+      "key": "engineMaxTorque",
+      "label": {
+       "en": "engineMaxTorque",
+       "fa": "engineMaxTorque"
+      },
+      "type": "number"
+     },
+     {
+      "key": "engineMaxRPM",
+      "label": {
+       "en": "engineMaxRPM",
+       "fa": "engineMaxRPM"
+      },
+      "type": "number"
+     }
+    ],
+    "readOnly": true
+   },
+   {
+    "key": "services",
+    "label": {
+     "en": "Service costs and times",
+     "fa": "هزینه و زمان سرویس‌ها"
+    },
+    "type": "json",
+    "readOnly": true
+   },
+   {
+    "key": "slots",
+    "label": {
+     "en": "Slots",
+     "fa": "اسلات‌ها"
+    },
+    "type": "list",
+    "fields": [
+     {
+      "key": "key",
+      "label": {
+       "en": "Slot key",
+       "fa": "کلید اسلات"
+      },
+      "type": "text"
+     },
+     {
+      "key": "title",
+      "label": {
+       "en": "Title",
+       "fa": "عنوان"
+      },
+      "type": "text"
+     },
+     {
+      "key": "group",
+      "label": {
+       "en": "Group",
+       "fa": "گروه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "selection",
+      "label": {
+       "en": "Selection",
+       "fa": "انتخاب"
+      },
+      "type": "select",
+      "options": [
+       "Single",
+       "Multiple"
+      ]
+     },
+     {
+      "key": "default",
+      "label": {
+       "en": "Default part",
+       "fa": "قطعهٔ پیش‌فرض"
+      },
+      "type": "text"
+     },
+     {
+      "key": "parts",
+      "label": {
+       "en": "Parts",
+       "fa": "قطعه‌ها"
+      },
+      "type": "tags"
+     }
+    ],
+    "readOnly": true
+   },
+   {
+    "key": "defaultParts",
+    "label": {
+     "en": "Parts fitted at start",
+     "fa": "قطعه‌های نصب‌شدهٔ اول"
+    },
+    "type": "tags",
+    "readOnly": true
+   }
+  ],
+  "columns": [
+   {
+    "key": "carClass",
+    "label": {
+     "en": "Class",
+     "fa": "کلاس"
+    },
+    "path": "data.carClass"
+   },
+   {
+    "key": "slots",
+    "label": {
+     "en": "Slots",
+     "fa": "اسلات‌ها"
+    },
+    "path": "data.slots"
+   }
+  ],
+  "settings": [
+   {
+    "key": "priceCurrency",
+    "label": {
+     "en": "Price currency (card coin)",
+     "fa": "ارز قیمت (coin کارت)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "unlockCurrency",
+    "label": {
+     "en": "Early unlock currency (unlockGem)",
+     "fa": "ارز باز کردن زودتر (unlockGem)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "slotGroups",
+    "label": {
+     "en": "Slot group tags",
+     "fa": "تگ‌های گروه اسلات"
+    },
+    "type": "tags",
+    "hint": {
+     "en": "Tags that name a group, not a slot",
+     "fa": "تگ‌هایی که گروه‌اند، نه اسم اسلات"
+    }
+   },
+   {
+    "key": "statsUseDefaults",
+    "label": {
+     "en": "Empty slots count their default part",
+     "fa": "اسلات خالی با قطعهٔ پیش‌فرض حساب شود"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "pendingOnMissingSlot",
+    "label": {
+     "en": "A missing slot collection keeps the car pending",
+     "fa": "نبودن مجموعهٔ اسلات، ماشین را در انتظار بگذارد"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "statRules",
+    "label": {
+     "en": "Final stat rules",
+     "fa": "قانون آمار نهایی"
+    },
+    "type": "list",
+    "fields": [
+     {
+      "key": "key",
+      "label": {
+       "en": "Stat",
+       "fa": "آمار"
+      },
+      "type": "text"
+     },
+     {
+      "key": "base",
+      "label": {
+       "en": "Base field",
+       "fa": "فیلد پایه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "param",
+      "label": {
+       "en": "Part parameter",
+       "fa": "پارامتر قطعه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "mode",
+      "label": {
+       "en": "Mode",
+       "fa": "روش"
+      },
+      "type": "select",
+      "options": [
+       "add",
+       "percent"
+      ]
+     },
+     {
+      "key": "min",
+      "label": {
+       "en": "Minimum",
+       "fa": "کمینه"
+      },
+      "type": "number"
+     }
+    ]
+   }
+  ],
+  "defaults": {
+   "pendingOnMissingSlot": false,
+   "priceCurrency": "coin",
+   "slotGroups": [
+    "Upgrade",
+    "Customization",
+    "KitCustomization"
+   ],
+   "statRules": [
+    {
+     "base": "maxSpeedKmh",
+     "key": "speed",
+     "mode": "add",
+     "param": "UpgradeSpeed"
+    },
+    {
+     "base": "runtimeAccelerattionMultiplier",
+     "key": "acceleration",
+     "mode": "add",
+     "param": "UpgradeAcceleration"
+    },
+    {
+     "base": "nitroMaxSpeed",
+     "key": "nitro",
+     "mode": "add",
+     "param": "UpgradeNitro"
+    },
+    {
+     "base": "offroadPerformance",
+     "key": "offroad",
+     "mode": "add",
+     "param": "UpgradeOffroad"
+    },
+    {
+     "base": "maxSteerAngleDegree",
+     "key": "steerAngle",
+     "mode": "add",
+     "param": "UpgradeSteerAngle"
+    },
+    {
+     "base": "steerSpeed",
+     "key": "steerSpeed",
+     "min": 0,
+     "mode": "add",
+     "param": "UpgradeSteerSpeed"
+    },
+    {
+     "base": "maxBrakeTorque",
+     "key": "brake",
+     "min": 0,
+     "mode": "percent",
+     "param": "UpgradeBrake"
+    }
+   ],
+   "statsUseDefaults": true,
+   "unlockCurrency": "gem"
+  },
+  "ownership": [
+   {
+    "field": "name",
+    "label": {
+     "en": "Name",
+     "fa": "نام"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "description",
+    "label": {
+     "en": "Description",
+     "fa": "توضیح"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "price",
+    "label": {
+     "en": "Price",
+     "fa": "قیمت"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "unlockLevel",
+    "label": {
+     "en": "Unlock level",
+     "fa": "سطح باز شدن"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "unlockPrices",
+    "label": {
+     "en": "Early unlock price",
+     "fa": "قیمت باز کردن زودتر"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "isActive",
+    "label": {
+     "en": "Active",
+     "fa": "فعال بودن"
+    },
+    "default": "unity",
+    "value": "unity"
+   }
+  ],
+  "defaultRoutes": [
+   {
+    "id": 0,
+    "sourceType": "GameData.VehicleCard",
+    "match": null,
+    "kind": "",
+    "role": "item",
+    "priority": 10,
+    "enabled": false,
+    "note": "VehicleCard → car",
+    "origin": "car:VehicleCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "Vehicles.Config.VehicleSettings",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "rebuilds the cars that use it",
+    "origin": "car:VehicleSettings",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "VehiclePerformance",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "rebuilds the cars through their VehicleSettings",
+    "origin": "car:VehiclePerformance",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "Vehicles.Service.VehicleServiceCard",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "rebuilds the cars that use it",
+    "origin": "car:VehicleServiceCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.AssetCollectionCard",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "slot collections: rebuilds their car and parts",
+    "origin": "car:AssetCollectionCard",
+    "updatedBy": ""
+   }
+  ]
+ },
+ {
+  "key": "helicopter",
+  "itemType": "helicopter",
+  "label": {
+   "en": "Helicopters",
+   "fa": "هلی‌کوپترها"
+  },
+  "icon": "cloud",
+  "order": 12,
+  "schemaVersion": 1,
+  "fields": [
+   {
+    "key": "gameId",
+    "label": {
+     "en": "Unity id (HelicopterCard.id)",
+     "fa": "شناسهٔ یونیتی (HelicopterCard.id)"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "heliName",
+    "label": {
+     "en": "Name in HelicopterSettings",
+     "fa": "نام در HelicopterSettings"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "unlockGem",
+    "label": {
+     "en": "Gems to unlock early",
+     "fa": "جم باز کردن زودتر"
+    },
+    "type": "int",
+    "min": 0,
+    "readOnly": true
+   },
+   {
+    "key": "priced",
+    "label": {
+     "en": "Has a coin price",
+     "fa": "قیمت سکه دارد"
+    },
+    "type": "bool",
+    "readOnly": true
+   },
+   {
+    "key": "performance",
+    "label": {
+     "en": "Base stats (HelicopterPerformance)",
+     "fa": "آمار پایه (HelicopterPerformance)"
+    },
+    "type": "group",
+    "fields": [
+     {
+      "key": "forwardSpeedKmh",
+      "label": {
+       "en": "forwardSpeedKmh",
+       "fa": "forwardSpeedKmh"
+      },
+      "type": "number"
+     },
+     {
+      "key": "maneuverScale",
+      "label": {
+       "en": "maneuverScale",
+       "fa": "maneuverScale"
+      },
+      "type": "number"
+     },
+     {
+      "key": "maxHealth",
+      "label": {
+       "en": "maxHealth",
+       "fa": "maxHealth"
+      },
+      "type": "number"
+     },
+     {
+      "key": "bodyPowerPercent",
+      "label": {
+       "en": "bodyPowerPercent",
+       "fa": "bodyPowerPercent"
+      },
+      "type": "number"
+     },
+     {
+      "key": "antiBulletPercent",
+      "label": {
+       "en": "antiBulletPercent",
+       "fa": "antiBulletPercent"
+      },
+      "type": "number"
+     },
+     {
+      "key": "climbSpeed",
+      "label": {
+       "en": "climbSpeed",
+       "fa": "climbSpeed"
+      },
+      "type": "number"
+     },
+     {
+      "key": "manualMaxAltitude",
+      "label": {
+       "en": "manualMaxAltitude",
+       "fa": "manualMaxAltitude"
+      },
+      "type": "number"
+     }
+    ],
+    "readOnly": true
+   },
+   {
+    "key": "slots",
+    "label": {
+     "en": "Slots",
+     "fa": "اسلات‌ها"
+    },
+    "type": "list",
+    "fields": [
+     {
+      "key": "key",
+      "label": {
+       "en": "Slot key",
+       "fa": "کلید اسلات"
+      },
+      "type": "text"
+     },
+     {
+      "key": "title",
+      "label": {
+       "en": "Title",
+       "fa": "عنوان"
+      },
+      "type": "text"
+     },
+     {
+      "key": "group",
+      "label": {
+       "en": "Group",
+       "fa": "گروه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "selection",
+      "label": {
+       "en": "Selection",
+       "fa": "انتخاب"
+      },
+      "type": "select",
+      "options": [
+       "Single",
+       "Multiple"
+      ]
+     },
+     {
+      "key": "default",
+      "label": {
+       "en": "Default part",
+       "fa": "قطعهٔ پیش‌فرض"
+      },
+      "type": "text"
+     },
+     {
+      "key": "parts",
+      "label": {
+       "en": "Parts",
+       "fa": "قطعه‌ها"
+      },
+      "type": "tags"
+     }
+    ],
+    "readOnly": true
+   },
+   {
+    "key": "defaultParts",
+    "label": {
+     "en": "Parts fitted at start",
+     "fa": "قطعه‌های نصب‌شدهٔ اول"
+    },
+    "type": "tags",
+    "readOnly": true
+   }
+  ],
+  "columns": [
+   {
+    "key": "gameId",
+    "label": {
+     "en": "Unity id",
+     "fa": "شناسهٔ یونیتی"
+    },
+    "path": "data.gameId"
+   },
+   {
+    "key": "slots",
+    "label": {
+     "en": "Slots",
+     "fa": "اسلات‌ها"
+    },
+    "path": "data.slots"
+   }
+  ],
+  "settings": [
+   {
+    "key": "priceCurrency",
+    "label": {
+     "en": "Price currency (card coin)",
+     "fa": "ارز قیمت (coin کارت)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "unlockCurrency",
+    "label": {
+     "en": "Early unlock currency (unlockGem)",
+     "fa": "ارز باز کردن زودتر (unlockGem)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "pendingWithoutPrice",
+    "label": {
+     "en": "A helicopter without a coin price stays pending",
+     "fa": "هلی‌کوپتر بدون قیمت سکه در انتظار بماند"
+    },
+    "type": "bool",
+    "hint": {
+     "en": "Off: it is not for sale but stays active",
+     "fa": "خاموش: فروشی نیست ولی فعال می‌ماند"
+    }
+   },
+   {
+    "key": "slotGroups",
+    "label": {
+     "en": "Slot group tags",
+     "fa": "تگ‌های گروه اسلات"
+    },
+    "type": "tags"
+   },
+   {
+    "key": "statsUseDefaults",
+    "label": {
+     "en": "Empty slots count their default part",
+     "fa": "اسلات خالی با قطعهٔ پیش‌فرض حساب شود"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "pendingOnMissingSlot",
+    "label": {
+     "en": "A missing slot collection keeps the helicopter pending",
+     "fa": "نبودن مجموعهٔ اسلات، هلی‌کوپتر را در انتظار بگذارد"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "statRules",
+    "label": {
+     "en": "Final stat rules",
+     "fa": "قانون آمار نهایی"
+    },
+    "type": "list",
+    "fields": [
+     {
+      "key": "key",
+      "label": {
+       "en": "Stat",
+       "fa": "آمار"
+      },
+      "type": "text"
+     },
+     {
+      "key": "base",
+      "label": {
+       "en": "Base field",
+       "fa": "فیلد پایه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "param",
+      "label": {
+       "en": "Part parameter",
+       "fa": "پارامتر قطعه"
+      },
+      "type": "text"
+     },
+     {
+      "key": "mode",
+      "label": {
+       "en": "Mode",
+       "fa": "روش"
+      },
+      "type": "select",
+      "options": [
+       "add",
+       "percent"
+      ]
+     },
+     {
+      "key": "min",
+      "label": {
+       "en": "Minimum",
+       "fa": "کمینه"
+      },
+      "type": "number"
+     },
+     {
+      "key": "max",
+      "label": {
+       "en": "Maximum",
+       "fa": "بیشینه"
+      },
+      "type": "number"
+     }
+    ]
+   }
+  ],
+  "defaults": {
+   "pendingOnMissingSlot": false,
+   "pendingWithoutPrice": false,
+   "priceCurrency": "coin",
+   "slotGroups": [
+    "Upgrade",
+    "Customization"
+   ],
+   "statRules": [
+    {
+     "base": "forwardSpeedKmh",
+     "key": "speed",
+     "max": 10000,
+     "min": 0,
+     "mode": "add",
+     "param": "UpgradeSpeed"
+    },
+    {
+     "base": "maneuverScale",
+     "key": "maneuver",
+     "max": 100,
+     "min": 0.1,
+     "mode": "add",
+     "param": "UpgradeManeuver"
+    },
+    {
+     "base": "bodyPowerPercent",
+     "key": "bodyPower",
+     "max": 100,
+     "min": 0,
+     "mode": "add",
+     "param": "UpgradeBodyPower"
+    },
+    {
+     "base": "antiBulletPercent",
+     "key": "antiBullet",
+     "max": 100,
+     "min": 0,
+     "mode": "add",
+     "param": "UpgradeAntiBullet"
+    }
+   ],
+   "statsUseDefaults": true,
+   "unlockCurrency": "gem"
+  },
+  "ownership": [
+   {
+    "field": "name",
+    "label": {
+     "en": "Name",
+     "fa": "نام"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "description",
+    "label": {
+     "en": "Description",
+     "fa": "توضیح"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "price",
+    "label": {
+     "en": "Price",
+     "fa": "قیمت"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "unlockLevel",
+    "label": {
+     "en": "Unlock level",
+     "fa": "سطح باز شدن"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "unlockPrices",
+    "label": {
+     "en": "Early unlock price",
+     "fa": "قیمت باز کردن زودتر"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "isActive",
+    "label": {
+     "en": "Active",
+     "fa": "فعال بودن"
+    },
+    "default": "unity",
+    "value": "unity"
+   }
+  ],
+  "defaultRoutes": [
+   {
+    "id": 0,
+    "sourceType": "GameData.HelicopterCard",
+    "match": null,
+    "kind": "",
+    "role": "item",
+    "priority": 10,
+    "enabled": false,
+    "note": "HelicopterCard → helicopter",
+    "origin": "helicopter:HelicopterCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "Modules.GamePlay.Actor.Vehicles.Helicopter.Scripts.HelicopterSettings",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "rebuilds the helicopters that use it",
+    "origin": "helicopter:HelicopterSettings",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "Modules.GamePlay.Actor.Vehicles.Helicopter.Scripts.HelicopterPerformance",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 50,
+    "enabled": false,
+    "note": "rebuilds the helicopters through their HelicopterSettings",
+    "origin": "helicopter:HelicopterPerformance",
+    "updatedBy": ""
+   }
+  ]
+ },
+ {
+  "key": "part",
+  "itemType": "part",
+  "label": {
+   "en": "Car parts",
+   "fa": "قطعه‌های ماشین"
+  },
+  "icon": "wrench",
+  "order": 20,
+  "schemaVersion": 1,
+  "fields": [
+   {
+    "key": "cardId",
+    "label": {
+     "en": "Card id (AssetCard.id)",
+     "fa": "شناسهٔ کارت (AssetCard.id)"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "carKey",
+    "label": {
+     "en": "Car",
+     "fa": "ماشین"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "slot",
+    "label": {
+     "en": "Slot",
+     "fa": "اسلات"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "slotName",
+    "label": {
+     "en": "Slot name",
+     "fa": "نام اسلات"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "group",
+    "label": {
+     "en": "Group",
+     "fa": "گروه"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "level",
+    "label": {
+     "en": "Level",
+     "fa": "سطح"
+    },
+    "type": "int",
+    "min": 1,
+    "readOnly": true
+   },
+   {
+    "key": "requires",
+    "label": {
+     "en": "Prerequisites",
+     "fa": "پیش‌نیازها"
+    },
+    "type": "tags",
+    "readOnly": true
+   },
+   {
+    "key": "parameters",
+    "label": {
+     "en": "Stat boosts",
+     "fa": "افزایش آمار"
+    },
+    "type": "json",
+    "readOnly": true
+   },
+   {
+    "key": "constParameters",
+    "label": {
+     "en": "Constant values",
+     "fa": "مقدارهای ثابت"
+    },
+    "type": "json",
+    "readOnly": true
+   },
+   {
+    "key": "tags",
+    "label": {
+     "en": "Tags",
+     "fa": "تگ‌ها"
+    },
+    "type": "tags",
+    "readOnly": true
+   },
+   {
+    "key": "health",
+    "label": {
+     "en": "Health",
+     "fa": "سلامت"
+    },
+    "type": "int",
+    "min": 0,
+    "readOnly": true
+   },
+   {
+    "key": "expire",
+    "label": {
+     "en": "Expiry (hours)",
+     "fa": "انقضا (ساعت)"
+    },
+    "type": "int",
+    "min": 0,
+    "readOnly": true
+   },
+   {
+    "key": "sellable",
+    "label": {
+     "en": "For sale",
+     "fa": "فروشی"
+    },
+    "type": "bool",
+    "readOnly": true
+   }
+  ],
+  "columns": [
+   {
+    "key": "car",
+    "label": {
+     "en": "Car",
+     "fa": "ماشین"
+    },
+    "path": "data.carKey"
+   },
+   {
+    "key": "slot",
+    "label": {
+     "en": "Slot",
+     "fa": "اسلات"
+    },
+    "path": "data.slot"
+   },
+   {
+    "key": "level",
+    "label": {
+     "en": "Level",
+     "fa": "سطح"
+    },
+    "path": "data.level"
+   }
+  ],
+  "settings": [
+   {
+    "key": "requireOwnedVehicle",
+    "label": {
+     "en": "Parts can be bought only for a car the player owns",
+     "fa": "خرید قطعه فقط برای ماشینی که بازیکن دارد"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "onlyPricedSellable",
+    "label": {
+     "en": "Only priced parts are for sale",
+     "fa": "فقط قطعه‌های قیمت‌دار فروشی‌اند"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "freeCurrency",
+    "label": {
+     "en": "Currency of free parts (when the one above is off)",
+     "fa": "ارز قطعهٔ رایگان (وقتی بالایی خاموش است)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "freePrerequisiteNeedsCar",
+    "label": {
+     "en": "A free prerequisite only needs the car",
+     "fa": "پیش‌نیاز رایگان یعنی فقط داشتن ماشین"
+    },
+    "type": "bool",
+    "hint": {
+     "en": "The free level 1 part comes with the car; owning the car is enough for level 2",
+     "fa": "قطعهٔ سطح ۱ رایگان روی ماشین نصب است؛ برای خرید سطح ۲ داشتن ماشین کافی است"
+    }
+   },
+   {
+    "key": "slotGroups",
+    "label": {
+     "en": "Slot group tags",
+     "fa": "تگ‌های گروه اسلات"
+    },
+    "type": "tags"
+   }
+  ],
+  "defaults": {
+   "freeCurrency": "coin",
+   "freePrerequisiteNeedsCar": true,
+   "onlyPricedSellable": true,
+   "requireOwnedVehicle": true,
+   "slotGroups": [
+    "Upgrade",
+    "Customization",
+    "KitCustomization"
+   ]
+  },
+  "ownership": [
+   {
+    "field": "name",
+    "label": {
+     "en": "Name",
+     "fa": "نام"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "price",
+    "label": {
+     "en": "Price",
+     "fa": "قیمت"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "parentKey",
+    "label": {
+     "en": "Car",
+     "fa": "ماشین"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "requiresKey",
+    "label": {
+     "en": "Prerequisite",
+     "fa": "پیش‌نیاز"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "isActive",
+    "label": {
+     "en": "Active",
+     "fa": "فعال بودن"
+    },
+    "default": "unity",
+    "value": "unity"
+   }
+  ],
+  "defaultRoutes": [
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.AssetCard",
+    "match": {
+     "category.$.$name": "Vehicle"
+    },
+    "kind": "",
+    "role": "item",
+    "priority": 10,
+    "enabled": false,
+    "note": "AssetCard with the Vehicle category → part",
+    "origin": "part:AssetCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.CurrencyCard",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 60,
+    "enabled": false,
+    "note": "rebuilds the parts priced in it",
+    "origin": "part:CurrencyCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.AssetParameterKeyCard",
+    "match": null,
+    "kind": "",
+    "role": "dependent",
+    "priority": 60,
+    "enabled": false,
+    "note": "rebuilds the parts that boost it",
+    "origin": "part:AssetParameterKeyCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.TagCard",
+    "match": null,
+    "kind": "",
+    "role": "ignore",
+    "priority": 60,
+    "enabled": false,
+    "note": "tags stay in the assets list",
+    "origin": "part:TagCard",
+    "updatedBy": ""
+   },
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.CategoryCard",
+    "match": null,
+    "kind": "",
+    "role": "ignore",
+    "priority": 60,
+    "enabled": false,
+    "note": "categories stay in the assets list",
+    "origin": "part:CategoryCard",
+    "updatedBy": ""
+   }
+  ]
+ },
+ {
+  "key": "heli_part",
+  "itemType": "heli_part",
+  "label": {
+   "en": "Helicopter parts and paints",
+   "fa": "قطعه‌ها و رنگ‌های هلی‌کوپتر"
+  },
+  "icon": "wrench",
+  "order": 22,
+  "schemaVersion": 1,
+  "fields": [
+   {
+    "key": "cardId",
+    "label": {
+     "en": "Card id (AssetCard.id)",
+     "fa": "شناسهٔ کارت (AssetCard.id)"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "heliKey",
+    "label": {
+     "en": "Helicopter",
+     "fa": "هلی‌کوپتر"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "slot",
+    "label": {
+     "en": "Slot",
+     "fa": "اسلات"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "slotName",
+    "label": {
+     "en": "Slot name",
+     "fa": "نام اسلات"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "group",
+    "label": {
+     "en": "Group",
+     "fa": "گروه"
+    },
+    "type": "text",
+    "readOnly": true
+   },
+   {
+    "key": "level",
+    "label": {
+     "en": "Level",
+     "fa": "سطح"
+    },
+    "type": "int",
+    "min": 1,
+    "readOnly": true
+   },
+   {
+    "key": "requires",
+    "label": {
+     "en": "Prerequisites",
+     "fa": "پیش‌نیازها"
+    },
+    "type": "tags",
+    "readOnly": true
+   },
+   {
+    "key": "parameters",
+    "label": {
+     "en": "Stat boosts",
+     "fa": "افزایش آمار"
+    },
+    "type": "json",
+    "readOnly": true
+   },
+   {
+    "key": "constParameters",
+    "label": {
+     "en": "Constant values",
+     "fa": "مقدارهای ثابت"
+    },
+    "type": "json",
+    "readOnly": true
+   },
+   {
+    "key": "tags",
+    "label": {
+     "en": "Tags",
+     "fa": "تگ‌ها"
+    },
+    "type": "tags",
+    "readOnly": true
+   },
+   {
+    "key": "sellable",
+    "label": {
+     "en": "For sale",
+     "fa": "فروشی"
+    },
+    "type": "bool",
+    "readOnly": true
+   }
+  ],
+  "columns": [
+   {
+    "key": "heli",
+    "label": {
+     "en": "Helicopter",
+     "fa": "هلی‌کوپتر"
+    },
+    "path": "data.heliKey"
+   },
+   {
+    "key": "slot",
+    "label": {
+     "en": "Slot",
+     "fa": "اسلات"
+    },
+    "path": "data.slot"
+   },
+   {
+    "key": "level",
+    "label": {
+     "en": "Level",
+     "fa": "سطح"
+    },
+    "path": "data.level"
+   }
+  ],
+  "settings": [
+   {
+    "key": "requireOwnedHelicopter",
+    "label": {
+     "en": "Parts and paints can be bought only for a helicopter the player owns",
+     "fa": "خرید قطعه و رنگ فقط برای هلی‌کوپتری که بازیکن دارد"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "levelsInOrder",
+    "label": {
+     "en": "Upgrade levels are bought in order",
+     "fa": "سطح‌های ارتقا به ترتیب خریده شوند"
+    },
+    "type": "bool",
+    "hint": {
+     "en": "Level 2 needs level 1 of the same slot",
+     "fa": "برای خرید سطح ۲ باید سطح ۱ همان اسلات را داشت"
+    }
+   },
+   {
+    "key": "orderGroups",
+    "label": {
+     "en": "Groups bought in order",
+     "fa": "گروه‌هایی که ترتیب دارند"
+    },
+    "type": "tags"
+   },
+   {
+    "key": "onlyPricedSellable",
+    "label": {
+     "en": "Only priced parts are for sale",
+     "fa": "فقط قطعه‌های قیمت‌دار فروشی‌اند"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "freeCurrency",
+    "label": {
+     "en": "Currency of free parts (when the one above is off)",
+     "fa": "ارز قطعهٔ رایگان (وقتی بالایی خاموش است)"
+    },
+    "type": "text"
+   },
+   {
+    "key": "freePrerequisiteNeedsCar",
+    "label": {
+     "en": "A free prerequisite only needs the helicopter",
+     "fa": "پیش‌نیاز رایگان یعنی فقط داشتن هلی‌کوپتر"
+    },
+    "type": "bool"
+   },
+   {
+    "key": "slotGroups",
+    "label": {
+     "en": "Slot group tags",
+     "fa": "تگ‌های گروه اسلات"
+    },
+    "type": "tags"
+   },
+   {
+    "key": "slotNames",
+    "label": {
+     "en": "Slot names",
+     "fa": "نام فارسی اسلات‌ها"
+    },
+    "type": "json",
+    "hint": {
+     "en": "Slot key → {fa, en}",
+     "fa": "کلید اسلات ← {fa, en}"
+    }
+   },
+   {
+    "key": "colorNames",
+    "label": {
+     "en": "Colour names",
+     "fa": "نام فارسی رنگ‌ها"
+    },
+    "type": "json",
+    "hint": {
+     "en": "Lower-case English colour → Persian name",
+     "fa": "نام انگلیسی رنگ با حروف کوچک ← نام فارسی"
+    }
+   }
+  ],
+  "defaults": {
+   "colorNames": {
+    "army": "ارتشی",
+    "army1": "ارتشی ۱",
+    "army2": "ارتشی ۲",
+    "army3": "ارتشی ۳",
+    "army4": "ارتشی ۴",
+    "army5": "ارتشی ۵",
+    "black": "مشکی",
+    "blue": "آبی",
+    "darkgreen": "سبز تیره",
+    "gray": "خاکستری",
+    "green": "سبز",
+    "grey": "خاکستری",
+    "lightyellow": "زرد روشن",
+    "red": "قرمز",
+    "white": "سفید",
+    "yellow": "زرد"
+   },
+   "freeCurrency": "coin",
+   "freePrerequisiteNeedsCar": true,
+   "levelsInOrder": true,
+   "onlyPricedSellable": true,
+   "orderGroups": [
+    "Upgrade"
+   ],
+   "requireOwnedHelicopter": true,
+   "slotGroups": [
+    "Upgrade",
+    "Customization"
+   ],
+   "slotNames": {
+    "antibullet": {
+     "en": "Anti bullet",
+     "fa": "ضد گلوله"
+    },
+    "colorbody": {
+     "en": "Body colour",
+     "fa": "رنگ بدنه"
+    },
+    "helicopterbody": {
+     "en": "Body power",
+     "fa": "قدرت بدنه"
+    },
+    "helicoptermaneuver": {
+     "en": "Maneuver",
+     "fa": "مانور"
+    },
+    "helicopterspeed": {
+     "en": "Speed",
+     "fa": "سرعت"
+    }
+   }
+  },
+  "ownership": [
+   {
+    "field": "name",
+    "label": {
+     "en": "Name",
+     "fa": "نام"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "price",
+    "label": {
+     "en": "Price",
+     "fa": "قیمت"
+    },
+    "default": "console",
+    "value": "console"
+   },
+   {
+    "field": "parentKey",
+    "label": {
+     "en": "Helicopter",
+     "fa": "هلی‌کوپتر"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "requiresKey",
+    "label": {
+     "en": "Prerequisite",
+     "fa": "پیش‌نیاز"
+    },
+    "default": "unity",
+    "value": "unity"
+   },
+   {
+    "field": "isActive",
+    "label": {
+     "en": "Active",
+     "fa": "فعال بودن"
+    },
+    "default": "unity",
+    "value": "unity"
+   }
+  ],
+  "defaultRoutes": [
+   {
+    "id": 0,
+    "sourceType": "AssetData.Cards.AssetCard",
+    "match": {
+     "category.$.$name": "Helicopter"
+    },
+    "kind": "",
+    "role": "item",
+    "priority": 10,
+    "enabled": false,
+    "note": "AssetCard with the Helicopter category → helicopter part",
+    "origin": "heli_part:AssetCard",
+    "updatedBy": ""
+   }
+  ]
+ }
+]

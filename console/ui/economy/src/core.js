@@ -270,8 +270,8 @@ function baseApi(method, path, body, isForm) {
   return request(BASE_BASE, method, path, body, isForm);
 }
 
-function consoleApi(method, path) {
-  return request(CONSOLE_BASE, method, path);
+function consoleApi(method, path, body) {
+  return request(CONSOLE_BASE, method, path, body);
 }
 
 function errorText(err, langCode) {

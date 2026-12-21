@@ -169,7 +169,7 @@ function openMetaStudio(id) {
   var el = sidePanel(t('studio.title'), body, footer, function () { if (STUDIO && STUDIO.editing) studioOverview(); else closeMetaStudio(); });
   el.setAttribute('data-economy-studio', '');
   var esc = function (e) {
-    if (e.key !== 'Escape' || !STUDIO || document.querySelector('[data-economy="panel"] .eco-pop:not([hidden]), [data-economy="dialog"]')) return;
+    if (e.key !== 'Escape' || !STUDIO || document.querySelector('[data-economy="panel"] .eco-pop:not([hidden]), [data-economy="dialog"], .k-pop-layer')) return;
     e.preventDefault();
     if (STUDIO.editing) studioOverview(); else closeMetaStudio();
   };

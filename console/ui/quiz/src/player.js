@@ -80,7 +80,7 @@ function qzPlayerCard() {
   if (existing && existing.contains(document.activeElement) && existing.parentNode === grid) return;
   if (existing) existing.remove();
   var body = h('div', { class: 'px-4 py-3' }, h('h2', { id: 'quiz-player-title', class: 'font-medium mb-3', text: t('pc.title') }));
-  body.appendChild(d ? qzPlayerBody(id, d) : h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  body.appendChild(d ? qzPlayerBody(id, d) : skelLines());
   grid.appendChild(h('section', { class: 'flex flex-col dark:bg-secondary-800 rounded-md shadow bg-white', 'data-quiz-player': '', 'data-key': key, 'data-l10n-skip': '',
     'aria-labelledby': 'quiz-player-title', dir: document.documentElement.getAttribute('dir') || 'ltr' }, body));
 }

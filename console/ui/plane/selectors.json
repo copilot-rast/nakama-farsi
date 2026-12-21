@@ -1,6 +1,6 @@
 {
   "note": "Every native class the plane overlay depends on. npm run check fails when one disappears from the console bundle (CSS or JS) or when plane CSS uses a native class that is not listed here. routes/min are checked by e2e 10-plane-visual.",
-  "own": "^(pl|dark|open|pl-.+|eco-.+|ps-.+|setup-.+|brand-.+|economy-.+|l10n-.+)$",
+  "own": "^(pl|dark|open|pl-.+|eco-.+|ps-.+|setup-.+|brand-.+|economy-.+|l10n-.+|sg|sg-.+|k-.+|nd-.+|ik-.+)$",
   "selectors": [
     {
       "id": "shell-drawer",
@@ -336,6 +336,89 @@
       ],
       "routes": [
         "#/settings/config"
+      ],
+      "min": 1
+    },
+    {
+      "id": "player-head",
+      "what": "player detail header: native avatar, title row and notes aside the overlay replaces or restyles",
+      "selector": "#main > main div.mb-4.relative > div.flex > div.flex.items-center.gap-1 > div.flex.gap-4.items-center",
+      "classes": [
+        "h-12",
+        "gap-2",
+        "mb-0.5",
+        "w-65",
+        "items-center",
+        "gap-4",
+        "gap-1",
+        "mt-2",
+        "text-base",
+        "min-w-0",
+        "bg-primary-100",
+        "top-0.5"
+      ],
+      "routes": [
+        "#/players/00000000-0000-0000-0000-000000000000"
+      ],
+      "min": 1
+    },
+    {
+      "id": "native-list-parts",
+      "what": "native list parts restyled as kit: pill sub-tabs and their indicator, pager buttons, dashed empty cell, filter chips",
+      "selector": "#main .x-tab-group .space-x-1, #main td > .border-dashed.border-2.rounded-md",
+      "classes": [
+        "border-2",
+        "h-full",
+        "py-0.5",
+        "py-4",
+        "space-x-1"
+      ],
+      "routes": [
+        "#/players/00000000-0000-0000-0000-000000000000/payments"
+      ],
+      "min": 1
+    },
+    {
+      "id": "native-drawer",
+      "what": "native view drawers (no .x-form) shown as centered modals; their close button wrapper",
+      "selector": "div.fixed.inset-0.flex.justify-end > .relative.flex.flex-col.shadow-lg",
+      "classes": [
+        "absolute!",
+        "shadow-lg",
+        "h-screen",
+        "grid-cols-1",
+        "grow",
+        "p-6"
+      ],
+      "routes": [],
+      "min": 0
+    },
+    {
+      "id": "native-fields",
+      "what": "native x-select trigger and chevron, x-table wrapper restyled as kit field and table",
+      "selector": "#main .x-select .x-popover > div.w-full.border, #main .x-table",
+      "classes": [
+        "inset-y-0",
+        "x-table",
+        "x-menu-item",
+        "x-popover-container"
+      ],
+      "routes": [
+        "#/players/00000000-0000-0000-0000-000000000000/storage"
+      ],
+      "min": 1
+    },
+    {
+      "id": "native-list-card",
+      "what": "native list page body (toolbar, table, pager) shown as one kit card under a page header",
+      "selector": "#main div[data-pl-list] > div.flex-col.min-w-0 > div > div.pb-2",
+      "classes": [
+        "pb-2",
+        "min-w-0",
+        "flex-col"
+      ],
+      "routes": [
+        "#/groups"
       ],
       "min": 1
     }

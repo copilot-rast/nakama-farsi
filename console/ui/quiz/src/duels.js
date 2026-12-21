@@ -14,7 +14,7 @@ function duelCategoriesPage(root) {
   var timer = null;
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); state.page = 1; reload(); }, 300); });
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/duel-categories' + qs({ q: state.q, page: state.page, limit: state.limit })), loadLanguages()]).then(function (res) {
       var d = res[0];
       state.total = d.total || 0;
@@ -81,7 +81,7 @@ function duelCategoryEditor(c, done) {
       closePanel(); toast('success', t('saved')); qzRefs = null; done();
     }, function (err) { busy(save, false); fieldError(msg, err); });
   } });
-  sidePanel(creating ? t('dc.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'duel-category');
+  sidePanel(creating ? t('dc.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'duel-category', { creating: creating });
 }
 
 function duelStatusTag(s) {
@@ -121,7 +121,7 @@ function duelsPage(root) {
       kpi('players', fmtNum(s.players))].forEach(function (x) { tiles.appendChild(x); });
   }, function () { clear(tiles); });
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     api('GET', '/quiz/duels' + qs({ status: state.status, mode: state.mode, player: state.player, page: state.page, limit: state.limit })).then(function (d) {
       state.total = d.total || 0;
       var items = d.items || [];
@@ -155,7 +155,7 @@ function duelAnswerCell(a, options) {
 }
 
 function duelPanel(id, done) {
-  var body = h('div', { 'data-quiz-form': 'duel' }, h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  var body = h('div', { 'data-quiz-form': 'duel' }, skelLines());
   var cancel = button({ label: t('du.cancel'), variant: 'danger', data: { 'quiz-action': 'cancel-duel' }, disabled: true });
   sidePanel(t('du.detail'), body, [button({ label: t('close'), onclick: closePanel }), cancel], 'duel');
   api('GET', '/quiz/duels/' + id + qs({ lang: qzLang() })).then(function (d) {

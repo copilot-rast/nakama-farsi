@@ -109,10 +109,10 @@ RESOURCES['auto-rules'] = {
       return h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium truncate', text: it.name || i18nText(it.title) || it.key }), h('div', { class: 'text-secondary-500' }, mono(it.key)));
     }, skeleton: '45%' },
     { label: 'col.ar.when', render: function (it) {
-      return h('div', { class: 'text-sm text-secondary-700 dark:text-secondary-200 eco-clamp', 'data-ar-when': '', text: arSentence(it) });
+      return h('div', { class: 'text-sm text-secondary-700 dark:text-secondary-200 eco-clamp-2 eco-wrap', 'data-ar-when': '', text: arSentence(it) });
     }, skeleton: '55%' },
     { label: 'col.ar.how', render: function (it) {
-      return h('div', { class: 'flex flex-col items-start gap-1 text-xs' }, tag(t('ch.' + it.channel), 'primary'),
+      return h('div', { class: 'flex flex-col items-start gap-1 text-xs eco-wrap' }, tag(t('ch.' + it.channel), 'primary'),
         h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: i18nText(it.categoryName) || it.categoryKey }),
         h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: arLimitText(it) }));
     }, width: 190 },

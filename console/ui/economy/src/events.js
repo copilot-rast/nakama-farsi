@@ -435,6 +435,7 @@ RESOURCES.streaks = {
     ] },
     tr('name', { required: true, max: 128 }),
     tr('description', { multiline: true, max: 1000, optional: true }),
+    { type: 'heading', label: 'sk.h.rules' },
     { name: 'eventTypeId', type: 'ref', resource: 'event-types', label: 'f.sk.event', hint: 'f.sk.event.hint', required: true },
     { type: 'row', fields: [
       { name: 'periodDays', type: 'number', label: 'f.sk.periodDays', hint: 'f.sk.periodDays.hint', required: true, min: 1, max: 30 },
@@ -445,6 +446,7 @@ RESOURCES.streaks = {
       { name: 'missAction', type: 'select', label: 'f.sk.miss', required: true, refresh: true, options: opts('sk.miss.', ['reset', 'step_back', 'week_start']) }
     ] },
     { name: 'weekLength', type: 'number', label: 'f.sk.weekLength', hint: 'f.sk.weekLength.hint', required: true, min: 1, max: 365, when: function (v) { return v.missAction === 'week_start'; } },
+    { type: 'heading', label: 'sk.h.day' },
     { type: 'row', fields: [
       { name: 'dayZone', type: 'text', ltr: true, label: 'f.sk.dayZone', hint: 'f.sk.dayZone.hint', optional: true },
       { name: 'dayStartMinute', type: 'number', label: 'f.sk.dayStart', hint: 'f.sk.dayStart.hint', required: true, min: 0, max: 1439 }

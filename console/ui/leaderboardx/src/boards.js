@@ -2,7 +2,7 @@ function boardsPage(root) {
   var frame = pageFrame('boards', t('desc.boards'), [button({ label: t('new'), variant: 'primary', data: { 'lbx-action': 'new-board' }, onclick: function () { boardEditor(null, reload); } })]);
   clear(root).appendChild(frame.el);
   function reload() {
-    clear(frame.content).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(frame.content).appendChild(skelTable());
     Promise.all([api('GET', '/leaderboardx/boards'), loadLanguages(), loadRefs(true)]).then(function (res) {
       var list = res[0].items || [];
       clear(frame.content);
@@ -210,5 +210,5 @@ function boardEditor(b, done) {
     });
   }
   var save = button({ label: t('save'), variant: 'primary', data: { 'lbx-action': 'save-board' }, onclick: function () { send(); } });
-  sidePanel(creating ? t('new') : textOf(b.name, b.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'board');
+  sidePanel(creating ? t('new') : textOf(b.name, b.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'board', { creating: creating });
 }

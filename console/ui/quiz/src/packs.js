@@ -21,7 +21,7 @@ function packsPage(root) {
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); state.page = 1; reload(); }, 300); });
 
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/missions?kind=mission'), api('GET', '/quiz/packs' + qs({ missionId: state.missionId, q: state.q, page: state.page, limit: state.limit })), loadLanguages(), loadRefs(true), loadQzSettings()]).then(function (res) {
       missions = res[0].items || [];
       clear(missionSel);
@@ -129,7 +129,7 @@ function packEditor(p, missions, done) {
     } });
     var footer = [button({ label: t('cancel'), onclick: closePanel }), save];
     if (!creating) footer.unshift(h('a', { class: QZ_BTN + ' qz-btn qz-btn--ghost', href: '#/quiz/questions?packId=' + p.id, onclick: closePanel, text: t('pk.openQuestions') }));
-    sidePanel(creating ? t('pk.new') : textOf(p.name, p.key), body, footer, 'pack');
+    sidePanel(creating ? t('pk.new') : textOf(p.name, p.key), body, footer, 'pack', { creating: creating });
   };
   if (creating) { show(null); return; }
   api('GET', '/quiz/packs/' + p.id).then(function (d) { p = d.pack; show(d.stats); }, function (err) { toast('error', qzErrText(err)); });

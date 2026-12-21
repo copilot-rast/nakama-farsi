@@ -46,7 +46,7 @@ test.describe('support: settings sections', () => {
     await field(panel(page), 'کلید').locator('input').fill('e2e_' + k);
     await fillTranslated(panel(page), 'title', { fa: 'بازپرداخت ' + k });
     await expect(panel(page).locator('.eco-invalid')).toHaveCount(0);
-    await panel(page).locator('.x-form > div:last-child button.eco-btn').last().click();
+    await panel(page).locator('[data-steps-save]').click();
     await expect(panel(page).locator('.eco-invalid').first()).toBeVisible();
     await fillTranslated(panel(page), 'body', { fa: 'متن اول ' + k });
     await savePanel(page);

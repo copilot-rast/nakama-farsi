@@ -26,7 +26,7 @@ function questionsPage(root) {
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); state.page = 1; reload(); }, 300); });
 
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/packs?limit=200'), api('GET', '/quiz/questions' + qs({ packId: state.packId, type: state.type, category: state.category, active: state.active, reported: state.reported, q: state.q, page: state.page, limit: state.limit })),
       loadLanguages(), loadRefs(true)]).then(function (res) {
       packs = res[0].items || [];
@@ -197,14 +197,14 @@ function questionEditor(x, packs, done, packId, categoryKey) {
         if (creating) { closePanel(); questionEditor(d.question, packs, done); } else closePanel();
       }, function (err) { busy(save, false); msg.appendChild(notice('error', qzErrText(err))); });
     } });
-    sidePanel(creating ? t('qs.new') : t('qs.edit'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'question');
+    sidePanel(creating ? t('qs.new') : t('qs.edit'), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'question', { creating: creating });
   };
   if (creating) { show(null); return; }
   api('GET', '/quiz/questions/' + x.id).then(function (d) { x = d.question; show(d.stats); }, function (err) { toast('error', qzErrText(err)); });
 }
 
 function hintList(questionId, box) {
-  clear(box).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  clear(box).appendChild(skelLines());
   api('GET', '/quiz/questions/' + questionId + '/hints').then(function (d) {
     var list = h('div', { class: 'flex flex-col gap-2', 'data-quiz-hints': '' });
     (d.items || []).forEach(function (hn) {
@@ -260,7 +260,7 @@ function questionCategoriesView(root) {
       tags.length ? h('div', { class: 'flex flex-wrap gap-1 mt-3' }, tags) : null);
   }
   function reload() {
-    clear(box).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(box).appendChild(skelLines());
     api('GET', '/quiz/question-categories').then(function (d) {
       var items = d.items || [];
       var cards = [tile('#/quiz/questions?view=all', '*', t('qc.all'), h('span', { class: 'qz-cat-all', 'aria-hidden': 'true' }),

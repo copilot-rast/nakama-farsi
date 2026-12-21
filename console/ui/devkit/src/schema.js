@@ -32,11 +32,14 @@ function schemaPage(root) {
   } });
   var frame = pageFrame('rpc-schema', t('desc.rpc-schema'), [download]);
   clear(root).appendChild(frame.el);
-  var bar = h('div', { class: 'flex flex-wrap gap-2' });
-  var list = h('div', { 'data-devkit-list': 'rpc-schema', class: 'flex flex-col gap-2' });
+  var lc = listCard('rpc-schema');
+  var bar = lc.head;
+  var list = lc.body;
+  lc.foot.hidden = true;
   frame.content.appendChild(settingsCard('schema', schemaSettings));
-  frame.content.appendChild(bar);
-  frame.content.appendChild(list);
+  frame.content.appendChild(lc.el);
+  list.appendChild(skelLines(4));
+  var count = null;
 
   api('GET', '/rpc-schema').then(function (d) {
     doc = d;
@@ -44,9 +47,11 @@ function schemaPage(root) {
     d.rpcs.forEach(function (r) { mods[r.module] = true; });
     var search = input(schemaQuery.q, { placeholder: t('search'), name: 'q', label: t('search') });
     search.addEventListener('input', function () { schemaQuery.q = search.value.trim().toLowerCase(); paint(); });
-    var mod = select(schemaQuery.module, [{ value: '', label: t('sc.module') + ': ' + t('all') }].concat(Object.keys(mods).sort().map(function (m) { return { value: m, label: m }; })), { name: 'module', label: t('sc.module') });
-    mod.addEventListener('change', function () { schemaQuery.module = mod.value; paint(); });
-    clear(bar).appendChild(h('div', { class: 'flex flex-wrap gap-2 w-full' }, h('div', { class: 'flex-1 min-w-[12rem]' }, search), mod));
+    var mod2 = select(schemaQuery.module, [{ value: '', label: t('all') }].concat(Object.keys(mods).sort().map(function (m) { return { value: m, label: m }; })), { name: 'module', label: t('sc.module') });
+    mod2.addEventListener('change', function () { schemaQuery.module = mod2.value; paint(); });
+    count = h('span', { class: 'dk-count tabular-nums', 'data-devkit-count': '' });
+    clear(bar).appendChild(h('div', { class: 'dk-filters' }, field(t('search'), search), field(t('sc.module'), mod2)));
+    bar.appendChild(count);
     paint();
   }, function (err) { clear(list).appendChild(notice('error', t('error.load') + ' ' + errorText(err))); });
 
@@ -54,9 +59,11 @@ function schemaPage(root) {
     var items = doc.rpcs.filter(function (r) {
       return (!schemaQuery.module || r.module === schemaQuery.module) && (!schemaQuery.q || r.id.indexOf(schemaQuery.q) !== -1);
     });
-    clear(list).appendChild(h('p', { class: 'text-xs text-secondary-500', 'data-devkit-count': '', text: t('sc.count', { n: items.length }) }));
+    if (count) count.textContent = t('sc.count', { n: items.length });
+    clear(list);
+    if (!items.length) list.appendChild(emptyInline());
     items.forEach(function (r) {
-      var det = h('details', { class: 'dk-rpc bg-white dark:bg-secondary-800 rounded-md shadow', 'data-devkit-rpc': r.id },
+      var det = h('details', { class: 'dk-rpc', 'data-devkit-rpc': r.id },
         h('summary', { class: 'cursor-pointer px-4 py-2 flex flex-wrap items-center gap-2' }, mono(r.id), tag(r.module), tag(t('sc.format.' + r.errorFormat), r.errorFormat === 'envelope' ? 'success' : 'secondary')),
         h('div', { class: 'px-4 pb-4 grid md:grid-cols-2 gap-4' },
           h('div', {}, h('h3', { class: 'text-xs font-semibold mb-1', text: t('sc.request') }), h('pre', { class: 'dk-pre', dir: 'ltr', text: shape(r.request) })),

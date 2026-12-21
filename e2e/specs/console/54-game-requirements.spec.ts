@@ -81,10 +81,10 @@ test.describe('game room entry requirements', () => {
     await expect(req.locator('[data-gm-req-panel]')).toBeVisible();
     await pickRef(req, 'آیتم‌های لازم', 'e2e_' + k + '_pass', passName);
     await expect(req.locator('[data-gm-req-summary]')).toHaveText('۱ آیتم (یکی کافی است)');
-    await req.locator('label.x-toggle', { hasText: 'آیتم با ورود مصرف شود (بلیت)' }).click();
+    await req.locator('.x-toggle', { hasText: 'آیتم با ورود مصرف شود (بلیت)' }).click();
     await expect(req.locator('[data-gm-req-summary]')).toContainText('بلیت مصرف می‌شود');
     await expect(field(req, 'بلیت وقتی بازیکن پیش از شروع برود یا بازی لغو شود')).toBeVisible();
-    await req.locator('label', { hasText: 'بازی با ربات' }).first().click();
+    await req.locator(':is(label, .x-toggle)', { hasText: 'بازی با ربات' }).first().click();
     await expect(req.locator('[data-gm-req-summary]')).toContainText('حریف‌یابی، اتاق دوستانه');
     await req.locator('[data-gm-req-toggle]').click();
     await expect(req.locator('[data-gm-req-panel]')).toBeHidden();
@@ -106,7 +106,7 @@ test.describe('game room entry requirements', () => {
     await whole.locator('[data-gm-req-toggle]').click();
     await pickRef(whole, 'برچسب‌های ممنوع', 'e2e_' + k + '_bad');
     await pickRef(whole, 'برچسب‌های لازم بازیکن', 'e2e_' + k + '_bad');
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(whole).toContainText('یک برچسب نمی‌تواند هم لازم باشد هم ممنوع');
     await whole.locator('.eco-chip-x').first().click();
     await savePanel(page);

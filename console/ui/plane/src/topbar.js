@@ -20,6 +20,9 @@ function nativeCrumbs(bar) {
 function crumbsFor(bar) {
   var info = pageInfo();
   var nat = nativeCrumbs(bar);
+  var who = document.querySelector('[data-player-head] .k-ph-name') || document.querySelector('[data-player-missing]');
+  if (who && !who.classList.contains('k-ph-name')) who = { textContent: who.getAttribute('data-crumb') };
+  if (who && who.textContent) nat.forEach(function (c) { if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(c.label)) c.label = who.textContent; });
   if (nat.length >= 2 && !nat[0].href && info) nat[0].href = info.link.href;
   var out = [];
   if (info && info.group && info.group.id !== 'settings') out.push({ label: info.group.label, href: null });
@@ -222,12 +225,10 @@ function buildCalSeg() {
 
 function themeClick() {
   var api = nc();
-  if (api && api.toggleTheme) api.toggleTheme();
-  else {
-    var next = !root.classList.contains('dark');
-    root.classList.toggle('dark', next);
-    try { localStorage.setItem('color-mode', next ? 'dark' : 'light'); } catch (e) { next = !!next; }
-  }
+  if (api && api.toggleTheme) { api.toggleTheme(paintTheme); return; }
+  var next = !root.classList.contains('dark');
+  root.classList.toggle('dark', next);
+  try { localStorage.setItem('color-mode', next ? 'dark' : 'light'); } catch (e) { next = !!next; }
   paintTheme();
 }
 
@@ -423,8 +424,14 @@ function paintTopbar() {
   var cb = tb.start.querySelector('.pl-crumbs');
   cb.setAttribute('aria-label', pst('crumb.label'));
   if (tb.key !== key) {
+    var fresh = !!tb.key;
     tb.key = key;
     paintCrumbs(cb, crumbs);
+    if (fresh && !reduced()) {
+      cb.classList.remove('pl-crumbs-in');
+      void cb.offsetWidth;
+      cb.classList.add('pl-crumbs-in');
+    }
   }
   paintTabs(tb.start.querySelector('.pl-tabs'), info);
   paintTheme();

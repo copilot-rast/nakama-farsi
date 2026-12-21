@@ -12,7 +12,7 @@ function reportPage(root) {
     return card(h('div', { class: 'p-4', 'data-lbx-kpi': name }, h('div', { class: 'text-xs text-secondary-500', text: t('rp.kpi.' + name) }), h('div', { class: 'text-xl font-semibold mt-1', text: fmtNum(value || 0) })));
   }
   function reload() {
-    clear(body).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(body).appendChild(skelTable(4));
     api('GET', '/leaderboardx/report' + qs({ days: state.days })).then(function (d) {
       clear(body);
       var tot = d.totals || {};

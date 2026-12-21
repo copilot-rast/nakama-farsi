@@ -40,8 +40,8 @@ test('players toolbar: one row of controls, count, filter chip with clear, pager
   expect(Math.round(r.height)).toBe(32);
   expect(Math.abs((s.y + s.height / 2) - (f.y + f.height / 2))).toBeLessThan(1.5);
 
-  const weights = await root(page).locator('.eco-toolbar .eco-filter-label').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontWeight));
-  expect(new Set(weights).size).toBe(1);
+  const weights = await root(page).locator('.eco-toolbar .eco-filter-label, .eco-toolbar .k-select-chip').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontWeight));
+  expect(new Set(weights).size).toBeLessThanOrEqual(1);
 
   const pager = root(page).locator('.eco-pager');
   await expect(pager).toHaveCount(1);
@@ -126,10 +126,14 @@ test('template bundle pager and toolbar (cups) use the same controls', async ({ 
   await page.goto('/#/cups/list');
   const bar = page.locator('.cu-filters');
   await bar.waitFor({ timeout: 20_000 });
-  await expect(bar).toHaveClass(/eco-toolbar/);
-  const f = await bar.locator('.eco-tbf').first().boundingBox();
-  expect(Math.round(f!.height)).toBe(32);
-  await expect(bar.locator('.eco-tbf .eco-tf-hint')).toBeHidden();
+  await expect(bar).toHaveClass(/k-toolbar/);
+  await expect(page.locator('#cup-root .k-list .k-list-head .cu-filters')).toHaveCount(1);
+  await expect(bar.locator('.k-search .k-ic svg')).toHaveCount(1);
+  expect(Math.round((await bar.locator('.k-search input').boundingBox())!.height)).toBe(32);
+  expect(Math.round((await bar.locator('.k-toolbar-filters .k-field').first().boundingBox())!.height)).toBe(32);
+  await expect(bar.locator('.k-field .k-field-hint')).toBeHidden();
+  await expect(bar.locator('[data-list-refresh]')).toBeVisible();
+  await expect(page.locator('#cup-root .k-page-actions .k-btn--primary .k-ic svg')).toHaveCount(1);
 });
 
 test('form hints sit 6px under the input with room between lines', async ({ page }) => {

@@ -5,21 +5,23 @@ import { restoreConfig } from '../../lib/db';
 import { CONSOLE_URL } from '../../lib/env';
 import { go, noHorizontalScroll, open, psWindow, root, settle } from '../../lib/console';
 
-const MODES = ['بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'];
+const MODES = ['بازی', 'بازیکنان', 'دارایی‌های بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'];
 
 const SIDE: Record<string, string[]> = {
-  'بازی': ['داشبورد', 'بازیکنان', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'],
+  'بازی': ['داشبورد', 'بازیکنان', 'دارایی‌های بازی', 'اقتصاد', 'رقابت', 'انتشار', 'گفتگو و پشتیبانی', 'آنالیتیکس', 'سامانه و توسعه'],
+  'بازیکنان': ['بازیکنان'],
+  'دارایی‌های بازی': ['ماشین', 'هلی‌کوپتر', 'سلاح', 'داستان', 'مکان‌های ویژه', 'گفت‌وگوها', 'آب‌وهوا و ترافیک', 'ماشین‌های هوش مصنوعی', 'افکت و صدا', 'رابط کاربری', 'تنظیمات کلی بازی'],
   'اقتصاد': ['نمای کلی', 'فروشگاه', 'پیشرفت', 'جایزه‌ها', 'بازی‌ها', 'رشد'],
-  'رقابت': ['تورنمنت‌ها', 'جام و لیگ', 'کلن‌ها', 'جدول امتیاز', 'مرحله‌ها', 'آزمون‌ها'],
-  'انتشار': ['محتوا', 'تبلیغات', 'پیام به بازیکن'],
-  'گفتگو و پشتیبانی': ['گزارش‌ها', 'گفتگو', 'پشتیبانی'],
+  'رقابت': ['نمای کلی', 'تورنمنت‌ها', 'جام و لیگ', 'کلن‌ها', 'جدول امتیاز', 'مرحله‌ها', 'آزمون‌ها'],
+  'انتشار': ['نمای کلی', 'محتوا', 'تبلیغات', 'پیام به بازیکن'],
+  'گفتگو و پشتیبانی': ['نمای کلی', 'گزارش‌ها', 'گفتگو', 'پشتیبانی'],
   'آنالیتیکس': ['آنالیتیکس'],
-  'سامانه و توسعه': ['به‌روزرسانی‌ها', 'ابزار سرور', 'داده و محتوای بازی', 'پکیج یونیتی', 'توسعه', 'ذخیره‌سازی', 'گروه‌ها', 'مسابقه‌ها'],
+  'سامانه و توسعه': ['نمای کلی', 'به‌روزرسانی‌ها', 'ابزار سرور', 'داده و محتوای بازی', 'پکیج یونیتی', 'توسعه', 'ذخیره‌سازی', 'گروه‌ها', 'مسابقه‌ها'],
 };
 
 const AREAS: { hash: string; title: string; tabs: string[]; current: string; lists?: string[]; tools?: string[] }[] = [
-  { hash: '#/players', title: '', tabs: ['حساب‌ها', 'مدیریت', 'تعلیق و سکوت', 'فعالیت'], current: 'حساب‌ها' },
-  { hash: '#/moderation/people/restrictions', title: 'بازیکنان', tabs: ['حساب‌ها', 'مدیریت', 'تعلیق و سکوت', 'فعالیت'], current: 'تعلیق و سکوت' },
+  { hash: '#/players', title: '', tabs: ['نمای کلی', 'همهٔ بازیکنان', 'تعلیق و بی‌صدا', 'فعالیت'], current: 'همهٔ بازیکنان', lists: ['بازیکنان', 'حساب‌ها'] },
+  { hash: '#/moderation/people/restrictions', title: 'بازیکنان', tabs: ['نمای کلی', 'همهٔ بازیکنان', 'تعلیق و بی‌صدا', 'فعالیت'], current: 'تعلیق و بی‌صدا' },
   { hash: '#/storage', title: '', tabs: ['داده‌ها', 'نمایه‌ها'], current: 'داده‌ها' },
   { hash: '#/economy/progress/metas/rules', title: 'پیشرفت', tabs: ['ارزها', 'متاها', 'تسک‌ها', 'دستاوردها', 'روزهای پیاپی'], current: 'متاها', lists: ['متاها', 'قانون‌ها', 'رابطه‌ها', 'جدول سطح‌ها'] },
   { hash: '#/economy/rewards/groups', title: 'جایزه‌ها', tabs: ['جایزه‌ها', 'گروه‌های جایزه'], current: 'گروه‌های جایزه' },
@@ -128,7 +130,7 @@ async function checkStrip(page: Page, a: { title: string; tabs: string[]; curren
   if (a.tabs.length) {
     await expect(s.locator('a.eco-tab').first()).toBeVisible();
     expect((await s.locator('a.eco-tab').allTextContents()).map((x) => x.replace(/[۰-۹0-9]+$/, '').trim()).filter((x) => a.tabs.includes(x))).toEqual(a.tabs);
-    await expect(s.locator('a.eco-tab[aria-current="page"]')).toHaveText(a.current);
+    await expect(s.locator('a.eco-tab[aria-current="page"]')).toHaveText(new RegExp('^' + a.current + '[۰-۹0-9]*$'));
   } else {
     await expect(s.locator('a.eco-tab')).toHaveCount(0);
   }
@@ -142,7 +144,7 @@ async function palette(page: Page, text: string) {
 }
 
 test.describe('console areas: one link per area, tabs and tools on every page', () => {
-  test('the rail has seven modes and each mode lists its area links', async ({ page }) => {
+  test('the rail has nine modes and each mode lists its area links', async ({ page }) => {
     await home(page);
     const modes = page.locator('.pl-rail .pl-mode[data-pl-mode]:not([data-pl-mode="settings"])');
     await expect(modes.first()).toBeVisible();
@@ -188,7 +190,7 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
     await hashGo(page, '#/payments');
     await checkStrip(page, { title: '', tabs: ['محصولات', 'پیشنهادها', 'تخفیف‌ها', 'آیتم‌ها', 'آواتار', 'هدیه‌ها', 'پرداخت'], current: 'پرداخت', lists: ['پرداخت‌ها', 'خرید درون‌برنامه'] });
     await hashGo(page, '#/players');
-    await page.locator('.eco-hub a.eco-tab[data-hub-tab="manage"]').click();
+    await page.locator('.eco-hub [data-hub-list="players"]').click();
     await expect(page).toHaveURL(exact('#/moderation/people/manage'));
     await settle(page);
     await expect(page.locator('[data-hub-foreign]')).toHaveCount(0);
@@ -274,7 +276,7 @@ test.describe('console areas: one link per area, tabs and tools on every page', 
       await page.locator('.pl-rail .pl-mode[data-pl-mode="compete"]').click();
       await expect(page.locator('.pl-side a.pl-nav', { hasText: 'مرحله‌ها' })).toHaveCount(0);
       await page.locator('.pl-rail .pl-mode[data-pl-mode="community"]').click();
-      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav')).toHaveText(['گزارش‌ها', 'گفتگو']);
+      await expect(page.locator('.pl-side .pl-side-scroll a.pl-nav')).toHaveText(['نمای کلی', /^گزارش‌ها[۰-۹0-9]*$/, 'گفتگو']);
       await hashGo(page, '#/economy/play/games');
       await expect(page.locator('.eco-hub a.eco-tab')).toHaveText(['بازی‌ها', 'بازی شانس']);
       await hashGo(page, '#/economy/play/bots');

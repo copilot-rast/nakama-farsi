@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
 import { deleteUser, devicePlayer, uid, type Player } from '../../lib/api';
 import { cln, createClan, joinClan, rawSettings, removeClan, removeWarPart, restoreSettings } from '../../lib/clan';
@@ -28,6 +28,7 @@ async function openPage(page: Page, sub: string) {
   await page.locator('.x-drawer a[href="#/players"]').first().waitFor({ state: 'attached', timeout: 20_000 });
   await expect(root(page).locator(`[data-clan-page="${sub.split('?')[0]}"]`)).toBeVisible();
   await expect(root(page).getByText('در حال بارگذاری…')).toHaveCount(0);
+  await expect(root(page).locator('[aria-busy=true]')).toHaveCount(0);
 }
 
 async function confirm(page: Page) {
@@ -169,6 +170,7 @@ test.describe('clan console', () => {
     await p.locator('input[name="key"]').fill(WD);
     await p.locator('input[name="name-fa"]').fill('جنگ دوئل ' + short);
     await p.locator('select[name="mode"]').selectOption('duel');
+    await reveal(p.locator('[data-clan-rules="duel"]'));
     await expect(p.locator('[data-clan-rules="duel"]')).toBeVisible();
     await expect(p.locator('[data-clan-rules="points"]')).toBeHidden();
     await expect(p.locator('input[name="duel.wonField"]')).toHaveValue('won');

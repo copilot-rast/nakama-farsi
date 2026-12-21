@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import { consoleApi, deleteUser, devicePlayer, pub, rpc, uid, updateAccount, type Player } from '../../lib/api';
 import { sql } from '../../lib/db';
 import { field, fillTranslated, go, noHorizontalScroll, open, panel, pickRef, rows, savePanel, search, settlePanel } from '../../lib/console';
@@ -213,6 +213,7 @@ test.describe('sponsors: console', () => {
     await noHorizontalScroll(m);
     await go(m, '#/publication/ads/sponsors/' + sponsorId);
     await settlePanel(m);
+    await reveal(panel(m).locator('[data-sp-report]'));
     await expect(panel(m).locator('[data-sp-report]')).toBeVisible();
     await noHorizontalScroll(m);
   });

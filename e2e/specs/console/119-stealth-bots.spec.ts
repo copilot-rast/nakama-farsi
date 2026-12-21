@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Locator } from '@playwright/test';
 import { base, eco, uid } from '../../lib/api';
 import { sql } from '../../lib/db';
@@ -13,7 +13,7 @@ test.describe.configure({ mode: 'serial' });
 async function toggleOn(scope: Locator, label: string) {
   const box = scope.locator('.eco-field', { hasText: label }).first();
   await box.getByText(label, { exact: true }).click();
-  await expect(box.locator('input[role="switch"]')).toHaveAttribute('aria-checked', 'true');
+  await expect(box.locator('[role="switch"]')).toHaveAttribute('aria-checked', 'true');
 }
 
 test.beforeAll(async () => {
@@ -62,6 +62,7 @@ test.describe('stealth bots console', () => {
     await open(page, '#/economy/play/games');
     await search(page, key);
     await rows(page).first().click();
+    await reveal(page.locator('[data-gm-stealth="on"] a[href^="#/economy/play/bots/stealth?game=' + key + '"]'));
     await expect(page.locator('[data-gm-stealth="on"] a[href^="#/economy/play/bots/stealth?game=' + key + '"]')).toBeVisible();
     await open(page, '#/economy/play/bots');
     await search(page, prefix);

@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../../lib/fixtures';
 import { base, consoleApi, eco, uid } from '../../lib/api';
-import { field, fillTranslated, open, openSettings, panel, psWindow, root, savePanel, settlePanel } from '../../lib/console';
+import { field, fillTranslated, open, openSettings, panel, psWindow, root, savePanel, settlePanel, dropPanel } from '../../lib/console';
 
 const k = uid();
 const SHOTS = process.env.E2E_SHOTS_DIR || '';
@@ -188,8 +188,7 @@ test.describe('date picker', () => {
     await expect(pop).toHaveAttribute('data-calendar', 'gregory');
     await expect(pop).toHaveAttribute('dir', 'ltr');
     await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
     const after = await eco.get('/event-rules/' + id);
     expect(after.startsAt).toBe(before.startsAt);
     expect(after.endsAt).toBe(before.endsAt);
@@ -354,7 +353,7 @@ test.describe('date picker', () => {
     await page.locator('.pl-pal-input').fill('تاریخ و ساعت');
     await expect(page.locator('.pl-pal-row').first()).toContainText('تاریخ و ساعت');
     await page.locator('.pl-pal-input').fill('تقویم');
-    await expect(page.locator('.pl-pal-row')).toHaveCount(3);
+    await expect(page.locator('.pl-pal-row').filter({ hasText: 'تنظیمات' })).toHaveCount(3);
     await page.keyboard.press('Escape');
     await openSettings(page, 'datetime');
     const ps = psWindow(page);

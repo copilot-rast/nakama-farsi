@@ -181,7 +181,7 @@ function psKeys(e) {
   if (!ps || wiz || document.querySelector('[data-economy="dialog"]') || panelState) return;
   if (e.key === 'Tab') { trapTab(e, ps.win); return; }
   if (e.key !== 'Escape' || e.defaultPrevented) return;
-  if (ps.el.querySelector('.eco-pop:not([hidden]), .eco-qc-pop:not([hidden])')) return;
+  if (ps.el.querySelector('.eco-pop:not([hidden]), .eco-qc-pop:not([hidden])') || document.querySelector('.k-pop-layer, [data-economy="dialog"]')) return;
   e.preventDefault();
   psExit();
 }

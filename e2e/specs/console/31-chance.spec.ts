@@ -38,7 +38,7 @@ async function pickKey(scope: Locator, key: string) {
   const pop = scope.locator('.eco-pop').first();
   await expect(pop).toBeVisible();
   await pop.locator('input').fill(key);
-  const opt = pop.locator('[role="option"]').filter({ has: scope.page().locator('span.font-mono', { hasText: new RegExp('^' + key + '$') }) }).first();
+  const opt = pop.locator('[role="option"]').filter({ has: scope.page().locator('span:is(.k-ref-key, .k-label)', { hasText: new RegExp('^' + key + '$') }) }).first();
   await expect(opt).toBeVisible();
   await opt.click();
 }

@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
 import { deleteUser, devicePlayer, eco, rpc, uid, type Player } from '../../lib/api';
 import { qz, removeQuiz, removeQuizPlayer } from '../../lib/quiz';
@@ -24,6 +24,7 @@ async function openQuiz(page: Page, sub: string) {
   await page.locator('.x-drawer a[href="#/players"]').first().waitFor({ state: 'attached', timeout: 20_000 });
   await expect(root(page).locator(`[data-quiz-page="${sub.split('?')[0]}"]`)).toBeVisible();
   await expect(root(page).getByText('در حال بارگذاری…')).toHaveCount(0);
+  await expect(root(page).locator('[aria-busy=true]')).toHaveCount(0);
 }
 
 test.beforeAll(async () => {
@@ -131,6 +132,7 @@ test.describe('quiz console', () => {
     await opts.nth(1).locator('input[name="option-correct"]').check();
     await p.locator('textarea[name="explanation-fa"]').fill('تهران پایتخت است.');
     await p.locator('[data-quiz-action="save-question"]').click();
+    await reveal(panel(page).locator('[data-quiz-action="add-hint"]'));
     await expect(panel(page).locator('[data-quiz-action="add-hint"]')).toBeVisible();
     await panel(page).locator('[data-quiz-action="add-hint"]').click();
     const hf = panel(page).locator('[data-quiz-form="hint"]');

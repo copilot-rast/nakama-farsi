@@ -67,8 +67,8 @@ test.describe('communication packs: console', () => {
     await field(p, 'کلید').locator('input').fill(words);
     await fillTranslated(p, 'name', { fa: 'جمله‌ها ' + k.slice(-4), en: 'Words' });
     await field(p, 'نوع بسته').locator('select').selectOption('text');
-    await p.locator('label.x-toggle', { hasText: 'در گفتگوی چت' }).click();
-    await p.locator('label.x-toggle', { hasText: 'در مسابقه' }).click();
+    await p.locator('.x-toggle', { hasText: 'در گفتگوی چت' }).click();
+    await p.locator('.x-toggle', { hasText: 'در مسابقه' }).click();
     await p.locator('[data-rows-add="stickers"]').click();
     await p.locator('[data-col="key"]').nth(0).locator('input').fill('gg');
     await p.locator('[data-col="text"]').nth(0).locator('input, textarea').first().fill('بازی خوبی بود');
@@ -86,7 +86,7 @@ test.describe('communication packs: console', () => {
   test('match chat settings check the window against count and gap, then save', async ({ page }) => {
     await open(page, '#/moderation/chat/stickers/quick');
     const form = page.locator('[data-settings-form="comms"]');
-    await expect(form.locator('label.x-toggle', { hasText: 'پیام سریع بازی روشن باشد' })).toBeVisible();
+    await expect(form.locator('.x-toggle', { hasText: 'پیام سریع بازی روشن باشد' })).toBeVisible();
     await field(form, 'فاصلهٔ دو پیام (ثانیه)').locator('input').fill('10');
     await form.locator('[data-settings-save]').click();
     await expect(form).toContainText('پنجره باید بیشتر از');

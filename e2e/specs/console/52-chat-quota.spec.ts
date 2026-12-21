@@ -74,7 +74,7 @@ test.describe('private chat quota: hub, settings and rules', () => {
     await open(page, '#/moderation/chat/quota/settings');
     const form = page.locator('[data-settings-form="chat-quota"]');
     await expect(form.locator('[data-cq-summary]')).toBeVisible();
-    await form.locator('label.x-toggle', { hasText: 'سهمیهٔ پیام خصوصی روشن باشد' }).click();
+    await form.locator('.x-toggle', { hasText: 'سهمیهٔ پیام خصوصی روشن باشد' }).click();
     await field(form, 'پیام رایگان در روز').locator('input').fill('۲');
     await field(form, 'ساعت شروع روز تازه').locator('input').fill('25:00');
     await form.locator('[data-settings-save]').click();
@@ -102,9 +102,9 @@ test.describe('private chat quota: hub, settings and rules', () => {
     const p = panel(page);
     await field(p, 'نام قانون').locator('input').fill('e2e_' + k + ' ویژه');
     await pickRef(p, 'برچسب‌های بازیکن', 'e2e_' + k + '_cqv', /گفتگوی ویژه/);
-    await p.locator('.x-form > div:last-child button.eco-btn').last().click();
+    await p.locator('[data-steps-save]').click();
     await expect(p).toContainText('دست‌کم یک سقف بگذارید');
-    await p.locator('label.x-toggle', { hasText: 'پیام خصوصی بی‌سقف' }).click();
+    await p.locator('.x-toggle', { hasText: 'پیام خصوصی بی‌سقف' }).click();
     await expect(field(p, 'پیام رایگان در روز')).toBeHidden();
     await savePanel(page);
     const list = await base.get('/chat-quota/rules?q=' + encodeURIComponent('e2e_' + k));

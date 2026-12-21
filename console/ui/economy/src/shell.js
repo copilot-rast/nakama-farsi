@@ -11,6 +11,7 @@ function captureRouter(app) {
   try {
     var r = app && app.config && app.config.globalProperties && app.config.globalProperties.$router;
     if (!r || typeof r.addRoute !== 'function') return;
+    installSignin(app, r);
     var layout = r.resolve('/').matched[0];
     if (!layout || !layout.components) return;
     SECTION_ORDER.forEach(function (sec) {
@@ -24,6 +25,7 @@ function captureRouter(app) {
     });
     router = r;
     r.beforeEach(satoriGuard);
+    r.beforeEach(function (to) { if (to.path === '/chat' || to.path === '/chat/') return hashFor('chat-messages').slice(1); });
     r.afterEach(function (to, from) { fireRoute(to, from); });
   } catch (e) {
     router = null;
@@ -65,6 +67,13 @@ function legacyHash(hash) {
 }
 
 function hubLegacyHash(hash) {
+  if (/^#\/chat\/?(\?.*)?$/.test(hash || '')) return hashFor('chat-messages');
+  var bare = /^#\/(economy|publication|moderation|support|system)\/?(\?.*)?$/.exec(hash || '');
+  if (bare) {
+    var first = SECTIONS[bare[1]].filter(pageAllowed)[0] || SECTIONS[bare[1]][0];
+    var dest = hashFor(first) + (bare[2] || '');
+    return dest === hash ? null : dest;
+  }
   var m = /^#\/(economy|publication|moderation|support|system)\/([^/?]+)(?:\/([^?]*))?(\?.*)?$/.exec(hash || '');
   if (!m) return null;
   var sec = m[1];
@@ -477,11 +486,17 @@ function paintThemeButton() {
   themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
 }
 
-function toggleTheme() {
+function toggleTheme(after) {
   var next = isDarkTheme() ? 'light' : 'dark';
   try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-  document.documentElement.classList.toggle('dark', next === 'dark');
-  paintThemeButton();
+  function run() {
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    paintThemeButton();
+    if (typeof after === 'function') after();
+  }
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !calm) document.startViewTransition(run);
+  else run();
 }
 
 function dockTheme() {
@@ -624,7 +639,7 @@ window.NakamaConsole = {
     var b = BRAND.data || {};
     return signinMark(b, brandText(b.name) || b.shortName || '');
   },
-  toggleTheme: function () { toggleTheme(); },
+  toggleTheme: function (after) { toggleTheme(after); },
   isDark: function () { return isDarkTheme(); },
   modules: modulesApi(),
   handoff: {
@@ -635,6 +650,7 @@ window.NakamaConsole = {
   }
 };
 
+if (/^#\/chat\/?(\?.*)?$/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search + hashFor('chat-messages'));
 if (legacyHash(location.hash) || /^#\/(economy|publication|moderation|support|system|project-settings)(\/|\?|$)/.test(location.hash)) {
   pendingHash = location.hash;
   history.replaceState(history.state, '', location.pathname + location.search + '#/');

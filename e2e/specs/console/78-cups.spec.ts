@@ -23,6 +23,7 @@ async function openPage(page: Page, sub: string, id = sub.split('?')[0]) {
   await page.locator('.x-drawer a[href="#/players"]').first().waitFor({ state: 'attached', timeout: 20_000 });
   await expect(root(page).locator(`[data-cup-page="${id}"]`)).toBeVisible();
   await expect(root(page).getByText('در حال بارگذاری…')).toHaveCount(0);
+  await expect(root(page).locator('[aria-busy=true]')).toHaveCount(0);
 }
 
 async function confirm(page: Page) {
@@ -54,6 +55,11 @@ test.afterAll(async () => {
   }
 });
 
+async function step(p: import('@playwright/test').Locator, id: string) {
+  await p.locator(`.k-step[data-step="${id}"]`).click();
+  await expect(p.locator(`[data-step-page="${id}"]`)).toBeVisible();
+}
+
 test.describe('cup console', () => {
   test('sidebar group and Ctrl K; a cup is created with a best-of-3 final, a bad capacity is refused', async ({ page }) => {
     await openPage(page, 'cups/list');
@@ -68,21 +74,40 @@ test.describe('cup console', () => {
 
     await root(page).locator('[data-cup-action="new-cup"]').click();
     const p = panel(page);
-    await expect(p.locator('[data-cup-section="timing"]')).toBeVisible();
+    await expect(p).toHaveClass(/k-modal--steps/);
+    expect((await p.boundingBox())!.width).toBeGreaterThan(1000);
+    await expect(p.locator('[data-cup-section="basics"]')).toBeVisible();
+    await expect(p.locator('[data-cup-section="timing"]')).toBeHidden();
+    await expect(p.locator('.k-step[data-step="basics"]')).toHaveAttribute('aria-current', 'step');
+    await expect(p.locator('[data-cup-action="save-cup"]')).toBeHidden();
+    await expect(p.locator('input[name="name-en"]')).toBeHidden();
+    await p.locator('[data-lang-tab="en"]').click();
+    await expect(p.locator('input[name="name-en"]')).toBeVisible();
+    await p.locator('[data-lang-tab="fa"]').click();
     await p.locator('input[name="name-fa"]').fill('جام ' + part);
+    await expect(p.locator('[data-lang-tab="fa"]')).toHaveAttribute('data-filled', '1');
+    await p.locator('[data-cup-step="next"]').click();
+    await expect(p.locator('[data-cup-section="game"]')).toBeVisible();
+    await expect(p.locator('.k-step[data-step="basics"]')).toHaveAttribute('data-state', 'done');
     await p.locator('input[name="rules.capacity"]').fill('1');
+    await step(p, 'prizes');
     await p.locator('[data-cup-action="save-cup"]').click();
     await expect(p.locator('[data-cup-msg] .eco-notice')).toContainText('rules.capacity');
+    await expect(p.locator('[data-cup-section="game"]')).toBeVisible();
+    await expect(p.locator('.k-step[data-step="game"]')).toHaveAttribute('data-state', 'current');
     await p.locator('input[name="rules.capacity"]').fill(fa(8));
     await p.locator('input[name="rules.minPlayers"]').fill('2');
+    await p.locator('input[name="rules.thirdPlace"]').check();
+    await step(p, 'format');
     await p.locator('[data-cup-add="roundBestOf"]').click();
     await p.locator('select[name="roundBestOf.round"]').selectOption('final');
     await p.locator('select[name="roundBestOf.bestOf"]').selectOption('3');
+    await step(p, 'timing');
     await p.locator('select[name="rules.timing.mode"]').selectOption('live');
     await expect(p.locator('input[name="rules.timing.checkInMinutes"]')).toBeVisible();
     await expect(p.locator('input[name="rules.timing.windowMinutes"]')).toBeHidden();
     await p.locator('select[name="rules.timing.mode"]').selectOption('window');
-    await p.locator('input[name="rules.thirdPlace"]').check();
+    await step(p, 'prizes');
     await p.locator('[data-cup-action="save-cup"]').click();
     await expect(p).toHaveCount(0);
     await expect(page).toHaveURL(/#\/cups\/list\/[0-9a-f-]{36}$/);
@@ -227,6 +252,36 @@ test.describe('cup console', () => {
     expect((await cup.raw('GET', '/list/' + F.cancel)).status).toBe(404);
   });
 
+  test('closing a step modal with typed text asks first; an untouched one closes at once', async ({ page }) => {
+    await openPage(page, 'cups/list');
+    const open = root(page).locator('[data-cup-action="new-cup"]');
+    const p = panel(page);
+    const ask = page.locator('[data-cup="confirm"] [role=alertdialog]');
+    await open.click();
+    await expect(p.locator('input[name="name-fa"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(p).toHaveCount(0);
+    await open.click();
+    await p.locator('input[name="name-fa"]').fill('پیش‌نویس ' + part);
+    await p.locator('.k-step[data-step="prizes"]').click();
+    await page.mouse.click(8, 300);
+    await expect(ask).toContainText('بدون ذخیره بسته شود؟');
+    await expect(page.locator('[data-cup-confirm="cancel"]')).toBeFocused();
+    await page.locator('[data-cup-confirm="cancel"]').click();
+    await expect(ask).toHaveCount(0);
+    await expect(p).toBeVisible();
+    await p.locator('.k-step[data-step="basics"]').click();
+    await expect(p.locator('input[name="name-fa"]')).toHaveValue('پیش‌نویس ' + part);
+    await page.keyboard.press('Escape');
+    await expect(ask).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(ask).toHaveCount(0);
+    await expect(p).toBeVisible();
+    await p.locator('[data-cup-step="cancel"]').click();
+    await page.locator('[data-cup-confirm="ok"]').click();
+    await expect(p).toHaveCount(0);
+  });
+
   test('recurring template: create, run now, delete', async ({ page }) => {
     await openPage(page, 'cups/templates');
     await root(page).locator('[data-cup-action="new-template"]').click();
@@ -234,10 +289,14 @@ test.describe('cup console', () => {
     await p.locator('input[name="key"]').fill(part + '_weekly');
     await p.locator('input[name="name-fa"]').fill('هفتگی ' + part);
     await p.locator('input[name="schedule"]').fill('bad cron');
+    await step(p, 'prizes');
     await p.locator('[data-cup-action="save-template"]').click();
     await expect(p.locator('[data-cup-msg] .eco-notice')).toContainText('CRON');
+    await expect(p.locator('[data-cup-section="repeat"]')).toBeVisible();
     await p.locator('input[name="schedule"]').fill('0 18 * * 5');
+    await step(p, 'game');
     await p.locator('input[name="rules.capacity"]').fill('16');
+    await step(p, 'prizes');
     await p.locator('[data-cup-action="save-template"]').click();
     await expect(p).toHaveCount(0);
     const row = root(page).locator(`tr[data-cup-row="${part}_weekly"]`);

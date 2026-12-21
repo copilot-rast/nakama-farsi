@@ -29,8 +29,9 @@ async function pickIn(scope: Locator, text: string) {
   const pop = scope.locator('.eco-pop').first();
   await expect(pop).toBeVisible();
   await pop.locator('input').fill(text);
-  const opt = pop.locator('[role="option"]', { hasText: text }).first();
-  await expect(opt).toBeVisible();
+  const exact = pop.locator('[role="option"]').filter({ has: scope.page().locator('span:is(.k-ref-key, .k-label)', { hasText: new RegExp('^' + text + '$') }) }).first();
+  await expect(pop.locator('[role="option"]', { hasText: text }).first()).toBeVisible();
+  const opt = (await exact.count()) ? exact : pop.locator('[role="option"]', { hasText: text }).first();
   await opt.click();
 }
 

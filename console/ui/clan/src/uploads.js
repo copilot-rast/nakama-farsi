@@ -45,9 +45,9 @@ function uploadsPage(root) {
   var state = { page: 1, limit: 24, total: 0, status: 'pending' };
   var frame = pageFrame('clans/uploads', t('desc.clans/uploads'));
   clear(root).appendChild(frame.el);
-  var tabs = h('div', { class: 'cl-seg', role: 'tablist', 'aria-label': t('f.state') });
+  var tabs = h('div', { class: 'cl-seg k-seg', role: 'tablist', 'aria-label': t('f.state') });
   ['pending', 'approved', 'rejected', 'replaced', 'all'].forEach(function (s) {
-    var b = h('button', { type: 'button', role: 'tab', class: 'cl-seg-item', 'data-clan-status': s, 'aria-selected': s === state.status ? 'true' : 'false', text: t('up.st.' + s), onclick: function () {
+    var b = h('button', { type: 'button', role: 'tab', class: 'cl-seg-item k-seg-btn', 'data-clan-status': s, 'aria-selected': s === state.status ? 'true' : 'false', text: t('up.st.' + s), onclick: function () {
       state.status = s; state.page = 1;
       Array.prototype.forEach.call(tabs.children, function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
       reload();
@@ -61,7 +61,7 @@ function uploadsPage(root) {
   function reload() {
     urls.forEach(function (u) { URL.revokeObjectURL(u); });
     urls = [];
-    clear(box).appendChild(loading());
+    clear(box).appendChild(skelTiles());
     api('GET', '/clans/uploads' + qs({ status: state.status, page: state.page, limit: state.limit })).then(function (d) {
       state.total = d.total || 0;
       var items = d.items || [];

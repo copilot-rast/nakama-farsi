@@ -1,6 +1,6 @@
 import { expect, test } from '../../lib/fixtures';
 import type { Page } from '@playwright/test';
-import { noHorizontalScroll, open, root } from '../../lib/console';
+import { dropPanel, noHorizontalScroll, open, root } from '../../lib/console';
 import { deleteUser, devicePlayer, uid } from '../../lib/api';
 import { API_URL } from '../../lib/env';
 
@@ -89,12 +89,12 @@ test.describe('console at 390px', () => {
 
   test('editor drawer and setup wizard fit the phone', async ({ page }) => {
     await open(page, '#/economy/products/new');
-    const panel = page.locator('[data-economy="panel"] .x-form');
+    const panel = page.locator('[data-economy="panel"] .k-modal--steps');
     await expect(panel).toBeVisible();
     const box = await panel.boundingBox();
     expect(box!.width).toBeLessThanOrEqual(390);
     await noHorizontalScroll(page);
-    await page.keyboard.press('Escape');
+    await dropPanel(page);
     await open(page, '#/project-settings/setup');
     await page.locator('[data-setup-open]').click();
     const wiz = page.locator('[data-economy="setup"]');

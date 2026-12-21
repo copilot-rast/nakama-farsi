@@ -1,0 +1,650 @@
+html.pl.sg-on body > :not(.sg):not(script):not(style):not(link) {
+  visibility: hidden !important;
+}
+
+html.pl .sg {
+  --sg-h: 40px;
+  --sg-r: 8px;
+  --sg-eye: 32px;
+  --sg-in: 220ms;
+  --sg-quick: 140ms;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow-y: auto;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%),
+    var(--base);
+  color: var(--ink-1);
+  font-family: var(--font-family-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: opacity var(--sg-quick) var(--ease-exit, ease-in);
+}
+
+html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label) {
+  position: relative;
+  line-height: 20px;
+}
+
+html.pl .sg :is(.sg-btn-label, .sg-alert-text, .sg-link-label, .sg-seg-label):lang(fa) {
+  top: round(-0.14em, 1px);
+}
+
+html.pl .sg.sg-leave {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.pl .sg [hidden] {
+  display: none !important;
+}
+
+html.pl .sg ::selection {
+  background: var(--accent-soft);
+  color: inherit;
+}
+
+html.pl .sg-main {
+  display: grid;
+  place-items: center;
+  padding: 48px 16px 24px;
+}
+
+html.pl .sg-box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line-1),
+    0 1px 2px rgb(0 0 0 / .04),
+    0 16px 40px -16px rgb(0 0 0 / .16);
+  animation: sg-rise 320ms var(--ease, ease-out) both;
+}
+
+html.pl .sg-head {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+html.pl .sg .brand-signin-mark {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+
+html.pl .sg .brand-signin-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+html.pl .sg .brand-signin-initial {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+html.pl .sg-title {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-1);
+}
+
+html.pl .sg-sub {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+html.pl .sg-form,
+html.pl .sg-step {
+  display: grid;
+  gap: 16px;
+}
+
+html.pl .sg-field {
+  display: flex;
+  flex-direction: column;
+}
+
+html.pl .sg-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ink-1);
+}
+
+html.pl .sg-control {
+  position: relative;
+}
+
+html.pl .sg .sg-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sg-h);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--sg-r);
+  background: var(--surface);
+  color: var(--ink-1);
+  caret-color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  outline: none;
+  box-shadow: none;
+  transition:
+    border-color var(--sg-quick) var(--ease, ease),
+    box-shadow var(--sg-in) var(--ease, ease),
+    opacity var(--sg-in) var(--ease, ease);
+}
+
+html.pl .sg .sg-input[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html.pl .sg .sg-input::placeholder {
+  color: var(--ink-ph);
+  opacity: 1;
+}
+
+html.pl .sg .sg-input:hover:not(:disabled):not(:focus) {
+  border-color: color-mix(in srgb, var(--ink-3) 45%, var(--line-2));
+}
+
+html.pl .sg .sg-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+html.pl .sg .sg-input[aria-invalid="true"] {
+  border-color: var(--neg);
+  caret-color: var(--neg);
+}
+
+html.pl .sg .sg-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px var(--tint-bad-bg);
+}
+
+html.pl .sg .sg-input:-webkit-autofill,
+html.pl .sg .sg-input:-webkit-autofill:hover {
+  -webkit-text-fill-color: var(--ink-1);
+  box-shadow: inset 0 0 0 100px var(--surface);
+}
+
+html.pl .sg .sg-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink-1);
+  box-shadow: inset 0 0 0 100px var(--surface), 0 0 0 3px var(--accent-soft);
+}
+
+html.pl .sg .sg-input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+html.pl .sg[dir="ltr"] .sg-control:has(.sg-eye) .sg-input {
+  padding-inline-end: calc(var(--sg-eye) + 12px);
+}
+
+html.pl .sg[dir="rtl"] .sg-control:has(.sg-eye) .sg-input {
+  padding-inline-start: calc(var(--sg-eye) + 12px);
+}
+
+html.pl .sg .sg-code {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  text-align: center;
+}
+
+html.pl .sg .sg-code:placeholder-shown {
+  text-indent: 0;
+}
+
+html.pl .sg-eye {
+  position: absolute;
+  inset-block-start: calc((var(--sg-h) - var(--sg-eye)) / 2);
+  inset-inline-end: calc((var(--sg-h) - var(--sg-eye)) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--sg-eye);
+  height: var(--sg-eye);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background-color var(--sg-quick), color var(--sg-quick);
+}
+
+html.pl .sg-eye:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg-eye svg,
+html.pl .sg-tool svg {
+  width: 16px;
+  height: 16px;
+  animation: sg-pop var(--sg-in) var(--ease, ease-out);
+}
+
+html.pl .sg-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--sg-in) var(--ease, ease),
+    opacity var(--sg-quick) var(--ease, ease);
+}
+
+html.pl .sg-reveal.sg-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+html.pl .sg-reveal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.pl .sg-err-in {
+  padding-top: 8px;
+}
+
+html.pl .sg-err {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--neg);
+}
+
+html.pl .sg-alert-wrap {
+  margin-bottom: -16px;
+}
+
+html.pl .sg-alert-in {
+  padding-bottom: 16px;
+}
+
+html.pl .sg-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+html.pl .sg-who {
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+html.pl .sg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--neg) 25%, transparent);
+  border-radius: var(--sg-r);
+  background: var(--tint-bad-bg);
+  color: var(--tint-bad-fg);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+html.pl .sg-alert-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 20px;
+}
+
+html.pl .sg-alert-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sg-h);
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--sg-r);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--sg-quick) var(--ease, ease),
+    transform 100ms var(--ease, ease),
+    opacity var(--sg-in) var(--ease, ease);
+}
+
+html.pl .sg-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+html.pl .sg-btn:active:not(:disabled) {
+  transform: scale(.985);
+}
+
+html.pl .sg-btn:disabled {
+  cursor: progress;
+  opacity: .85;
+}
+
+html.pl .sg-btn-label {
+  display: block;
+}
+
+html.pl .sg-swap {
+  animation: sg-fade var(--sg-in) var(--ease, ease-out);
+}
+
+html.pl .sg-spin {
+  display: none;
+}
+
+html.pl .sg-busy .sg-spin {
+  display: grid;
+  animation: sg-pop var(--sg-in) var(--ease, ease-out);
+}
+
+html.pl .sg-busy .sg-spin svg {
+  animation: sg-spin .8s linear infinite;
+}
+
+html.pl .sg-spin svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color var(--sg-quick), color var(--sg-quick);
+}
+
+html.pl .sg-link:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg-link-ic {
+  display: grid;
+}
+
+html.pl .sg-link-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+html.pl .sg[dir="rtl"] .sg-link-ic svg {
+  transform: scaleX(-1);
+}
+
+html.pl .sg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px 20px;
+  animation: sg-fade 480ms var(--ease, ease-out) 120ms both;
+}
+
+html.pl .sg-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html.pl .sg-seg {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--sg-r);
+  background: var(--well);
+}
+
+html.pl .sg-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--sg-quick), color var(--sg-quick), box-shadow var(--sg-quick);
+}
+
+html.pl .sg-seg-btn:hover {
+  color: var(--ink-1);
+}
+
+html.pl .sg-seg-btn[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--ink-1);
+  box-shadow: 0 0 0 1px var(--line-1), 0 1px 2px rgb(0 0 0 / .06);
+  cursor: default;
+}
+
+html.pl .sg-tool {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-1);
+  border-radius: var(--sg-r);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--sg-quick), color var(--sg-quick);
+}
+
+html.pl .sg-tool:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+
+html.pl .sg :is(.sg-btn, .sg-eye, .sg-link, .sg-seg-btn, .sg-tool):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html.pl .sg-caps {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+html.pl.dark .sg {
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    var(--base);
+}
+
+html.pl .sg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink-1) 9%, transparent) 1px, transparent 0);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 42%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 50% at 50% 42%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+html.pl.dark .sg-box {
+  box-shadow:
+    0 0 0 1px var(--line-1),
+    inset 0 1px 0 rgb(255 255 255 / .05),
+    0 20px 48px -16px rgb(0 0 0 / .7);
+}
+
+html.pl .sg .sg-head .brand-signin-mark[data-empty] {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(0 0 0 / .12);
+}
+
+html.pl .sg-foot-name {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-3);
+}
+
+html.pl::view-transition-old(root),
+html.pl::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease, ease);
+}
+
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes sg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sg-pop {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+}
+
+@media (max-width: 480px) {
+  html.pl .sg {
+    --sg-h: 44px;
+  }
+
+  html.pl .sg-main {
+    place-items: start center;
+    padding: 56px 20px 24px;
+  }
+
+  html.pl .sg-box {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html.pl .sg .sg-input {
+    font-size: 16px;
+  }
+
+  html.pl .sg .sg-code {
+    font-size: 18px;
+  }
+  html.pl .sg-foot {
+    padding: 16px 20px;
+  }
+
+  html.pl.dark .sg-box {
+    box-shadow: none;
+  }
+
+  html.pl .sg::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.pl .sg {
+    --sg-in: 1ms;
+    --sg-quick: 1ms;
+  }
+
+  html.pl .sg *,
+  html.pl .sg-box,
+  html.pl .sg-foot {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  html.pl .sg-busy .sg-spin svg {
+    animation: sg-spin 1.6s linear infinite !important;
+  }
+
+  html.pl .sg-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  html.pl::view-transition-old(root),
+  html.pl::view-transition-new(root) {
+    animation: none;
+  }
+}

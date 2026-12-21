@@ -8,7 +8,7 @@ function statsPage(root) {
   var box = h('div', { class: 'flex flex-col gap-4' });
   frame.content.appendChild(h('div', { class: 'eco-toolbar eco-tbx qz-filters' }, field(t('sx.days'), daySel)));
   frame.content.appendChild(box);
-  box.appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+  box.appendChild(skelLines());
   api('GET', '/quiz/stats' + qs({ days: days, lang: qzLang() })).then(function (d) {
     clear(box);
     var tot = d.totals || {};

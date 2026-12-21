@@ -1,6 +1,6 @@
 var IK_ROOT = 'itemkinds-root';
 var IK_STATIC = ['routes', 'runs', 'settings'];
-var IK_HASH = /^#\/(itemkinds)(?:\/([^/?]*))?(?:\/([^/?]+))?/;
+var IK_HASH = /^#\/(itemkinds)(?:\/([^/?]*))?(?:\/([^/?]+))?(?:\/([^/?]+))?/;
 var ikPending = null;
 var ikRouter = null;
 var ikMounted = null;
@@ -10,10 +10,12 @@ var ikFetched = false;
 function ikRoute(hash) {
   var m = IK_HASH.exec(hash === undefined ? location.hash : hash);
   if (!m) return null;
+  if (m[2] === 'kind' && m[3] && m[4]) return 'itemkinds/item';
   if (m[2] === 'kind' && m[3]) return 'itemkinds/kind';
   if (IK_STATIC.indexOf(m[2]) !== -1) return 'itemkinds/' + m[2];
-  var first = (ikKindCache || [])[0];
-  return first ? 'itemkinds/kind' : 'itemkinds/routes';
+  if (m[2] === 'start') return 'itemkinds/start';
+  var first = (ikKindCache || []).filter(function (k) { return k.enabled !== false; })[0];
+  return first ? 'itemkinds/kind' : 'itemkinds/start';
 }
 
 function ikAllowed() {
@@ -33,8 +35,8 @@ function ikNavItems() {
 function ikTitle() {
   var page = ikRoute();
   if (!page) return '';
-  if (page === 'itemkinds/kind') {
-    var k = ikKind((location.hash.split('?')[0].split('/')[3] || ''));
+  if (page === 'itemkinds/kind' || page === 'itemkinds/item') {
+    var k = ikKind(decodeURIComponent(location.hash.split('?')[0].split('/')[3] || ''));
     return t('group.itemkinds') + ' - ' + (k ? textOf(k.label, k.key) : '');
   }
   return t('group.itemkinds') + ' - ' + t('nav.' + page);
@@ -63,7 +65,7 @@ function ikAddRoutes() {
 
 function ikActiveId() {
   var page = ikRoute();
-  if (page === 'itemkinds/kind') return 'itemkinds/kind/' + (location.hash.split('?')[0].split('/')[3] || '');
+  if (page === 'itemkinds/kind' || page === 'itemkinds/item') return 'itemkinds/kind/' + (location.hash.split('?')[0].split('/')[3] || '');
   return page;
 }
 
@@ -83,11 +85,11 @@ function ikSyncNav() {
   var dev = document.querySelector('.x-drawer a[href="#/api-explorer"], .x-drawer a[href="#/runtime"]');
   var group = dev && dev.closest('.x-drawer .grid > div');
   var existing = document.querySelectorAll('[data-ik-group]');
-  var kinds = (ikKindCache || []).filter(function (k) { return k.enabled !== false; });
-  if (!group || !ikAllowed() || !ikModOn('itemkinds') || !kinds.length) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
+  if (!group || !ikAllowed() || !ikModOn('itemkinds')) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
   var target = document.querySelector('.x-drawer [data-cup-group]') || document.querySelector('.x-drawer [data-clan-group="trophies"]') || document.querySelector('.x-drawer [data-quiz-group]') || document.querySelector('.x-drawer [data-campaign-group]') || document.querySelector('.x-drawer [data-shopx-group]') || document.querySelector('.x-drawer [data-account-group]') || document.querySelector('.x-drawer [data-analytics-group]') || group;
   var active = ikActiveId();
-  var items = ikNavItems();
+  var items = ikMenuItems();
+  if (!items.length) { Array.prototype.forEach.call(existing, function (e) { e.remove(); }); return; }
   var key = ikLang() + '|' + active + '|' + items.map(function (i) { return i.id + ':' + i.label; }).join(',');
   var mine = document.querySelector('[data-ik-group="itemkinds"]');
   if (mine && existing.length === 1 && mine.getAttribute('data-key') === key && mine.nextElementSibling === target) return;
@@ -107,6 +109,7 @@ function ikUnmount() {
   if (root) root.remove();
   ikShowMains();
   closePanel();
+  ikCloseModals();
   ikMounted = null;
 }
 
@@ -115,7 +118,8 @@ function ikRender(page, root) {
     var key = location.hash.split('?')[0].split('/')[3] || '';
     if (!key && ikKindCache && ikKindCache[0]) { location.replace('#/itemkinds/kind/' + ikKindCache[0].key); return; }
     kindPage(root);
-  } else if (page === 'itemkinds/routes') routesPage(root);
+  } else if (page === 'itemkinds/item') itemPage(root);
+  else if (page === 'itemkinds/routes') routesPage(root);
   else if (page === 'itemkinds/runs') runsPage(root);
   else ikSettingsPage(root);
 }
@@ -149,6 +153,7 @@ function ikSync() {
   if (ikMounted !== key) {
     ikMounted = key;
     closePanel();
+  ikCloseModals();
     if (ikModOn('itemkinds')) ikRender(page, root);
     else window.NakamaConsole.modules.offPage(root, 'itemkinds');
   }
@@ -175,8 +180,26 @@ function ikBoot() {
   ikSync();
 }
 
+function ikStartPage(root) {
+  var k = K();
+  var frame = pageFrame('itemkinds/start', '');
+  clear(root).appendChild(frame.el);
+  var desc = frame.el.querySelector('h1 + p');
+  if (desc) desc.remove();
+  var card = k.card({ body: k.empty({ icon: 'box', title: t('start.title'), hint: t('start.hint') }) });
+  frame.content.appendChild(card);
+}
+
+function ikMenuItems() {
+  if (window.NakamaPp && !(ikKindCache || []).some(function (k) { return k.enabled !== false; })) return [];
+  if (!ikKindCache) return [{ id: 'itemkinds', label: t('nav.itemkinds/start') }];
+  var items = ikNavItems();
+  if (!ikKindCache.some(function (k) { return k.enabled !== false; })) items.unshift({ id: 'itemkinds/start', label: t('nav.itemkinds/start') });
+  return items;
+}
+
 window.NakamaItemKinds = { version: 1, pages: function () {
-  return ikNavItems().map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
+  return ikMenuItems().map(function (i) { return { id: i.id, group: 'itemkinds', href: '#/' + i.id, label: i.label }; });
 }, reload: function () { return ikLoadKinds(true).then(function () { ikMounted = null; ikSchedule(); }); } };
 
 if (IK_HASH.test(location.hash)) {

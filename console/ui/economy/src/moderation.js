@@ -56,8 +56,18 @@ function playerTags(tags, max) {
 function playerStatus(it) {
   var box = h('div', { class: 'flex flex-col items-start gap-1', 'data-player-status': '' });
   if (it.banned) box.appendChild(tag(t('pl.banned'), 'error'));
-  if (it.suspension) box.appendChild(h('span', { class: 'eco-tag eco-tag--error inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'suspended', title: untilText(it.suspension.endsAt), text: t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }) }));
-  if (it.mute) box.appendChild(h('span', { class: 'eco-tag eco-tag--warning inline-flex leading-tight max-w-full px-2 py-0.5 text-xs rounded-md whitespace-nowrap', 'data-status': 'muted', title: untilText(it.mute.endsAt), text: t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }) }));
+  if (it.suspension) {
+    var sus = tag(t('pl.suspendedUntil', { date: fmtDate(it.suspension.endsAt, true) }), 'error');
+    sus.setAttribute('data-status', 'suspended');
+    sus.setAttribute('title', untilText(it.suspension.endsAt));
+    box.appendChild(sus);
+  }
+  if (it.mute) {
+    var mut = tag(t('pl.mutedUntil', { date: fmtDate(it.mute.endsAt, true) }), 'warning');
+    mut.setAttribute('data-status', 'muted');
+    mut.setAttribute('title', untilText(it.mute.endsAt));
+    box.appendChild(mut);
+  }
   if (!box.childNodes.length) box.appendChild(tag(t('pl.ok'), 'success'));
   return box;
 }
@@ -153,43 +163,41 @@ function restrictionForm(kind, opts) {
 function formDialog(opts) {
   return new Promise(function (resolve) {
     var done = false;
-    var top = h('div', {});
+    var top = h('div', { class: 'k-modal-alert' });
     function finish(v) {
       if (done) return;
       done = true;
-      root.remove();
       document.removeEventListener('keydown', esc, true);
+      root.classList.add('k-leave');
+      setTimeout(function () { root.remove(); }, kCalm() ? 0 : 160);
       resolve(v);
     }
     function esc(e) {
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(null); return; }
+      if (e.key === 'Escape' && !document.querySelector('.k-pop-layer')) { e.preventDefault(); e.stopPropagation(); finish(null); return; }
       if (e.key === 'Tab') trapTab(e, box);
     }
-    var ok = button({ variant: opts.danger ? 'dangerSolid' : 'primary', size: 'footer', label: opts.ok, onclick: function () { submit(); } });
+    var ok = kButton({ variant: opts.danger ? 'danger' : 'primary', label: opts.ok, onclick: function () { submit(); } });
     ok.setAttribute('data-dialog-ok', '');
     function submit() {
       clear(top);
       if (opts.validate && !opts.validate()) return;
-      setBusy(ok, true, t('saving'));
+      ok.busy(true, t('saving'));
       opts.submit().then(function (res) { finish(res || true); }, function (err) {
-        setBusy(ok, false);
-        if (!opts.showError || !opts.showError(err)) top.appendChild(h('div', { class: 'mb-4' }, notice('error', errorText(err))));
+        ok.busy(false);
+        if (!opts.showError || !opts.showError(err)) top.appendChild(notice('error', errorText(err)));
       });
     }
-    var box = h('div', { class: 'relative w-full eco-dialog eco-dialog--form bg-white dark:bg-secondary-900 rounded-md shadow-lg overflow-hidden flex flex-col', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.title, 'data-form-dialog': opts.id || '' },
-      h('div', { class: 'p-6 overflow-y-auto' },
-        h('div', { class: 'flex gap-3 mb-4' },
-          h('div', { class: 'shrink-0 ' + (opts.danger ? 'text-error-600 dark:text-error-400' : 'eco-selected') }, icon(opts.icon || 'alert', 'h-6 w-6')),
-          h('div', { class: 'min-w-0' },
-            h('h2', { class: 'text-lg font-semibold mb-1', text: opts.title }),
-            opts.text ? h('p', { class: 'text-sm text-secondary-600 dark:text-secondary-300', text: opts.text }) : null)),
-        top, opts.body),
-      h('div', { class: 'flex gap-3 justify-end bg-secondary-50 dark:bg-secondary-800 px-6 py-3' },
-        button({ variant: 'ghost', size: 'footer', label: t('cancel'), onclick: function () { finish(null); } }), ok));
-    var holder = h('div', { class: 'fixed z-[70] inset-0 flex items-center justify-center p-4' }, box);
-    holder.addEventListener('mousedown', function (e) { if (e.target === holder) finish(null); });
-    var root = h('div', { 'data-economy': 'dialog', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      h('div', { class: 'fixed z-[70] inset-0 opacity-60 dark:opacity-70 dark:bg-black bg-secondary-900' }), holder);
+    var tid = 'k-fd-' + (opts.id || 'form');
+    var box = h('div', { class: 'k-modal eco-dialog eco-dialog--form', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': tid, 'data-form-dialog': opts.id || '' },
+      h('div', { class: 'k-modal-head' },
+        h('div', { class: 'k-modal-heading' }, h('h2', { class: 'k-modal-title', id: tid, text: opts.title }), opts.text ? h('p', { class: 'k-modal-desc', text: opts.text }) : null),
+        kButton({ variant: 'ghost', size: 'sm', icon: 'close', title: t('close'), onclick: function () { finish(null); } })),
+      h('div', { class: 'k-modal-body' }, top, opts.body),
+      h('div', { class: 'k-modal-foot' }, kButton({ variant: 'secondary', label: t('cancel'), onclick: function () { finish(null); } }), ok));
+    var holder = h('div', { class: 'k-dialog-holder' }, box);
+    var back = h('div', { class: 'k-scrim' });
+    var root = h('div', { class: 'k-layer', 'data-economy': 'dialog', 'data-l10n-skip': '', dir: document.documentElement.getAttribute('dir') || 'ltr' }, back, holder);
+    root.addEventListener('mousedown', function (e) { if (e.target === holder || e.target === back) finish(null); });
     document.body.appendChild(root);
     document.addEventListener('keydown', esc, true);
     var first = box.querySelector('[data-duration] button, textarea, input');
@@ -289,13 +297,62 @@ LISTS.players = {
     { label: 'col.player', render: function (it) {
       return h('div', { class: 'min-w-0' },
         h('div', { class: 'font-medium truncate', text: it.displayName || it.username }),
-        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', text: it.username }) : null, mono(String(it.id).slice(0, 8))));
+        h('div', { class: 'text-secondary-500 flex items-center gap-2 min-w-0' }, it.displayName ? h('span', { class: 'truncate', dir: 'ltr', text: '@' + it.username }) : null, mono(String(it.id).slice(0, 8))));
     }, skeleton: '50%' },
-    { label: 'col.tags', render: function (it) { return playerTags(it.tags, 4); }, skeleton: '40%' },
+    { label: 'col.tags', render: function (it) { return (it.tags || []).length ? playerTags(it.tags, 4) : h('span', { class: 'text-secondary-400', text: '—' }); }, skeleton: '40%' },
     { label: 'col.status', render: playerStatus, width: 220 },
-    { label: 'col.created', render: function (it) { return dateCell(it.createTime); }, width: 170 }
+    { label: 'col.joined', render: function (it) { return dateCell(it.createTime); }, width: 170 },
+    { label: 'col.actions', render: playerRowMenu, width: 56 }
   ]
 };
+
+var playerListReload = null;
+
+function playerRowMenu(it) {
+  var b = kButton({ variant: 'ghost', size: 'sm', icon: 'dots', title: t('pl.menu', { name: it.displayName || it.username }), onclick: function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var items = [
+      { icon: 'external', label: t('pl.menu.open'), onclick: function () { location.hash = '#/players/' + encodeURIComponent(it.id); } },
+      { icon: 'copy', label: t('pl.menu.copy'), onclick: function () { copyText(it.id).then(function () { toast('success', t('pl.menu.copied')); }, function () { toast('error', t('err.generic')); }); } }
+    ];
+    if (aclCan('ACCOUNT', 1)) {
+      items.push('sep');
+      items.push(it.banned
+        ? { icon: 'undo', label: t('pl.menu.unban'), onclick: function () { playerBan(it, false); } }
+        : { icon: 'ban', label: t('pl.menu.ban'), onclick: function () { playerBan(it, true); } });
+    }
+    if (aclCan('ACCOUNT', 2)) items.push({ icon: 'trash', label: t('pl.menu.delete'), danger: true, onclick: function () { playerDelete(it); } });
+    kMenu(b, items);
+  } });
+  b.classList.add('eco-row-menu');
+  b.setAttribute('data-player-menu', it.id);
+  return b;
+}
+
+function playerBan(it, on) {
+  var name = it.displayName || it.username;
+  confirmModal({ title: t(on ? 'pl.ban.title' : 'pl.unban.title', { name: name }), text: t(on ? 'pl.ban.text' : 'pl.unban.text'), ok: t(on ? 'pl.menu.ban' : 'pl.menu.unban'), danger: on }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('POST', '/account/' + encodeURIComponent(it.id) + (on ? '/ban' : '/unban')).then(function () {
+      toast('success', t(on ? 'pl.ban.done' : 'pl.unban.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
+
+function playerDelete(it) {
+  var name = it.displayName || it.username;
+  var keep = kCheck(true, t('pl.delete.record'));
+  keep.setAttribute('data-delete-record', '');
+  confirmModal({ title: t('pl.delete.title', { name: name }), text: t('pl.delete.text'), body: keep, ok: t('pl.menu.delete'), danger: true }).then(function (yes) {
+    if (!yes) return;
+    consoleApi('DELETE', '/account/' + encodeURIComponent(it.id) + (keep.input.checked ? '?record_deletion=true' : '')).then(function () {
+      toast('success', t('pl.delete.done', { name: name }));
+      if (playerListReload) playerListReload();
+    }, function (err) { toast('error', errorText(err)); });
+  });
+}
 
 function playerCreatePanel() {
   var values = { kind: 'phone', phone: '', email: '', password: '', username: '', displayName: '' };
@@ -342,6 +399,7 @@ function playersPage(container, query, ctx) {
   playerSel.ids = {};
   playerSel.page = [];
   var list = listPage(container, 'players', query, ctx);
+  playerListReload = list.reload;
   var bar = bulkTagBar(function () { list.reload(); });
   if (list.selSlot) list.selSlot.appendChild(bar);
   return list;
@@ -941,6 +999,72 @@ function editPlayerTags(p) {
   });
 }
 
+var PLAYER_HEAD = { id: null, data: null, loading: false, at: 0 };
+
+function playerHeadRoute() {
+  var m = /^#\/players\/([0-9a-f-]{36})(?:[/?].*)?$/.exec(location.hash || '');
+  return m ? m[1] : null;
+}
+
+function playerMissing(id) {
+  var box = document.querySelector('#main > main > div.flex.flex-col.flex-1');
+  var mine = document.querySelector('[data-player-missing]');
+  var show = !!(id && box && PLAYER_HEAD.id === id && PLAYER_HEAD.missing);
+  document.querySelectorAll('[data-pl-missing]').forEach(function (x) { if (!show || x !== box) x.removeAttribute('data-pl-missing'); });
+  if (!show) { if (mine) mine.remove(); return; }
+  box.setAttribute('data-pl-missing', '');
+  if (mine && mine.parentNode === box) return;
+  if (mine) mine.remove();
+  box.insertBefore(h('div', { class: 'k-missing', 'data-player-missing': '', 'data-crumb': t('pm.crumb'), 'data-l10n-skip': '' },
+    kEmpty({ icon: 'user', title: t('pm.title'), hint: t('pm.hint'), action: h('a', { class: 'k-btn k-btn--secondary k-btn--md', href: hashFor('players') }, kIcon('users'), kLabel(t('pm.back'))) })), box.firstChild);
+}
+
+function playerHead() {
+  var id = playerHeadRoute();
+  if (id && PLAYER_HEAD.id === id && PLAYER_HEAD.missing) { playerMissing(id); return; }
+  playerMissing(null);
+  if (id && PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; PLAYER_HEAD.missing = false; }
+  if (id && !PLAYER_HEAD.data && !PLAYER_HEAD.loading && Date.now() - PLAYER_HEAD.at > 20000 && aclCan('ACCOUNT', 0)) {
+    PLAYER_HEAD.loading = true;
+    baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
+      if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404 && id !== '00000000-0000-0000-0000-000000000000') PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
+  }
+  var host = id ? document.querySelector('#main > main div.mb-4.relative > div.flex > div.flex.items-center.gap-1 > div.flex.gap-4.items-center') : null;
+  var mine = document.querySelector('[data-player-head]');
+  if (!host) { if (mine) mine.remove(); return; }
+  if (PLAYER_HEAD.id !== id) { PLAYER_HEAD.id = id; PLAYER_HEAD.data = null; PLAYER_HEAD.at = 0; PLAYER_HEAD.missing = false; }
+  if (PLAYER_CARD.id === id && PLAYER_CARD.data) PLAYER_HEAD.data = PLAYER_CARD.data;
+  if (!PLAYER_HEAD.data && !PLAYER_HEAD.loading && Date.now() - PLAYER_HEAD.at > 20000 && aclCan('ACCOUNT', 0)) {
+    PLAYER_HEAD.loading = true;
+    baseApi('GET', '/players/' + encodeURIComponent(id)).then(function (res) {
+      if (PLAYER_HEAD.id === id) { PLAYER_HEAD.data = res; PLAYER_HEAD.missing = false; }
+    }, function (err) { if (PLAYER_HEAD.id === id && err && err.status === 404 && id !== '00000000-0000-0000-0000-000000000000') PLAYER_HEAD.missing = true; }).then(function () { PLAYER_HEAD.loading = false; PLAYER_HEAD.at = Date.now(); schedule(); });
+  }
+  var p = PLAYER_HEAD.data;
+  var key = lang() + '|' + id + '|' + (p ? JSON.stringify([p.username, p.displayName, p.banned, p.suspension && p.suspension.endsAt, p.mute && p.mute.endsAt, p.createTime]) : '');
+  if (mine && mine.getAttribute('data-key') === key && host.contains(mine)) return;
+  if (mine) mine.remove();
+  var name = p ? (p.displayName || p.username) : '';
+  var idBtn = h('button', { type: 'button', class: 'k-ph-id', dir: 'ltr', title: t('pl.menu.copy'), 'data-player-head-id': '' }, h('span', { text: id.slice(0, 8) }), kIcon('copy'));
+  idBtn.addEventListener('click', function () { copyText(id).then(function () { toast('success', t('pl.menu.copied')); }, function () { toast('error', t('err.generic')); }); });
+  var status = h('span', { class: 'k-ph-tags' });
+  if (p && p.banned) status.appendChild(kTag(t('pl.banned'), 'bad', true));
+  if (p && p.suspension) status.appendChild(kTag(t('pl.suspended'), 'bad', true));
+  if (p && p.mute) status.appendChild(kTag(t('pl.muted'), 'warn', true));
+  var head = h('div', { class: 'k-ph', 'data-player-head': '', 'data-key': key, 'data-l10n-skip': '' },
+    h('span', { class: 'k-ph-avatar', 'aria-hidden': 'true', text: name ? name.charAt(0).toUpperCase() : '' }, name ? null : kIcon('user')),
+    h('div', { class: 'k-ph-text' },
+      h('div', { class: 'k-ph-line' }, p ? kLabel(name, 'k-ph-name') : kSkeleton('160px', '20px'), status),
+      h('div', { class: 'k-ph-sub' },
+        p && p.displayName ? h('span', { class: 'k-ph-user', dir: 'ltr', text: '@' + p.username }) : null,
+        idBtn,
+        p && p.createTime ? kLabel(t('pl.head.since', { date: fmtDate(p.createTime, false) }), 'k-ph-since') : null)));
+  var col = host.querySelector(':scope > div:not(.h-12)') || host;
+  col.insertBefore(head, col.firstChild);
+  host.setAttribute('data-player-head-host', '');
+}
+
 function playerModCard() {
   var id = playerCardRoute();
   var existing = document.querySelector('[data-player-mod]');
@@ -970,10 +1094,10 @@ function playerModCard() {
   var actions = h('div', { class: 'flex flex-wrap items-center gap-2' });
   if (write) {
     if (p.suspension) actions.appendChild(liftButton(p.suspension.id, 'suspend', p, after));
-    else actions.appendChild(actionButton('suspend', 'dangerSolid', function () { restrictDialog(p, 'suspend').then(after); }));
+    else actions.appendChild(actionButton('suspend', 'secondary', function () { restrictDialog(p, 'suspend').then(after); }));
     if (p.mute) actions.appendChild(liftButton(p.mute.id, 'mute', p, after));
-    else actions.appendChild(actionButton('mute', 'ghost', function () { restrictDialog(p, 'mute').then(after); }));
-    actions.appendChild(actionButton('warn', 'ghost', function () { restrictDialog(p, 'warn').then(after); }));
+    else actions.appendChild(actionButton('mute', 'secondary', function () { restrictDialog(p, 'mute').then(after); }));
+    actions.appendChild(actionButton('warn', 'secondary', function () { restrictDialog(p, 'warn').then(after); }));
   }
   var editTags = write ? button({ variant: 'link', size: 'sm', icon: 'tags', label: t('pc.tags.edit'), onclick: function () { editPlayerTags(p).then(after); } }) : null;
   if (editTags) editTags.setAttribute('data-player-tags-edit', '');

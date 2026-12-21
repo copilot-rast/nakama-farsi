@@ -166,7 +166,7 @@ test.describe('avatar designer: console and game', () => {
     await expect(toasts(page).last()).toBeVisible();
     expect(await eco.get('/avatar-settings')).toMatchObject({ maxAvatars: 3, tagLimits: [{ tagId: vip.id, maxAvatars: 2 }] });
     expect((await rpc(B, 'economy_avatar_list', {})).data.limit.max).toBe(3);
-    await form.locator('label.x-toggle', { hasText: 'آواتارساز روشن باشد' }).click();
+    await form.locator('.x-toggle', { hasText: 'آواتارساز روشن باشد' }).click();
     await form.locator('[data-settings-save]').click();
     await expect(toasts(page).last()).toBeVisible();
     expect(code(await rpc(A, 'economy_avatar_equip', { category: 'e2e_' + k + '_hair', key: 'short' }))).toBe('AVATAR_DISABLED');

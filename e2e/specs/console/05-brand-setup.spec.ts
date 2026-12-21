@@ -170,13 +170,13 @@ test.describe('brand and setup wizard', () => {
     if (fresh) await expect(page.locator(`${W} [data-pv-new]`)).toContainText('ذخیره و ارسال آزمایشی');
 
     const sandbox = page.locator(`${W} [data-sandbox-box] [role="switch"]`).first();
-    await page.locator(`${W} [data-sandbox-box] label.x-toggle`).first().click();
+    await page.locator(`${W} [data-sandbox-box] .x-toggle`).first().click();
     const ask = page.locator('[data-economy="dialog"] [role="alertdialog"]');
     await ask.locator('button', { hasText: 'بله، خاموش شود' }).click();
     await expect(sandbox).toHaveAttribute('aria-checked', 'false');
     await expect(page.locator(`${W} [data-test-hint]`)).toHaveAttribute('data-test-hint', 'live');
     await expect(page.locator(`${W} button`, { hasText: 'ذخیره و ارسال واقعی' })).toBeEnabled();
-    await page.locator(`${W} [data-sandbox-box] label.x-toggle`).first().click();
+    await page.locator(`${W} [data-sandbox-box] .x-toggle`).first().click();
     await expect(sandbox).toHaveAttribute('aria-checked', 'true');
 
     await page.locator(`${W} [data-otp-fields="kavenegar"] input[aria-label="نام پترن کد ورود"]`).fill('e2e-wizard');
@@ -233,17 +233,17 @@ test.describe('brand and setup wizard', () => {
     });
     const fa = await spawn({ signedIn: false });
     await fa.goto(CONSOLE_URL + '/#/login');
-    await expect(fa.locator('[data-brand-signin] .brand-signin-title')).toHaveText(faDigits('ستاره‌چین ' + k));
-    await expect(fa.locator('[data-brand-signin] .brand-signin-sub')).toHaveText('به پنل ستاره‌چین خوش آمدید.');
-    await expect(fa.locator('[data-brand-signin] [data-brand-mark]')).toHaveAttribute('data-empty', 'initial');
+    await expect(fa.locator('.sg-title')).toHaveText(faDigits('ستاره‌چین ' + k));
+    await expect(fa.locator('.sg-sub')).toHaveText('به پنل ستاره‌چین خوش آمدید.');
+    await expect(fa.locator('.sg-head [data-brand-mark]')).toHaveAttribute('data-empty', 'initial');
     await expect.poll(async () => (await applied(fa)).p500).toBe('37 99 235');
     expect((await applied(fa)).title).toContain('ستاره‌چین ' + k);
 
     const en = await spawn({ signedIn: false, locale: 'en', mode: 'dark' });
     await en.goto(CONSOLE_URL + '/#/login');
     await expect(en.locator('html')).toHaveClass(/\bdark\b/);
-    await expect(en.locator('[data-brand-signin] .brand-signin-title')).toHaveText('Starpicker ' + k);
-    await expect(en.locator('[data-brand-signin]')).toContainText('Welcome to the Starpicker panel.');
+    await expect(en.locator('.sg-title')).toHaveText('Starpicker ' + k);
+    await expect(en.locator('.sg-head')).toContainText('Welcome to the Starpicker panel.');
     await loginAs(en, ADMIN);
     await expect.poll(async () => (await applied(en)).title).toContain('Starpicker ' + k);
 
@@ -257,11 +257,11 @@ test.describe('brand and setup wizard', () => {
     await base.put('/brand', {});
     const fresh = await spawn({ signedIn: false });
     await fresh.goto(CONSOLE_URL + '/#/login');
-    await fresh.locator('input[name="username"]').waitFor();
+    await fresh.locator('#sg-username').waitFor();
     await fresh.waitForTimeout(800);
-    await expect(fresh.locator('[data-brand-signin] .brand-signin-title')).toHaveText('کنسول مدیریت');
-    await expect(fresh.locator('[data-brand-signin] .brand-signin-sub')).toHaveText('برای ادامه وارد شوید');
-    await expect(fresh.locator('[data-brand-signin] [data-brand-mark]')).toHaveAttribute('data-empty', 'neutral');
+    await expect(fresh.locator('.sg-title')).toHaveText('کنسول مدیریت');
+    await expect(fresh.locator('.sg-sub')).toHaveText('برای ادامه وارد حساب کنسول شوید.');
+    await expect(fresh.locator('.sg-head [data-brand-mark]')).toHaveAttribute('data-empty', 'neutral');
     await expect(fresh.locator('a[href="/"] img:visible')).toHaveCount(0);
     await expect(fresh.locator('h1').first()).toContainText('کنسول مدیریت');
     expect(await fresh.title()).toBe('کنسول مدیریت');

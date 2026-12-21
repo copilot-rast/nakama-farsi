@@ -24,6 +24,7 @@ async function openCampaign(page: Page, sub: string) {
   await page.locator('.x-drawer a[href="#/players"]').first().waitFor({ state: 'attached', timeout: 20_000 });
   await expect(root(page).locator(`[data-campaign-page="${sub.split('?')[0]}"]`)).toBeVisible();
   await expect(root(page).getByText('در حال بارگذاری…')).toHaveCount(0);
+  await expect(root(page).locator('[aria-busy=true]')).toHaveCount(0);
 }
 
 const stageFields = [
@@ -44,6 +45,7 @@ test.beforeAll(async () => {
   await cg.setSettings((s) => {
     plainCampaign(s);
     s.attempts.defaultMinSeconds = 0;
+    s.freeride = { ...s.freeride, tableEnabled: false };
     s.fields = { stage: stageFields, chapter: [{ key: 'offerEvery', label: { fa: 'فاصلهٔ پیشنهاد', en: 'Offer every' }, type: 'integer', default: 120, chapters: [CH] }] };
   });
   F.ch = await cg.post('/chapters', { key: CH, name: { fa: 'کلانتری ' + k }, isActive: true, sort: 1000,

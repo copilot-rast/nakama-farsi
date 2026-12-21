@@ -122,7 +122,7 @@ test.describe('project settings: Shad login', () => {
   test('the merchant password is saved sealed, never shown, and the connection test uses it', async ({ page }) => {
     await openSettings(page, 'shad');
     const f = form(page);
-    await f.locator('label.x-toggle').first().click();
+    await f.locator('.x-toggle').first().click();
     await f.locator('.eco-field').filter({ hasText: 'نشانی سرویس' }).locator('input').fill(fakeUrl);
     await f.locator('.eco-field').filter({ hasText: 'نام کاربری مرچنت' }).locator('input').fill('rakhtkan');
     await f.locator('[data-shad-password]').fill('wrong-password-1');

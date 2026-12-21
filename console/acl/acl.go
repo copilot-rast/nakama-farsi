@@ -256,7 +256,7 @@ func baseChatQuotaPath(path string) bool {
 }
 
 func baseChatPath(path string) bool {
-	for _, prefix := range []string{"/v2/console/base/chat-words", "/v2/console/base/report-titles", "/v2/console/base/reports", "/v2/console/base/player-reports", "/v2/console/base/report-rules", "/v2/console/base/stickers"} {
+	for _, prefix := range []string{"/v2/console/base/chat-words", "/v2/console/base/report-titles", "/v2/console/base/reports", "/v2/console/base/player-reports", "/v2/console/base/chat-messages", "/v2/console/base/community", "/v2/console/base/report-rules", "/v2/console/base/stickers"} {
 		if strings.HasPrefix(path, prefix) {
 			return true
 		}
@@ -265,7 +265,7 @@ func baseChatPath(path string) bool {
 }
 
 func baseSettingsPath(path string) bool {
-	for _, prefix := range []string{"/v2/console/base/brand", "/v2/console/base/console-settings", "/v2/console/base/console-modules", "/v2/console/base/setup", "/v2/console/base/account-rules", "/v2/console/base/login-settings", "/v2/console/base/friend-rules", "/v2/console/base/app-versions", "/v2/console/base/countries", "/v2/console/base/remote-config", "/v2/console/base/updates", "/v2/console/base/voice", "/v2/console/base/server-rules", "/v2/console/base/content", "/v2/console/base/insights"} {
+	for _, prefix := range []string{"/v2/console/base/brand", "/v2/console/base/console-settings", "/v2/console/base/console-modules", "/v2/console/base/setup", "/v2/console/base/account-rules", "/v2/console/base/login-settings", "/v2/console/base/friend-rules", "/v2/console/base/app-versions", "/v2/console/base/countries", "/v2/console/base/remote-config", "/v2/console/base/updates", "/v2/console/base/voice", "/v2/console/base/server-rules", "/v2/console/base/content", "/v2/console/base/insights", "/v2/console/base/system"} {
 		if strings.HasPrefix(path, prefix) {
 			return true
 		}

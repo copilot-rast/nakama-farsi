@@ -29,11 +29,12 @@ function errorsPage(root, route) {
   var frame = pageFrame('errors', t('desc.errors'), [button({ label: t('err.new'), variant: 'primary', data: { 'devkit-action': 'new-error' }, onclick: function () { errorEditor(null); } })]);
   clear(root).appendChild(frame.el);
   var settingsBox = settingsCard('errors', errorsSettings);
-  var bar = h('div', { class: 'flex flex-wrap gap-2 items-end' });
-  var list = h('div', { 'data-devkit-list': 'errors' });
+  var lc = listCard('errors');
+  var bar = lc.head;
+  var list = lc.body;
   frame.content.appendChild(settingsBox);
-  frame.content.appendChild(bar);
-  frame.content.appendChild(list);
+  frame.content.appendChild(lc.el);
+  clear(list).appendChild(skelTable(6));
   var searchTimer = null;
 
   function toolbar() {
@@ -49,7 +50,7 @@ function errorsPage(root, route) {
     state.addEventListener('change', function () { errorQuery.state = state.value; errorQuery.page = 1; load(); });
     var miss = select(errorQuery.missing, [{ value: '', label: t('all') }].concat((errorsPage.languages || []).map(function (l) { return { value: l.code, label: l.name }; })), { name: 'missing', label: t('err.missing') });
     miss.addEventListener('change', function () { errorQuery.missing = miss.value; errorQuery.page = 1; load(); });
-    clear(bar).appendChild(h('div', { class: 'eco-toolbar eco-tbx dk-filters w-full' },
+    clear(bar).appendChild(h('div', { class: 'dk-filters' },
       field(t('search'), search), field(t('err.module'), mod), field(t('err.state'), state), field(t('err.missing'), miss)));
   }
 
@@ -79,9 +80,9 @@ function errorsPage(root, route) {
       cells.push(h('div', { class: 'flex flex-wrap gap-1' }, (e.modules || []).map(function (m) { return tag(m); })));
       return { id: e.code, item: e, cells: cells };
     });
-    clear(list).appendChild(h('div', { class: 'flex flex-col gap-2' },
-      rows.length ? table(cols, rows, function (e) { errorEditor(e); }) : notice('secondary', t('empty')),
-      pager(d, function (p) { errorQuery.page = p; load(); })));
+    clear(list).appendChild(rows.length ? table(cols, rows, function (e) { errorEditor(e); }) : emptyInline());
+    clear(lc.foot).appendChild(pager(d, function (p) { errorQuery.page = p; load(); }));
+    lc.foot.hidden = !d.total;
   }
 
   errorsPage.reload = load;
@@ -117,7 +118,7 @@ function errorEditor(entry) {
   if (entry && entry.custom) footer.push(button({ label: t('delete'), variant: 'danger', data: { 'devkit-action': 'delete-error' }, onclick: reset }));
   footer.push(button({ label: t('cancel'), onclick: closePanel }));
   footer.push(save);
-  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error');
+  sidePanel(creating ? t('err.newTitle') : t('err.editTitle', { code: entry.code }), body, footer, 'error', { creating: creating });
 
   function fail(err) {
     busy(save, false);

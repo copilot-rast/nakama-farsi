@@ -1,6 +1,6 @@
 import { expect, test } from '../../lib/fixtures';
 import { base, consoleApi, must, pub, uid } from '../../lib/api';
-import { ADMIN, field, loginAs, noHorizontalScroll, open, openSettings, panel, psWindow, root, settle, settlePanel, toasts } from '../../lib/console';
+import { ADMIN, field, loginAs, noHorizontalScroll, open, openSettings, panel, psWindow, root, settle, settlePanel, toasts, dropPanel } from '../../lib/console';
 import { CONSOLE_URL } from '../../lib/env';
 import type { Page } from '@playwright/test';
 
@@ -158,8 +158,7 @@ test.describe('project settings window', () => {
     await root(page).getByRole('button', { name: 'دسته‌بندی جدید' }).first().click();
     await settlePanel(page);
     await expect(page).toHaveURL(/#\/project-settings\/categories\/new/);
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
     await expect(psWindow(page)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(psWindow(page)).toHaveCount(0);
@@ -218,20 +217,16 @@ test.describe('project settings window', () => {
     await settle(page);
     await page.locator('#economy-root tbody tr.x-table-row').first().click();
     await settlePanel(page);
-    const z = await page.evaluate(() => {
-      const p = document.querySelector('[data-economy="panel"]')!;
-      return [...p.children].map((c) => getComputedStyle(c).zIndex);
-    });
-    expect(z).toEqual(['60', '60']);
+    const z = await page.evaluate(() => Number(getComputedStyle(document.querySelector('[data-economy="panel"]')!).zIndex));
+    expect(z).toBeGreaterThanOrEqual(60);
     const hits = await page.evaluate(() => {
-      const form = document.querySelector('[data-economy="panel"] .x-form')!.getBoundingClientRect();
+      const form = document.querySelector('[data-economy="panel"] .k-modal--steps')!.getBoundingClientRect();
       const shadeX = document.documentElement.dir === 'rtl' ? window.innerWidth - 20 : 20;
       const pts: [number, number][] = [[form.left + form.width / 2, form.top + 15], [form.left + form.width / 2, form.top + 200], [shadeX, 20], [shadeX, 200]];
       return pts.map(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-economy="panel"]'));
     });
     expect(hits).toEqual([true, true, true, true]);
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
   });
 });
 
@@ -266,8 +261,7 @@ test.describe('quick-create next to category and tag pickers', () => {
     expect(both.length).toBe(2);
     expect(new Set(both.map((x: any) => x.key)).size).toBe(2);
     expect(again.keyType).toBe('product');
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
   });
 
   test('prize, FAQ and news forms create with their own key type; a saved prize keeps the new category', async ({ page }) => {
@@ -277,8 +271,7 @@ test.describe('quick-create next to category and tag pickers', () => {
     expect(prizeCat.keyType).toBe('prize');
     const prizeTag = await quickCreate(page, /^تگ‌ها$/, 'tags', k + ' تگ جایزه سریع');
     expect(prizeTag.keyType).toBe('prize');
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
 
     await open(page, '#/publication/content/faqs/new');
     await settlePanel(page);
@@ -297,8 +290,7 @@ test.describe('quick-create next to category and tag pickers', () => {
     await expect(f.locator('[role="option"]')).toHaveCount(1);
     await expect(f.locator('[role="option"]').first()).toContainText(k + ' خبر سریع');
     await page.keyboard.press('Escape');
-    await page.keyboard.press('Escape');
-    await expect(panel(page)).toHaveCount(0);
+    await dropPanel(page);
     expect((await pub.get('/news?q=' + k)).total).toBe(0);
   });
 

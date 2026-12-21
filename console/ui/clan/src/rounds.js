@@ -22,7 +22,7 @@ function roundsPage(root) {
     cfg.value = state.configKey;
   }, function () {});
   function reload() {
-    clear(listBox).appendChild(loading());
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/clans/wars/rounds' + qs({ status: state.status, configKey: state.configKey, page: state.page, limit: state.limit })), loadLanguages()]).then(function (res) {
       var d = res[0];
       state.total = d.total || 0;
@@ -49,7 +49,7 @@ function roundsPage(root) {
 }
 
 function roundCreator(done) {
-  var body = h('div', { 'data-clan-form': 'round' }, loading());
+  var body = h('div', { 'data-clan-form': 'round' }, skelLines());
   var create = button({ label: t('rd.create'), variant: 'primary', data: { 'clan-action': 'create-round' }, disabled: true });
   sidePanel(t('rd.new'), body, [button({ label: t('cancel'), onclick: closePanel }), create], 'new-round');
   loadWarConfigs(true).then(function (list) {
@@ -86,7 +86,7 @@ function roundCreator(done) {
 }
 
 function roundPanel(id, done, first) {
-  var body = h('div', { 'data-clan-round': id }, loading());
+  var body = h('div', { 'data-clan-round': id }, skelLines());
   var foot = h('div', { class: 'flex flex-wrap gap-2 justify-end w-full' });
   sidePanel(t('rd.detail'), body, [foot], 'round');
   function act(path, confirmText, okLabel, btn) {

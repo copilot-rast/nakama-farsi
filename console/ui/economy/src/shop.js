@@ -30,7 +30,7 @@ function hubMountPanel(root, route, ctl, ctx) {
   var label = has('hub.panel.' + route.page) ? t('hub.panel.' + route.page) : toolLabel(e) + ' · ' + areaLabel(e.area);
   var el = sidePanel(label, body, null, back);
   el.setAttribute('data-hub-settings', route.page);
-  var esc = function (ev) { if (ev.key === 'Escape' && hubPanel && hubPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden])')) { ev.preventDefault(); back(); } };
+  var esc = function (ev) { if (ev.key === 'Escape' && hubPanel && hubPanel.el === el && !document.querySelector('[data-economy="panel"] .eco-pop:not([hidden]), .k-pop-layer, [data-economy="dialog"]')) { ev.preventDefault(); back(); } };
   document.addEventListener('keydown', esc, true);
   hubPanel = { el: el, esc: esc };
   document.body.appendChild(el);

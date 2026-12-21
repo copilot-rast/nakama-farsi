@@ -372,82 +372,6 @@ function signinMark(b, name) {
   return box;
 }
 
-function signinThemeButton() {
-  var btn = h('button', { type: 'button', class: 'brand-signin-tool brand-signin-theme', 'data-signin-theme': '' });
-  function paint() {
-    var dark = isDarkTheme();
-    var label = t(dark ? 'theme.toLight' : 'theme.toDark');
-    btn.innerHTML = dark ? THEME_ICONS.sun : THEME_ICONS.moon;
-    btn.setAttribute('title', label);
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-  btn.addEventListener('click', function () { toggleTheme(); paint(); });
-  paint();
-  return btn;
-}
-
-function signinLangs() {
-  var L = window.NakamaL10n;
-  if (!L || !L.locales || Object.keys(L.locales).length < 2) return null;
-  var seg = h('div', { class: 'brand-signin-langs', role: 'radiogroup', 'aria-label': t('brand.signInLang'), 'data-signin-langs': '' });
-  Object.keys(L.locales).forEach(function (code) {
-    var info = L.locales[code] || {};
-    var on = L.locale === code;
-    seg.appendChild(h('button', {
-      type: 'button', role: 'radio', class: 'brand-signin-lang', lang: info.lang || code,
-      'aria-checked': on ? 'true' : 'false', 'aria-label': info.name || code, 'data-locale': code, text: info.short || code,
-      onclick: function () { if (!on && L.setLocale) L.setLocale(code); }
-    }));
-  });
-  return seg;
-}
-
-function applyLogin(b) {
-  var input = document.querySelector('form input[name="username"]');
-  var native = null;
-  if (input) {
-    var box = input.closest('form');
-    for (var k = 0; k < 4 && box && !native; k++) {
-      box = box.parentElement;
-      native = box && box.querySelector('h1:not([data-brand-signin] h1)');
-    }
-  }
-  var ours = document.querySelector('[data-brand-signin]');
-  var tools = document.querySelector('[data-signin-tools]');
-  var heads = document.querySelectorAll('h1[data-brand-hidden]');
-  if (!native) {
-    if (ours) ours.remove();
-    if (tools) tools.remove();
-    for (var i = 0; i < heads.length; i++) { heads[i].style.display = ''; heads[i].removeAttribute('data-brand-hidden'); }
-    document.documentElement.classList.remove('brand-signin-on');
-    return;
-  }
-  b = b || {};
-  var name = brandText(b.name) || b.shortName || '';
-  var welcome = brandText(b.welcome);
-  var card = native.parentElement;
-  var key = lang() + '|' + JSON.stringify([b.name, b.shortName, b.logoUrl, b.logoDarkUrl, b.markUrl, b.welcome]);
-  if (!ours || ours.getAttribute('data-key') !== key || ours.nextElementSibling !== native) {
-    var built = h('div', { 'data-brand-signin': '', 'data-l10n-skip': '', 'data-key': key, class: 'brand-signin', dir: document.documentElement.getAttribute('dir') || 'ltr' },
-      signinMark(b, name),
-      h('div', { class: 'brand-signin-text' },
-        h('h1', { class: 'brand-signin-title', text: localDigits(name || t('brand.neutral')) }),
-        h('p', { class: 'brand-signin-sub' + (welcome ? ' brand-welcome' : ''), text: localDigits(welcome || t('brand.signInShort')) })));
-    if (ours) ours.remove();
-    native.before(built);
-  }
-  if (native.style.display !== 'none') native.style.display = 'none';
-  native.setAttribute('data-brand-hidden', '');
-  var tkey = lang() + '|' + (window.NakamaL10n ? window.NakamaL10n.locale : '');
-  if (!tools || tools.getAttribute('data-key') !== tkey || tools.parentElement !== card || tools.nextElementSibling) {
-    var row = h('div', { class: 'brand-signin-tools', 'data-signin-tools': '', 'data-l10n-skip': '', 'data-key': tkey }, signinLangs(), signinThemeButton());
-    if (tools) tools.remove();
-    card.appendChild(row);
-  }
-  document.documentElement.classList.add('brand-signin-on');
-}
-
 function applyBrand() {
   var b = BRAND.data;
   var key = lang() + '|' + JSON.stringify(b);
@@ -457,7 +381,7 @@ function applyBrand() {
     refreshTitle();
   }
   applyLogos(b);
-  applyLogin(b);
+  signinHead();
   startNeutralNative();
 }
 

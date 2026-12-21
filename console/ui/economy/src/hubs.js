@@ -34,7 +34,7 @@ function areaRegister(def) {
   }
   var area = { id: def.id, def: def, mode: def.mode, section: def.section || null, icon: def.icon || 'page', mod: def.mod || null, group: def.group || null, label: def.label || null, tabs: [], tools: [] };
   (def.tabs || []).forEach(function (td) {
-    var tab = { id: td.id, area: area, icon: td.icon || null, label: td.label || null, lists: [], tools: [] };
+    var tab = { id: td.id, area: area, icon: td.icon || null, label: td.label || null, lists: [], tools: [], also: (td.also || []).map(function (x) { return { href: x[0], label: x[1] || null }; }) };
     tab.lists = (td.lists || []).map(function (x) { return areaEntry(x, tab, area, false); });
     tab.tools = (td.tools || []).map(function (x) { return areaEntry(x, tab, area, true); });
     area.tabs.push(tab);
@@ -121,14 +121,21 @@ function areaDrawer() {
 
 function areaGroupLinks(group) {
   var links = areaDrawer();
-  return Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  var out = Object.keys(links).filter(function (p) { return links[p].group === group; }).map(function (p) { return links[p]; });
+  if (!out.length && group === 'itemkinds' && window.NakamaItemKinds && token()) {
+    out = window.NakamaItemKinds.pages().map(function (x) { return { href: x.href, badge: 0, text: x.label, group: group }; });
+  }
+  return out;
 }
 
 function entryOk(e) {
   if (e.foreign) {
     if (e.mod && !moduleOn(e.mod)) return false;
     if (e.area.mod && !moduleOn(e.area.mod)) return false;
-    return !!areaDrawer()[e.href.split('?')[0]];
+    var path = e.href.split('?')[0];
+    if (areaDrawer()[path]) return true;
+    if (path.indexOf('#/pp/') === 0 && window.NakamaPp && token()) return window.NakamaPp.pages().some(function (x) { return x.href === path; });
+    return !!(e.area.group && areaGroupLinks(e.area.group).some(function (l) { return l.href.split('?')[0] === path; }));
   }
   if (e.ps) return psAllowed().some(function (s) { return s.id === e.key; });
   return pageAllowed(e.page);
@@ -404,7 +411,7 @@ function foreignChrome(on) {
   var old = document.querySelectorAll('[data-hub-foreign]');
   var e = on ? foreignHit(location.hash) : null;
   var host = e ? foreignHost() : null;
-  if (!e || !host) {
+  if (!e || !host || host.el.querySelector('[data-hub-skip]')) {
     Array.prototype.forEach.call(old, function (x) { x.remove(); });
     return;
   }
@@ -426,14 +433,37 @@ function foreignChrome(on) {
   else host.el.before(box);
 }
 
+function aliasHit(hash) {
+  var path = (hash || '').split('?')[0];
+  var hit = null;
+  AREAS.forEach(function (area) {
+    if (hit) return;
+    areaVisibleTabs(area).forEach(function (tab) {
+      if (hit || !tab.also) return;
+      tab.also.forEach(function (a) { if (!hit && a.href.split('?')[0] === path) hit = { tab: tab, label: a.label }; });
+    });
+  });
+  if (!hit) return null;
+  var e = tabTarget(hit.tab);
+  return e ? { entry: e, label: textFor(hit.label) } : null;
+}
+
 function areaAt(hash) {
   var r = parseRoute(hash);
   var e = null;
+  var alias = null;
   if (r && r.section !== PS_ROUTE) e = entryOf(r.page);
   else if (!r) e = foreignHit(hash);
+  if (!e && !r) { alias = aliasHit(hash); e = alias ? alias.entry : null; }
   if (!e) return null;
   var tab = entryTab(e);
   var list = entryListOf(e);
+  if (alias) return {
+    mode: e.area.mode,
+    area: { id: e.area.id, label: areaLabel(e.area), href: (function () { var x = areaTarget(e.area); return x ? entryHref(x) : ''; })() },
+    tab: tab ? { id: tab.id, label: tabLabelOf(tab), href: entryHref(e), multi: areaVisibleTabs(e.area).length > 1 } : null,
+    entry: { id: e.id + '-alias', label: alias.label, tool: true, multi: false, list: '' }
+  };
   return {
     mode: e.area.mode,
     area: { id: e.area.id, label: areaLabel(e.area), href: (function () { var x = areaTarget(e.area); return x ? entryHref(x) : ''; })() },
@@ -455,6 +485,7 @@ function areaPaths(area) {
     if (p && out.indexOf(p) === -1) out.push(p);
   });
   if (area.group) areaGroupLinks(area.group).forEach(function (l) { var p = l.href.split('?')[0]; if (out.indexOf(p) === -1) out.push(p); });
+  area.tabs.forEach(function (tab) { (tab.also || []).forEach(function (a) { var p = a.href.split('?')[0]; if (out.indexOf(p) === -1) out.push(p); }); });
   return out;
 }
 

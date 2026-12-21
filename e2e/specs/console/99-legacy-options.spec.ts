@@ -22,7 +22,7 @@ async function pickIn(scope: Locator, text: string, exact?: RegExp) {
   const pop = scope.locator('.eco-pop').first();
   await expect(pop).toBeVisible();
   await pop.locator('input').fill(text);
-  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span.font-mono', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
+  const opt = exact ? pop.locator('[role="option"]').filter({ has: scope.page().locator('span:is(.k-ref-key, .k-label)', { hasText: exact }) }).first() : pop.locator('[role="option"]', { hasText: text }).first();
   await expect(opt).toBeVisible();
   await opt.click();
 }
@@ -127,7 +127,7 @@ test.describe('legacy options in the console', () => {
     await pickIn(wrows.nth(0).locator('[data-col="prizeId"]'), 'برد ' + k);
     await field(p, /^نوبت رایگان$/).locator('select').selectOption('daily');
     await field(p, 'نوبت رایگان هر چند دقیقه').locator('input').fill('');
-    await p.locator('label.x-toggle', { hasText: 'اول نوبت رایگان' }).click();
+    await p.locator('.x-toggle', { hasText: 'اول نوبت رایگان' }).click();
     await pickIn(field(p, 'ارز بلیت'), 'coin', /^coin$/);
     await field(p, 'قیمت بلیت').locator('input').fill('10');
     await field(p, 'منطقهٔ زمانی روز').locator('input').fill('UTC');
@@ -159,7 +159,7 @@ test.describe('legacy options in the console', () => {
     const rewards = p.locator('[data-rows="rewards"]');
     await rewards.locator('[data-rows-add="rewards"]').click();
     await pickIn(rewards.locator('[data-row="0"] [data-col="prizeId"]'), 'روز ' + k);
-    await p.locator('label.x-toggle', { hasText: 'بعد از پایان چرخه، مرحلهٔ بی‌پایان' }).click();
+    await p.locator('.x-toggle', { hasText: 'بعد از پایان چرخه، مرحلهٔ بی‌پایان' }).click();
     await field(p, 'جایزهٔ مرحلهٔ بی‌پایان').locator('select').selectOption('claim');
     await expect(field(p, /^ارز$/)).toBeHidden();
     await pickIn(field(p, 'جایزهٔ هر روز بی‌پایان'), 'بی‌پایان ' + k);

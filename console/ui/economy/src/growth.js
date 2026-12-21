@@ -1,16 +1,37 @@
 var ACTIVITY_KINDS = ['signin', 'purchase', 'prize', 'event', 'restriction', 'report', 'ticket', 'chat', 'referral', 'config'];
 var ACTIVITY_COLOR = { signin: 'secondary', purchase: 'success', prize: 'success', event: 'primary', restriction: 'error', report: 'warning', ticket: 'primary', chat: 'primary', referral: 'success', config: 'secondary' };
-var ACTIVITY_ICON = { signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
+var ACTIVITY_ICON = { item: 'items', achievement: 'achievements', signin: 'users', purchase: 'payments', prize: 'prizes', event: 'event-types', restriction: 'ban', report: 'reports', ticket: 'tickets', chat: 'live-chat', referral: 'referrals', config: 'remote-config' };
 var CONFIG_TYPES = ['string', 'number', 'bool', 'json', 'text'];
 var PLATFORMS = ['android', 'ios', 'web', 'windows', 'macos', 'linux'];
 var REFERRAL_STATUS_COLOR = { pending: 'warning', held: 'error', completed: 'success', rejected: 'secondary' };
 
+var ACT_NAMES = { state: '', item: {}, achievement: {}, prize: {}, productKey: {}, meta: {} };
+var ACT_SOURCES = { item: '/items', achievement: '/achievements', prize: '/prizes', productKey: '/products', meta: '/metas' };
+
+function actNamesLoad() {
+  if (ACT_NAMES.state || !token()) return;
+  ACT_NAMES.state = 'loading';
+  Promise.all(Object.keys(ACT_SOURCES).map(function (k) {
+    return api('GET', ACT_SOURCES[k] + '?limit=200').then(function (r) {
+      (r.items || []).forEach(function (x) { if (x.key) ACT_NAMES[k][x.key] = i18nText(x.name) || x.key; });
+    }, function () { return null; });
+  })).then(function () {
+    ACT_NAMES.state = 'ready';
+    var card = document.querySelector('[data-player-activity]');
+    if (card) card.removeAttribute('data-key');
+    if (typeof listReloads === 'object' && listReloads.activity) listReloads.activity();
+    schedule();
+  });
+}
+
 function activityText(it) {
   var d = it.data || {};
   var vars = {};
+  actNamesLoad();
   Object.keys(d).forEach(function (k) {
     var v = d[k];
     vars[k] = typeof v === 'number' ? fmtNum(v) : Array.isArray(v) ? v.join('، ') : v == null ? '' : String(v);
+    if (ACT_NAMES[k] && typeof v === 'string' && ACT_NAMES[k][v]) vars[k] = ACT_NAMES[k][v];
   });
   if (d.method && has('method.' + d.method)) vars.method = t('method.' + d.method);
   if (d.status && has('tk.status.' + d.status)) vars.status = t('tk.status.' + d.status);
@@ -23,11 +44,12 @@ function activityText(it) {
 }
 
 function activityWhat(it) {
-  return h('div', { class: 'flex items-start gap-2 min-w-0', 'data-activity': it.kind + ':' + it.action },
+  var link = activityLink(it);
+  return h('div', { class: 'k-act', 'data-activity': it.kind + ':' + it.action },
     h('span', { class: 'eco-act-icon eco-act-icon--' + it.kind }, icon(ACTIVITY_ICON[it.kind] || 'activity', 'h-4 w-4')),
-    h('div', { class: 'min-w-0' },
-      h('div', { class: 'flex items-center gap-2 flex-wrap' }, tag(t('act.' + it.kind), ACTIVITY_COLOR[it.kind]), activityLink(it)),
-      h('div', { class: 'text-sm', dir: 'auto', text: activityText(it) })));
+    h('div', { class: 'k-act-text' },
+      h('div', { class: 'k-act-main', dir: 'auto', text: activityText(it) }),
+      h('div', { class: 'k-act-sub' }, h('span', { 'data-activity-kind': it.kind, text: t('act.' + it.kind) }), link)));
 }
 
 function activityLink(it) {
@@ -41,7 +63,7 @@ function activityLink(it) {
 
 function activityWhere(it) {
   var parts = [];
-  if (it.country) parts.push(h('span', { class: 'font-mono text-xs', dir: 'ltr', text: it.country }));
+  if (it.country) parts.push(h('span', { class: 'k-act-country', title: it.country, text: typeof poCountry === 'function' ? poCountry(it.country) : it.country }));
   if (it.platform) parts.push(tag(has('pf.' + it.platform) ? t('pf.' + it.platform) : it.platform, 'secondary'));
   if (it.ip) parts.push(mono(it.ip));
   if (!parts.length) return h('span', { class: 'text-secondary-400', text: '—' });
@@ -53,7 +75,7 @@ function actorText(a) {
   if (a === 'player') return t('act.actor.player');
   if (a === 'system') return t('act.actor.system');
   if (a.indexOf('console:') === 0) return t('act.actor.console', { name: a.slice(8) || 'admin' });
-  return a;
+  return t('act.actor.console', { name: a });
 }
 
 LISTS.activity = {
@@ -66,12 +88,11 @@ LISTS.activity = {
     { name: 'userId', label: 'filter.playerId', type: 'text' },
     { name: 'platform', label: 'filter.platform', options: function () { return PLATFORMS.map(function (p) { return { value: p, label: has('pf.' + p) ? t('pf.' + p) : p }; }); } },
     { name: 'country', label: 'filter.country', type: 'text' },
-    { name: 'from', label: 'filter.from', type: 'text' },
-    { name: 'to', label: 'filter.to', type: 'text' }
+    { name: 'from', to: 'to', label: 'filter.period', type: 'range' }
   ],
   columns: [
     { label: 'col.created', render: function (it) { return dateCell(it.createdAt); }, width: 160 },
-    { label: 'col.player', render: function (it) { return playerLink(it.userId, it.displayName || it.username); }, width: 150 },
+    { label: 'col.player', render: function (it) { return it.userId === '00000000-0000-0000-0000-000000000000' ? h('span', { class: 'text-secondary-400', text: t('act.actor.system') }) : playerLink(it.userId, it.displayName || it.username); }, width: 150 },
     { label: 'col.what', render: activityWhat, skeleton: '70%' },
     { label: 'col.where', render: activityWhere, width: 200 },
     { label: 'col.by', render: function (it) { return h('span', { class: 'text-sm text-secondary-600 dark:text-secondary-300', text: actorText(it.actor) }); }, width: 140 }
@@ -88,7 +109,9 @@ function activityTop() {
 }
 
 function activityPage(container, query, ctx) {
-  return listPage(container, 'activity', query, ctx);
+  var list = listPage(container, 'activity', query, ctx);
+  listReloads.activity = list.reload;
+  return list;
 }
 
 var ACTIVITY_CARD = { id: null, data: null, loading: false, at: 0, err: null, kind: '' };
@@ -392,7 +415,7 @@ LISTS['remote-config'] = {
     { name: 'isActive', label: 'filter.active', options: function () { return [{ value: 'true', label: t('active') }, { value: 'false', label: t('inactive') }]; } }
   ],
   columns: [
-    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 truncate', dir: 'auto', text: it.description }) : null); }, skeleton: '50%' },
+    { label: 'col.key', render: function (it) { return h('div', { class: 'min-w-0' }, h('div', { class: 'font-mono text-sm', dir: 'ltr', text: it.key }), it.description ? h('div', { class: 'text-xs text-secondary-500 eco-clamp-2', dir: 'auto', title: it.description, text: it.description }) : null); }, skeleton: '50%' },
     { label: 'col.type', render: function (it) { return tag(t('cf.type.' + it.type), 'secondary'); }, width: 110 },
     { label: 'col.value', render: configValuePreview, width: 240 },
     { label: 'col.rules', render: function (it) { return it.ruleCount ? h('span', { class: 'tabular-nums', text: t('cf.rulesN', { n: it.ruleCount }) }) : h('span', { class: 'text-secondary-400', text: t('cf.everyone') }); }, width: 120 },
@@ -403,14 +426,14 @@ LISTS['remote-config'] = {
 
 function configPage(container, query, ctx) {
   var list = listPage(container, 'remote-config', query, ctx);
-  var recent = h('div', { class: 'mt-6', 'data-config-recent': '' });
-  container.appendChild(h('div', { class: 'px-4 md:px-6 max-w-[1600px] mx-auto w-full' }, recent));
+  var recent = h('div', { class: 'mt-4', 'data-config-recent': '' });
+  (list && list.content ? list.content : container).appendChild(recent);
   baseApi('GET', '/remote-config/history?limit=8').then(function (res) {
     var items = (res && res.items) || [];
     if (!items.length) return;
     var ol = h('ol', { class: 'flex flex-col' });
-    items.forEach(function (x) {
-      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2 border-b border-secondary-200 dark:border-secondary-700 text-sm' },
+    items.forEach(function (x, i) {
+      ol.appendChild(h('li', { class: 'flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm' + (i ? ' border-t border-secondary-200 dark:border-secondary-700' : '') },
         tag(t('cf.action.' + x.action), x.action === 'delete' ? 'error' : x.action === 'rollback' ? 'warning' : 'secondary'),
         x.exists ? h('a', { href: hashFor('remote-config', x.keyId), class: 'eco-link font-mono', dir: 'ltr', text: x.key }) : h('span', { class: 'font-mono', dir: 'ltr', text: x.key }),
         h('span', { class: 'tabular-nums text-secondary-500', text: t('cf.v', { n: x.version }) }),
@@ -418,8 +441,7 @@ function configPage(container, query, ctx) {
         h('span', { class: 'flex-1' }),
         h('span', { class: 'text-xs text-secondary-500', text: fmtDate(x.createdAt, true) })));
     });
-    recent.appendChild(h('h2', { class: 'text-lg font-medium mb-2', text: t('cf.recent') }));
-    recent.appendChild(card(ol));
+    recent.appendChild(h('div', { class: 'k-card k-list eco-list' }, h('div', { class: 'k-list-head' }, h('h2', { class: 'font-semibold', text: t('cf.recent') })), ol));
   }, function () { return null; });
   return list;
 }
@@ -451,7 +473,7 @@ function configValueValid(type, v) {
 function ruleEditor(type, rule, onremove, onmove) {
   var errBox = h('p', { class: 'text-xs text-error-600 dark:text-error-400', hidden: true });
   var name = textInput(rule.name || '', { ltr: true, mono: true, label: t('cf.rule.name'), oninput: function (v) { rule.name = v.trim(); } });
-  var plats = h('div', { class: 'flex flex-wrap gap-3 eco-choices' }, PLATFORMS.map(function (p) {
+  var plats = h('div', { class: 'k-choices eco-choices' }, PLATFORMS.map(function (p) {
     return checkbox((rule.platforms || []).indexOf(p) !== -1, has('pf.' + p) ? t('pf.' + p) : p, function (on) {
       rule.platforms = (rule.platforms || []).filter(function (x) { return x !== p; });
       if (on) rule.platforms.push(p);

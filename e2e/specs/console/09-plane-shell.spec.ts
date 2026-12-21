@@ -12,23 +12,24 @@ async function visit(page: Page, hash: string) {
 const MODES: [string, string, string][] = [
   ['game', 'بازی', '#/'],
   ['economy', 'اقتصاد', '#/economy/overview'],
-  ['compete', 'رقابت', '#/cups/list'],
-  ['publication', 'انتشار', '#/publication/content/news'],
-  ['community', 'گفتگو و پشتیبانی', '#/moderation/flags/reports'],
+  ['compete', 'رقابت', '#/economy/compete'],
+  ['publication', 'انتشار', '#/publication/summary'],
+  ['community', 'گفتگو و پشتیبانی', '#/moderation/talk'],
   ['analytics', 'آنالیتیکس', '#/insights/overview'],
-  ['system', 'سامانه و توسعه', '#/system/updates'],
+  ['system', 'سامانه و توسعه', '#/system/home'],
 ];
 
 test.describe('plane shell: look', () => {
-  test('flat canvas, white sidebar, Yekan Bakh, and the dark toggle swaps tokens without a reload', async ({ page }) => {
+  test('flat canvas, white sidebar, Inter + Vazirmatn, and the dark toggle swaps tokens without a reload', async ({ page }) => {
     await visit(page, '#/players');
     await expect(page.locator('html')).toHaveClass(/\bpl\b/);
     await expect(page.locator('.pl-rail')).toBeVisible();
     await expect(page.locator('.pl-side')).toBeVisible();
     const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
-    expect(font).toContain('Yekan Bakh');
+    expect(font).toContain('Inter Variable');
+    expect(font).toContain('Vazirmatn');
     await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.fonts.check('14px "Yekan Bakh"'))).toBe(true);
+    expect(await page.evaluate(() => document.fonts.check('14px Vazirmatn', 'سلام') && document.fonts.check('14px "Inter Variable"', 'Players'))).toBe(true);
     const shadow = await page.locator('.pl-side').evaluate((e) => getComputedStyle(e).boxShadow);
     expect(shadow).toBe('none');
     const light = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--base').trim());
@@ -208,11 +209,12 @@ test.describe('plane switch', () => {
       const toggles = page.locator('.x-toggle:visible');
       await toggles.first().waitFor();
       const states = await toggles.evaluateAll((ts) => ts.map((t) => {
-        const track = t.querySelector('.rounded-full.border-\\[3px\\]')!;
-        const knob = track.querySelector('.relative > .rounded-full')!;
+        const kit = t.classList.contains('k-switch');
+        const track = kit ? t.querySelector('.k-switch-track')! : t.querySelector('.rounded-full.border-\\[3px\\]')!;
+        const knob = kit ? t.querySelector('.k-switch-knob')! : track.querySelector('.relative > .rounded-full')!;
         const a = track.getBoundingClientRect();
         const k = knob.getBoundingClientRect();
-        const on = (t.querySelector('input') as HTMLInputElement).getAttribute('aria-checked') === 'true';
+        const on = (kit ? t : t.querySelector('input')!).getAttribute('aria-checked') === 'true';
         const rtl = getComputedStyle(t).direction === 'rtl';
         const mid = k.left + k.width / 2 - a.left;
         const endSide = rtl ? mid < a.width / 2 : mid > a.width / 2;
@@ -231,7 +233,7 @@ test.describe('plane switch', () => {
 test.describe('plane motion', () => {
   test('no transform on #main or the app root while an editor is open; transitions stay short', async ({ page }) => {
     await visit(page, '#/economy/products/new');
-    await page.locator('[data-economy="panel"] .x-form').waitFor();
+    await page.locator('[data-economy="panel"] .k-modal--steps').waitFor();
     const bad = await page.evaluate(() => ['#main', '#app', 'body'].filter((s) => { const n = document.querySelector(s); return n && getComputedStyle(n).transform !== 'none'; }));
     expect(bad).toEqual([]);
     const d = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--d3').trim());

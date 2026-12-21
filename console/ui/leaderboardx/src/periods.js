@@ -7,12 +7,13 @@ function winnersPage(root) {
   var body = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(head);
   frame.content.appendChild(body);
+  body.appendChild(skelTable());
   var boards = [];
   Promise.all([api('GET', '/leaderboardx/boards'), loadLanguages()]).then(function (res) {
     boards = res[0].items || [];
     head.appendChild(field(t('sd.board'), boardPicker(boards, state.board, function (v) { state.board = v; state.page = 1; load(); }, t('wn.allBoards'))));
     load();
-  }, function (err) { body.appendChild(notice('error', lbErrText(err))); });
+  }, function (err) { clear(body).appendChild(notice('error', lbErrText(err))); });
   function counts(c) {
     var box = h('div', { class: 'flex flex-wrap gap-1' });
     ['paid', 'pending', 'claimable', 'failed', 'expired'].forEach(function (k) {
@@ -21,7 +22,7 @@ function winnersPage(root) {
     return box.childNodes.length ? box : h('span', { text: t('none') });
   }
   function load() {
-    clear(body).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(body).appendChild(skelTable());
     api('GET', '/leaderboardx/periods' + qs({ boardKey: state.board, page: state.page, limit: state.limit })).then(function (d) {
       clear(body);
       var items = d.items || [];
@@ -53,7 +54,7 @@ function periodPanel(p, boards) {
   var list = h('div', { 'data-lbx-results': p.id });
   var state = { page: 1, limit: 50 };
   function load() {
-    clear(list).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(list).appendChild(skelTable());
     api('GET', '/leaderboardx/periods/' + p.id + qs({ status: only.input.checked ? 'rewarded' : '', page: state.page, limit: state.limit })).then(function (d) {
       clear(list);
       var items = d.items || [];

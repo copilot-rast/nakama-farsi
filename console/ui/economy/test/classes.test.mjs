@@ -5,7 +5,7 @@ import test from 'node:test';
 import { ROOT, SOURCES } from '../scripts/build.mjs';
 
 const STATIC = path.resolve(ROOT, '..', 'dist', 'static');
-const OWN = /^(eco|ps|setup|brand|economy|l10n|x)-|^(x|eco)$/;
+const OWN = /^(eco|ps|setup|brand|economy|l10n|x|sg|k)-|^(x|eco|sg)$/;
 
 function selectors(css) {
   const out = new Set();

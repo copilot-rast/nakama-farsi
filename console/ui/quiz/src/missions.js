@@ -7,7 +7,7 @@ function missionsPage(root) {
   var listBox = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(listBox);
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/quiz/missions'), loadLanguages(), loadRefs(true)]).then(function (res) {
       items = res[0].items || [];
       clear(listBox);
@@ -73,5 +73,5 @@ function missionEditor(m, kind, all, done) {
       closePanel(); toast('success', t('saved')); qzRefs = null; done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', qzErrText(err))); });
   } });
-  sidePanel(creating ? t(m.kind === 'game' ? 'ms.newGame' : 'ms.new') : textOf(m.name, m.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'mission');
+  sidePanel(creating ? t(m.kind === 'game' ? 'ms.newGame' : 'ms.new') : textOf(m.name, m.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'mission', { creating: creating });
 }

@@ -22,7 +22,7 @@ function stagesPage(root) {
   search.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); state.page = 1; reload(); }, 300); });
 
   function reload() {
-    clear(listBox).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(listBox).appendChild(skelTable());
     Promise.all([api('GET', '/campaign/chapters'), api('GET', '/campaign/stages' + qs({ chapterId: state.chapterId, mode: state.mode, q: state.q, page: state.page, limit: state.limit })), loadLanguages(), loadRefs(true), loadCgSettings()]).then(function (res) {
       chapters = res[0].items || [];
       clear(chapterSel);
@@ -201,7 +201,7 @@ function stageEditor(s, chapters, done, chapterId) {
         closePanel(); toast('success', t('saved')); done();
       }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
     } });
-    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage');
+    sidePanel(creating ? t('st.new') : textOf(s.name, s.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'stage', { creating: creating });
     paint();
   }, function (err) { toast('error', cgErrText(err)); });
 }

@@ -9,6 +9,14 @@
     display: inline-grid;
   }
 
+  html.pl .pl-round,
+  html.pl #main > div.sticky:first-child .economy-ps,
+  html.pl #main > div.sticky:first-child .justify-end > .x-popover > button.x-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
   html.pl #main > div.sticky:first-child {
     padding-inline: 8px;
     min-height: var(--topbar-h);
@@ -88,7 +96,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a, div).rounded-md.shadow:nth-child(odd)::before {
+  html.pl :is(#main, [data-economy]) .eco-stat-grid > :is(a.rounded-md.shadow, div.rounded-md.shadow, .k-card):nth-child(odd)::before {
     display: none;
   }
 
@@ -206,7 +214,7 @@
     min-height: 36px;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr {
     margin: 0 0 8px;
     padding: 6px 4px;
     border: 1px solid var(--line);
@@ -214,7 +222,7 @@
     background: var(--capsule);
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr td {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr td {
     align-items: center;
     min-height: 36px;
     padding: 6px 10px;
@@ -223,13 +231,13 @@
     overflow-wrap: anywhere;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr td::before {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr td::before {
     padding-top: 0;
     color: var(--ink-3);
     font-size: 12px;
   }
 
-  html.pl :is(#main, [data-economy], .ps-window) table.eco-table tbody tr:hover td {
+  html.pl :is(#main, [data-economy], .ps-window) table.eco-table:where(:not(.k-table)) tbody tr:hover td {
     background: transparent;
   }
 

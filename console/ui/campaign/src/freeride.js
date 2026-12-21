@@ -2,7 +2,7 @@ function freeridePage(root) {
   var frame = pageFrame('freeride', t('desc.freeride'), [button({ label: t('fr.new'), variant: 'primary', data: { 'campaign-action': 'new-freeride' }, onclick: function () { freerideEditor(null, reload); } })]);
   clear(root).appendChild(frame.el);
   function reload() {
-    clear(frame.content).appendChild(h('p', { class: 'text-sm text-secondary-500', text: t('loading') }));
+    clear(frame.content).appendChild(skelTable());
     Promise.all([api('GET', '/campaign/freeride'), loadLanguages(), loadRefs(true), loadCgSettings()]).then(function (res) {
       var list = res[0].items || [];
       clear(frame.content);
@@ -63,5 +63,5 @@ function freerideEditor(f, done) {
       closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); msg.appendChild(notice('error', cgErrText(err))); });
   } });
-  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride');
+  sidePanel(creating ? t('fr.new') : textOf(f.name, f.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'freeride', { creating: creating });
 }

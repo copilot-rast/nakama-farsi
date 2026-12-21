@@ -21,7 +21,7 @@ function itemGetCell(it) {
     if (it.price) out.push(h('span', { class: 'tabular-nums whitespace-nowrap', text: priceLabel(it.price) }));
     if (it.unlockLevel) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('it.get.level', { n: fmtNum(it.unlockLevel) }) }));
     if (!it.isStarter && !it.price && !it.unlockLevel) out.push(h('span', { class: 'text-secondary-600 dark:text-secondary-300', text: t('it.get.prize') }));
-    if (it.requiresKey || it.parentKey) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 truncate', text: t('it.get.requires', { key: it.requiresKey || it.parentKey }) }));
+    if (it.requiresKey || it.parentKey) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300 truncate', text: t('it.get.requires', { key: i18nText(it.requiresKey ? it.requiresName : it.parentName) || it.requiresKey || it.parentKey }) }));
     if ((it.upgrades || []).length) out.push(h('span', { class: 'text-xs text-secondary-600 dark:text-secondary-300', text: t('it.upgradesN', { n: fmtNum(it.upgrades.length) }) }));
     return out;
   }));

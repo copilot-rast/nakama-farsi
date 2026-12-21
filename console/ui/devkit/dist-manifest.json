@@ -1,9 +1,9 @@
 {
   "note": "Files generated in console/ui/dist by scripts/build.mjs.",
   "files": [
-    "static/devkit-2934f7f75b.js",
-    "static/devkit-2934f7f75b.js.gz",
-    "static/devkit-840e58ba36.css",
-    "static/devkit-840e58ba36.css.gz"
+    "static/devkit-3712257eaf.css",
+    "static/devkit-3712257eaf.css.gz",
+    "static/devkit-7501741fe1.js",
+    "static/devkit-7501741fe1.js.gz"
   ]
 }

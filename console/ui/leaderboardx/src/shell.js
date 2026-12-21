@@ -104,9 +104,42 @@ function lbSync() {
   if (lbMounted !== key) {
     lbMounted = key;
     closePanel();
+    clear(root).appendChild(skelPage(page));
     if (lbModOn('leaderboardx')) LB_RENDER[page](root);
     else window.NakamaConsole.modules.offPage(root, 'leaderboardx');
   }
+  lbKitify(document.getElementById(LB_ROOT));
+  lbKitify(document.querySelector('[data-lbx="panel"]'));
+}
+
+function lbKitify(scope) {
+  if (!scope) return;
+  var kit = window.NakamaKit;
+  if (kit && kit.adoptSelect) Array.prototype.forEach.call(scope.querySelectorAll('select:not(.k-select-native)'), function (el) { kit.adoptSelect(el); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=checkbox]:not([role=switch]):not(.lb-check):not(.k-check-box)'), function (el) { el.classList.add('k-check-box'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('input[type=radio]:not(.lb-radio)'), function (el) { el.classList.add('lb-radio'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('textarea.k-input:not(.k-textarea)'), function (el) { el.classList.add('k-textarea'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.lb-rows .k-btn--danger, .lb-row .k-btn--danger, .lb-track .k-btn--danger'), function (b) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); });
+  Array.prototype.forEach.call(scope.querySelectorAll('.lb-filters .k-field'), function (f) {
+    if (f.kChip) return;
+    var lab = f.querySelector(':scope > .k-field-label');
+    if (!lab) return;
+    var btn = f.querySelector('.k-select-btn');
+    var inp = f.querySelector('input:not([type=checkbox]):not([type=radio])');
+    if (btn) {
+      btn.classList.add('k-select-btn--chip');
+      btn.insertBefore(h('span', { class: 'k-select-chip', text: lab.textContent }), btn.firstChild);
+    } else if (inp) {
+      var hint = f.querySelector(':scope > .k-field-hint');
+      if (hint && hint.textContent) { inp.placeholder = hint.textContent; hint.hidden = true; hint.style.display = 'none'; }
+      else if (!inp.placeholder) inp.placeholder = lab.textContent;
+      if (!inp.getAttribute('aria-label')) inp.setAttribute('aria-label', lab.textContent);
+    } else return;
+    f.kChip = true;
+    lab.classList.add('sr-only');
+    f.classList.add('lb-ffield');
+  });
+  lbListify(scope);
 }
 
 function lbSchedule() {
@@ -138,3 +171,83 @@ if (LB_HASH.test(location.hash)) {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lbBoot);
 else lbBoot();
+
+function lbListify(scope) {
+  var kit = window.NakamaKit;
+  if (!scope || !kit) return;
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-table .k-btn--danger'), function (b) {
+    b.classList.remove('k-btn--danger', 'k-btn--md');
+    b.classList.add('k-btn--danger-ghost', 'k-btn--sm');
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.k-page-actions .k-btn--primary'), function (b) {
+    if (!b.querySelector('.k-ic')) b.insertBefore(kit.icon('plus'), b.firstChild);
+  });
+  Array.prototype.forEach.call(scope.querySelectorAll('.lb-filters:not(.k-toolbar)'), function (bar) {
+    var card = h('div', { class: 'k-card k-list lb-list' });
+    var head = h('div', { class: 'k-list-head' });
+    var body = h('div', { class: 'lb-list-body' });
+    bar.parentNode.insertBefore(card, bar);
+    while (card.nextSibling) body.appendChild(card.nextSibling);
+    body.removeChild(bar);
+    card.appendChild(head);
+    card.appendChild(body);
+    bar.className = 'k-toolbar lb-filters';
+    bar.setAttribute('role', 'search');
+    var filters = h('div', { class: 'k-toolbar-filters' });
+    var search = null;
+    var end = null;
+    function place() {
+      var strays = Array.prototype.filter.call(bar.children, function (c) { return c !== search && c !== filters && c !== end; });
+      if (!strays.length) return;
+      strays.forEach(function (f) {
+        if (!f.matches('.k-field') && !f.querySelector('.k-field') && f.querySelector('.k-btn')) {
+          Array.prototype.forEach.call(f.querySelectorAll('.k-btn'), function (b) {
+            b.classList.remove('k-btn--md');
+            b.classList.add('k-btn--sm');
+            if (b.classList.contains('k-btn--danger')) { b.classList.remove('k-btn--danger'); b.classList.add('k-btn--danger-ghost'); }
+            end.insertBefore(b, end.firstChild);
+          });
+          f.remove();
+          return;
+        }
+        var inp = !search && !f.querySelector('.k-select-btn, .nd-field') ? f.querySelector('input.k-input') : null;
+        if (inp) {
+          search = h('label', { class: 'k-search lb-search' }, kit.icon('search'), inp);
+          f.remove();
+          return;
+        }
+        filters.appendChild(f);
+      });
+      if (search && search.parentNode !== bar) bar.insertBefore(search, bar.firstChild);
+      if (filters.children.length && filters.parentNode !== bar) bar.insertBefore(filters, end);
+    }
+    var count = h('span', { class: 'k-count', 'aria-live': 'polite', 'data-list-count': '' });
+    var refresh = kit.button({ variant: 'ghost', size: 'sm', icon: 'refresh', title: kit.text({ fa: 'تازه‌سازی', en: 'Refresh' }), class: 'k-refresh', onclick: function () {
+      refresh.classList.remove('k-spin-once');
+      void refresh.offsetWidth;
+      refresh.classList.add('k-spin-once');
+      var sel = bar.querySelector('select');
+      if (sel) { sel.dispatchEvent(new Event('change', { bubbles: true })); return; }
+      var inp = bar.querySelector('input');
+      if (inp) inp.dispatchEvent(new Event('input', { bubbles: true }));
+    } });
+    refresh.setAttribute('data-list-refresh', '');
+    end = h('div', { class: 'k-toolbar-end' }, count, refresh);
+    bar.appendChild(end);
+    place();
+    head.appendChild(bar);
+    new MutationObserver(function () {
+      if (!Array.prototype.some.call(bar.children, function (c) { return c !== search && c !== filters && c !== end; })) return;
+      lbKitify(scope);
+      place();
+    }).observe(bar, { childList: true });
+    function paint() {
+      var pg = body.querySelector('.k-pager[data-total]');
+      var n = body.querySelector('[aria-busy=true]') ? 0 : pg ? Number(pg.getAttribute('data-total')) || 0 : body.querySelectorAll('tbody > tr').length;
+      var txt = n ? kit.text({ fa: kit.fmtNum(n) + ' مورد', en: n + (n === 1 ? ' item' : ' items') }) : '';
+      if (count.textContent !== txt) count.textContent = txt;
+    }
+    new MutationObserver(paint).observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-busy', 'data-total'] });
+    paint();
+  });
+}

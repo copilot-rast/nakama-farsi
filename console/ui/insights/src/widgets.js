@@ -61,6 +61,7 @@ function lineChart(labels, series, opts) {
   var every = Math.max(1, Math.ceil(n / 8));
   labels.forEach(function (lb, i) {
     if (i % every !== 0 && i !== n - 1) return;
+    if (i !== n - 1 && i !== 0 && n - 1 - i < every * 0.75) return;
     var tx = s('text', { x: x(i), y: H - 8, class: 'ia-axis', 'text-anchor': 'middle' });
     tx.textContent = opts.fmtLabel ? opts.fmtLabel(lb) : lb;
     svg.appendChild(tx);
@@ -124,11 +125,11 @@ function barList(rows, opts) {
 }
 
 function kpis(items) {
-  return h('div', { class: 'ia-kpis grid gap-3', 'data-ins-kpis': '' }, items.map(function (k) {
-    return card(h('div', { class: 'p-4', 'data-ins-kpi': k.key || '' },
-      h('div', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: k.label }),
-      h('div', { class: 'text-2xl font-semibold mt-1', text: k.value }),
-      k.sub ? h('div', { class: 'text-xs text-secondary-500 mt-1', text: k.sub }) : null));
+  return h('div', { class: 'eco-stat-grid ia-kpis', 'data-ins-kpis': '' }, items.map(function (k) {
+    return h('div', { class: 'rounded-md shadow' }, h('div', { class: 'p-4 flex flex-col gap-1 h-full', 'data-ins-kpi': k.key || '' },
+      h('div', { class: 'font-medium', text: k.label }),
+      h('div', { class: 'text-3xl font-semibold tabular-nums', text: k.value }),
+      k.sub ? h('div', { class: 'text-xs text-secondary-500', text: k.sub }) : null));
   }));
 }
 
@@ -219,7 +220,7 @@ function filterBar(q, opts) {
     } });
   };
   return card(h('div', { class: 'ia-filters p-3 flex flex-wrap items-end gap-3', 'data-ins-filters': '' },
-    range ? field(t('f.range'), range) : field(t('f.from'), from),
+    range ? field(t('f.range'), range, null, 'ia-range') : field(t('f.from'), from),
     range ? null : field(t('f.to'), to),
     range ? null : h('div', { class: 'flex gap-1 mb-0.5' }, preset(7), preset(30), preset(90)),
     opts.noGame ? null : field(t('f.game'), game), field(t('f.platform'), platform), field(t('f.version'), version),
@@ -240,7 +241,7 @@ function storeNote(kind) {
 }
 
 function dataTable(columns, rows, name) {
-  if (!rows.length) return h('p', { class: 'text-sm text-secondary-500 p-2', 'data-ins-empty': name || '', text: t('empty') });
+  if (!rows.length) return emptyNote(name || '');
   var el = table(columns.map(function (c) { return { label: c }; }), rows.map(function (r, i) { return { id: String(i), cells: r }; }));
   if (name) el.setAttribute('data-ins-table', name);
   return el;

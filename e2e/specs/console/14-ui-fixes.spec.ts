@@ -3,6 +3,7 @@ import { expect, test } from '../../lib/fixtures';
 import { open, openSettings, root, rows, search, still } from '../../lib/console';
 import { base, consoleApi, eco } from '../../lib/api';
 import { restoreConfig } from '../../lib/db';
+import { CONSOLE_URL } from '../../lib/env';
 
 const LATIN_UI = /Confirm Deletion|Are you sure|Confirm interrupt|Confirm Action/;
 
@@ -73,15 +74,27 @@ test.describe('audit fixes', () => {
     await expect(form).toHaveCount(0);
   });
 
-  test('Monaco follows dark mode and joins Persian letters', async ({ spawn }) => {
+  test('Monaco follows dark mode, sits on its card colour without a minimap strip and joins Persian letters', async ({ spawn }) => {
     const page = await spawn({ signedIn: true, mode: 'dark' });
     await native(page, '#/storage', '#main tbody tr');
     await page.locator('#main tbody tr').first().click();
     const bg = page.locator('.monaco-editor .monaco-editor-background').first();
     await bg.waitFor();
-    const color = await bg.evaluate((el) => getComputedStyle(el).backgroundColor);
-    const [r, g, b] = (color.match(/\d+/g) || []).map(Number);
+    const color = await bg.evaluate((el) => {
+      let x: Element | null = el;
+      let c = '';
+      while (x) { c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) break; x = x.parentElement; }
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3));
+    });
+    const [r, g, b] = color;
     expect(0.2126 * r + 0.7152 * g + 0.0722 * b).toBeLessThan(60);
+    expect(await bg.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    await expect(page.locator('.monaco-editor .minimap').first()).toBeHidden();
+    const line = page.locator('.monaco-editor .view-overlays :is(.current-line, .current-line-exact)').first();
+    if (await line.count()) expect(await line.evaluate((el) => getComputedStyle(el).borderTopColor)).toBe('rgba(0, 0, 0, 0)');
     const font = await page.locator('.monaco-editor .view-lines').first().evaluate((el) => getComputedStyle(el).fontFamily);
     expect(font).toMatch(/^"?Vazirmatn/);
     await page.keyboard.press('Escape');
@@ -141,7 +154,8 @@ test.describe('audit fixes', () => {
   test('the chat page does not fire a failing request and the Satori tab is hidden when Satori is off', async ({ page }) => {
     const bad: string[] = [];
     page.on('response', (r) => { if (r.status() >= 400 && /\/v2\/console\/(channel|satori)/.test(r.url())) bad.push(r.status() + ' ' + r.url()); });
-    await native(page, '#/chat');
+    await page.goto(CONSOLE_URL + '/#/chat');
+    await expect(page.locator('#economy-root .eco-list')).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(800);
     const ext = await consoleApi('GET', '/v2/console/extensions');
     if (!ext.data.satori) {
@@ -228,13 +242,18 @@ test.describe('audit fixes on a phone', () => {
     expect(over).toBe(0);
   });
 
-  test('economy rows are framed cards like native ones', async ({ page }) => {
+  test('economy rows stack inside one framed card', async ({ page }) => {
     await open(page, '#/economy/products');
     const tr = root(page).locator('table.eco-table tbody tr').first();
     await expect(tr).toBeVisible();
-    const style = await tr.evaluate((el) => ({ border: getComputedStyle(el).borderTopWidth, radius: getComputedStyle(el).borderTopLeftRadius }));
-    expect(style.border).toBe('1px');
+    const card = root(page).locator('.k-list').first();
+    const style = await card.evaluate((el) => ({ ring: getComputedStyle(el).boxShadow, radius: getComputedStyle(el).borderTopLeftRadius }));
+    expect(style.ring).toMatch(/0px 0px 0px 1px/);
     expect(parseFloat(style.radius)).toBeGreaterThan(4);
+    expect(await tr.evaluate((el) => getComputedStyle(el).display)).toBe('block');
+    const b = await tr.boundingBox();
+    expect(b!.x).toBeGreaterThanOrEqual(0);
+    expect(b!.x + b!.width).toBeLessThanOrEqual(390);
     await still(page);
   });
 });

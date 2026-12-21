@@ -4,7 +4,7 @@ import { expect, test } from '../../lib/fixtures';
 import { base } from '../../lib/api';
 import { restoreConfig } from '../../lib/db';
 import { FIXTURES } from '../../lib/env';
-import { inkOffsets, tagOffsets, type Ink } from '../../lib/ink';
+import { inkOffsets, type Ink } from '../../lib/ink';
 import type { Page } from '@playwright/test';
 
 const LOGO = 'https://e2e-shell.invalid/logo.svg';
@@ -62,16 +62,6 @@ function expectCentred(ink: Ink[], label: string) {
   }
 }
 
-function expectBadge(ink: Ink[], label: string) {
-  console.log(label, JSON.stringify(ink));
-  expect(ink.length, label).toBe(1);
-  expect(ink[0].dot, `${label} badge dot`).not.toBeNull();
-  for (const i of ink) {
-    expect(Math.abs(i.box), `${label} ${i.name} «${i.text}» ink vs box`).toBeLessThanOrEqual(1);
-    expect(Math.abs(i.dot!), `${label} ${i.name} «${i.text}» ink vs dot`).toBeLessThanOrEqual(1);
-  }
-}
-
 test.describe('shell controls', () => {
   test('top bar controls share one height; brand name and app icon in the sidebar head; search matches the controls', async ({ spawn }) => {
     await base.put('/brand', PP);
@@ -82,7 +72,7 @@ test.describe('shell controls', () => {
     const names = m.boxes.map((b) => b.name);
     for (const n of ['pl-sdk', 'pl-status', 'pl-seg-lang', 'pl-theme', 'economy-ps', 'x-button']) expect(names).toContain(n);
     const radii = await page.locator(`${BAR} .pl-tb-end .pl-ctl:visible`).evaluateAll((els) => [...new Set(els.map((e) => getComputedStyle(e).borderTopLeftRadius))]);
-    expect(radii).toEqual(['6px']);
+    expect(radii).toEqual(['8px']);
     const icons = await page.locator(`${BAR} :is(.pl-tb-end .pl-ctl:visible, .economy-ps, .x-popover > button.x-button) svg`).evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().width)))]);
     expect(icons).toEqual([16]);
     const sep = await page.locator(`${BAR} .pl-tb-sep`).boundingBox();
@@ -101,7 +91,7 @@ test.describe('shell controls', () => {
     expect(parseFloat(await icon.evaluate((e) => getComputedStyle(e).borderTopLeftRadius))).toBeGreaterThanOrEqual(6);
     const search = await page.locator('.pl-side-search').boundingBox();
     expect(search!.height).toBeCloseTo(32, 0);
-    expect(await page.locator('.pl-side-search').evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('6px');
+    expect(await page.locator('.pl-side-search').evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('8px');
     await expect(page.locator('.pl-rail .pl-brand')).toHaveCount(0);
 
     await page.locator('.pl-seg-lang [data-locale="en"]').click();
@@ -115,18 +105,17 @@ test.describe('shell controls', () => {
   });
 
   for (const mode of ['light', 'dark'] as const) {
-    test(`labels sit on the optical middle of their controls, the title and the dashboard badge in ${mode}, fa and en`, async ({ spawn }) => {
+    test(`labels sit on the optical middle of their controls and the title in ${mode}, fa and en; the dashboard has no second title`, async ({ spawn }) => {
       await base.put('/brand', PP);
       const page = await spawn({ signedIn: true, mode, scale: 2 });
       await visit(page);
       expectCentred(await inkOffsets(page, BAR), `fa-${mode}`);
-      expectBadge(await tagOffsets(page, '#main .x-badge .x-tag'), `fa-${mode} dashboard badge`);
+      await expect(page.locator('#main .x-badge .x-tag')).toBeHidden();
       await page.locator('.pl-seg-lang [data-locale="en"]').click();
       await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);
       expectCentred(await inkOffsets(page, BAR), `en-${mode}`);
-      expectBadge(await tagOffsets(page, '#main .x-badge .x-tag'), `en-${mode} dashboard badge`);
       await page.locator('.pl-seg-lang [data-locale="fa-IR"]').click();
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     });
@@ -151,7 +140,7 @@ test.describe('shell controls', () => {
         const texts = [...e.querySelectorAll('text')];
         return { body: getComputedStyle(document.body).fontFamily, axis: tone('--ink-3'), title: tone('--ink-2'), fonts: [...new Set(texts.map((t) => getComputedStyle(t).fontFamily))], fills: [...new Set(texts.map((t) => getComputedStyle(t).fill))] };
       });
-      expect(native.body).toContain('Yekan Bakh');
+      expect(native.body).toContain('Vazirmatn');
       expect(native.fonts).toEqual([native.body]);
       expect(native.fills).toContain(native.axis);
       expect(native.fills.filter((f) => f !== native.axis && f !== native.title)).toEqual([]);

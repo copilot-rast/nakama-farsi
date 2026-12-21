@@ -146,7 +146,7 @@ function storagePage(root) {
       api('PUT', '/insights/storage', body2()).then(function () { toast('success', t('saved')); storagePage(root); }, function (err) { busy(save, false); fieldError(msg, err); });
     } });
     var status = st.status === 'error' ? notice('error', t('st.error', { e: st.error })) : null;
-    body.appendChild(panelCard(t('st.driver'), h('div', {}, field(t('st.driver'), driver), formBox, h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('st.switchNote') }), status, msg,
+    body.appendChild(panelCard(t('st.driver'), h('div', {}, field(null, driver), formBox, h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('st.switchNote') }), status, msg,
       h('div', { class: 'flex gap-2 justify-end' }, test, save), st.updatedBy ? h('p', { class: 'text-xs text-secondary-500', text: t('updated', { by: st.updatedBy, at: fmtDate(st.updatedAt) }) }) : null), null, 'storage'));
     var tiles = kpis([{ key: 'pending', label: t('ob.pending'), value: fmtNum(ob.pending), sub: t('set.maxPendingEvents') + ': ' + fmtNum(ob.maxPendingEvents) }, { key: 'rows', label: t('ob.rows'), value: fmtNum(ob.rows) },
       { key: 'dead', label: t('ob.dead'), value: fmtNum(ob.dead), sub: fmtNum(ob.deadEvents) + ' ' + t('c.events') }, { key: 'oldest', label: t('ob.oldest'), value: ob.oldest ? fmtDate(ob.oldest) : t('none') }]);

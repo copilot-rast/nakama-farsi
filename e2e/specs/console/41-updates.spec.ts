@@ -205,8 +205,10 @@ test.describe('updates: page', () => {
     await expect(row).toContainText('به‌روزرسانی‌ها');
     await expect(row).toContainText('۴');
     await page.locator('.pl-rail .pl-mode[data-pl-mode="system"]').click();
-    await expect(page).toHaveURL(/#\/system\/updates/);
+    await expect(page).toHaveURL(/#\/system\/home/);
     await expect(page.locator('.pl-side a.pl-nav[href^="#/system/updates"]')).toContainText('۴');
+    await page.locator('.pl-side a.pl-nav[href^="#/system/updates"]').click();
+    await expect(page).toHaveURL(/#\/system\/updates/);
     await expect(page.locator('.x-drawer a[data-economy-page="updates"] .eco-nav-badge').first()).toHaveText('۴');
     await expect(page.locator('.pl-crumbs .pl-crumb-current')).toHaveText('به‌روزرسانی‌ها');
     await page.keyboard.press('Control+k');

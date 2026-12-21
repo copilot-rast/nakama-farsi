@@ -1,4 +1,4 @@
-import { expect, test } from '../../lib/fixtures';
+import { expect, reveal, test } from '../../lib/fixtures';
 import type { Locator, Page } from '@playwright/test';
 import { CONSOLE_URL } from '../../lib/env';
 import { deleteUser, devicePlayer, eco, uid, updateAccount, type Player } from '../../lib/api';
@@ -75,6 +75,7 @@ test.describe('streak milestones', () => {
     await expect(p.locator('[data-milestones-note]')).toContainText('روز بعدش ۲۱ است');
     await expect(p.locator('[data-rows="milestones"]')).toContainText('نقطهٔ امنی ندارد');
     const repay = p.getByText('جایزهٔ روزها دوباره داده شود');
+    await reveal(repay);
     await expect(repay).toBeVisible();
     await expect(p).toContainText('جلوی غیبتِ عمدی');
 

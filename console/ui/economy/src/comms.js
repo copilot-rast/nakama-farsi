@@ -71,15 +71,16 @@ function commChannelsPage(container, query) {
   var frame = pageFrame(t('nav.comm-channels'), t('desc.comm-channels'));
   clear(container).appendChild(frame.el);
   var state = { status: query.status || 'open', q: query.q || '', page: 1, limit: LIMIT, total: 0 };
-  var box = h('div', { class: 'flex flex-col gap-3' });
+  var box = h('div', {});
   var status = filterSelect(t('filter.status'), state.status, ['open', 'closed', 'all'].map(function (s) { return { value: s, label: t('cm.filter.' + s) }; }), function (v) { state.status = v || 'open'; state.page = 1; load(); });
   var timer = null;
   var search = searchInput(state.q, t('search.comm-channels'), function (e) { clearTimeout(timer); timer = setTimeout(function () { state.q = e.target.value.trim(); state.page = 1; load(); }, 250); });
   var pagerBox = h('div', { class: 'eco-pager-slot' });
   var countBox = h('div', { class: 'eco-count-slot' });
-  frame.content.appendChild(listToolbar({ search: search, filters: [status], meta: countBox, refresh: refreshButton(function () { load(); }) }));
-  frame.content.appendChild(box);
-  frame.content.appendChild(pagerBox);
+  frame.content.appendChild(h('div', { class: 'k-card k-list eco-list' },
+    h('div', { class: 'k-list-head' }, listToolbar({ search: search, filters: [status], meta: countBox, refresh: refreshButton(function () { load(); }) })),
+    box,
+    h('div', { class: 'k-list-foot' }, pagerBox)));
   var cols = [{ label: t('cm.col.match'), skeleton: '60%' }, { label: t('col.status'), width: 110 }, { label: t('cm.col.members'), skeleton: '50%' }, { label: t('cm.col.messages'), width: 90 }, { label: t('cm.col.expires'), width: 150 }, { label: '', width: 120 }];
   function load() {
     clear(box).appendChild(table(cols, skeletonRows(cols, 3)));
@@ -128,11 +129,12 @@ function voiceRoomsPage(container, query) {
   var frame = pageFrame(t('nav.voice-rooms'), t('desc.voice-rooms'));
   clear(container).appendChild(frame.el);
   var state = { q: query.q || '' };
-  var box = h('div', { class: 'flex flex-col gap-3' });
+  var box = h('div', {});
   var timer = null;
   var search = searchInput(state.q, t('search.voice-rooms'), function (e) { clearTimeout(timer); timer = setTimeout(function () { state.q = e.target.value.trim(); load(); }, 250); });
-  frame.content.appendChild(listToolbar({ search: search, refresh: refreshButton(function () { load(); }) }));
-  frame.content.appendChild(box);
+  frame.content.appendChild(h('div', { class: 'k-card k-list eco-list' },
+    h('div', { class: 'k-list-head' }, listToolbar({ search: search, refresh: refreshButton(function () { load(); }) })),
+    box));
   var cols = [{ label: t('vr.col.room'), skeleton: '50%' }, { label: t('vr.col.player'), skeleton: '40%' }, { label: t('vr.col.mic'), width: 150 }, { label: t('vr.col.expires'), width: 150 }, { label: '', width: 120 }];
   function load() {
     clear(box).appendChild(table(cols, skeletonRows(cols, 3)));

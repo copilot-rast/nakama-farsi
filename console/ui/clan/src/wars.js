@@ -16,7 +16,7 @@ function warsPage(root) {
   var box = h('div', { class: 'flex flex-col gap-3' });
   frame.content.appendChild(box);
   function reload() {
-    clear(box).appendChild(loading());
+    clear(box).appendChild(skelTable());
     Promise.all([loadWarConfigs(true), loadLanguages(), loadRefs('clans')]).then(function (res) {
       var items = res[0];
       clear(box);
@@ -164,5 +164,5 @@ function warEditor(c, done) {
       clWarConfigs = null; closePanel(); toast('success', t('saved')); done();
     }, function (err) { busy(save, false); fieldError(msg, err); });
   } });
-  sidePanel(creating ? t('wr.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'war');
+  sidePanel(creating ? t('wr.new') : textOf(c.name, c.key), body, [button({ label: t('cancel'), onclick: closePanel }), save], 'war', { creating: creating });
 }

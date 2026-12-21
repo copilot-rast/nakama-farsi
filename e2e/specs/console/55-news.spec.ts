@@ -236,7 +236,7 @@ test.describe('news: console', () => {
     expect((await fetch(API_URL + '/v2/publication/public/sitemap.xml')).status).toBe(404);
     await open(page, '#/publication/content/news/settings');
     const form = page.locator('[data-settings-form="news"]');
-    await form.locator('label.x-toggle', { hasText: 'صفحه‌های عمومی اخبار' }).click();
+    await form.locator('.x-toggle', { hasText: 'صفحه‌های عمومی اخبار' }).click();
     await form.locator('[data-settings-save]').click();
     await expect(field(form, 'نشانی سایت')).toContainText('نشانی سایت لازم است');
     await field(form, 'نشانی سایت').locator('input').fill('https://site.e2e.example');

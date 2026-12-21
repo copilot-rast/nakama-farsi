@@ -22,6 +22,7 @@ func (s *service) registerConsoleHTTP(initializer runtime.Initializer) error {
 	type route = consoleRoute
 	routes := []route{
 		{consolePrefix + "/summary", http.MethodGet, s.consoleSummary},
+		{consolePrefix + "/compete/summary", http.MethodGet, s.consoleCompeteSummary},
 		{consolePrefix + "/payment-methods", http.MethodGet, s.consoleMethodsList},
 		{consolePrefix + "/payment-methods/{method}", http.MethodPut, s.consoleMethodUpdate},
 		{consolePrefix + "/payment-methods/{method}/test", http.MethodPost, s.consoleMethodTest},

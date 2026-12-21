@@ -58,7 +58,7 @@ function cupViewPage(root) {
   clear(root).appendChild(frame.el);
   var head = frame.el.querySelector('h1');
   var descEl = frame.el.querySelector('h1 + p');
-  var actions = frame.el.querySelector('.flex.flex-wrap.gap-2');
+  var actions = frame.el.querySelector('.k-page-actions');
   var back = h('a', { href: '#/cups/list', class: 'eco-link text-sm mb-2 inline-block', 'data-cup-back': '', text: t('cu.back') });
   frame.el.insertBefore(back, frame.el.firstChild);
   if (!id) { frame.content.appendChild(notice('error', t('code.CUP_NOT_FOUND'))); return; }
@@ -68,7 +68,7 @@ function cupViewPage(root) {
   var playersBox = h('div', { 'data-cup-players-box': '' });
   var payoutsBox = h('div', { 'data-cup-payouts-box': '' });
   frame.content.appendChild(h('div', { class: 'flex flex-col gap-4' }, live, summary, bracketBox, playersBox, payoutsBox));
-  frame.content.appendChild(loading());
+  frame.content.appendChild(skelLines());
   var data = null;
   function busyUi() {
     return !!cuPanel || !!document.querySelector('[data-cup=confirm]');
@@ -77,11 +77,13 @@ function cupViewPage(root) {
     return api('GET', '/cups/list/' + encodeURIComponent(id)).then(function (d) {
       if (!root.isConnected) { stopPoll(); return; }
       data = d;
+      var sk = frame.content.querySelector(':scope > [aria-busy=true]');
+      if (sk) sk.remove();
       paint();
     }, function (err) {
       if (quiet) return;
-      var l = frame.content.querySelector('p.text-secondary-500:last-child');
-      if (l && l.textContent === t('loading')) l.remove();
+      var l = frame.content.querySelector(':scope > [aria-busy=true]');
+      if (l) l.remove();
       summary.appendChild(notice('error', cuErrText(err)));
     });
   }
@@ -222,7 +224,7 @@ function cupViewPage(root) {
             act({ path: '/matches/' + m.id + '/result' }, { void: true }, t('cu.voidConfirm'), t('cu.voidMatch'), t('cu.voided')).then(function (ok) { if (ok) closePanel(); });
           } }))], 'force'));
     }
-    foot.appendChild(button({ label: t('close'), onclick: closePanel }));
+    foot.appendChild(button({ label: t('close'), onclick: askClose }));
   }
   function playersCard(c, players) {
     var open = isOpen(c);
@@ -285,7 +287,7 @@ function cupViewPage(root) {
     var who = input('', { name: 'userId', ltr: true, placeholder: t('cu.hint.who') });
     var msg = h('div', {});
     var ok = button({ label: t('cu.addPlayer'), variant: 'primary', data: { 'cup-action': 'save-player' } });
-    sidePanel(t('cu.addPlayer'), [field(t('f.player'), who, t('cu.hint.whoLong')), h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('cu.hint.add') }), msg], [button({ label: t('cancel'), onclick: closePanel }), ok], 'add-player');
+    sidePanel(t('cu.addPlayer'), [field(t('f.player'), who, t('cu.hint.whoLong')), h('p', { class: 'text-xs text-secondary-500 mb-3', text: t('cu.hint.add') }), msg], [button({ label: t('cancel'), onclick: askClose }), ok], 'add-player');
     who.focus();
     ok.addEventListener('click', function () {
       clear(msg);
@@ -299,7 +301,7 @@ function cupViewPage(root) {
     var who = input('', { name: 'to', ltr: true, placeholder: t('cu.hint.who') });
     var msg = h('div', {});
     var ok = button({ label: t('cu.swap'), variant: 'primary', data: { 'cup-action': 'save-swap' } });
-    sidePanel(t('cu.swapTitle', { name: p.username }), [h('p', { class: 'text-sm text-secondary-500 mb-3', text: t('cu.hint.swap') }), field(t('cu.swapTo'), who, t('cu.hint.whoLong')), msg], [button({ label: t('cancel'), onclick: closePanel }), ok], 'swap');
+    sidePanel(t('cu.swapTitle', { name: p.username }), [h('p', { class: 'text-sm text-secondary-500 mb-3', text: t('cu.hint.swap') }), field(t('cu.swapTo'), who, t('cu.hint.whoLong')), msg], [button({ label: t('cancel'), onclick: askClose }), ok], 'swap');
     who.focus();
     ok.addEventListener('click', function () {
       clear(msg);
@@ -313,7 +315,7 @@ function cupViewPage(root) {
     var refund = check(false, t('cu.dqRefund'), 'refund');
     var msg = h('div', {});
     var ok = button({ label: t('cu.disqualify'), variant: 'danger', class: 'cu-btn--outline', data: { 'cup-action': 'save-disqualify' } });
-    sidePanel(t('cu.dqTitle', { name: p.username }), [h('p', { class: 'text-sm mb-3', text: t('cu.hint.dq') }), refund, msg], [button({ label: t('cancel'), onclick: closePanel }), ok], 'disqualify');
+    sidePanel(t('cu.dqTitle', { name: p.username }), [h('p', { class: 'text-sm mb-3', text: t('cu.hint.dq') }), refund, msg], [button({ label: t('cancel'), onclick: askClose }), ok], 'disqualify');
     ok.addEventListener('click', function () {
       clear(msg);
       busy(ok, true);
@@ -325,7 +327,7 @@ function cupViewPage(root) {
     var reason = input('', { name: 'reason', placeholder: t('cu.hint.reason') });
     var msg = h('div', {});
     var ok = button({ label: t('cu.cancel'), variant: 'danger', class: 'cu-btn--outline', data: { 'cup-action': 'save-cancel' } });
-    sidePanel(t('cu.cancelTitle'), [h('p', { class: 'text-sm mb-3', text: t('cu.hint.cancel') }), field(t('cu.cancelReason'), reason), msg], [button({ label: t('close'), onclick: closePanel }), ok], 'cancel');
+    sidePanel(t('cu.cancelTitle'), [h('p', { class: 'text-sm mb-3', text: t('cu.hint.cancel') }), field(t('cu.cancelReason'), reason), msg], [button({ label: t('close'), onclick: askClose }), ok], 'cancel');
     ok.addEventListener('click', function () {
       clear(msg);
       busy(ok, true);

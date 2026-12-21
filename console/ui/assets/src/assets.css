@@ -29,7 +29,7 @@
 .as-rpc>summary{list-style:none}
 .as-rpc>summary::-webkit-details-marker{display:none}
 @media (max-width:640px){.as-table thead{display:none}.as-table tr{display:block;padding:.5rem 0}.as-table td{display:flex;gap:.5rem;max-width:none}.as-table td::before{content:attr(data-label);font-weight:500;min-width:6rem;color:rgb(var(--secondary-color-500))}}
-.as-page input[dir=ltr],.as-page textarea[dir=ltr],[data-devkit=panel] input[dir=ltr],[data-devkit=panel] textarea[dir=ltr]{direction:ltr!important;text-align:left!important}
+.as-page input[dir=ltr]:not(:placeholder-shown),.as-page textarea[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] input[dir=ltr]:not(:placeholder-shown),[data-devkit=panel] textarea[dir=ltr]:not(:placeholder-shown){direction:ltr!important;text-align:left!important}
 .as-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.125rem .25rem .125rem .625rem;font-size:.8125rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(var(--secondary-color-100));color:rgb(var(--secondary-color-800))}
 [dir=rtl] .as-chip{padding:.125rem .625rem .125rem .25rem}
 .dark .as-chip{background:rgb(var(--secondary-color-700));color:rgb(var(--secondary-color-100))}
