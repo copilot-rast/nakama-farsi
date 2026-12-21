@@ -2055,7 +2055,7 @@ func (n *RuntimeJavascriptNakamaModule) authenticateTokenGenerate(r *goja.Runtim
 			username = generateUsername()
 		}
 
-		exp := time.Now().UTC().Add(time.Duration(n.config.GetSession().TokenExpirySec) * time.Second).Unix()
+		exp := time.Now().UTC().Add(time.Duration(sessionAccessSec(n.config)) * time.Second).Unix()
 		if f.Argument(2) != goja.Null() && f.Argument(2) != goja.Undefined() {
 			exp = getJsInt(r, f.Argument(2))
 		}

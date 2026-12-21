@@ -3,6 +3,8 @@ package server
 import (
 	"database/sql"
 	"time"
+
+	"github.com/heroiclabs/nakama/v3/internal/sessionlife"
 )
 
 func (c *Cluster) SessionRegistry(local SessionRegistry) SessionRegistry {
@@ -23,6 +25,11 @@ func (c *Cluster) SessionCache(local SessionCache, console bool) SessionCache {
 		keep = time.Duration(c.config.GetConsole().TokenExpirySec+60) * time.Second
 	}
 	sc := newClusterSessionCache(c, local, console, keep)
+	if !console {
+		sc.log.SetKeep(func() time.Duration {
+			return time.Duration(max(sessionlife.PeakAccess(), sessionlife.PeakRefresh())+60) * time.Second
+		})
+	}
 	c.sessionCaches = append(c.sessionCaches, sc)
 	return sc
 }

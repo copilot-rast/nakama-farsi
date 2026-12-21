@@ -141,7 +141,7 @@ func (s *ConsoleServer) extractApiCallContext(ctx context.Context, logger *zap.L
 		callCtx = context.WithValue(ctx, ctxUserIDKey{}, userUUID)
 		callCtx = context.WithValue(callCtx, ctxUsernameKey{}, dbUsername)
 		callCtx = context.WithValue(callCtx, ctxVarsKey{}, map[string]string{})
-		callCtx = context.WithValue(callCtx, ctxExpiryKey{}, time.Now().Add(time.Duration(s.config.GetSession().TokenExpirySec)*time.Second).Unix())
+		callCtx = context.WithValue(callCtx, ctxExpiryKey{}, time.Now().Add(time.Duration(sessionAccessSec(s.config))*time.Second).Unix())
 		callCtx = context.WithValue(callCtx, ctxFullMethodKey{}, "/nakama.api.Nakama/"+in.Method)
 		if in.SessionVars != nil {
 			callCtx = context.WithValue(callCtx, ctxVarsKey{}, in.SessionVars)

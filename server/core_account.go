@@ -860,6 +860,7 @@ func DeleteAccount(ctx context.Context, logger *zap.Logger, db *sql.DB, config C
 	}
 
 	if deleted {
+		sessionUsers.Forget(userID)
 		// Logout and disconnect.
 		if err := SessionLogout(config, sessionCache, userID, "", ""); err != nil {
 			return err

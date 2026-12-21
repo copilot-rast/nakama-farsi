@@ -20,15 +20,16 @@ import (
 	"time"
 
 	"github.com/gofrs/uuid/v5"
+	"github.com/heroiclabs/nakama/v3/internal/sessionlife"
 )
 
 type SessionCache interface {
 	Stop()
 
 	// Check if a given user, expiry, and session token combination is valid.
-	IsValidSession(userID uuid.UUID, exp int64, tokenId string) bool
+	IsValidSession(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool
 	// Check if a given user, expiry, and refresh token combination is valid.
-	IsValidRefresh(userID uuid.UUID, exp int64, tokenId string) bool
+	IsValidRefresh(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool
 	// Add a valid session and/or refresh token for a given user.
 	Add(userID uuid.UUID, sessionExp int64, sessionTokenId string, refreshExp int64, refreshTokenId string)
 	// Remove a session and/or refresh token for a given user.
@@ -52,6 +53,7 @@ type LocalSessionCache struct {
 
 	tokenExpirySec        int64
 	refreshTokenExpirySec int64
+	peak                  func() (int64, int64)
 
 	ctx         context.Context
 	ctxCancelFn context.CancelFunc
@@ -60,6 +62,16 @@ type LocalSessionCache struct {
 }
 
 func NewLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCache {
+	return newLocalSessionCache(tokenExpirySec, refreshTokenExpirySec, nil)
+}
+
+func NewPlayerSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCache {
+	return newLocalSessionCache(tokenExpirySec, refreshTokenExpirySec, func() (int64, int64) {
+		return sessionlife.PeakAccess(), sessionlife.PeakRefresh()
+	})
+}
+
+func newLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64, peak func() (int64, int64)) *LocalSessionCache {
 	ctx, ctxCancelFn := context.WithCancel(context.Background())
 
 	s := &LocalSessionCache{
@@ -68,6 +80,7 @@ func NewLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCa
 
 		tokenExpirySec:        tokenExpirySec,
 		refreshTokenExpirySec: refreshTokenExpirySec,
+		peak:                  peak,
 
 		cache: make(map[uuid.UUID]*sessionCacheUser),
 	}
@@ -81,6 +94,7 @@ func NewLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCa
 				return
 			case t := <-ticker.C:
 				ts := t.UTC().Unix()
+				keepAccess, keepRefresh := s.lifetimes()
 				s.Lock()
 				for userID, cache := range s.cache {
 					for token, exp := range cache.sessionTokens {
@@ -93,7 +107,7 @@ func NewLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCa
 							delete(cache.refreshTokens, token)
 						}
 					}
-					if len(cache.sessionTokens) == 0 && len(cache.refreshTokens) == 0 && (cache.lastInvalidation == 0 || (cache.lastInvalidation < ts-tokenExpirySec && cache.lastInvalidation < ts-refreshTokenExpirySec)) {
+					if len(cache.sessionTokens) == 0 && len(cache.refreshTokens) == 0 && (cache.lastInvalidation == 0 || (cache.lastInvalidation < ts-keepAccess && cache.lastInvalidation < ts-keepRefresh)) {
 						delete(s.cache, userID)
 					}
 				}
@@ -105,11 +119,30 @@ func NewLocalSessionCache(tokenExpirySec, refreshTokenExpirySec int64) SessionCa
 	return s
 }
 
+func (s *LocalSessionCache) lifetimes() (int64, int64) {
+	a, r := s.tokenExpirySec, s.refreshTokenExpirySec
+	if s.peak != nil {
+		pa, pr := s.peak()
+		a, r = max(a, pa), max(r, pr)
+	}
+	return a, r
+}
+
+func issuedBefore(exp, issuedAt, lifetime, invalidatedAt int64) bool {
+	if invalidatedAt <= 0 {
+		return false
+	}
+	if issuedAt > 0 {
+		return issuedAt < invalidatedAt
+	}
+	return exp-lifetime < invalidatedAt
+}
+
 func (s *LocalSessionCache) Stop() {
 	s.ctxCancelFn()
 }
 
-func (s *LocalSessionCache) IsValidSession(userID uuid.UUID, exp int64, tokenId string) bool {
+func (s *LocalSessionCache) IsValidSession(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool {
 	s.RLock()
 	cache, found := s.cache[userID]
 	if !found {
@@ -117,7 +150,7 @@ func (s *LocalSessionCache) IsValidSession(userID uuid.UUID, exp int64, tokenId 
 		s.RUnlock()
 		return true
 	}
-	if cache.lastInvalidation > 0 && exp-s.tokenExpirySec < cache.lastInvalidation {
+	if issuedBefore(exp, issuedAt, s.tokenExpirySec, cache.lastInvalidation) {
 		// The user has a full invalidation recorded, and this token's expiry indicates it was issued before this point.
 		s.RUnlock()
 		return false
@@ -131,7 +164,7 @@ func (s *LocalSessionCache) IsValidSession(userID uuid.UUID, exp int64, tokenId 
 	return true
 }
 
-func (s *LocalSessionCache) IsValidRefresh(userID uuid.UUID, exp int64, tokenId string) bool {
+func (s *LocalSessionCache) IsValidRefresh(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool {
 	s.RLock()
 	cache, found := s.cache[userID]
 	if !found {
@@ -139,7 +172,7 @@ func (s *LocalSessionCache) IsValidRefresh(userID uuid.UUID, exp int64, tokenId 
 		s.RUnlock()
 		return true
 	}
-	if cache.lastInvalidation > 0 && exp-s.refreshTokenExpirySec < cache.lastInvalidation {
+	if issuedBefore(exp, issuedAt, s.refreshTokenExpirySec, cache.lastInvalidation) {
 		// The user has a full invalidation recorded, and this token's expiry indicates it was issued before this point.
 		s.RUnlock()
 		return false

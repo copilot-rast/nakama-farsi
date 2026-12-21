@@ -47,6 +47,7 @@ func BaseAreas() []Area {
 		}},
 		{Key: "login", Owner: "base", Order: 240, Title: t2("روش‌های ورود، گوگل و ایمیل", "Login methods, Google and email"), Tables: []Table{
 			{Name: "base_login_settings", Key: []string{"id"}},
+			{Name: "base_session_lifetime", Key: []string{"id"}},
 		}},
 	}
 }

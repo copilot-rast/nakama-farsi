@@ -1841,6 +1841,27 @@ var MESSAGES = {
     'code.SSO_LINK_NOT_FOUND': "شاد این لینک را نمی‌شناسد.",
     'code.SSO_REPORT_BAD_REQUEST': "شاد این بازه یا لینک را نپذیرفت.",
     'code.INVALID_LINK_ID': "شناسهٔ لینک باید UUID باشد.",
+    'sl.title': 'مدت نشست بازیکن',
+    'sl.desc': 'بازیکن تا کی بدون ورود دوباره در بازی می‌ماند. مقدار تازه از همین لحظه برای ورود و تمدید نشست به کار می‌رود و سرور ری‌استارت نمی‌خواهد.',
+    'f.sl.access': 'اعتبار توکن دسترسی (ساعت)',
+    'f.sl.access.hint': 'از ۱ دقیقه تا ۳۰ روز (۷۲۰ ساعت). خالی بماند، مقدار تنظیمات سرور به کار می‌رود.',
+    'f.sl.refresh': 'ماندن در حساب با توکن تمدید (روز)',
+    'f.sl.refresh.hint': 'از ۱ ساعت تا ۷۳۰ روز و نه کوتاه‌تر از توکن دسترسی. خالی بماند، مقدار تنظیمات سرور به کار می‌رود.',
+    'sl.effective.access': 'توکن دسترسی الان:',
+    'sl.effective.refresh': 'توکن تمدید الان:',
+    'sl.source.console': 'از کنسول',
+    'sl.source.config': 'پیش‌فرض سرور',
+    'sl.note': 'نشست‌هایی که پیش از این ساخته شده‌اند تا انقضای خودشان معتبر می‌مانند. سرورهای دیگر تا یک دقیقه مقدار تازه را می‌گیرند.',
+    'sl.reset': 'بازگشت به پیش‌فرض سرور',
+    'sl.reset.title': 'به پیش‌فرض سرور برگردد؟',
+    'sl.reset.text': 'مقدارهای کنسول پاک می‌شود و از این به بعد مقدار تنظیمات سرور به کار می‌رود.',
+    'sl.span.days': '{n} روز',
+    'sl.span.hours': '{n} ساعت',
+    'sl.span.minutes': '{n} دقیقه',
+    'sl.span.seconds': '{n} ثانیه',
+    'code.ACCESS_OUT_OF_RANGE': 'اعتبار توکن دسترسی باید بین ۱ دقیقه و ۳۰ روز باشد.',
+    'code.REFRESH_OUT_OF_RANGE': 'اعتبار توکن تمدید باید بین ۱ ساعت و ۷۳۰ روز باشد.',
+    'code.REFRESH_BELOW_ACCESS': 'توکن تمدید نباید از توکن دسترسی کوتاه‌تر باشد.',
     'tab.login': 'روش‌های ورود',
     'desc.login': 'روش‌هایی که بازیکن با آن‌ها وارد می‌شود، شناسه‌های گوگل، و کد ایمیل برای تغییر رمز و تأیید ایمیل.',
     'lg.methods': 'روش‌های مجاز',
@@ -5328,6 +5349,9 @@ var MESSAGES = {
     'sr.ad.immediate': "فوری",
     'f.sr.ad.days': "مهلت پشیمانی (روز)",
     'sr.ad.pending': "{n} حساب در صف حذف است.",
+    'sr.h.session': "نشست بازیکن",
+    'f.sr.ss.missing': "رد نشست بازیکنی که حسابش دیگر نیست",
+    'f.sr.ss.missing.hint': "اگر توکن درست است ولی بازیکنش در پایگاه داده نیست، سرور با کد ۴۰۱ جواب می‌دهد تا بازی توکن را دور بریزد و دوباره وارد شود. سوکت هم وصل نمی‌شود.",
     'sr.h.docs': "مستندات API",
     'f.sr.docs.enabled': "مستندات API روشن باشد",
     'f.sr.docs.enabled.hint': "صفحهٔ ‎/docs‎ و فایل ‎/docs/openapi.json‎ روی آدرس API سرور. تیم فرانت مدل‌ها و تابع‌ها را با Orval از همین فایل می‌سازد.",
@@ -9438,6 +9462,27 @@ var MESSAGES = {
     'code.SSO_LINK_NOT_FOUND': "Shad does not know this link.",
     'code.SSO_REPORT_BAD_REQUEST': "Shad refused this range or link.",
     'code.INVALID_LINK_ID': "The link ID must be a UUID.",
+    'sl.title': 'Player session length',
+    'sl.desc': 'How long a player stays signed in without logging in again. A new value is used right away for logins and session refreshes; no server restart.',
+    'f.sl.access': 'Access token lifetime (hours)',
+    'f.sl.access.hint': 'From 1 minute to 30 days (720 hours). Leave empty to use the server config.',
+    'f.sl.refresh': 'Stay signed in with the refresh token (days)',
+    'f.sl.refresh.hint': 'From 1 hour to 730 days, and not shorter than the access token. Leave empty to use the server config.',
+    'sl.effective.access': 'Access token now:',
+    'sl.effective.refresh': 'Refresh token now:',
+    'sl.source.console': 'From console',
+    'sl.source.config': 'Server default',
+    'sl.note': 'Sessions made before a change stay valid until their own expiry. Other server nodes pick up a new value within a minute.',
+    'sl.reset': 'Reset to server default',
+    'sl.reset.title': 'Reset to the server default?',
+    'sl.reset.text': 'The console values are cleared and the server config is used from now on.',
+    'sl.span.days': '{n} days',
+    'sl.span.hours': '{n} hours',
+    'sl.span.minutes': '{n} minutes',
+    'sl.span.seconds': '{n} seconds',
+    'code.ACCESS_OUT_OF_RANGE': 'The access token lifetime must be between 1 minute and 30 days.',
+    'code.REFRESH_OUT_OF_RANGE': 'The refresh token lifetime must be between 1 hour and 730 days.',
+    'code.REFRESH_BELOW_ACCESS': 'The refresh token cannot be shorter than the access token.',
     'tab.login': 'Login methods',
     'desc.login': 'How players sign in, the Google client IDs, and the email codes for password reset and email confirmation.',
     'lg.methods': 'Allowed methods',
@@ -12925,6 +12970,9 @@ var MESSAGES = {
     'sr.ad.immediate': "Right away",
     'f.sr.ad.days': "Grace period (days)",
     'sr.ad.pending': "{n} accounts are waiting to be deleted.",
+    'sr.h.session': "Player sessions",
+    'f.sr.ss.missing': "Refuse sessions of players who no longer exist",
+    'f.sr.ss.missing.hint': "If the token is valid but its player is not in the database, the server answers 401 so the game drops the token and logs in again. The socket does not connect either.",
     'sr.h.docs': "API docs",
     'f.sr.docs.enabled': "API docs on",
     'f.sr.docs.enabled.hint': "The /docs page and /docs/openapi.json on the server API address. The front team builds models and functions from this file with Orval.",
@@ -33953,6 +34001,8 @@ var SR_FIELDS = [
     { name: 'accountDelete.mode', type: 'select', label: 'f.sr.ad.mode', required: true, options: function () { return [{ value: 'grace', label: t('sr.ad.grace') }, { value: 'immediate', label: t('sr.ad.immediate') }]; } },
     { name: 'accountDelete.graceDays', type: 'number', label: 'f.sr.ad.days', min: 1, max: 365, required: true, when: function (v) { return (v.accountDelete || {}).mode !== 'immediate'; } }
   ] },
+  { type: 'heading', label: 'sr.h.session' },
+  { name: 'session.rejectMissingUser', type: 'bool', inline: true, label: 'f.sr.ss.missing', hint: 'f.sr.ss.missing.hint' },
   { type: 'heading', label: 'sr.h.docs' },
   { type: 'row', fields: [
     { name: 'docs.enabled', type: 'bool', inline: true, label: 'f.sr.docs.enabled', hint: 'f.sr.docs.enabled.hint' },
@@ -33977,6 +34027,7 @@ function srCall(method, path, body) {
     v.storage = Object.assign({ blockWrites: false, blockDeletes: false, allowCollections: [] }, v.storage || {});
     v.storage.allowCollections = (v.storage.allowCollections || []).map(function (x) { return { v: x }; });
     v.accountDelete = Object.assign({ enabled: true, mode: 'grace', graceDays: 14 }, v.accountDelete || {});
+    v.session = Object.assign({ rejectMissingUser: true }, v.session || {});
     v.docs = Object.assign({ enabled: true, consoleLogin: false }, v.docs || {});
     v.handoff = Object.assign({ enabled: true, audience: 'all', showServerKey: true }, v.handoff || {});
     if (method === 'PUT') handoffLoad(true).catch(function () { return null; });
@@ -38647,6 +38698,101 @@ function loginSettingsPage(container) {
   frame.content.appendChild(head);
   frame.content.appendChild(page.el);
   page.load();
+  var session = sessionLifetimeCard();
+  session.el.classList.add('mt-6');
+  frame.content.appendChild(session.el);
+  session.load();
+}
+
+function slRound(v, step) {
+  return Math.round(v / step) * step;
+}
+
+function slHours(sec) {
+  return sec ? slRound(sec / 3600, 0.01) : null;
+}
+
+function slDays(sec) {
+  return sec ? slRound(sec / 86400, 0.01) : null;
+}
+
+function slSpan(sec) {
+  sec = Number(sec) || 0;
+  if (sec >= 86400 && sec % 86400 === 0) return t('sl.span.days', { n: fmtNum(sec / 86400) });
+  if (sec >= 86400) return t('sl.span.days', { n: fmtNum(slRound(sec / 86400, 0.1)) });
+  if (sec >= 3600) return t('sl.span.hours', { n: fmtNum(slRound(sec / 3600, 0.1)) });
+  if (sec >= 60) return t('sl.span.minutes', { n: fmtNum(Math.round(sec / 60)) });
+  return t('sl.span.seconds', { n: fmtNum(sec) });
+}
+
+function sessionLifetimeFields(meta) {
+  var cfg = meta.config || {};
+  return [
+    { type: 'row', fields: [
+      { name: 'accessHours', type: 'number', label: 'f.sl.access', hint: 'f.sl.access.hint', int: false, optional: true, min: 1 / 60, max: 720 },
+      { name: 'refreshDays', type: 'number', label: 'f.sl.refresh', hint: 'f.sl.refresh.hint', int: false, optional: true, min: 1 / 24, max: 730,
+        check: function (v, vals) {
+          var a = vals.accessHours != null && vals.accessHours !== '' ? Number(vals.accessHours) * 3600 : Number(cfg.accessSec || 0);
+          var r = v != null && v !== '' ? Number(v) * 86400 : Number(cfg.refreshSec || 0);
+          return r && a && r < a ? t('code.REFRESH_BELOW_ACCESS') : null;
+        } }
+    ] }
+  ];
+}
+
+function sessionLifetimeInfo(meta, reset) {
+  var eff = meta.effective || {};
+  function line(label, sec, source) {
+    return h('div', { class: 'flex flex-wrap items-center gap-2 text-sm', 'data-sl-effective': label },
+      h('span', { class: 'text-secondary-500 dark:text-secondary-400', text: t('sl.effective.' + label) }),
+      h('span', { class: 'font-medium tabular-nums text-secondary-800 dark:text-secondary-100', text: slSpan(sec) }),
+      h('span', { class: 'eco-badge text-xs rounded-md px-2 py-0.5 bg-secondary-100 dark:bg-secondary-700 text-secondary-600 dark:text-secondary-300', 'data-sl-source': source, text: t('sl.source.' + source) }));
+  }
+  var custom = eff.accessSource === 'console' || eff.refreshSource === 'console';
+  return h('div', { class: 'flex flex-col gap-2 border-t border-secondary-200 dark:border-secondary-700 pt-4 mb-2', 'data-sl-info': '' },
+    line('access', eff.accessSec, eff.accessSource || 'config'),
+    line('refresh', eff.refreshSec, eff.refreshSource || 'config'),
+    h('p', { class: 'text-xs text-secondary-500 dark:text-secondary-400', text: t('sl.note') }),
+    custom ? h('div', { class: 'flex' }, button({ variant: 'link', size: 'sm', icon: 'refresh', label: t('sl.reset'), onclick: reset })) : null);
+}
+
+function sessionLifetimeCard() {
+  var meta = {};
+  var page;
+  function toForm(res) {
+    meta = res || {};
+    var st = meta.settings || {};
+    return { accessHours: slHours(st.accessSec), refreshDays: slDays(st.refreshSec) };
+  }
+  function call(method, path, body) {
+    if (method === 'PUT') {
+      var payload = {
+        accessSec: body.accessHours == null || body.accessHours === '' ? 0 : Math.round(Number(body.accessHours) * 3600),
+        refreshSec: body.refreshDays == null || body.refreshDays === '' ? 0 : Math.round(Number(body.refreshDays) * 86400)
+      };
+      return baseApi('PUT', path, payload).then(toForm, function (err) {
+        if (err && err.field === 'accessSec') err.field = 'accessHours';
+        if (err && err.field === 'refreshSec') err.field = 'refreshDays';
+        throw err;
+      });
+    }
+    return baseApi(method, path, body).then(toForm);
+  }
+  function reset() {
+    confirmModal({ title: t('sl.reset.title'), text: t('sl.reset.text'), ok: t('sl.reset') }).then(function (ok) {
+      if (!ok) return;
+      baseApi('DELETE', '/session-lifetime').then(function () {
+        toast('success', t('saved'));
+        page.load();
+      }, function (err) { toast('error', errorText(err)); });
+    });
+  }
+  page = apiPage(call, '/session-lifetime', 'sl.title', function () { return sessionLifetimeFields(meta); }, {
+    id: 'session-lifetime',
+    desc: 'sl.desc',
+    onchange: function (v, extra) { clear(extra).appendChild(sessionLifetimeInfo(meta, reset)); }
+  });
+  return page;
 }
 
 var SHAD_ROLES = ['manager', 'teacher', 'student', 'user'];

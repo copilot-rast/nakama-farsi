@@ -83,12 +83,12 @@ func (s *ClusterSessionCache) Stop() {
 	s.local.Stop()
 }
 
-func (s *ClusterSessionCache) IsValidSession(userID uuid.UUID, exp int64, tokenId string) bool {
-	return s.local.IsValidSession(userID, exp, tokenId)
+func (s *ClusterSessionCache) IsValidSession(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool {
+	return s.local.IsValidSession(userID, exp, issuedAt, tokenId)
 }
 
-func (s *ClusterSessionCache) IsValidRefresh(userID uuid.UUID, exp int64, tokenId string) bool {
-	return s.local.IsValidRefresh(userID, exp, tokenId)
+func (s *ClusterSessionCache) IsValidRefresh(userID uuid.UUID, exp, issuedAt int64, tokenId string) bool {
+	return s.local.IsValidRefresh(userID, exp, issuedAt, tokenId)
 }
 
 func (s *ClusterSessionCache) Add(userID uuid.UUID, sessionExp int64, sessionTokenId string, refreshExp int64, refreshTokenId string) {

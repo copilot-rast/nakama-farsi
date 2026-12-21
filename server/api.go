@@ -111,6 +111,7 @@ func (s *ApiServer) docsAuthorized(r *http.Request) bool {
 }
 
 func StartApiServer(logger *zap.Logger, startupLogger *zap.Logger, db *sql.DB, protojsonMarshaler *protojson.MarshalOptions, protojsonUnmarshaler *protojson.UnmarshalOptions, config Config, version string, socialClient *social.Client, storageIndex StorageIndex, leaderboardCache LeaderboardCache, leaderboardRankCache LeaderboardRankCache, sessionRegistry SessionRegistry, sessionCache SessionCache, statusRegistry StatusRegistry, matchRegistry MatchRegistry, partyRegistry PartyRegistry, matchmaker Matchmaker, tracker Tracker, router MessageRouter, streamManager StreamManager, metrics Metrics, pipeline *Pipeline, runtime *Runtime) *ApiServer {
+	sessionUsers.SetDB(db)
 	var gatewayContextTimeoutMs string
 	if config.GetSocket().IdleTimeoutMs > 500 {
 		// Ensure the GRPC Gateway timeout is just under the idle timeout (if possible) to ensure it has priority.
@@ -464,8 +465,11 @@ func securityInterceptorFunc(logger *zap.Logger, config Config, sessionCache Ses
 			// Value of "authorization" or "grpc-authorization" was malformed or expired.
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
-		if !sessionCache.IsValidSession(userID, exp, tokenId) {
+		if !sessionCache.IsValidSession(userID, exp, tokenIssuedAt, tokenId) {
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
+		}
+		if !sessionUserAllowed(ctx, logger, userID) {
+			return nil, errSessionUserMissing
 		}
 		ctx = populateCtx(ctx, userID, username, tokenId, vars, exp, tokenIssuedAt)
 	default:
@@ -492,8 +496,11 @@ func securityInterceptorFunc(logger *zap.Logger, config Config, sessionCache Ses
 			// Value of "authorization" or "grpc-authorization" was malformed or expired.
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
 		}
-		if !sessionCache.IsValidSession(userID, exp, tokenId) {
+		if !sessionCache.IsValidSession(userID, exp, tokenIssuedAt, tokenId) {
 			return nil, status.Error(codes.Unauthenticated, "Auth token invalid")
+		}
+		if !sessionUserAllowed(ctx, logger, userID) {
+			return nil, errSessionUserMissing
 		}
 		ctx = populateCtx(ctx, userID, username, tokenId, vars, exp, tokenIssuedAt)
 	}

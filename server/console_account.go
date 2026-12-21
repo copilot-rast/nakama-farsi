@@ -113,6 +113,7 @@ func (s *ConsoleServer) DeleteAccounts(ctx context.Context, in *emptypb.Empty) (
 		logger.Error("Error deleting all user accounts.", zap.Error(err))
 		return nil, status.Error(codes.Internal, "An error occurred while trying to delete all users.")
 	}
+	sessionUsers.Clear()
 	return &emptypb.Empty{}, nil
 }
 

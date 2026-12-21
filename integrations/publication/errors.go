@@ -9,6 +9,7 @@ import (
 
 	"github.com/gofrs/uuid/v5"
 	"github.com/heroiclabs/nakama-common/runtime"
+	"github.com/heroiclabs/nakama/v3/internal/sessionuser"
 	"github.com/jackc/pgerrcode"
 	"github.com/jackc/pgx/v5/pgconn"
 	"google.golang.org/grpc/codes"
@@ -99,6 +100,9 @@ func (s *service) rpc(fn clientRPC) func(context.Context, runtime.Logger, *sql.D
 		}
 		out, err := fn(ctx, userID, payload)
 		if err != nil {
+			if s.callerGone(ctx, userID, err) {
+				return "", runtime.NewError("UNAUTHENTICATED", int(codes.Unauthenticated))
+			}
 			return "", s.runtimeError(err)
 		}
 		body, err := json.Marshal(out)
@@ -107,6 +111,17 @@ func (s *service) rpc(fn clientRPC) func(context.Context, runtime.Logger, *sql.D
 		}
 		return string(body), nil
 	}
+}
+
+func (s *service) callerGone(ctx context.Context, userID string, err error) bool {
+	if _, ok := asApp(err); ok {
+		return false
+	}
+	var rtErr *runtime.Error
+	if errors.As(err, &rtErr) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
+		return false
+	}
+	return sessionuser.Missing(ctx, s.db, userID)
 }
 
 func (s *service) runtimeError(err error) error {
