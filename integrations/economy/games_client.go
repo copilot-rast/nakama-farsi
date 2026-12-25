@@ -225,11 +225,12 @@ func (s *service) gameView(ctx context.Context, g *gameRecord, lk *gameLookups) 
 		rooms = append(rooms, room)
 	}
 	def, registered := gamecatalog.Lookup(g.Key)
+	settings := effectiveSettings(def, registered, g.Settings)
 	view := map[string]any{
 		"key": g.Key, "isActive": g.Active, "name": lk.langs.Resolve(g.Name, lk.lang), "description": lk.langs.Resolve(g.Description, lk.lang),
 		"iconUrl": g.IconURL, "category": nil, "tags": g.Tags, "minPlayers": g.MinPlayers, "maxPlayers": g.MaxPlayers,
 		"turnSeconds": g.TurnSeconds, "matchSeconds": g.MatchSeconds, "botsAllowed": g.BotsAllowed, "leaderboardId": g.LeaderboardID,
-		"rooms": rooms, "settings": g.Settings, "sort": g.Sort, "voice": g.Voice, "realtime": registered && def.Realtime, "multiplayer": g.MaxPlayers > 1, "level": lk.level,
+		"rooms": rooms, "settings": settings, "sort": g.Sort, "voice": g.Voice, "realtime": registered && def.Realtime, "multiplayer": g.MaxPlayers > 1, "level": lk.level,
 		"oneMatchPerPlayer": g.OneMatch, "newPlayer": isNew,
 	}
 	if !g.Active {
@@ -379,4 +380,19 @@ func (s *service) registerGameHooks(initializer runtime.Initializer) error {
 		return err
 	}
 	return initializer.RegisterMatchmakerMatched(s.matchmakerMatched)
+}
+
+func effectiveSettings(def gamecatalog.Definition, registered bool, stored map[string]any) map[string]any {
+	out := map[string]any{}
+	if registered && len(def.Schema) > 0 {
+		if schema, err := gamecatalog.ParseSchema(def.Schema); err == nil {
+			for k, v := range schema.Defaults() {
+				out[k] = v
+			}
+		}
+	}
+	for k, v := range stored {
+		out[k] = v
+	}
+	return out
 }
