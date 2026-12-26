@@ -49,3 +49,36 @@ func TestJalaliMonth(t *testing.T) {
 		t.Fatal("calendar check")
 	}
 }
+
+func TestJalaliEveryDay(t *testing.T) {
+	for _, tc := range []struct {
+		g       string
+		y, m, d int
+	}{
+		{"2020-03-01", 1398, 12, 11},
+		{"2020-03-20", 1399, 1, 1},
+		{"2024-03-20", 1403, 1, 1},
+		{"2025-03-21", 1404, 1, 1},
+		{"2028-02-29", 1406, 12, 10},
+		{"2026-12-21", 1405, 9, 30},
+	} {
+		g := day(tc.g)
+		if y, m, d := ToJalali(g.Year(), int(g.Month()), g.Day()); y != tc.y || m != tc.m || d != tc.d {
+			t.Fatalf("%s = %d/%d/%d, want %d/%d/%d", tc.g, y, m, d, tc.y, tc.m, tc.d)
+		}
+	}
+	at := day("1990-01-01")
+	py, pm, pd := ToJalali(at.Year(), int(at.Month()), at.Day())
+	for at.Year() < 2100 {
+		at = at.AddDate(0, 0, 1)
+		y, m, d := ToJalali(at.Year(), int(at.Month()), at.Day())
+		switch {
+		case y == py && m == pm && d == pd+1:
+		case y == py && m == pm+1 && d == 1 && (pm <= 6 && pd == 31 || pm > 6 && pm < 12 && pd == 30):
+		case y == py+1 && m == 1 && d == 1 && pm == 12 && (pd == 29 || pd == 30):
+		default:
+			t.Fatalf("%s: %d/%d/%d after %d/%d/%d", at.Format("2006-01-02"), y, m, d, py, pm, pd)
+		}
+		py, pm, pd = y, m, d
+	}
+}
